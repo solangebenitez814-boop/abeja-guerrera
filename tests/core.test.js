@@ -11,10 +11,10 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 299.72711278744) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 120 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 341.594834981156) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 120 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 710 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(w101.hp === 240 && w101.mapa === "Medio" && w101.oro === 100 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 371264819795.357 - 1) < 1e-9 && w1000.oro === 1387225436 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(w101.hp === 240 && w101.mapa === "Medio" && w101.oro === 80 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 1564306014934.71 - 1) < 1e-9 && w1000.oro === 186190246 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.714285714285714) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-9 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
@@ -45,7 +45,7 @@ check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida gu
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");
   const s = nuevo(42);
-  const marcas = [60, 300, 900, 1800, 3600, 7200];
+  const marcas = [300, 1800, 3600, 3 * 3600, 10 * 3600];
   let t = 0, k = 0;
   while (k < marcas.length) {
     s.avanzar(0.05); t += 0.05;

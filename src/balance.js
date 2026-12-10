@@ -13,9 +13,9 @@ gdjs.abeja.BALANCE = {
     abejaDanoCritico: 1.5,  // 1.5 = el crítico pega 50 % más
     etapaElegirClase: 20,  // Al vencer esta etapa se elige clase
     monstruoHp: 30,
-    monstruoHpCrecimiento: 0.025,  // 0.025 = +2,5 % por nivel
+    monstruoHpCrecimiento: 0.04,  // 0.025 = +2,5 % por nivel
     monstruoAtk: 4,
-    monstruoAtkCrecimiento: 0.02,
+    monstruoAtkCrecimiento: 0.03,
     monstruosPorOleada: 5,
     jefeCada: 10,
     jefeHp: 8,
@@ -27,7 +27,7 @@ gdjs.abeja.BALANCE = {
     tapsPorNivel: 0.02,
     jefeTaps: 5,
     colmenaCosto: 500,  // Oro para pasar la colmena de nivel 1 a 2
-    colmenaCostoCrecimiento: 0.3,  // 0.3 = cada nivel cuesta 30 % más
+    colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,
     colmenaNivelMaximo: 30,
@@ -74,14 +74,14 @@ gdjs.abeja.BALANCE = {
   // nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada
   mapas: [
     {"nombre": "Normal", "saltoHp": 1, "saltoAtk": 1, "saltoOro": 1, "tapsExtra": 0},
-    {"nombre": "Medio", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 1},
-    {"nombre": "Difícil", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 2},
-    {"nombre": "HARD", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 3},
-    {"nombre": "Infierno 1", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 4},
-    {"nombre": "Infierno 2", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 5},
-    {"nombre": "Infierno 3", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 6},
-    {"nombre": "Infierno 4", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 7},
-    {"nombre": "Infierno 5", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 8},
-    {"nombre": "Infinito", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 5, "tapsExtra": 9},
+    {"nombre": "Medio", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 1},
+    {"nombre": "Difícil", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 2},
+    {"nombre": "HARD", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 3},
+    {"nombre": "Infierno 1", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 4},
+    {"nombre": "Infierno 2", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 5},
+    {"nombre": "Infierno 3", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 6},
+    {"nombre": "Infierno 4", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 7},
+    {"nombre": "Infierno 5", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 8},
+    {"nombre": "Infinito", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 9},
   ],
 };
