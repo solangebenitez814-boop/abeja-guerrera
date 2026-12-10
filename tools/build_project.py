@@ -186,11 +186,9 @@ def main():
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(40, 676)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(146 + 112 * i, 692) for i in range(5)]),
-        # Panel de equipo y compañeros
+        # Panel de equipo (la derecha queda libre)
         ("TxtEspacio", "—", 16, W, True, "left",
          [(28 + 106 * (i % 4), 772 + 92 * (i // 4)) for i in range(10)]),
-        ("TxtCompanero", "Lugar", 16, W, True, "left",
-         [(476 + 114 * (i % 2), 772 + 92 * (i // 2)) for i in range(6)]),
         ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(36, 780)]),
         ("TxtItemActual", "EQUIPADO", 22, W, True, "left", [(382, 780)]),
         ("BtnEquipar", "Equipar", 24, "0;0;0", True, "center", [(60, 980)]),

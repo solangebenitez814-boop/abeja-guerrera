@@ -25,7 +25,7 @@ Para jugar, tocá **Vista previa** (el botón ▶️ de arriba).
 
 El juego tiene 4 pantallas (escenas): **Juego**, **Companeros**, **Habilidades** y **Tienda**. La pelea sigue en todas.
 
-La pantalla **Juego** está distribuida como los Idle RPG del género (referencia: Legend of Mushroom): arriba el perfil (nivel, experiencia, poder), las monedas y la etapa; en el centro la pelea con números de daño; una fila con **AUTO** y las 5 habilidades (con AUTO apagado se tocan a mano); el panel con los 10 espacios de equipo y los compañeros; abajo Mejorar colmena, la colmena grande con sus taps y nivel, el botón **Auto** de la colmena (abre ítems sola, equipa lo mejor y descarta el resto), una línea de noticias y las pestañas. Los rectángulos de color son provisorios hasta que lleguen los sprites (`/mnt/project-files/arte/`).
+La pantalla **Juego** está distribuida como los Idle RPG del género (referencia: Legend of Mushroom): arriba el perfil (nivel, experiencia, poder), las monedas y la etapa; en el centro la pelea con números de daño; una fila con **AUTO** y las 5 habilidades (con AUTO apagado se tocan a mano); el panel con los 10 espacios de equipo (la zona derecha queda libre: los compañeros se ven en su pantalla); abajo Mejorar colmena, la colmena grande con sus taps y nivel, el botón **Auto** de la colmena (abre ítems sola, equipa lo mejor y descarta el resto), una línea de noticias y las pestañas. Los rectángulos de color son provisorios hasta que lleguen los sprites (`/mnt/project-files/arte/`).
 
 La partida se guarda sola. **x1/x2/x5** acelera el juego para probar y **Reset** borra la partida.
 Los dibujos son provisorios (rectángulos de colores): primero el loop, después el arte.

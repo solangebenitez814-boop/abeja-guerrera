@@ -3,7 +3,8 @@
 //   arriba:  perfil (nivel, experiencia, poder), monedas y etapa
 //   centro:  la pelea con los números de daño
 //   fila:    botón AUTO y las 5 habilidades
-//   panel:   10 espacios de equipo (izquierda) y compañeros (derecha)
+//   panel:   10 espacios de equipo (izquierda); la derecha queda libre
+//            (los compañeros se ven en su pantalla)
 //   abajo:   mejorar colmena, la colmena grande, Auto, noticias y pestañas
 // Los rectángulos de color son provisorios: ahí van los sprites del arte.
 // =====================================================================
@@ -24,7 +25,6 @@ const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, o
 // Zonas fijas (en píxeles de la pantalla de 720 x 1280)
 const HAB = function (i) { return { x1: 140 + 112 * i, y1: 660, x2: 228 + 112 * i, y2: 744 }; };
 const ESP = function (i) { const c = i % 4, r = Math.floor(i / 4); return { x1: 22 + 106 * c, y1: 766 + 92 * r, x2: 120 + 106 * c, y2: 852 + 92 * r }; };
-const COMP = function (i) { const c = i % 2, r = Math.floor(i / 2); return { x1: 470 + 114 * c, y1: 766 + 92 * r, x2: 576 + 114 * c, y2: 852 + 92 * r }; };
 const COLMENA = { x1: 250, y1: 1054, x2: 470, y2: 1172 };
 const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
 
@@ -164,10 +164,9 @@ U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? "255;209;26" : "200;200;
 }
 
 // =====================================================================
-// PANEL DE EQUIPO (izquierda) Y COMPAÑEROS (derecha)
+// PANEL DE EQUIPO (izquierda; la zona de la derecha queda libre)
 // =====================================================================
 R(8, 756, 712, 1046, "235;222;190");
-R(456, 770, 460, 1036, "190;170;130"); // separador
 {
   const textos = U.todos(runtimeScene, "TxtEspacio");
   for (let i = 0; i < A.BALANCE.equipo.length; i++) {
@@ -175,21 +174,6 @@ R(456, 770, 460, 1036, "190;170;130"); // separador
     R(e.x1, e.y1, e.x2, e.y2, it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : "210;196;165");
     U.texto(t, d.nombre + (it ? "\n\n" + d.stat + " +" + f(it.valor) : ""));
     U.ponerColor(t, it ? "20;20;20" : "130;115;90");
-  }
-  const comps = U.todos(runtimeScene, "TxtCompanero");
-  for (let i = 0; i < 6; i++) {
-    const c = COMP(i), t = comps[i];
-    if (i < j.lugares("companeros")) {
-      const r = g.equipados.companeros[i];
-      const tiene = r !== undefined && r >= 0;
-      R(c.x1, c.y1, c.x2, c.y2, tiene ? U.COLORES_GACHA[r] : "210;196;165");
-      U.texto(t, tiene ? "Compañero\n" + A.BALANCE.rarezasGacha[r].nombre : "Lugar " + (i + 1) + "\nvacío");
-      U.ponerColor(t, tiene ? "20;20;20" : "130;115;90");
-    } else {
-      R(c.x1, c.y1, c.x2, c.y2, "255;209;26");
-      U.texto(t, "Clase\n" + j.clase().nombre);
-      U.ponerColor(t, "20;20;20");
-    }
   }
 }
 
