@@ -95,6 +95,7 @@ console.log("Pantalla Tienda:");
 tocar("BtnIrTienda"); frame();
 check(actual.nombre === "Tienda" && txt("TxtTienda").includes("COMPAÑEROS"), "Ir a la Tienda abre la tienda de compañeros");
 check(txt("TxtTiendaDetalle").startsWith("Probabilidades (nivel"), "la tienda muestra las probabilidades");
+check(/^NIVEL 1   0 \/ 15 tiradas$/.test(txt("TxtNivelTienda")), "barra de nivel de la tienda: " + txt("TxtNivelTienda"));
 tocar("BtnSortear15");
 check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "sortear 15 muestra ¡Enhorabuena por conseguir!");
 console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));

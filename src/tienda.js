@@ -35,10 +35,19 @@ const nivel = j.nivelTienda(tipo), siguiente = j.siguienteNivelTienda(tipo);
 let mejor = 0;
 nivel.prob.forEach(function (p, r) { if (p > 0) mejor = r; });
 const asegurada = mejor >= 3 ? "Mítico o mejor" : RG[mejor].nombre;
-U.texto(obj("TxtTienda"), "TIENDA DE " + (tipo === "companeros" ? "COMPAÑEROS" : "HABILIDADES") + "  ·  NIVEL " + nivel.nivel +
-  "\n" + (siguiente ? "Faltan " + (siguiente.tiradas - g.tiradas[tipo]) + " tiradas para nivel " + siguiente.nivel : "¡Nivel máximo!") +
+U.texto(obj("TxtTienda"), "TIENDA DE " + (tipo === "companeros" ? "COMPAÑEROS" : "HABILIDADES") +
   "\nTickets: " + g.tickets[tipo] + "     Diamantes: " + f(g.diamantes) +
   "\n" + asegurada + " asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " tiradas");
+
+// Barra de nivel de la tienda: se llena con las tiradas; al llegar al final, la tienda sube de nivel
+{
+  const hechas = g.tiradas[tipo] - nivel.tiradas, faltan = siguiente ? siguiente.tiradas - nivel.tiradas : 0;
+  const lleno = siguiente ? Math.min(1, hechas / faltan) : 1;
+  const color = tipo === "companeros" ? "255;140;200" : "110;160;255";
+  U.rect(pintor, 40, 268, 680, 306, "0;0;0", 170);
+  U.rect(pintor, 40, 268, 40 + 640 * lleno, 306, color);
+  U.texto(obj("TxtNivelTienda"), "NIVEL " + nivel.nivel + "   " + (siguiente ? hechas + " / " + faltan + " tiradas" : "MÁXIMO"));
+}
 
 let detalle;
 if (estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
