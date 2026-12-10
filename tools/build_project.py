@@ -28,7 +28,8 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto"}
+CON_BORDE = {"TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa",
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto"}
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -270,7 +271,7 @@ def main():
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
-        sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 172, 0),  # debajo de todo
+        sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 0, 0),  # debajo de todo
                  ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
