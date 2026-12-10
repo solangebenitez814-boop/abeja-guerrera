@@ -22,7 +22,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, equipo: [], itemNuevo: null,
+        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
         tickets: { companeros: P.ticketsIniciales, habilidades: P.ticketsIniciales },
         coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
@@ -44,6 +44,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _timerMonstruo: 0,
     _timerCompaneros: 0,
     _timerHabilidades: [],
+    _timerAutoColmena: 0,
+    golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
   };
   const g = j.guardado;
   while (g.equipo.length < B.equipo.length) g.equipo.push(null);
@@ -119,6 +121,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
     if (j.necesitaElegirClase()) return; // pausa hasta elegir clase
+    // Auto de la colmena: abre un ítem cada 0,3 s, equipa si es mejor y si no lo descarta
+    if (g.autoColmena) {
+      j._timerAutoColmena += dt;
+      while (j._timerAutoColmena >= 0.3) {
+        j._timerAutoColmena -= 0.3;
+        if (g.itemNuevo || j.tocarColmena()) { if (j.itemNuevoEsMejor()) j.equipar(); else j.descartar(); }
+        if (!j.puedeTocarColmena()) { j._timerAutoColmena = 0; break; }
+      }
+    }
     if (j.descansando > 0) { j.descansando -= dt; return; }
 
     // La abeja ataca al monstruo de adelante
@@ -127,7 +138,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
       j._timerAbeja -= intervaloAbeja;
       const critico = azar() < j.stats.critico;
-      golpear(j.stats.atk * (critico ? j.stats.danoCritico : 1));
+      golpear(j.stats.atk * (critico ? j.stats.danoCritico : 1), critico ? "critico" : "abeja");
     }
 
     // Los compañeros pegan todos juntos, varias veces por segundo
@@ -135,18 +146,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const intervaloComp = 1 / Math.max(0.01, P.companeroGolpesPorSeg);
     while (j._timerCompaneros >= intervaloComp && j.monstruosRestantes > 0) {
       j._timerCompaneros -= intervaloComp;
-      golpear(j.danoCompaneros());
+      golpear(j.danoCompaneros(), "companero");
     }
 
-    // Cada habilidad se usa sola cuando termina su enfriamiento
+    // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
     const habilidades = g.equipados.habilidades;
     for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
       if (habilidades[i] < 0) continue;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * P.habilidadEnfriamiento) / habilidades.length;
       j._timerHabilidades[i] += dt;
       if (j._timerHabilidades[i] >= P.habilidadEnfriamiento) {
-        j._timerHabilidades[i] -= P.habilidadEnfriamiento;
-        golpear(P.habilidadDano * B.rarezasGacha[habilidades[i]].mult * j.stats.atk);
+        if (g.autoHabilidades) usarHabilidad(i);
+        else j._timerHabilidades[i] = P.habilidadEnfriamiento;
       }
     }
     if (j.monstruosRestantes <= 0) return ganarOleada();
@@ -161,9 +172,29 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
   };
 
+  function usarHabilidad(i) {
+    j._timerHabilidades[i] -= P.habilidadEnfriamiento;
+    golpear(P.habilidadDano * B.rarezasGacha[g.equipados.habilidades[i]].mult * j.stats.atk, "habilidad");
+  }
+  // Carga de la habilidad del lugar i: 0 = recién usada, 1 = lista
+  j.cargaHabilidad = function (i) {
+    if (g.equipados.habilidades[i] < 0) return 0;
+    return Math.min(1, Math.max(0, (j._timerHabilidades[i] || 0) / P.habilidadEnfriamiento));
+  };
+  // Usar a mano (cuando AUTO está apagado). Devuelve true si se usó.
+  j.usarHabilidad = function (i) {
+    if (g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
+    usarHabilidad(i);
+    if (j.monstruosRestantes <= 0) ganarOleada();
+    return true;
+  };
+
   // Daño al monstruo de adelante (si muere, pasa el siguiente; el daño de más se pierde)
-  function golpear(dano) {
+  function golpear(dano, tipo) {
     if (j.monstruosRestantes <= 0) return;
+    if (dano <= 0) return;
+    j.golpes.push({ dano: dano, tipo: tipo || "abeja" });
+    if (j.golpes.length > 30) j.golpes.shift();
     j.monstruoHp -= dano;
     if (j.monstruoHp <= 0) {
       j.monstruosRestantes--;

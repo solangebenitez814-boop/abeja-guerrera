@@ -83,6 +83,15 @@ k.guardado.diamantes = P.tiradaGrandeDiamantes;
 check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
 k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
 check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
+// AUTO de habilidades apagado: esperan un toque
+let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
+h.guardado.autoHabilidades = false; h.calcularStats();
+for (let n = 0; n < 200; n++) h.avanzar(0.1);
+check(h.cargaHabilidad(0) === 1, "sin AUTO la habilidad queda cargada esperando");
+const golpesAntes = h.golpes.length; h.golpes.length = 0;
+check(h.usarHabilidad(0) && h.cargaHabilidad(0) === 0 && h.golpes.some((x) => x.tipo === "habilidad"), "tocarla la usa y vuelve a cargar");
+check(!h.usarHabilidad(0), "no se puede usar de nuevo hasta que cargue");
+
 // Niveles de tienda
 let kn = nuevo(9); kn.guardado.tickets.companeros = 100000;
 check(kn.nivelTienda("companeros").nivel === 1, "la tienda arranca en nivel 1");

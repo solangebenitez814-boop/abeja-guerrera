@@ -15,7 +15,7 @@ global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { esce
 
 function crearObjeto(def, inst) {
   const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
-  o.getX = () => o.x; o.getY = () => o.y; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
+  o.getX = () => o.x; o.getY = () => o.y; o.setX = (v) => { o.x = v; }; o.setY = (v) => { o.y = v; }; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
   o.getAABB = () => {
     const lineas = String(o.texto).split("\n");
     const w = Math.max(...lineas.map((l) => l.length)) * 13, h = lineas.length * 30;
@@ -73,13 +73,23 @@ console.log("Pantalla Juego:");
 frame();
 check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
-check(/Taps [1-9]/.test(txt("TxtRecursos")), "después de pelear hay taps: " + txt("TxtRecursos"));
+check(/[1-9]\d* taps/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
+check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
+check(/exp/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Nv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 tocar("BtnColmena");
 check(!oculto("BtnEquipar") && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
 tocar("BtnEquipar");
-check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => !t.texto.endsWith("—")), "equipar lo pone en la lista de equipo");
+check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.includes("+")), "equipar lo pone en el panel de equipo");
 tocar("BtnColmena"); tocar("BtnDescartar");
 check(oculto("BtnDescartar"), "descartar cierra el ítem");
+tocar("BtnAutoColmena");
+check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
+for (let i = 0; i < 60 * 60; i++) frame();
+check(/ 0 taps/.test(txt("BtnColmena")) || /\n0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
+tocar("BtnAutoColmena");
+tocar("BtnAuto");
+check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");
+tocar("BtnAuto");
 tocar("BtnVelocidad");
 check(txt("BtnVelocidad") === "x2", "botón de velocidad cambia a x2");
 for (let i = 0; i < 60 * 4; i++) frame();
@@ -132,9 +142,9 @@ console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
-check(txt("TxtRecursos").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtRecursos"));
+check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
 tocar("BtnReiniciar"); frame();
-check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtRecursos").includes("Abeja base"), "Reset empieza de cero");
+check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtNombre").includes("Abeja base"), "Reset empieza de cero");
 
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);
