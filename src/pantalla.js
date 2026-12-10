@@ -61,7 +61,11 @@ if (txtAbeja) {
   // Barra de vida
   U.rect(pintor, x - 40, y - 190, x + 190, y - 160, "0;0;0", 150);
   U.rect(pintor, x - 40, y - 190, x - 40 + 230 * Math.max(0, j.abejaHp / s.hp), y - 160, "51;217;51");
-  U.texto(txtAbeja, "Abeja  " + f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));
+  U.texto(txtAbeja, "Abeja nv " + g.nivel + "  " + f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));
+  // Barra de experiencia (azul): se llena tocando la colmena
+  const xpMax = j.experienciaParaSubir();
+  U.rect(pintor, x - 40, y - 155, x + 190, y - 145, "0;0;0", 150);
+  U.rect(pintor, x - 40, y - 155, x - 40 + 230 * (xpMax > 0 ? Math.min(1, g.experiencia / xpMax) : 1), y - 145, "80;170;255");
 }
 if (txtMonstruo) {
   const x = txtMonstruo.getX(), y = txtMonstruo.getY();
@@ -77,7 +81,7 @@ if (txtMonstruo) {
 
 // ---------- Colmena ----------
 const hayItem = !!g.itemNuevo;
-U.texto(obj("TxtColmena"), "Colmena nivel " + g.colmena + "   (ítems nivel " + j.nivelItem() + ")");
+U.texto(obj("TxtColmena"), "Colmena nivel " + g.colmena + "  (ítems nv " + j.nivelItem() + ")  ·  tap = +" + f(j.experienciaPorTap()) + " exp");
 U.texto(btnColmena, "TOCAR COLMENA\n(" + g.taps + " taps)");
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena al máximo" : "Mejorar: " + f(j.costoMejora()) + " oro");
 U.mostrar(btnColmena, !hayItem);

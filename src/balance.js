@@ -11,7 +11,7 @@ gdjs.abeja.BALANCE = {
     abejaVelocidad: 1,  // Ataques por segundo
     abejaCritico: 0.05,  // 0.05 = 5 %
     abejaDanoCritico: 1.5,  // 1.5 = el crítico pega 50 % más
-    etapaElegirClase: 20,  // Al vencer esta etapa se elige clase
+    nivelElegirClase: 15,  // Al llegar a este nivel de abeja se elige clase
     monstruoHp: 40,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
     monstruoAtk: 5,
@@ -45,6 +45,11 @@ gdjs.abeja.BALANCE = {
     ticketsCompaneroJefe: 1,
     ticketsHabilidadJefe: 1,
     diamantesJefe: 5,
+    experienciaPorTap: 1,  // La abeja sube de nivel solo con la colmena
+    experienciaBase: 5,  // Experiencia del primer nivel
+    experienciaCrecimiento: 0.15,  // Cada nivel pide este % más
+    nivelBonus: 0.01,  // 0.01 = +1 % por nivel
+    nivelMaximo: 100,  // Tope de nivel de la abeja
     ticketsIniciales: 15,
     colmenaNivelMaximo: 30,
   },
