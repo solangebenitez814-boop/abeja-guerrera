@@ -27,6 +27,10 @@ def read(name):
         return f.read().rstrip("\n").split("\n")
 
 
+# Textos que van encima del dibujo del fondo: con borde negro para que se lean
+CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena"}
+
+
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
     r, g, b = (int(x) for x in color.split(";"))
     return {
@@ -47,11 +51,11 @@ def text_object(name, text, size=24, color="255;255;255", bold=False, align="lef
         "color": {"b": b, "g": g, "r": r},
         "content": {
             "bold": bold,
-            "isOutlineEnabled": False,
+            "isOutlineEnabled": name in CON_BORDE,
             "isShadowEnabled": False,
             "italic": False,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0" if name in CON_BORDE else "255;255;255",
+            "outlineThickness": 4 if name in CON_BORDE else 2,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -88,6 +92,44 @@ def painter(name):
     }
 
 
+ARTE = os.path.join(ROOT, "gdevelop", "arte")
+
+
+def image_resources():
+    """Cada PNG de gdevelop/arte/ es un recurso de imagen del proyecto."""
+    if not os.path.isdir(ARTE):
+        return []
+    return [{"file": "arte/" + f, "kind": "image", "metadata": "", "name": "arte/" + f, "smoothed": True, "userAdded": True}
+            for f in sorted(os.listdir(ARTE)) if f.endswith(".png")]
+
+
+def sprite_object(name, animations):
+    """Objeto Sprite con una animación (de una imagen) por cada (nombre, archivo)."""
+    return {
+        "adaptCollisionMaskAutomatically": False, "assetStoreId": "", "name": name, "tags": "", "type": "Sprite",
+        "updateIfNotVisible": False, "variables": [], "effects": [], "behaviors": [],
+        "animations": [{
+            "name": anim, "useMultipleDirections": False,
+            "directions": [{"looping": False, "timeBetweenFrames": 0.08, "metadata": "", "sprites": [{
+                "hasCustomCollisionMask": False, "image": "arte/" + file, "points": [],
+                "originPoint": {"name": "origine", "x": 0, "y": 0},
+                "centerPoint": {"automatic": True, "name": "centre", "x": 0, "y": 0},
+                "customCollisionMask": []}]}],
+        } for anim, file in animations],
+    }
+
+
+def skins_abeja():
+    """Skins de la abeja: 'base' primero y después abeja_<clase>_<nivel>.png que existan."""
+    skins = [("base", "abeja_base.png")]
+    for clase in ("mago", "arquero", "espadachin"):
+        for nivel in (15, 30, 70):
+            f = f"abeja_{clase}_{nivel}.png"
+            if os.path.exists(os.path.join(ARTE, f)):
+                skins.append((f"{clase}_{nivel}", f))
+    return skins
+
+
 def instance(name, x, y, z):
     return {
         "angle": 0,
@@ -117,10 +159,16 @@ def comment(text):
             "comment": text, "comment2": ""}
 
 
-def scene(name, texts, overlay, code_file, intro):
+def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
+    for spr in sprites:
+        spr_name, animations, x, y = spr[:4]
+        z = spr[4] if len(spr) > 4 else 5
+        if all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
+            objects.append(sprite_object(spr_name, animations))
+            instances.append(instance(spr_name, x, y, z))
     for obj_name, text, size, color, bold, align, positions in texts:
         objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
@@ -196,7 +244,7 @@ def main():
         # Abajo: colmena
         ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1064)]),
         ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1128)]),
-        ("BtnColmena", "COLMENA\n0 taps", 28, "0;0;0", True, "center", [(296, 1074)]),
+        ("BtnColmena", "0 taps", 24, W, True, "left", [(318, 1140)]),
         ("TxtColmenaNivel", "1", 26, W, True, "left", [(490, 1052)]),
         ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1078)]),
         ("TxtRegistro", "", 18, "255;230;150", False, "left", [(16, 1185)]),
@@ -214,7 +262,11 @@ def main():
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
-        "Otras pantallas: Companeros, Habilidades y Tienda.")
+        "Otras pantallas: Companeros, Habilidades y Tienda.",
+        sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 172, 0),  # debajo de todo
+                 ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
+                 ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
+                 ("SprColmena", [("colmena", "colmena.png")], 280, 1046)])
 
     def equipar_scene(name):
         return scene(name, [
@@ -265,7 +317,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": [], "resourceFolders": []},
+        "resources": {"resources": image_resources(), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],

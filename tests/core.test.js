@@ -83,6 +83,14 @@ k.guardado.diamantes = P.tiradaGrandeDiamantes;
 check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
 k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
 check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
+// Apariencia según nivel y clase
+let sk = nuevo(41);
+check(sk.skinAbeja() === "base", "empieza con el dibujo base");
+sk.guardado.nivel = 15; sk.elegirClase(1);
+check(sk.skinAbeja() === "mago_15", "a nivel 15 con Mago: mago_15");
+sk.guardado.nivel = 30; check(sk.skinAbeja() === "mago_30", "a nivel 30 evoluciona");
+sk.guardado.nivel = 70; check(sk.skinAbeja() === "mago_70", "a nivel 70 es abeja reina");
+
 // AUTO de habilidades apagado: esperan un toque
 let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
 h.guardado.autoHabilidades = false; h.calcularStats();

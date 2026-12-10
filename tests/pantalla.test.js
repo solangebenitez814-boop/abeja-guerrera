@@ -23,6 +23,13 @@ function crearObjeto(def, inst) {
   };
   const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
   if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
+  if (def.type === "Sprite") {
+    o.anim = def.animations[0].name;
+    o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
+    o.getAnimationName = () => o.anim;
+    o.setColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); o.color = c; };
+    o.setScale = (v) => { o.sx = o.sy = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
+  }
   if (def.type === "PrimitiveDrawing::Drawer") {
     o.setFillColor = color; o.setFillOpacity = () => {};
     o.drawRectangle = (...a) => { if (a.some((v) => !isFinite(v))) throw new Error("rect con NaN"); };
@@ -85,7 +92,7 @@ check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
 for (let i = 0; i < 60 * 60; i++) frame();
-check(/ 0 taps/.test(txt("BtnColmena")) || /\n0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
+check(/^0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 tocar("BtnAuto");
 check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");
@@ -142,6 +149,7 @@ console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
+check(actual.objetos.SprAbeja[0].anim === "arquero_15", "elegir Arquero cambia el dibujo a arquero_15");
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtNombre").includes("Abeja base"), "Reset empieza de cero");

@@ -450,6 +450,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return true;
   };
 
+  // Apariencia de la abeja según nivel y clase (dato de Macarena):
+  // "base" hasta elegir clase; después <clase>_15, <clase>_30 y <clase>_70 (abeja reina).
+  j.skinAbeja = function () {
+    if (g.clase === 0) return "base";
+    const clase = ["", "mago", "arquero", "espadachin"][g.clase];
+    return clase + "_" + (g.nivel >= 70 ? 70 : g.nivel >= 30 ? 30 : 15);
+  };
+
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
     let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
