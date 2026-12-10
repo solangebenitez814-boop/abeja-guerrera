@@ -153,6 +153,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/casilla.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/casilla.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/colmena.png",
         "kind": "image",
         "metadata": "",
@@ -169,10 +177,154 @@
         "userAdded": true
       },
       {
+        "file": "arte/icono_vacio_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_antifaz.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_antifaz.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_arma.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_arma.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_artefacto.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_artefacto.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_brazalete.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_brazalete.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_casco.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_casco.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_cinturon.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_cinturon.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_extra_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_extra_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_extra_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_extra_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_extra_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_extra_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_extra_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_extra_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_guantes.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_guantes.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_hombreras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_hombreras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_montura.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_montura.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_pantalones.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_pantalones.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_pechera.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_pechera.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/icono_vacio_zapatos.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/icono_vacio_zapatos.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/monstruo.png",
         "kind": "image",
         "metadata": "",
         "name": "arte/monstruo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/panel_inventario.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/panel_inventario.png",
         "smoothed": true,
         "userAdded": true
       }
@@ -312,11 +464,536 @@
           "height": 0,
           "layer": "",
           "name": "SprColmena",
-          "persistentUuid": "6d9462ce-0059-5152-9c04-862e72128004",
+          "persistentUuid": "6a000fc0-16c9-59a8-b094-3678e818b814",
           "width": 0,
           "x": 280,
-          "y": 1046,
+          "y": 1060,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPanel",
+          "persistentUuid": "74af066c-0eda-5332-baef-e4928ebb7f20",
+          "width": 0,
+          "x": 29,
+          "y": 702,
+          "zOrder": 2,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "13ed31e7-f35d-5da8-b0a0-9f4a4cb3260a",
+          "width": 0,
+          "x": 40,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "bb3c5768-c9b7-5e5c-b38f-b63e8c7b8982",
+          "width": 0,
+          "x": 41,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "80b53941-8024-5ff9-8043-f6913981cb08",
+          "width": 0,
+          "x": 42,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "c9ae03f9-02ae-5330-9b78-290533a2974e",
+          "width": 0,
+          "x": 43,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "8c88a487-65dc-542f-a00c-162761fb723b",
+          "width": 0,
+          "x": 44,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "1d00e578-a3bb-542b-a4d5-7839307ad87e",
+          "width": 0,
+          "x": 45,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "fc00a5e3-306d-5afe-acf3-eceb6a101b28",
+          "width": 0,
+          "x": 46,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "82b5b5d0-168c-5da0-85e8-eea2992628d9",
+          "width": 0,
+          "x": 47,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "d9739099-d0a3-5a13-a409-e372e246523a",
+          "width": 0,
+          "x": 48,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "bddede08-b06f-51b9-8f8c-62d7d0d98fbf",
+          "width": 0,
+          "x": 49,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "ce638cb0-1ea1-51cf-9909-d0064c4e3f32",
+          "width": 0,
+          "x": 50,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "9825f5b0-8ec3-559c-85ed-143627c4d9d3",
+          "width": 0,
+          "x": 51,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "fe60624f-4cda-5fbd-a7da-dd629b736cfc",
+          "width": 0,
+          "x": 52,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "31cabd59-ce71-596d-8d63-0f7809d9f6aa",
+          "width": 0,
+          "x": 53,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "385a76a5-782f-58ff-8d3b-f854ff8753a4",
+          "width": 0,
+          "x": 54,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "965599ed-da7f-5ac6-bb1a-a703cefad917",
+          "width": 0,
+          "x": 55,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCasilla",
+          "persistentUuid": "b0e8772a-ab56-5e8f-b8c0-376559165400",
+          "width": 0,
+          "x": 56,
+          "y": 720,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "b0ec6934-a5b8-5528-ba1e-a72fb72fb11b",
+          "width": 0,
+          "x": 40,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "557b37ad-069b-5fe7-856d-f8d1e9fdcaf9",
+          "width": 0,
+          "x": 41,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "20ee6381-8c56-5a4b-b9a3-6d632ea75770",
+          "width": 0,
+          "x": 42,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "9602d757-c1e9-5f61-8138-4285d8d9efb2",
+          "width": 0,
+          "x": 43,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "fe7b8a6b-59d5-553d-96ca-e26ddfb683c7",
+          "width": 0,
+          "x": 44,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "d1bd7e50-1acc-55f0-ae0a-034e173bfef4",
+          "width": 0,
+          "x": 45,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "0bb3855a-bf14-5392-bbe9-faf51a35d359",
+          "width": 0,
+          "x": 46,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "f01748d7-6e13-502f-9849-0114fde78a2d",
+          "width": 0,
+          "x": 47,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "7b398c5a-2921-5399-90b7-10d285648178",
+          "width": 0,
+          "x": 48,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "fa85f01c-84c0-5f9b-9be4-13d46e0f2942",
+          "width": 0,
+          "x": 49,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "82b0cc49-0f90-57d7-bbf6-40e5eae47b8f",
+          "width": 0,
+          "x": 50,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "103b36b4-2852-5de3-a22a-265d810be629",
+          "width": 0,
+          "x": 51,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "48481307-07a4-51a1-b0f9-492bf67cd8b6",
+          "width": 0,
+          "x": 52,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "9fda602b-00c9-527a-8767-7279dc773a75",
+          "width": 0,
+          "x": 53,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "06a7c02a-1b3e-555d-9417-b6052de2f84e",
+          "width": 0,
+          "x": 54,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "f508cda3-5792-5d79-9b24-35f586f278e3",
+          "width": 0,
+          "x": 55,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIcono",
+          "persistentUuid": "c299f02f-e105-561a-b14a-916189b62932",
+          "width": 0,
+          "x": 56,
+          "y": 720,
+          "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -477,10 +1154,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtAbeja",
-          "persistentUuid": "9acd622f-5d5e-5f0c-bfa2-14b550053c0a",
+          "persistentUuid": "2a9cabeb-e1ea-5897-92aa-1410cd752e6e",
           "width": 0,
           "x": 110,
-          "y": 280,
+          "y": 240,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -492,10 +1169,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtMonstruo",
-          "persistentUuid": "ade1b694-9a96-5374-bb2e-258f0a819182",
+          "persistentUuid": "611c6c2c-d3e8-590b-8f77-e8246c5ce6c6",
           "width": 0,
           "x": 450,
-          "y": 280,
+          "y": 240,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -627,10 +1304,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnAuto",
-          "persistentUuid": "c85f4f79-2920-5601-bf94-3958012985d6",
+          "persistentUuid": "79a95498-5ad7-5656-a37f-8e632c186b5e",
           "width": 0,
           "x": 40,
-          "y": 676,
+          "y": 624,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -642,10 +1319,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "2a28d427-f47b-5574-8ce8-042d87f34af4",
+          "persistentUuid": "0c1a7974-9b10-524b-a5a2-d66e43f50259",
           "width": 0,
           "x": 146,
-          "y": 692,
+          "y": 640,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -657,10 +1334,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "46531471-5910-55be-8bde-496dc8495eac",
+          "persistentUuid": "d4a150d0-b9dd-5c1c-9d47-5143b39fcb1c",
           "width": 0,
           "x": 258,
-          "y": 692,
+          "y": 640,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -672,10 +1349,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "d9313e2d-c3bc-5391-ad16-a7201479d382",
+          "persistentUuid": "84a324f5-18da-5202-a3eb-1e751e5ebc00",
           "width": 0,
           "x": 370,
-          "y": 692,
+          "y": 640,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -687,10 +1364,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "3b6b1f69-16e5-5116-8c8c-15d32ffc8a1f",
+          "persistentUuid": "6394a4dd-aee5-589e-a1d8-283ff2bdf193",
           "width": 0,
           "x": 482,
-          "y": 692,
+          "y": 640,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -702,10 +1379,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "e0ac1932-8b23-5b30-b8ce-bf5c62e83b35",
+          "persistentUuid": "f921fff5-6983-573f-88a6-6b1a03cec250",
           "width": 0,
           "x": 594,
-          "y": 692,
+          "y": 640,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -717,10 +1394,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "9099bb63-3fb9-5835-a9fb-8e5cfc337ef8",
+          "persistentUuid": "74b34080-5393-587d-a92c-a7d0cda90a6d",
           "width": 0,
-          "x": 28,
-          "y": 772,
+          "x": 40,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -732,10 +1409,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "bb67c3ee-6127-5b42-a9b0-c11a0c21cb22",
+          "persistentUuid": "9a2ae361-43ef-5ead-8a72-79ea7eb3f6e5",
           "width": 0,
-          "x": 134,
-          "y": 772,
+          "x": 130,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -747,10 +1424,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "a863efaf-ba27-5a5d-b83d-92f3ed7cde61",
+          "persistentUuid": "573d3f8f-8c89-5fce-ba61-aeb5cf4bcc59",
           "width": 0,
-          "x": 240,
-          "y": 772,
+          "x": 220,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -762,10 +1439,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "0e0a6c2c-3480-5260-96e6-63c33574e942",
+          "persistentUuid": "093d251f-cf20-5128-953c-959c06582614",
           "width": 0,
-          "x": 346,
-          "y": 772,
+          "x": 310,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -777,10 +1454,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "4ac9b62a-e51e-5a22-87ec-0424dc66e784",
+          "persistentUuid": "3ee2ebfe-5dfb-570b-9471-2a6032021e67",
           "width": 0,
-          "x": 28,
-          "y": 864,
+          "x": 400,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -792,10 +1469,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "085d559c-918b-5551-ae9a-0f40f2a15602",
+          "persistentUuid": "7dbc7097-73e9-553c-a894-8044df9425be",
           "width": 0,
-          "x": 134,
-          "y": 864,
+          "x": 490,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -807,10 +1484,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "1beddb78-1640-5e6d-8298-f94527d3fecf",
+          "persistentUuid": "36dcb11f-f910-5623-a143-10213d4b79b8",
           "width": 0,
-          "x": 240,
-          "y": 864,
+          "x": 580,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -822,10 +1499,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "c9500a94-279c-5ee4-9538-6b9497b7432b",
+          "persistentUuid": "709beaa2-de6b-520b-831e-0d69310dbc39",
           "width": 0,
-          "x": 346,
-          "y": 864,
+          "x": 670,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -837,10 +1514,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "3530b5e6-203d-5b0f-ab8d-52e407dfd491",
+          "persistentUuid": "0ad4b43a-4cd7-50e7-8bea-69b128dbab13",
           "width": 0,
-          "x": 28,
-          "y": 956,
+          "x": 760,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -852,10 +1529,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEspacio",
-          "persistentUuid": "2a4b34c8-86f5-57bf-9675-d7db6c043955",
+          "persistentUuid": "5d931314-9ab5-50d6-89d0-af0d3ce4194c",
           "width": 0,
-          "x": 134,
-          "y": 956,
+          "x": 850,
+          "y": 760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -867,10 +1544,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtItemNuevo",
-          "persistentUuid": "e5b79237-5088-510d-95c2-a36e952de5f9",
+          "persistentUuid": "0da19aa7-e3c4-56cd-95ec-32a3c32ce4d4",
           "width": 0,
-          "x": 36,
-          "y": 780,
+          "x": 44,
+          "y": 726,
           "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
@@ -882,10 +1559,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtItemActual",
-          "persistentUuid": "4538980d-c34d-5814-ac59-b6511ba86991",
+          "persistentUuid": "8c86f6a5-b568-5a3b-a618-384020c8ef05",
           "width": 0,
-          "x": 382,
-          "y": 780,
+          "x": 380,
+          "y": 726,
           "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
@@ -897,10 +1574,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnEquipar",
-          "persistentUuid": "91555f72-7abc-5879-a2c9-7a353be551b5",
+          "persistentUuid": "8b8d5f70-bf0c-506e-9519-5cc01d3a8637",
           "width": 0,
-          "x": 60,
-          "y": 980,
+          "x": 70,
+          "y": 950,
           "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
@@ -912,10 +1589,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnDescartar",
-          "persistentUuid": "48d44c63-bd70-5bb3-9b3f-51e1e46ad1fc",
+          "persistentUuid": "394b5bac-4d27-51a2-b17e-95c7db6cda1a",
           "width": 0,
           "x": 380,
-          "y": 980,
+          "y": 950,
           "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
@@ -927,10 +1604,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnMejorar",
-          "persistentUuid": "c772c5f1-0ba2-564f-8ea4-d0f896f3a00d",
+          "persistentUuid": "c8b6f2db-65f9-5380-9c44-556e45268e33",
           "width": 0,
           "x": 32,
-          "y": 1064,
+          "y": 1072,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -942,10 +1619,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtColmenaInfo",
-          "persistentUuid": "88d0932e-95bc-58a4-82a7-2a115ce29ed8",
+          "persistentUuid": "086fd451-8cc2-5aab-86e8-4e8bf099c6e0",
           "width": 0,
           "x": 32,
-          "y": 1128,
+          "y": 1134,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -957,10 +1634,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnColmena",
-          "persistentUuid": "e070a7db-dffb-5318-89bd-2948d8044f8b",
+          "persistentUuid": "51bd73df-292f-5241-8334-47910a594038",
           "width": 0,
           "x": 318,
-          "y": 1140,
+          "y": 1144,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -972,10 +1649,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtColmenaNivel",
-          "persistentUuid": "08c3ccfc-8884-54bf-a303-2591959c214f",
+          "persistentUuid": "59d06f43-8e30-58a3-8de5-a96b8726ba0a",
           "width": 0,
-          "x": 490,
-          "y": 1052,
+          "x": 482,
+          "y": 1066,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -987,10 +1664,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnAutoColmena",
-          "persistentUuid": "26736bb2-300f-5ad6-8da5-76b16f048070",
+          "persistentUuid": "c5cab499-a055-58da-86db-37581d00f3f7",
           "width": 0,
           "x": 586,
-          "y": 1078,
+          "y": 1088,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1644,6 +2321,615 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/colmena.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprPanel",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "panel",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/panel_inventario.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCasilla",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "casilla",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/casilla.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprIcono",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "arma",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_arma.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "casco",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_casco.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "antifaz",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_antifaz.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "hombreras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_hombreras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_1",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_1.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_2",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_2.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pechera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_pechera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "brazalete",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_brazalete.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "guantes",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_guantes.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cinturon",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_cinturon.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_3",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_3.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_4",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_4.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pantalones",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_pantalones.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "zapatos",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_zapatos.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "montura",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_montura.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "artefacto",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_artefacto.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "alas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_alas.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -2320,10 +3606,10 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "—",
+          "string": "",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 16,
+          "characterSize": 15,
           "color": {
             "b": 255,
             "g": 255,
@@ -2331,11 +3617,11 @@
           },
           "content": {
             "bold": true,
-            "isOutlineEnabled": false,
+            "isOutlineEnabled": true,
             "isShadowEnabled": false,
             "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -2343,11 +3629,11 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "—",
+            "text": "",
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 16,
+            "characterSize": 15,
             "lineHeight": 0,
             "color": "255;255;255"
           }
@@ -3150,6 +4436,15 @@
           },
           {
             "objectName": "SprColmena"
+          },
+          {
+            "objectName": "SprPanel"
+          },
+          {
+            "objectName": "SprCasilla"
+          },
+          {
+            "objectName": "SprIcono"
           },
           {
             "objectName": "TxtAvatarNivel"
@@ -4097,8 +5392,8 @@
             "//   arriba:  perfil (nivel, experiencia, poder), monedas y etapa",
             "//   centro:  la pelea con los números de daño",
             "//   fila:    botón AUTO y las 5 habilidades",
-            "//   panel:   10 espacios de equipo (izquierda); la derecha queda libre",
-            "//            (los compañeros se ven en su pantalla)",
+            "//   panel:   inventario: 10 espacios de equipo (izquierda) y casilleros de",
+            "//            sistemas futuros (derecha). Los compañeros se ven en su pantalla.",
             "//   abajo:   mejorar colmena, la colmena grande, Auto, noticias y pestañas",
             "// Los rectángulos de color son provisorios: ahí van los sprites del arte.",
             "// =====================================================================",
@@ -4117,9 +5412,20 @@
             "const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };",
             "",
             "// Zonas fijas (en píxeles de la pantalla de 720 x 1280)",
-            "const HAB = function (i) { return { x1: 140 + 112 * i, y1: 660, x2: 228 + 112 * i, y2: 744 }; };",
-            "const ESP = function (i) { const c = i % 4, r = Math.floor(i / 4); return { x1: 22 + 106 * c, y1: 766 + 92 * r, x2: 120 + 106 * c, y2: 852 + 92 * r }; };",
-            "const COLMENA = { x1: 250, y1: 1054, x2: 470, y2: 1172 };",
+            "const HAB = function (i) { return { x1: 140 + 112 * i, y1: 608, x2: 228 + 112 * i, y2: 692 }; };",
+            "// Panel de inventario: el dibujo mide 1244x667 y se achica a 0,532 (662x355) en x 29, y 702.",
+            "// Casilleros en el orden del dibujo (centros en px del dibujo); \"extra\" y los de abajo a la",
+            "// derecha quedan para sistemas futuros (montura, artefacto, alas).",
+            "const PANEL = { x: 29, y: 702, esc: 0.532 };",
+            "const CASILLAS = [",
+            "  [\"arma\", 139, 183], [\"casco\", 323, 183], [\"antifaz\", 507, 183], [\"hombreras\", 689, 183], [\"extra_1\", 915, 183], [\"extra_2\", 1097, 183],",
+            "  [\"pechera\", 139, 355], [\"brazalete\", 323, 355], [\"guantes\", 507, 355], [\"cinturon\", 689, 355], [\"extra_3\", 915, 355], [\"extra_4\", 1097, 355],",
+            "  [\"pantalones\", 139, 527], [\"zapatos\", 323, 527], [\"montura\", 507, 527], [\"artefacto\", 689, 527], [\"alas\", 915, 527],",
+            "];",
+            "const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.esc, y: PANEL.y + c[2] * PANEL.esc }; };",
+            "const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla",
+            "const sinTilde = function (t) { return t.toLowerCase().normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\"); };",
+            "const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };",
             "const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };",
             "",
             "// ---------- Botones ----------",
@@ -4197,12 +5503,12 @@
             "// CENTRO: la pelea",
             "// =====================================================================",
             "if (!obj(\"SprFondo\")) {",
-            "  R(0, 172, 720, 650, \"120;190;110\");    // cielo/pasto provisorio si falta el dibujo del fondo",
-            "  R(0, 470, 720, 650, \"89;150;77\");",
+            "  R(0, 172, 720, 600, \"120;190;110\");    // cielo/pasto provisorio si falta el dibujo del fondo",
+            "  R(0, 430, 720, 600, \"89;150;77\");",
             "}",
             "// Compañeros detrás de la abeja",
             "j.equipados(\"companeros\").forEach(function (r, i) {",
-            "  const x = 22 + (i % 2) * 50, y = 340 + Math.floor(i / 2) * 55;",
+            "  const x = 22 + (i % 2) * 50, y = 300 + Math.floor(i / 2) * 50;",
             "  R(x, y, x + 44, y + 44, U.COLORES_GACHA[r]);",
             "});",
             "// Abeja: el dibujo según nivel y clase, \"respirando\" (pies fijos en el piso)",
@@ -4221,13 +5527,13 @@
             "  }",
             "  const respira = Math.sin(estado.tiempo * 3), sy = 0.5 * (1 + 0.025 * respira), sx = 0.5 * (1 - 0.012 * respira);",
             "  sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy);",
-            "  sprAbeja.setX(190 - 320 * sx / 2); sprAbeja.setY(494 - 320 * sy);",
+            "  sprAbeja.setX(190 - 320 * sx / 2); sprAbeja.setY(454 - 320 * sy);",
             "} else {",
-            "  R(110, 330, 270, 490, \"255;209;26\");",
-            "  R(150, 330, 175, 490, \"0;0;0\"); R(205, 330, 230, 490, \"0;0;0\");",
+            "  R(110, 290, 270, 450, \"255;209;26\");",
+            "  R(150, 290, 175, 450, \"0;0;0\"); R(205, 290, 230, 450, \"0;0;0\");",
             "}",
-            "R(100, 306, 280, 322, \"0;0;0\", 170);",
-            "R(100, 306, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 322, \"51;217;51\");",
+            "R(100, 266, 280, 282, \"0;0;0\", 170);",
+            "R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, \"51;217;51\");",
             "U.texto(obj(\"TxtAbeja\"), f(Math.max(0, j.abejaHp)) + \" / \" + f(s.hp));",
             "// Monstruo",
             "const enPelea = j.descansando <= 0;",
@@ -4238,11 +5544,11 @@
             "  if (sprMonstruo) {",
             "    // el jefe es el mismo monstruo más grande y rojizo (hasta que llegue jefe.png)",
             "    const esc = t / 280, salto = Math.abs(Math.sin((estado.tiempo || 0) * 4)) * 6;",
-            "    sprMonstruo.setScale(esc); sprMonstruo.setX(cx - t / 2); sprMonstruo.setY(494 - t - salto);",
+            "    sprMonstruo.setScale(esc); sprMonstruo.setX(cx - t / 2); sprMonstruo.setY(454 - t - salto);",
             "    U.ponerColor(sprMonstruo, o.jefe ? \"255;140;140\" : \"255;255;255\");",
-            "  } else R(cx - t / 2, 490 - t, cx + t / 2, 490, o.jefe ? \"140;13;26\" : \"128;51;153\");",
-            "  R(450, 306, 630, 322, \"0;0;0\", 170);",
-            "  R(450, 306, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 322, \"230;51;51\");",
+            "  } else R(cx - t / 2, 450 - t, cx + t / 2, 450, o.jefe ? \"140;13;26\" : \"128;51;153\");",
+            "  R(450, 266, 630, 282, \"0;0;0\", 170);",
+            "  R(450, 266, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 282, \"230;51;51\");",
             "}",
             "U.texto(obj(\"TxtMonstruo\"), !enPelea ? \"Avanzando...\" : (o.jefe ? \"JEFE \" : \"Monstruos \" + j.monstruosRestantes + \"  \") + f(Math.max(0, j.monstruoHp)));",
             "// Números de daño: salen del monstruo y suben",
@@ -4250,7 +5556,7 @@
             "  estado.numeros = estado.numeros || [];",
             "  const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);",
             "  j.golpes.splice(0).forEach(function (gp) {",
-            "    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 470 + Math.random() * 110, y: 400 + Math.random() * 60 });",
+            "    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 470 + Math.random() * 110, y: 350 + Math.random() * 60 });",
             "  });",
             "  estado.numeros.forEach(function (n) { n.edad += dt; n.y -= 90 * dt; });",
             "  estado.numeros = estado.numeros.filter(function (n) { return n.edad < 0.9; }).slice(-8);",
@@ -4269,7 +5575,7 @@
             "// =====================================================================",
             "// FILA DE HABILIDADES: AUTO + 5 lugares",
             "// =====================================================================",
-            "R(0, 650, 720, 754, \"50;36;24\");",
+            "R(0, 600, 720, 702, \"50;36;24\");",
             "U.texto(btnAuto, \"AUTO\\n\" + (g.autoHabilidades ? \"ON\" : \"OFF\"));",
             "U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? \"255;209;26\" : \"200;200;200\");",
             "{",
@@ -4293,15 +5599,39 @@
             "// =====================================================================",
             "// PANEL DE EQUIPO (izquierda; la zona de la derecha queda libre)",
             "// =====================================================================",
-            "R(8, 756, 712, 1046, \"235;222;190\");",
             "{",
-            "  const textos = U.todos(runtimeScene, \"TxtEspacio\");",
-            "  for (let i = 0; i < A.BALANCE.equipo.length; i++) {",
-            "    const e = ESP(i), it = g.equipo[i], d = A.BALANCE.equipo[i], t = textos[i];",
-            "    R(e.x1, e.y1, e.x2, e.y2, it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : \"210;196;165\");",
-            "    U.texto(t, d.nombre + (it ? \"\\n\\n\" + d.stat + \" +\" + f(it.valor) : \"\"));",
-            "    U.ponerColor(t, it ? \"20;20;20\" : \"130;115;90\");",
-            "  }",
+            "  const sprPanel = obj(\"SprPanel\");",
+            "  const casillas = runtimeScene.getObjects(\"SprCasilla\") || [], iconos = runtimeScene.getObjects(\"SprIcono\") || [];",
+            "  const textos = runtimeScene.getObjects(\"TxtEspacio\") || [];",
+            "  if (sprPanel) { sprPanel.setScale(PANEL.esc); sprPanel.setX(PANEL.x); sprPanel.setY(PANEL.y); }",
+            "  else R(PANEL.x, PANEL.y, PANEL.x + 1244 * PANEL.esc, PANEL.y + 667 * PANEL.esc, \"235;222;190\");",
+            "  // espacio de equipo (índice de la planilla) de cada casillero, o -1 si es de un sistema futuro",
+            "  const espacioDe = CASILLAS.map(function (c) {",
+            "    return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === c[0]; });",
+            "  });",
+            "  let nTexto = 0;",
+            "  CASILLAS.forEach(function (c, k) {",
+            "    const centro = centroCasilla(c), x1 = centro.x - LADO / 2, y1 = centro.y - LADO / 2;",
+            "    const esp = espacioDe[k], it = esp >= 0 ? g.equipo[esp] : null;",
+            "    const color = it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : \"255;255;255\";",
+            "    const cas = casillas[k], ico = iconos[k];",
+            "    if (cas) { cas.setScale(PANEL.esc); cas.setX(x1); cas.setY(y1); U.ponerColor(cas, color); }",
+            "    else R(x1, y1, x1 + LADO, y1 + LADO, it ? color : \"215;200;170\");",
+            "    if (ico) {",
+            "      if (ico.__icono !== c[0]) { ico.__icono = c[0]; ico.setAnimationName(c[0]); }",
+            "      const e = PANEL.esc * 0.8;",
+            "      ico.setScale(e); ico.setX(centro.x - 72 * e); ico.setY(centro.y - 72 * e - (it ? 8 : 0));",
+            "      if (ico.setOpacity) ico.setOpacity(it ? 255 : esp >= 0 ? 150 : 70);",
+            "    }",
+            "    if (esp >= 0) {",
+            "      const t = textos[nTexto++];",
+            "      if (!t) return;",
+            "      const d = A.BALANCE.equipo[esp];",
+            "      U.texto(t, it ? d.stat + \" +\" + f(it.valor) : (ico ? \"\" : d.nombre));",
+            "      t.setX(x1 + 6); t.setY(y1 + LADO - 24);",
+            "      U.ponerColor(t, \"255;255;255\");",
+            "    }",
+            "  });",
             "}",
             "",
             "// Ítem nuevo de la colmena: ventana encima del panel de equipo",
@@ -4314,9 +5644,9 @@
             "    const e = A.BALANCE.equipo[it.espacio];",
             "    return titulo + \"\\n\" + e.nombre + \" · \" + A.BALANCE.rarezas[it.rareza].nombre + \"\\nNv \" + it.nivel + \"   \" + e.stat + \" +\" + f(it.valor);",
             "  };",
-            "  U.rect(pintorArriba, 8, 756, 712, 1046, \"40;30;20\");",
-            "  U.rect(pintorArriba, 24, 768, 350, 950, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);",
-            "  U.rect(pintorArriba, 370, 768, 696, 950, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : \"120;120;120\", 60);",
+            "  U.rect(pintorArriba, 20, 702, 700, 1057, \"40;30;20\");",
+            "  U.rect(pintorArriba, 32, 714, 352, 900, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);",
+            "  U.rect(pintorArriba, 368, 714, 688, 900, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : \"120;120;120\", 60);",
             "  U.texto(obj(\"TxtItemNuevo\"), describir(\"NUEVO\", n));",
             "  U.texto(obj(\"TxtItemActual\"), describir(\"EQUIPADO\", actual, n.espacio));",
             "  U.texto(btnEquipar, j.itemNuevoEsMejor() ? \"Equipar (¡mejor!)\" : \"Equipar\");",
@@ -4331,7 +5661,7 @@
             "// =====================================================================",
             "// ABAJO: mejorar colmena, la colmena, Auto",
             "// =====================================================================",
-            "R(0, 1046, 720, 1180, \"60;44;30\");",
+            "R(0, 1057, 720, 1180, \"60;44;30\");",
             "U.texto(btnMejorar, j.colmenaAlMaximo() ? \"Colmena\\nal máximo\" : \"Mejorar colmena\\n\" + f(j.costoMejora()) + \" oro\");",
             "U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), \"120;200;255\");",
             "U.texto(obj(\"TxtColmenaInfo\"), \"tap +\" + f(j.experienciaPorTap()) + \" exp\\nítems nv \" + j.nivelItem());",
@@ -4339,10 +5669,10 @@
             "{",
             "  const activa = j.puedeTocarColmena(), sprColmena = obj(\"SprColmena\");",
             "  if (sprColmena) {",
-            "    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.36 * latido;",
+            "    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.33 * latido;",
             "    sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(1176 - 360 * esc);",
             "    U.ponerColor(sprColmena, activa ? \"255;255;255\" : \"150;150;150\");",
-            "    R(300, 1136, 420, 1170, \"0;0;0\", 170);",
+            "    R(300, 1140, 420, 1174, \"0;0;0\", 170);",
             "    U.texto(btnColmena, g.taps + \" taps\");",
             "    btnColmena.setX(360 - (String(g.taps).length + 5) * 7.5);",
             "    U.ponerColor(btnColmena, \"255;255;255\");",
@@ -4351,7 +5681,7 @@
             "    U.texto(btnColmena, g.taps + \" taps\");",
             "    U.ponerColor(btnColmena, activa ? \"0;0;0\" : \"60;50;40\");",
             "  }",
-            "  R(478, 1046, 530, 1090, \"150;80;220\");",
+            "  R(470, 1060, 522, 1102, \"150;80;220\");",
             "  U.texto(obj(\"TxtColmenaNivel\"), String(g.colmena));",
             "}",
             "U.texto(btnAutoColmena, \"Auto\\n\" + (g.autoColmena ? \"ON\" : \"OFF\"));",
