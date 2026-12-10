@@ -1,9 +1,8 @@
-// Corre la escena con objetos de GDevelop "de mentira" para detectar errores
-// en src/pantalla.js sin abrir GDevelop:  node tests/pantalla.test.js
+// Corre las pantallas con objetos de GDevelop "de mentira" para detectar errores
+// en src/*.js sin abrir GDevelop:  node tests/pantalla.test.js
 const fs = require("fs");
 const path = require("path");
 const proyecto = JSON.parse(fs.readFileSync(path.join(__dirname, "../gdevelop/game.json"), "utf8"));
-const escena = proyecto.layouts[0];
 
 const almacen = {};
 global.window = {
@@ -11,85 +10,130 @@ global.window = {
   addEventListener: () => {},
 };
 global.document = { addEventListener: () => {} };
-global.gdjs = {};
+let escenaPedida = null;
+global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { escenaPedida = nombre; } } } };
 
 function crearObjeto(def, inst) {
-  const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "", rects: [] };
+  const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
   o.getX = () => o.x; o.getY = () => o.y; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
   o.getAABB = () => {
     const lineas = String(o.texto).split("\n");
     const w = Math.max(...lineas.map((l) => l.length)) * 13, h = lineas.length * 30;
     return { min: [o.x, o.y], max: [o.x + w, o.y + h] };
   };
-  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); o.color = c; }; }
+  const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
+  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
   if (def.type === "PrimitiveDrawing::Drawer") {
-    o.setFillColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
-    o.setFillOpacity = () => {}; o.drawRectangle = (...a) => { if (a.some((v) => !isFinite(v))) throw new Error("rect con NaN"); o.rects.push(a); };
+    o.setFillColor = color; o.setFillOpacity = () => {};
+    o.drawRectangle = (...a) => { if (a.some((v) => !isFinite(v))) throw new Error("rect con NaN"); };
   }
   return o;
 }
 
-let objetos = {};
-for (const inst of escena.instances) {
-  const def = escena.objects.find((d) => d.name === inst.name);
-  if (!def) throw new Error("Instancia sin objeto: " + inst.name);
-  (objetos[inst.name] = objetos[inst.name] || []).push(crearObjeto(def, inst));
-}
 let soltado = false, cursor = [0, 0];
-const runtimeScene = {
-  getObjects: (n) => objetos[n] || [],
-  getGame: () => ({ getInputManager: () => ({ isMouseButtonReleased: () => soltado, getCursorX: () => cursor[0], getCursorY: () => cursor[1] }) }),
-  getLayer: () => ({ convertCoords: (x, y) => [x, y] }),
-  getTimeManager: () => ({ getElapsedTime: () => 16.67 }),
+function cargarEscena(nombre) {
+  const escena = proyecto.layouts.find((l) => l.name === nombre);
+  if (!escena) throw new Error("No existe la escena " + nombre);
+  const objetos = {};
+  for (const inst of escena.instances) {
+    const def = escena.objects.find((d) => d.name === inst.name);
+    if (!def) throw new Error("Instancia sin objeto: " + inst.name);
+    (objetos[inst.name] = objetos[inst.name] || []).push(crearObjeto(def, inst));
+  }
+  const rs = {
+    getName: () => nombre,
+    getObjects: (n) => objetos[n] || [],
+    getGame: () => ({ getInputManager: () => ({ isMouseButtonReleased: () => soltado, getCursorX: () => cursor[0], getCursorY: () => cursor[1] }) }),
+    getLayer: () => ({ convertCoords: (x, y) => [x, y] }),
+    getTimeManager: () => ({ getElapsedTime: () => 16.67 }),
+  };
+  const bloques = escena.events.filter((e) => e.type === "BuiltinCommonInstructions::JsCode")
+    .map((e) => new Function("runtimeScene", "objects", "eventsFunctionContext", '"use strict";\n' + e.inlineCode.join("\n")));
+  return { nombre, objetos, rs, bloques };
+}
+
+let actual = cargarEscena(proyecto.firstLayout);
+const frame = () => {
+  actual.bloques.forEach((b) => b(actual.rs, [], null));
+  soltado = false;
+  if (escenaPedida) { actual = cargarEscena(escenaPedida); escenaPedida = null; }
 };
-// Los bloques de código, en el orden de la escena
-const bloques = escena.events.filter((e) => e.type === "BuiltinCommonInstructions::JsCode")
-  .map((e) => new Function("runtimeScene", "objects", "eventsFunctionContext", '"use strict";\n' + e.inlineCode.join("\n")));
-const frame = () => { bloques.forEach((b) => b(runtimeScene, [], null)); soltado = false; };
-const tocar = (nombre) => { const o = objetos[nombre][0]; const a = o.getAABB(); cursor = [a.min[0] + 5, a.min[1] + 5]; soltado = true; frame(); };
+const tocar = (nombre, n) => {
+  const o = actual.objetos[nombre][n || 0];
+  if (!o) throw new Error("No hay " + nombre + " en " + actual.nombre);
+  const a = o.getAABB(); cursor = [a.min[0] + 5, a.min[1] + 5]; soltado = true; frame();
+};
+const txt = (n, i) => actual.objetos[n][i || 0].texto;
+const oculto = (n, i) => actual.objetos[n][i || 0].oculto;
 
 let fallas = 0;
 const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); if (!ok) fallas++; };
-const txt = (n) => objetos[n][0].texto;
 
+console.log("Pantalla Juego:");
 frame();
 check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("TxtEtapa"));
-for (let i = 0; i < 60 * 60; i++) frame(); // 60 segundos
+for (let i = 0; i < 60 * 60; i++) frame();
 check(/Taps [1-9]/.test(txt("TxtRecursos")), "después de pelear hay taps: " + txt("TxtRecursos"));
 tocar("BtnColmena");
-check(!objetos.BtnEquipar[0].oculto && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
-console.log("        " + txt("TxtItemNuevo").replace(/\n/g, " | "));
+check(!oculto("BtnEquipar") && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
 tocar("BtnEquipar");
-check(objetos.BtnEquipar[0].oculto && objetos.TxtEspacio.some((t) => !t.texto.endsWith("—")), "equipar lo pone en la lista de equipo");
+check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => !t.texto.endsWith("—")), "equipar lo pone en la lista de equipo");
 tocar("BtnColmena"); tocar("BtnDescartar");
-check(objetos.BtnDescartar[0].oculto, "descartar cierra el ítem");
+check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnVelocidad");
 check(txt("BtnVelocidad") === "x2", "botón de velocidad cambia a x2");
-frame();
-check(Object.keys(almacen).length === 0 || true, "guardado");
-for (let i = 0; i < 60 * 10; i++) frame();
+for (let i = 0; i < 60 * 4; i++) frame();
 check(Object.keys(almacen).length === 1, "la partida se guarda sola");
-// Forzar la elección de clase
-runtimeScene.__abeja.juego.guardado.etapaMaxima = 20; frame();
-check(!objetos.BtnMago[0].oculto, "aparece la elección de clase");
-tocar("BtnArquero");
-check(txt("TxtRecursos").includes("Arquero") && objetos.BtnMago[0].oculto, "elegir Arquero: " + txt("TxtRecursos"));
-// Tiendas
-tocar("BtnCompaneros");
-check(!objetos.BtnSortear15[0].oculto && txt("TxtTienda").includes("COMPAÑEROS"), "se abre la tienda de compañeros");
-check(txt("BtnSortear15").includes("15 tickets"), "sortear 15 muestra su precio: " + txt("BtnSortear15").replace("\n", " "));
+check(txt("BtnCompaneros").includes("0/5"), "botón Compañeros muestra 0/5 al empezar");
+
+console.log("Pantalla Compañeros:");
+tocar("BtnCompaneros"); frame();
+check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
+check(!oculto("TxtVacio") && oculto("BtnRareza"), "sin compañeros avisa que se consiguen en la Tienda");
+
+console.log("Pantalla Tienda:");
+tocar("BtnIrTienda"); frame();
+check(actual.nombre === "Tienda" && txt("TxtTienda").includes("COMPAÑEROS"), "Ir a la Tienda abre la tienda de compañeros");
+check(txt("TxtTiendaDetalle").startsWith("Probabilidades"), "la tienda muestra las probabilidades");
 tocar("BtnSortear15");
-check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "después de sortear aparece ¡Enhorabuena por conseguir!");
+check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "sortear 15 muestra ¡Enhorabuena por conseguir!");
 console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));
-tocar("BtnCerrarTienda");
-check(txt("TxtTiendaDetalle").startsWith("Usando"), "Volver regresa a la tienda: " + txt("TxtTiendaDetalle").split("\n")[1]);
-tocar("BtnCerrarTienda");
-check(objetos.BtnSortear15[0].oculto, "Volver de nuevo cierra la tienda");
-check(/Daño\/seg/.test(txt("TxtStats")), "los stats muestran el daño total: " + txt("TxtStats"));
-tocar("BtnHabilidades");
-check(txt("TxtTienda").includes("HABILIDADES"), "se abre la tienda de habilidades");
-tocar("BtnCerrarTienda");
+check(txt("BtnVolver") === "Volver a la tienda", "desde resultados se vuelve a la tienda");
+tocar("BtnVolver");
+check(txt("TxtTiendaDetalle").startsWith("Probabilidades"), "Volver regresa a la tienda");
+tocar("TabHabilidades");
+check(txt("TxtTienda").includes("HABILIDADES"), "la pestaña cambia a la tienda de habilidades");
+tocar("BtnSortear15");
+check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades");
+tocar("BtnVolver"); tocar("BtnVolver"); frame();
+check(actual.nombre === "Juego", "Volver al juego");
+check(txt("BtnCompaneros").includes("5/5") && txt("BtnHabilidades").includes("5/5"), "después de sortear se llenan los 5 lugares: " + txt("BtnCompaneros").replace("\n", " "));
+
+console.log("Pantalla Habilidades (equipar a mano):");
+tocar("BtnHabilidades"); frame();
+check(actual.nombre === "Habilidades" && txt("TxtTitulo").startsWith("HABILIDADES"), "se abre la pantalla de habilidades");
+check(!txt("BtnLugar", 0).includes("vacío"), "los lugares muestran lo equipado: " + txt("BtnLugar", 0).replace("\n", " "));
+tocar("BtnLugar", 0);
+check(txt("BtnLugar", 0).includes("vacío") && txt("TxtAyuda").startsWith("Sacaste"), "tocar un lugar lo saca");
+const filasVisibles = actual.objetos.BtnRareza.filter((b) => !b.oculto).length;
+check(filasVisibles > 0, "la lista muestra " + filasVisibles + " rarezas: " + txt("BtnRareza", 0));
+let equipoAlguna = false;
+for (let i = 0; i < filasVisibles && !equipoAlguna; i++) { tocar("BtnRareza", i); equipoAlguna = txt("TxtAyuda").startsWith("Equipaste"); }
+check(equipoAlguna && !txt("BtnLugar", 0).includes("vacío"), "tocar una rareza libre la equipa: " + txt("TxtAyuda"));
+tocar("BtnRareza", 0);
+check(/llenos|todos/.test(txt("TxtAyuda")), "con los 5 llenos avisa: " + txt("TxtAyuda"));
+tocar("BtnMejores");
+check(txt("TxtAyuda").startsWith("Equipaste los mejores"), "Equipar los mejores");
+tocar("BtnVolver"); frame();
+check(actual.nombre === "Juego", "volver al juego");
+
+console.log("Clase y reset:");
+gdjs.abeja.estado.juego.guardado.etapaMaxima = 20; frame();
+check(!oculto("BtnMago"), "aparece la elección de clase");
+tocar("BtnArquero");
+check(txt("TxtRecursos").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtRecursos"));
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtRecursos").includes("Abeja base"), "Reset empieza de cero");
+
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

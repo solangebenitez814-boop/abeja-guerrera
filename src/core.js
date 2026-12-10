@@ -7,7 +7,7 @@
 // 4. El ítem se equipa (el viejo se vende) o se descarta por oro.
 // 5. El oro mejora la colmena.  6. Al vencer la etapa indicada se elige clase.
 // 7. Los jefes dan tickets y diamantes para las 2 tiendas de sorteo
-//    (compañeros y habilidades). Se usan los 5 mejores de cada tipo.
+//    (compañeros y habilidades). Se equipan a mano hasta 5 de cada tipo.
 // Todas las fórmulas son las mismas de la planilla de balance.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
@@ -27,6 +27,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         tickets: { companeros: P.ticketsIniciales, habilidades: P.ticketsIniciales },
         coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
         garantia: { companeros: 0, habilidades: 0 }, // tiradas desde el último Mítico o mejor
+        equipados: null, // { companeros: [rareza o -1 por lugar], habilidades: [...] }
       },
       guardado || {}
     ),
@@ -113,8 +114,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
 
     // Cada habilidad se usa sola cuando termina su enfriamiento
-    const habilidades = j.equipados("habilidades");
+    const habilidades = g.equipados.habilidades;
     for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
+      if (habilidades[i] < 0) continue;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * P.habilidadEnfriamiento) / habilidades.length;
       j._timerHabilidades[i] += dt;
       if (j._timerHabilidades[i] >= P.habilidadEnfriamiento) {
@@ -249,15 +251,46 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // ------------------------------------------------------------ Compañeros y habilidades
   // tipo = "companeros" o "habilidades"
 
-  // Rarezas de los mejores que se usan (hasta 5), de mejor a peor
+  j.lugares = function (tipo) { return tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas; };
+
+  // Rarezas equipadas (sin los lugares vacíos)
   j.equipados = function (tipo) {
-    const max = tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas;
-    const lista = [];
-    const col = g.coleccion[tipo];
-    for (let r = col.length - 1; r >= 0 && lista.length < max; r--) {
-      for (let k = 0; k < col[r] && lista.length < max; k++) lista.push(r);
+    return g.equipados[tipo].filter(function (r) { return r >= 0; });
+  };
+
+  // Cuántos de una rareza tenés sin equipar
+  j.libres = function (tipo, rareza) {
+    const usados = g.equipados[tipo].filter(function (r) { return r === rareza; }).length;
+    return g.coleccion[tipo][rareza] - usados;
+  };
+
+  // Equipa uno de esa rareza en el primer lugar vacío. false si no hay lugar o no te quedan libres.
+  j.equiparGacha = function (tipo, rareza) {
+    const lugar = g.equipados[tipo].indexOf(-1);
+    if (lugar < 0 || j.libres(tipo, rareza) <= 0) return false;
+    g.equipados[tipo][lugar] = rareza;
+    if (tipo === "habilidades") j._timerHabilidades[lugar] = 0;
+    return true;
+  };
+
+  // Saca el que está en ese lugar
+  j.quitarGacha = function (tipo, lugar) {
+    if (g.equipados[tipo][lugar] === undefined || g.equipados[tipo][lugar] < 0) return false;
+    g.equipados[tipo][lugar] = -1;
+    return true;
+  };
+
+  // Llena los lugares vacíos con los mejores que tengas libres
+  j.rellenarVacios = function (tipo) {
+    for (let r = B.rarezasGacha.length - 1; r >= 0; r--) {
+      while (j.libres(tipo, r) > 0 && j.equiparGacha(tipo, r)) {}
     }
-    return lista;
+  };
+
+  // Saca todo y equipa los mejores
+  j.equiparMejores = function (tipo) {
+    g.equipados[tipo] = g.equipados[tipo].map(function () { return -1; });
+    j.rellenarVacios(tipo);
   };
 
   // Daño de un golpe de todos los compañeros juntos
@@ -322,7 +355,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.coleccion[tipo][r]++;
     }
     j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados };
-    if (tipo === "habilidades") j._timerHabilidades = [];
+    j.rellenarVacios(tipo); // si tenías lugares vacíos, se llenan solos con lo mejor que salió
     return resultados;
   };
 
@@ -376,6 +409,16 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const s = i === 0 ? String(Math.floor(n)) : n < 10 ? n.toFixed(1) : String(Math.floor(n));
     return s.replace(".", ",") + sufijos[i];
   };
+
+  // Partidas guardadas antes de poder equipar a mano: se equipan los mejores
+  if (!g.equipados) {
+    g.equipados = {
+      companeros: Array(j.lugares("companeros")).fill(-1),
+      habilidades: Array(j.lugares("habilidades")).fill(-1),
+    };
+    j.equiparMejores("companeros");
+    j.equiparMejores("habilidades");
+  }
 
   j.calcularStats();
   empezarOleada();
