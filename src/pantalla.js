@@ -64,9 +64,15 @@ const s = j.stats, o = j.oleada;
 // ARRIBA: perfil, monedas y etapa
 // =====================================================================
 R(0, 0, 720, 172, "60;44;30");
-// Avatar (provisorio: cara de abeja) con el nivel
-R(14, 12, 106, 104, "255;209;26");
-R(38, 12, 52, 104, "0;0;0"); R(68, 12, 82, 104, "0;0;0");
+// Avatar con el nivel (si no está el dibujo, un cuadrado provisorio)
+const sprAvatar = obj("SprAvatar"), sprAbeja = obj("SprAbeja");
+if (sprAvatar) {
+  R(10, 8, 110, 108, "255;209;26");
+  sprAvatar.setScale(92 / 180); sprAvatar.setX(14); sprAvatar.setY(12);
+} else {
+  R(14, 12, 106, 104, "255;209;26");
+  R(38, 12, 52, 104, "0;0;0"); R(68, 12, 82, 104, "0;0;0");
+}
 R(14, 78, 106, 104, "0;0;0", 170);
 U.texto(obj("TxtAvatarNivel"), "Nv " + g.nivel);
 U.texto(obj("TxtNombre"), j.clase().nombre);
@@ -103,9 +109,27 @@ j.equipados("companeros").forEach(function (r, i) {
   const x = 22 + (i % 2) * 50, y = 340 + Math.floor(i / 2) * 55;
   R(x, y, x + 44, y + 44, U.COLORES_GACHA[r]);
 });
-// Abeja (provisoria: cuadrado con rayas; acá va abeja.png)
-R(110, 330, 270, 490, "255;209;26");
-R(150, 330, 175, 490, "0;0;0"); R(205, 330, 230, 490, "0;0;0");
+// Abeja: el dibujo según nivel y clase, "respirando" (pies fijos en el piso)
+if (sprAbeja) {
+  estado.tiempo = (estado.tiempo || 0) + Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+  const skin = j.skinAbeja();
+  if (sprAbeja.__skin !== skin) {
+    sprAbeja.__skin = skin;
+    // si todavía no está el dibujo de esa evolución, se usa la anterior que haya
+    const clase = skin.split("_")[0];
+    const probar = [skin].concat([70, 30, 15].map(function (n) { return clase + "_" + n; }), ["base"]);
+    for (let k = 0; k < probar.length; k++) {
+      sprAbeja.setAnimationName(probar[k]);
+      if (sprAbeja.getAnimationName() === probar[k]) break;
+    }
+  }
+  const respira = Math.sin(estado.tiempo * 3), sy = 0.5 * (1 + 0.025 * respira), sx = 0.5 * (1 - 0.012 * respira);
+  sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy);
+  sprAbeja.setX(190 - 320 * sx / 2); sprAbeja.setY(494 - 320 * sy);
+} else {
+  R(110, 330, 270, 490, "255;209;26");
+  R(150, 330, 175, 490, "0;0;0"); R(205, 330, 230, 490, "0;0;0");
+}
 R(100, 306, 280, 322, "0;0;0", 170);
 R(100, 306, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 322, "51;217;51");
 U.texto(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));

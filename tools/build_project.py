@@ -88,6 +88,44 @@ def painter(name):
     }
 
 
+ARTE = os.path.join(ROOT, "gdevelop", "arte")
+
+
+def image_resources():
+    """Cada PNG de gdevelop/arte/ es un recurso de imagen del proyecto."""
+    if not os.path.isdir(ARTE):
+        return []
+    return [{"file": "arte/" + f, "kind": "image", "metadata": "", "name": "arte/" + f, "smoothed": True, "userAdded": True}
+            for f in sorted(os.listdir(ARTE)) if f.endswith(".png")]
+
+
+def sprite_object(name, animations):
+    """Objeto Sprite con una animación (de una imagen) por cada (nombre, archivo)."""
+    return {
+        "adaptCollisionMaskAutomatically": False, "assetStoreId": "", "name": name, "tags": "", "type": "Sprite",
+        "updateIfNotVisible": False, "variables": [], "effects": [], "behaviors": [],
+        "animations": [{
+            "name": anim, "useMultipleDirections": False,
+            "directions": [{"looping": False, "timeBetweenFrames": 0.08, "metadata": "", "sprites": [{
+                "hasCustomCollisionMask": False, "image": "arte/" + file, "points": [],
+                "originPoint": {"name": "origine", "x": 0, "y": 0},
+                "centerPoint": {"automatic": True, "name": "centre", "x": 0, "y": 0},
+                "customCollisionMask": []}]}],
+        } for anim, file in animations],
+    }
+
+
+def skins_abeja():
+    """Skins de la abeja: 'base' primero y después abeja_<clase>_<nivel>.png que existan."""
+    skins = [("base", "abeja_base.png")]
+    for clase in ("mago", "arquero", "espadachin"):
+        for nivel in (15, 30, 70):
+            f = f"abeja_{clase}_{nivel}.png"
+            if os.path.exists(os.path.join(ARTE, f)):
+                skins.append((f"{clase}_{nivel}", f))
+    return skins
+
+
 def instance(name, x, y, z):
     return {
         "angle": 0,
@@ -117,10 +155,14 @@ def comment(text):
             "comment": text, "comment2": ""}
 
 
-def scene(name, texts, overlay, code_file, intro):
+def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
+    for spr_name, animations, x, y in sprites:
+        if all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
+            objects.append(sprite_object(spr_name, animations))
+            instances.append(instance(spr_name, x, y, 5))
     for obj_name, text, size, color, bold, align, positions in texts:
         objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
@@ -214,7 +256,8 @@ def main():
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
-        "Otras pantallas: Companeros, Habilidades y Tienda.")
+        "Otras pantallas: Companeros, Habilidades y Tienda.",
+        sprites=[("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12)])
 
     def equipar_scene(name):
         return scene(name, [
@@ -265,7 +308,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": [], "resourceFolders": []},
+        "resources": {"resources": image_resources(), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],

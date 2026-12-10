@@ -23,6 +23,12 @@ function crearObjeto(def, inst) {
   };
   const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
   if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
+  if (def.type === "Sprite") {
+    o.anim = def.animations[0].name;
+    o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
+    o.getAnimationName = () => o.anim;
+    o.setScale = (v) => { o.sx = o.sy = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
+  }
   if (def.type === "PrimitiveDrawing::Drawer") {
     o.setFillColor = color; o.setFillOpacity = () => {};
     o.drawRectangle = (...a) => { if (a.some((v) => !isFinite(v))) throw new Error("rect con NaN"); };
@@ -142,6 +148,7 @@ console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
+check(actual.objetos.SprAbeja[0].anim === "base", "sin el dibujo del Arquero 15 la abeja sigue con el dibujo base");
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtNombre").includes("Abeja base"), "Reset empieza de cero");
