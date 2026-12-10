@@ -28,7 +28,7 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio"}
+CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto"}
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -240,8 +240,8 @@ def main():
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
         ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(8)]),
         # Fila de habilidades
-        ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(40, 624)]),
-        ("TxtHabilidad", "vacío", 14, W, True, "left", [(146 + 112 * i, 640) for i in range(5)]),
+        ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
+        ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
         # Panel de equipo (la derecha queda libre)
         ("TxtEspacio", "", 15, W, True, "left", [(40 + 90 * i, 760) for i in range(10)]),
         ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(44, 726)]),
@@ -274,6 +274,9 @@ def main():
                  ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
+                 ("SprAuto", [("on", "auto_on.png")], 12, 606),
+                 ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
+                 ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
                  ("SprPanel", [("panel", "panel_inventario.png")], 29, 702, 2),
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])

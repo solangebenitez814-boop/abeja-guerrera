@@ -23,7 +23,9 @@ const pintorArriba = obj("DibujoArriba");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
 
 // Zonas fijas (en píxeles de la pantalla de 720 x 1280)
-const HAB = function (i) { return { x1: 140 + 112 * i, y1: 608, x2: 228 + 112 * i, y2: 692 }; };
+// Fila redonda: AUTO, poder base y 5 habilidades (casilleros de 80, centros cada 102 px)
+const FILA = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: 606, x2: cx + 40, y2: 686, cx: cx }; };
+const HAB = function (i) { return FILA(i + 2); };
 // Panel de inventario: el dibujo mide 1244x667 y se achica a 0,532 (662x355) en x 29, y 702.
 // Casilleros en el orden del dibujo (centros en px del dibujo); "extra" y los de abajo a la
 // derecha quedan para sistemas futuros (montura, artefacto, alas).
@@ -55,7 +57,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnMejorar)) j.mejorarColmena();
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
-  else if (tocado(btnAuto)) g.autoHabilidades = !g.autoHabilidades;
+  else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -64,7 +66,10 @@ if (j.necesitaElegirClase()) {
   else {
     for (let i = 0; i < j.lugares("habilidades"); i++) {
       const h = HAB(i);
-      if (dentro(h.x1, h.y1, h.x2, h.y2)) { j.usarHabilidad(i); break; }
+      if (dentro(h.x1, h.y1, h.x2, h.y2)) {
+        if (g.equipados.habilidades[i] < 0) { estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); } // "+": a equipar
+        j.usarHabilidad(i); break;
+      }
     }
   }
 }
@@ -187,23 +192,56 @@ U.texto(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Mon
 // FILA DE HABILIDADES: AUTO + 5 lugares
 // =====================================================================
 R(0, 600, 720, 702, "50;36;24");
-U.texto(btnAuto, "AUTO\n" + (g.autoHabilidades ? "ON" : "OFF"));
-U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? "255;209;26" : "200;200;200");
+// AUTO (dibujo; apagado se ve gris y dice OFF)
+const sprAuto = obj("SprAuto");
+if (sprAuto) {
+  const c = FILA(0);
+  sprAuto.setScale(0.5); sprAuto.setX(c.x1); sprAuto.setY(c.y1);
+  U.ponerColor(sprAuto, g.autoHabilidades ? "255;255;255" : "110;110;110");
+  U.texto(btnAuto, g.autoHabilidades ? "" : "OFF");
+  btnAuto.setX(c.cx - 22); btnAuto.setY(c.y1 + 50);
+  U.ponerColor(btnAuto, "255;255;255");
+} else {
+  U.texto(btnAuto, "AUTO\n" + (g.autoHabilidades ? "ON" : "OFF"));
+  U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? "255;209;26" : "200;200;200");
+}
+// Poder base: la abeja hasta elegir clase, después el ícono de la clase
+const sprPoder = obj("SprPoder");
+if (sprPoder) {
+  const c = FILA(1), poder = ["abeja", "mago", "arquero", "espadachin"][g.clase] || "abeja";
+  if (sprPoder.__poder !== poder) { sprPoder.__poder = poder; sprPoder.setAnimationName(poder); }
+  sprPoder.setScale(0.5); sprPoder.setX(c.x1); sprPoder.setY(c.y1);
+}
+// Habilidades: "+" si el lugar está vacío (tocalo para equipar); si no, el marco con la rareza.
+// La barrita de abajo muestra la carga; con AUTO apagado, cuando se llena se toca para usarla.
 {
-  const textos = U.todos(runtimeScene, "TxtHabilidad");
+  const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   for (let i = 0; i < j.lugares("habilidades"); i++) {
-    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i];
-    if (r === undefined || r < 0) {
-      R(h.x1, h.y1, h.x2, h.y2, "90;75;60");
-      U.texto(t, "vacío"); U.ponerColor(t, "170;160;150");
+    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], m = marcos[i];
+    const vacia = r === undefined || r < 0;
+    if (m) {
+      if (m.__anim !== (vacia ? "mas" : "marco")) { m.__anim = vacia ? "mas" : "marco"; m.setAnimationName(m.__anim); }
+      m.setScale(0.5); m.setX(h.x1); m.setY(h.y1);
+    }
+    if (vacia) {
+      if (!m) R(h.x1, h.y1, h.x2, h.y2, "90;75;60");
+      U.texto(t, m ? "" : "vacío"); U.ponerColor(t, "170;160;150");
       continue;
     }
-    const carga = j.cargaHabilidad(i);
-    R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[r]);
-    R(h.x1, h.y1, h.x2, h.y1 + (h.y2 - h.y1) * (1 - carga), "0;0;0", 150); // se va destapando al cargar
-    if (carga >= 1 && !g.autoHabilidades) R(h.x1 - 4, h.y2 + 2, h.x2 + 4, h.y2 + 6, "255;255;255"); // lista: tocala
-    U.texto(t, A.BALANCE.rarezasGacha[r].nombre);
-    U.ponerColor(t, "0;0;0");
+    const carga = j.cargaHabilidad(i), nombre = A.BALANCE.rarezasGacha[r].nombre;
+    if (m) {
+      if (m.setOpacity) m.setOpacity(carga >= 1 ? 255 : 170);
+      R(h.x1 + 8, h.y2 + 3, h.x2 - 8, h.y2 + 9, "0;0;0", 200);
+      R(h.x1 + 8, h.y2 + 3, h.x1 + 8 + (h.x2 - h.x1 - 16) * carga, h.y2 + 9, carga >= 1 ? "255;230;80" : "120;200;255");
+      U.texto(t, nombre);
+      t.setX(h.cx - nombre.length * 4.2); t.setY(h.y1 + 31);
+      U.ponerColor(t, U.COLORES_GACHA[r]);
+    } else {
+      R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[r]);
+      R(h.x1, h.y1, h.x2, h.y1 + (h.y2 - h.y1) * (1 - carga), "0;0;0", 150);
+      U.texto(t, nombre); U.ponerColor(t, "0;0;0");
+    }
+    if (carga >= 1 && !g.autoHabilidades) R(h.x1 - 4, h.y2 + 2, h.x2 + 4, h.y2 + 10, "255;255;255"); // lista: tocala
   }
 }
 

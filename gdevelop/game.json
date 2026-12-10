@@ -145,6 +145,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/auto_on.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/auto_on.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/avatar.png",
         "kind": "image",
         "metadata": "",
@@ -173,6 +181,22 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/fondo_pelea.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/habilidad_marco.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/habilidad_marco.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/habilidad_mas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/habilidad_mas.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -327,6 +351,46 @@
         "name": "arte/panel_inventario.png",
         "smoothed": true,
         "userAdded": true
+      },
+      {
+        "file": "arte/poder_abeja.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/poder_abeja.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/poder_arquero.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/poder_arquero.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/poder_base_marco.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/poder_base_marco.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/poder_espadachin.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/poder_espadachin.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/poder_mago.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/poder_mago.png",
+        "smoothed": true,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -468,6 +532,111 @@
           "width": 0,
           "x": 280,
           "y": 1060,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprAuto",
+          "persistentUuid": "b58efce7-aa57-56a3-ab66-87977c0dd053",
+          "width": 0,
+          "x": 12,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPoder",
+          "persistentUuid": "005763f3-0051-57ff-97d3-113cfe58ff05",
+          "width": 0,
+          "x": 114,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprHabilidad",
+          "persistentUuid": "a66e0187-41ca-551c-a89f-419a03b5e0fb",
+          "width": 0,
+          "x": 216,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprHabilidad",
+          "persistentUuid": "66b34c5e-b95c-5438-b876-cb2d43601c0d",
+          "width": 0,
+          "x": 217,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprHabilidad",
+          "persistentUuid": "2b73d900-637e-5f9a-aecb-9e7fbe1fee97",
+          "width": 0,
+          "x": 218,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprHabilidad",
+          "persistentUuid": "1f86bda2-0a08-5123-a326-800b3965ca7c",
+          "width": 0,
+          "x": 219,
+          "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprHabilidad",
+          "persistentUuid": "bc1ebe22-1102-5e03-93e6-7c83ae120250",
+          "width": 0,
+          "x": 220,
+          "y": 606,
           "zOrder": 5,
           "numberProperties": [],
           "stringProperties": [],
@@ -1304,10 +1473,10 @@
           "height": 0,
           "layer": "",
           "name": "BtnAuto",
-          "persistentUuid": "79a95498-5ad7-5656-a37f-8e632c186b5e",
+          "persistentUuid": "3fa296ca-729f-5739-81eb-3a97f09c4aef",
           "width": 0,
-          "x": 40,
-          "y": 624,
+          "x": 30,
+          "y": 656,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1319,10 +1488,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "0c1a7974-9b10-524b-a5a2-d66e43f50259",
+          "persistentUuid": "b3445dea-9916-5ef8-ae1f-e1d0de572fcd",
           "width": 0,
-          "x": 146,
-          "y": 640,
+          "x": 226,
+          "y": 637,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1334,10 +1503,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "d4a150d0-b9dd-5c1c-9d47-5143b39fcb1c",
+          "persistentUuid": "2e44f120-6867-53df-8969-12157b405872",
           "width": 0,
-          "x": 258,
-          "y": 640,
+          "x": 328,
+          "y": 637,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1349,10 +1518,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "84a324f5-18da-5202-a3eb-1e751e5ebc00",
+          "persistentUuid": "0494d40a-a5e2-56ae-9825-aa577016fe73",
           "width": 0,
-          "x": 370,
-          "y": 640,
+          "x": 430,
+          "y": 637,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1364,10 +1533,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "6394a4dd-aee5-589e-a1d8-283ff2bdf193",
+          "persistentUuid": "362ebcc6-b209-536e-98f3-f7e841972f54",
           "width": 0,
-          "x": 482,
-          "y": 640,
+          "x": 532,
+          "y": 637,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1379,10 +1548,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtHabilidad",
-          "persistentUuid": "f921fff5-6983-573f-88a6-6b1a03cec250",
+          "persistentUuid": "7b3930d8-7d7e-5358-bc55-0131bd42dbe7",
           "width": 0,
-          "x": 594,
-          "y": 640,
+          "x": 634,
+          "y": 637,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -2321,6 +2490,255 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/colmena.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprAuto",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "on",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/auto_on.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprPoder",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "abeja",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/poder_abeja.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/poder_mago.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/poder_arquero.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/poder_espadachin.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprHabilidad",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/habilidad_mas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "marco",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/habilidad_marco.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -3531,11 +3949,11 @@
           },
           "content": {
             "bold": true,
-            "isOutlineEnabled": false,
+            "isOutlineEnabled": true,
             "isShadowEnabled": false,
             "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -3574,11 +3992,11 @@
           },
           "content": {
             "bold": true,
-            "isOutlineEnabled": false,
+            "isOutlineEnabled": true,
             "isShadowEnabled": false,
             "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -4436,6 +4854,15 @@
           },
           {
             "objectName": "SprColmena"
+          },
+          {
+            "objectName": "SprAuto"
+          },
+          {
+            "objectName": "SprPoder"
+          },
+          {
+            "objectName": "SprHabilidad"
           },
           {
             "objectName": "SprPanel"
@@ -5412,7 +5839,9 @@
             "const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };",
             "",
             "// Zonas fijas (en píxeles de la pantalla de 720 x 1280)",
-            "const HAB = function (i) { return { x1: 140 + 112 * i, y1: 608, x2: 228 + 112 * i, y2: 692 }; };",
+            "// Fila redonda: AUTO, poder base y 5 habilidades (casilleros de 80, centros cada 102 px)",
+            "const FILA = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: 606, x2: cx + 40, y2: 686, cx: cx }; };",
+            "const HAB = function (i) { return FILA(i + 2); };",
             "// Panel de inventario: el dibujo mide 1244x667 y se achica a 0,532 (662x355) en x 29, y 702.",
             "// Casilleros en el orden del dibujo (centros en px del dibujo); \"extra\" y los de abajo a la",
             "// derecha quedan para sistemas futuros (montura, artefacto, alas).",
@@ -5444,7 +5873,7 @@
             "  else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }",
             "  else if (tocado(btnMejorar)) j.mejorarColmena();",
             "  else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;",
-            "  else if (tocado(btnAuto)) g.autoHabilidades = !g.autoHabilidades;",
+            "  else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;",
             "  else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;",
             "  else if (tocado(btnReiniciar)) { U.reiniciar(); return; }",
             "  else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Companeros\"); }",
@@ -5453,7 +5882,10 @@
             "  else {",
             "    for (let i = 0; i < j.lugares(\"habilidades\"); i++) {",
             "      const h = HAB(i);",
-            "      if (dentro(h.x1, h.y1, h.x2, h.y2)) { j.usarHabilidad(i); break; }",
+            "      if (dentro(h.x1, h.y1, h.x2, h.y2)) {",
+            "        if (g.equipados.habilidades[i] < 0) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Habilidades\"); } // \"+\": a equipar",
+            "        j.usarHabilidad(i); break;",
+            "      }",
             "    }",
             "  }",
             "}",
@@ -5576,23 +6008,56 @@
             "// FILA DE HABILIDADES: AUTO + 5 lugares",
             "// =====================================================================",
             "R(0, 600, 720, 702, \"50;36;24\");",
-            "U.texto(btnAuto, \"AUTO\\n\" + (g.autoHabilidades ? \"ON\" : \"OFF\"));",
-            "U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? \"255;209;26\" : \"200;200;200\");",
+            "// AUTO (dibujo; apagado se ve gris y dice OFF)",
+            "const sprAuto = obj(\"SprAuto\");",
+            "if (sprAuto) {",
+            "  const c = FILA(0);",
+            "  sprAuto.setScale(0.5); sprAuto.setX(c.x1); sprAuto.setY(c.y1);",
+            "  U.ponerColor(sprAuto, g.autoHabilidades ? \"255;255;255\" : \"110;110;110\");",
+            "  U.texto(btnAuto, g.autoHabilidades ? \"\" : \"OFF\");",
+            "  btnAuto.setX(c.cx - 22); btnAuto.setY(c.y1 + 50);",
+            "  U.ponerColor(btnAuto, \"255;255;255\");",
+            "} else {",
+            "  U.texto(btnAuto, \"AUTO\\n\" + (g.autoHabilidades ? \"ON\" : \"OFF\"));",
+            "  U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? \"255;209;26\" : \"200;200;200\");",
+            "}",
+            "// Poder base: la abeja hasta elegir clase, después el ícono de la clase",
+            "const sprPoder = obj(\"SprPoder\");",
+            "if (sprPoder) {",
+            "  const c = FILA(1), poder = [\"abeja\", \"mago\", \"arquero\", \"espadachin\"][g.clase] || \"abeja\";",
+            "  if (sprPoder.__poder !== poder) { sprPoder.__poder = poder; sprPoder.setAnimationName(poder); }",
+            "  sprPoder.setScale(0.5); sprPoder.setX(c.x1); sprPoder.setY(c.y1);",
+            "}",
+            "// Habilidades: \"+\" si el lugar está vacío (tocalo para equipar); si no, el marco con la rareza.",
+            "// La barrita de abajo muestra la carga; con AUTO apagado, cuando se llena se toca para usarla.",
             "{",
-            "  const textos = U.todos(runtimeScene, \"TxtHabilidad\");",
+            "  const textos = U.todos(runtimeScene, \"TxtHabilidad\"), marcos = runtimeScene.getObjects(\"SprHabilidad\") || [];",
             "  for (let i = 0; i < j.lugares(\"habilidades\"); i++) {",
-            "    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i];",
-            "    if (r === undefined || r < 0) {",
-            "      R(h.x1, h.y1, h.x2, h.y2, \"90;75;60\");",
-            "      U.texto(t, \"vacío\"); U.ponerColor(t, \"170;160;150\");",
+            "    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], m = marcos[i];",
+            "    const vacia = r === undefined || r < 0;",
+            "    if (m) {",
+            "      if (m.__anim !== (vacia ? \"mas\" : \"marco\")) { m.__anim = vacia ? \"mas\" : \"marco\"; m.setAnimationName(m.__anim); }",
+            "      m.setScale(0.5); m.setX(h.x1); m.setY(h.y1);",
+            "    }",
+            "    if (vacia) {",
+            "      if (!m) R(h.x1, h.y1, h.x2, h.y2, \"90;75;60\");",
+            "      U.texto(t, m ? \"\" : \"vacío\"); U.ponerColor(t, \"170;160;150\");",
             "      continue;",
             "    }",
-            "    const carga = j.cargaHabilidad(i);",
-            "    R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[r]);",
-            "    R(h.x1, h.y1, h.x2, h.y1 + (h.y2 - h.y1) * (1 - carga), \"0;0;0\", 150); // se va destapando al cargar",
-            "    if (carga >= 1 && !g.autoHabilidades) R(h.x1 - 4, h.y2 + 2, h.x2 + 4, h.y2 + 6, \"255;255;255\"); // lista: tocala",
-            "    U.texto(t, A.BALANCE.rarezasGacha[r].nombre);",
-            "    U.ponerColor(t, \"0;0;0\");",
+            "    const carga = j.cargaHabilidad(i), nombre = A.BALANCE.rarezasGacha[r].nombre;",
+            "    if (m) {",
+            "      if (m.setOpacity) m.setOpacity(carga >= 1 ? 255 : 170);",
+            "      R(h.x1 + 8, h.y2 + 3, h.x2 - 8, h.y2 + 9, \"0;0;0\", 200);",
+            "      R(h.x1 + 8, h.y2 + 3, h.x1 + 8 + (h.x2 - h.x1 - 16) * carga, h.y2 + 9, carga >= 1 ? \"255;230;80\" : \"120;200;255\");",
+            "      U.texto(t, nombre);",
+            "      t.setX(h.cx - nombre.length * 4.2); t.setY(h.y1 + 31);",
+            "      U.ponerColor(t, U.COLORES_GACHA[r]);",
+            "    } else {",
+            "      R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[r]);",
+            "      R(h.x1, h.y1, h.x2, h.y1 + (h.y2 - h.y1) * (1 - carga), \"0;0;0\", 150);",
+            "      U.texto(t, nombre); U.ponerColor(t, \"0;0;0\");",
+            "    }",
+            "    if (carga >= 1 && !g.autoHabilidades) R(h.x1 - 4, h.y2 + 2, h.x2 + 4, h.y2 + 10, \"255;255;255\"); // lista: tocala",
             "  }",
             "}",
             "",
