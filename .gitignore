@@ -1,32 +1,4 @@
-# Unity
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-/[Mm]emoryCaptures/
-*.csproj
-!tests/**/*.csproj
-*.sln
-*.unityproj
-*.pidb
-*.booproj
-*.user
-*.userprefs
-.vs/
-.vscode/
-.idea/
-*.apk
-*.aab
-*.unitypackage
-
-# Pruebas con dotnet
-tests/**/bin/
-tests/**/obj/
-
-# Sistema
+node_modules/
+__pycache__/
 .DS_Store
 Thumbs.db
-__pycache__/

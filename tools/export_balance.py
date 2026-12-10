@@ -1,11 +1,11 @@
-"""Exporta la planilla de balance (.xlsx) a Assets/Resources/Balance/balance.json.
+"""Lee la planilla de balance (.xlsx) y genera src/balance.js.
 
 Uso:  python tools/export_balance.py ruta/a/abeja_guerrera_balance.xlsx
 Requiere: pip install openpyxl
+Después hay que volver a armar el proyecto: python tools/build_project.py
 
 La planilla tiene que estar guardada con los valores calculados (abrirla y
-guardarla en Excel o Google Sheets alcanza), porque se leen los resultados
-de las fórmulas, no las fórmulas.
+guardarla en Excel o Google Sheets alcanza).
 """
 import json
 import os
@@ -13,93 +13,102 @@ import sys
 
 import openpyxl
 
-# Etiqueta en la hoja "Parametros" -> nombre del campo en el JSON.
-PARAMS = {
-    "HP base de la abeja": "baseHp",
-    "ATK base de la abeja": "baseAtk",
-    "DEF base de la abeja": "baseDef",
-    "Velocidad de ataque base (ataques/seg)": "baseAttackSpeed",
-    "Prob. de crítico base": "baseCritChance",
-    "Daño crítico base": "baseCritDamage",
-    "Etapa en que se elige clase": "classChoiceStage",
-    "Jefe cada N niveles del mapa": "bossEvery",
-    "Taps extra por vencer jefe": "bossExtraTaps",
-    "Niveles de ítem por nivel de colmena": "itemLevelsPerHiveLevel",
-    "Crecimiento stat de ítem por nivel de ítem": "itemStatGrowth",
-}
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "src", "balance.js")
+
+# Etiqueta en la hoja "Parametros" -> (nombre en el código, comentario)
+PARAMS = [
+    ("HP base de la abeja", "abejaHp", "Vida de la abeja sin equipo"),
+    ("ATK base de la abeja", "abejaAtk", "Ataque de la abeja sin equipo"),
+    ("DEF base de la abeja", "abejaDef", "Defensa de la abeja sin equipo"),
+    ("Velocidad de ataque base (ataques/seg)", "abejaVelocidad", "Ataques por segundo"),
+    ("Prob. de crítico base", "abejaCritico", "0.05 = 5 %"),
+    ("Daño crítico base", "abejaDanoCritico", "1.5 = el crítico pega 50 % más"),
+    ("Etapa en que se elige clase", "etapaElegirClase", "Al vencer esta etapa se elige clase"),
+    ("HP de un monstruo en Normal nivel 1", "monstruoHp", ""),
+    ("Crecimiento HP monstruo por nivel dentro del mapa", "monstruoHpCrecimiento", "0.025 = +2,5 % por nivel"),
+    ("ATK de un monstruo en Normal nivel 1", "monstruoAtk", ""),
+    ("Crecimiento ATK monstruo por nivel dentro del mapa", "monstruoAtkCrecimiento", ""),
+    ("Monstruos por oleada normal", "monstruosPorOleada", ""),
+    ("Jefe cada N niveles del mapa", "jefeCada", ""),
+    ("Multiplicador HP jefe", "jefeHp", ""),
+    ("Multiplicador ATK jefe", "jefeAtk", ""),
+    ("Oro por oleada en Normal nivel 1", "oro", ""),
+    ("Crecimiento oro por nivel dentro del mapa", "oroCrecimiento", ""),
+    ("Multiplicador oro jefe", "jefeOro", ""),
+    ("Taps de colmena por oleada (base)", "taps", ""),
+    ("Taps extra por cada nivel del mapa", "tapsPorNivel", ""),
+    ("Taps extra por vencer jefe", "jefeTaps", ""),
+    ("Costo colmena nivel 1→2 (oro)", "colmenaCosto", "Oro para pasar la colmena de nivel 1 a 2"),
+    ("Crecimiento costo colmena por nivel", "colmenaCostoCrecimiento", "0.3 = cada nivel cuesta 30 % más"),
+    ("Niveles de ítem por nivel de colmena", "nivelItemPorColmena", "Nivel del ítem = nivel de colmena × esto"),
+    ("Crecimiento stat de ítem por nivel de ítem", "itemCrecimiento", ""),
+]
 
 
-def rows(ws, first_row=2):
-    for r in ws.iter_rows(min_row=first_row, values_only=True):
-        yield r
+def num(v):
+    return int(v) if isinstance(v, float) and v.is_integer() else v
 
 
-def main(xlsx_path, out_path):
+def main(xlsx_path):
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
 
-    params = {}
-    for r in rows(wb["Parametros"]):
-        if r[0] in PARAMS:
-            params[PARAMS[r[0]]] = r[1]
-    missing = set(PARAMS.values()) - set(params)
-    if missing:
-        sys.exit(f"Faltan parámetros en la hoja Parametros: {missing}")
+    raw = {r[0]: r[1] for r in wb["Parametros"].iter_rows(min_row=2, values_only=True) if r[0]}
+    lines = ["// ARCHIVO GENERADO por tools/export_balance.py a partir de la planilla de balance.",
+             "// Podés cambiar los números acá mismo (en GDevelop) para probar, pero lo ideal es",
+             "// cambiarlos en la planilla y volver a exportar, así no se pierden.",
+             "gdjs.abeja = gdjs.abeja || {};",
+             "gdjs.abeja.BALANCE = {",
+             "  // ---- Parámetros generales (hoja Parametros) ----",
+             "  parametros: {"]
+    for label, key, note in PARAMS:
+        if label not in raw:
+            sys.exit(f"Falta '{label}' en la hoja Parametros")
+        comment = f"  // {note}" if note else ""
+        lines.append(f"    {key}: {json.dumps(num(raw[label]))},{comment}")
+    lines.append("    colmenaNivelMaximo: %d," % sum(1 for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)))
+    lines.append("  },")
 
-    rarities = []
-    for r in rows(wb["Rarezas"]):
-        if isinstance(r[0], int):
-            rarities.append({"id": r[0] - 1, "name": r[1], "statMultiplier": r[2], "discardGold": r[7]})
+    def table(key, title, sheet, header, rows):
+        lines.append(f"  // ---- {title} (hoja {sheet}) ----")
+        lines.append(f"  // {header}")
+        lines.append(f"  {key}: [")
+        for r in rows:
+            lines.append("    " + json.dumps(r, ensure_ascii=False) + ",")
+        lines.append("  ],")
 
-    hive = []
-    for r in rows(wb["Colmena"]):
-        if not isinstance(r[0], int):
-            continue
-        hive.append({
-            "level": r[0],
-            "upgradeCost": 0 if r[1] == "MAX" else r[1],
-            "itemLevel": r[3],
-            "rarityChances": [float(x or 0) for x in r[6:6 + len(rarities)]],
-        })
+    rar = [r for r in wb["Rarezas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    table("rarezas", "Rarezas", "Rarezas",
+          "nombre, multiplicador de stats, aparece en colmena nivel, peso, cambio de peso por nivel, deja de salir en nivel, oro al descartar",
+          [{"nombre": r[1], "mult": num(r[2]), "aparece": r[3], "peso": num(r[4]), "cambioPeso": num(r[5]),
+            "dejaDeSalir": r[6], "oroDescartar": num(r[7])} for r in rar])
 
-    classes = []
-    for i, r in enumerate(rows(wb["Clases"])):
+    cls = []
+    for r in wb["Clases"].iter_rows(min_row=2, values_only=True):
         if r[0] is None or r[0] == "Stats sin equipo":
             break
-        classes.append({"id": i, "name": r[0], "hpMult": r[1], "atkMult": r[2], "defMult": r[3],
-                        "attackSpeedMult": r[4], "critChanceBonus": r[5], "critDamageBonus": r[6],
-                        "role": r[7] or ""})
+        cls.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "velocidad": num(r[4]),
+                    "critico": num(r[5]), "danoCritico": num(r[6]), "rol": r[7] or ""})
+    table("clases", "Clases", "Clases", "multiplicadores de hp, atk, def y velocidad; critico y danoCritico se suman", cls)
 
     slots = []
-    for i, r in enumerate(rows(wb["Equipamiento"])):
+    for r in wb["Equipamiento"].iter_rows(min_row=2, values_only=True):
         if r[1] not in ("ATK", "HP", "DEF"):
             break
-        slots.append({"id": i, "name": r[0], "stat": r[1], "baseValue": r[2]})
+        slots.append({"nombre": r[0], "stat": r[1], "base": num(r[2])})
+    table("equipo", "Espacios de equipo", "Equipamiento", "nombre, stat principal, valor base", slots)
 
-    maps = []
-    for r in rows(wb["Mapas"]):
-        if isinstance(r[0], int):
-            maps.append({"id": r[0] - 1, "name": r[1], "levels": r[2], "firstStage": r[3],
-                         "hpJump": r[4], "atkJump": r[5], "goldJump": r[6]})
+    maps = [{"nombre": r[1], "saltoHp": num(r[4]), "saltoAtk": num(r[5]), "saltoOro": num(r[6]), "tapsExtra": num(r[7])}
+            for r in wb["Mapas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    table("mapas", "Mapas de 100 niveles", "Mapas", "nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada", maps)
+    lines.append("};")
 
-    waves = []
-    for r in rows(wb["Oleadas"]):
-        if not isinstance(r[0], int):
-            continue
-        waves.append({"stage": r[0], "mapName": r[1], "levelInMap": r[2], "isBoss": r[3] == "Jefe",
-                      "monsters": r[4], "monsterHp": r[5], "monsterAtk": r[6], "gold": r[8], "taps": r[9]})
-
-    data = {"version": 1, "parameters": params, "rarities": rarities, "hiveLevels": hive,
-            "classes": classes, "slots": slots, "maps": maps, "waves": waves}
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"OK: {len(rarities)} rarezas, {len(hive)} niveles de colmena, {len(classes)} clases, "
-          f"{len(slots)} espacios, {len(maps)} mapas, {len(waves)} oleadas -> {out_path}")
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"OK -> {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    here = os.path.dirname(os.path.abspath(__file__))
-    default_out = os.path.join(here, "..", "Assets", "Resources", "Balance", "balance.json")
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else default_out)
+    main(sys.argv[1])
