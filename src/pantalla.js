@@ -26,16 +26,16 @@ const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, o
 // Fila redonda: AUTO, poder base y 5 habilidades (casilleros de 80, centros cada 102 px)
 const FILA = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: 606, x2: cx + 40, y2: 686, cx: cx }; };
 const HAB = function (i) { return FILA(i + 2); };
-// Panel de inventario: el dibujo mide 1244x667 y se achica a 0,532 (662x355) en x 29, y 702.
+// Panel de inventario: el dibujo mide 1244x667 y se estira a todo el ancho (720x355) desde y 702.
 // Casilleros en el orden del dibujo (centros en px del dibujo); "extra" y los de abajo a la
 // derecha quedan para sistemas futuros (montura, artefacto, alas).
-const PANEL = { x: 29, y: 702, esc: 0.532 };
+const PANEL = { x: 0, y: 702, esc: 0.532, escX: 720 / 1244 };
 const CASILLAS = [
   ["arma", 139, 183], ["casco", 323, 183], ["antifaz", 507, 183], ["hombreras", 689, 183], ["extra_1", 915, 183], ["extra_2", 1097, 183],
   ["pechera", 139, 355], ["brazalete", 323, 355], ["guantes", 507, 355], ["cinturon", 689, 355], ["extra_3", 915, 355], ["extra_4", 1097, 355],
   ["pantalones", 139, 527], ["zapatos", 323, 527], ["montura", 507, 527], ["artefacto", 689, 527], ["alas", 915, 527],
 ];
-const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.esc, y: PANEL.y + c[2] * PANEL.esc }; };
+const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.escX, y: PANEL.y + c[2] * PANEL.esc }; };
 const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla
 const sinTilde = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };
@@ -253,8 +253,8 @@ if (sprPoder) {
   const sprPanel = obj("SprPanel");
   const casillas = runtimeScene.getObjects("SprCasilla") || [], iconos = runtimeScene.getObjects("SprIcono") || [];
   const textos = runtimeScene.getObjects("TxtEspacio") || [];
-  if (sprPanel) { sprPanel.setScale(PANEL.esc); sprPanel.setX(PANEL.x); sprPanel.setY(PANEL.y); }
-  else R(PANEL.x, PANEL.y, PANEL.x + 1244 * PANEL.esc, PANEL.y + 667 * PANEL.esc, "235;222;190");
+  if (sprPanel) { sprPanel.setScaleX(PANEL.escX); sprPanel.setScaleY(PANEL.esc); sprPanel.setX(PANEL.x); sprPanel.setY(PANEL.y); }
+  else R(PANEL.x, PANEL.y, PANEL.x + 1244 * PANEL.escX, PANEL.y + 667 * PANEL.esc, "235;222;190");
   // espacio de equipo (índice de la planilla) de cada casillero, o -1 si es de un sistema futuro
   const espacioDe = CASILLAS.map(function (c) {
     return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === c[0]; });
@@ -294,7 +294,7 @@ if (item && !eligiendo) {
     const e = A.BALANCE.equipo[it.espacio];
     return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "\nNv " + it.nivel + "   " + e.stat + " +" + f(it.valor);
   };
-  U.rect(pintorArriba, 20, 702, 700, 1057, "40;30;20");
+  U.rect(pintorArriba, 0, 702, 720, 1057, "40;30;20");
   U.rect(pintorArriba, 32, 714, 352, 900, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
   U.rect(pintorArriba, 368, 714, 688, 900, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
   U.texto(obj("TxtItemNuevo"), describir("NUEVO", n));
