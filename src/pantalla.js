@@ -350,8 +350,15 @@ const pestanas = [
   [obj("BtnNavJuego"), "Pelea", "255;209;26"],
   [btnCompaneros, "Compañeros\n" + j.equipados("companeros").length + "/" + j.lugares("companeros"), "255;170;220"],
   [btnHabilidades, "Habilidades\n" + j.equipados("habilidades").length + "/" + j.lugares("habilidades"), "170;200;255"],
-  [btnTienda, "Tienda\n" + (g.tickets.companeros + g.tickets.habilidades) + " tickets", "255;230;150"],
+  [btnTienda, "Tienda", "255;230;150"], // tienda general (adentro, la de tickets y las que vengan)
 ];
+// Ícono de la tienda (puestito con cartel SHOP) a la izquierda de la palabra
+const sprNavTienda = obj("SprNavTienda");
+if (sprNavTienda && btnTienda) {
+  const c = NAV(3);
+  sprNavTienda.setScale(0.5); sprNavTienda.setX(c.x1 + 10); sprNavTienda.setY(c.y1 + 1);
+  btnTienda.setX(c.x1 + 82); btnTienda.setY(c.y1 + 20);
+}
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
   if (!obj("SprPanel") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");

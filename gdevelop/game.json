@@ -353,6 +353,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/nav_tienda.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/nav_tienda.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/poder_abeja.png",
         "kind": "image",
         "metadata": "",
@@ -637,6 +645,21 @@
           "width": 0,
           "x": 220,
           "y": 606,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavTienda",
+          "persistentUuid": "757771de-d7c2-5be1-bb41-ed05786a552b",
+          "width": 0,
+          "x": 550,
+          "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
           "stringProperties": [],
@@ -2739,6 +2762,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/habilidad_marco.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavTienda",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "tienda",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_tienda.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -4865,6 +4931,9 @@
             "objectName": "SprHabilidad"
           },
           {
+            "objectName": "SprNavTienda"
+          },
+          {
             "objectName": "SprPanel"
           },
           {
@@ -6166,8 +6235,15 @@
             "  [obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"],",
             "  [btnCompaneros, \"Compañeros\\n\" + j.equipados(\"companeros\").length + \"/\" + j.lugares(\"companeros\"), \"255;170;220\"],",
             "  [btnHabilidades, \"Habilidades\\n\" + j.equipados(\"habilidades\").length + \"/\" + j.lugares(\"habilidades\"), \"170;200;255\"],",
-            "  [btnTienda, \"Tienda\\n\" + (g.tickets.companeros + g.tickets.habilidades) + \" tickets\", \"255;230;150\"],",
+            "  [btnTienda, \"Tienda\", \"255;230;150\"], // tienda general (adentro, la de tickets y las que vengan)",
             "];",
+            "// Ícono de la tienda (puestito con cartel SHOP) a la izquierda de la palabra",
+            "const sprNavTienda = obj(\"SprNavTienda\");",
+            "if (sprNavTienda && btnTienda) {",
+            "  const c = NAV(3);",
+            "  sprNavTienda.setScale(0.5); sprNavTienda.setX(c.x1 + 10); sprNavTienda.setY(c.y1 + 1);",
+            "  btnTienda.setX(c.x1 + 82); btnTienda.setY(c.y1 + 20);",
+            "}",
             "pestanas.forEach(function (p, i) {",
             "  const c = NAV(i);",
             "  if (!obj(\"SprPanel\") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : \"90;70;50\");",
