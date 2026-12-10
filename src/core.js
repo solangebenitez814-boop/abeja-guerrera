@@ -6,6 +6,8 @@
 // 3. Cada tap en la colmena da 1 ítem (rareza según el nivel de colmena).
 // 4. El ítem se equipa (el viejo se vende) o se descarta por oro.
 // 5. El oro mejora la colmena.  6. Al vencer la etapa indicada se elige clase.
+// 7. Los jefes dan tickets y diamantes para las 2 tiendas de sorteo
+//    (compañeros y habilidades). Se usan los 5 mejores de cada tipo.
 // Todas las fórmulas son las mismas de la planilla de balance.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
@@ -19,9 +21,16 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   const j = {
     B: B,
     guardado: Object.assign(
-      { etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, equipo: [], itemNuevo: null },
+      {
+        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, equipo: [], itemNuevo: null,
+        diamantes: 0,
+        tickets: { companeros: P.ticketsIniciales, habilidades: P.ticketsIniciales },
+        coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
+        garantia: { companeros: 0, habilidades: 0 }, // tiradas desde el último Mítico o mejor
+      },
       guardado || {}
     ),
+    ultimoSorteo: null, // { tipo, cantidad, resultados: [cantidad por rareza] } para la pantalla "Enhorabuena"
     registro: [],
     oleada: null,
     monstruosRestantes: 0,
@@ -31,6 +40,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     descansando: 0,
     _timerAbeja: 0,
     _timerMonstruo: 0,
+    _timerCompaneros: 0,
+    _timerHabilidades: [],
   };
   const g = j.guardado;
   while (g.equipo.length < B.equipo.length) g.equipo.push(null);
@@ -69,6 +80,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j._timerMonstruo = 0;
   }
 
+  j.empezarOleada = empezarOleada; // vuelve a empezar la oleada de la etapa actual
+
   j.necesitaElegirClase = function () {
     return g.clase === 0 && g.etapaMaxima >= P.etapaElegirClase;
   };
@@ -88,11 +101,25 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
       j._timerAbeja -= intervaloAbeja;
       const critico = azar() < j.stats.critico;
-      j.monstruoHp -= j.stats.atk * (critico ? j.stats.danoCritico : 1);
-      if (j.monstruoHp <= 0) {
-        j.monstruosRestantes--;
-        j.monstruoHp = j.oleada.hp;
-        j._timerMonstruo = 0;
+      golpear(j.stats.atk * (critico ? j.stats.danoCritico : 1));
+    }
+
+    // Los compañeros pegan todos juntos, varias veces por segundo
+    j._timerCompaneros += dt;
+    const intervaloComp = 1 / Math.max(0.01, P.companeroGolpesPorSeg);
+    while (j._timerCompaneros >= intervaloComp && j.monstruosRestantes > 0) {
+      j._timerCompaneros -= intervaloComp;
+      golpear(j.danoCompaneros());
+    }
+
+    // Cada habilidad se usa sola cuando termina su enfriamiento
+    const habilidades = j.equipados("habilidades");
+    for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
+      if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * P.habilidadEnfriamiento) / habilidades.length;
+      j._timerHabilidades[i] += dt;
+      if (j._timerHabilidades[i] >= P.habilidadEnfriamiento) {
+        j._timerHabilidades[i] -= P.habilidadEnfriamiento;
+        golpear(P.habilidadDano * B.rarezasGacha[habilidades[i]].mult * j.stats.atk);
       }
     }
     if (j.monstruosRestantes <= 0) return ganarOleada();
@@ -107,9 +134,25 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
   };
 
+  // Daño al monstruo de adelante (si muere, pasa el siguiente; el daño de más se pierde)
+  function golpear(dano) {
+    if (j.monstruosRestantes <= 0) return;
+    j.monstruoHp -= dano;
+    if (j.monstruoHp <= 0) {
+      j.monstruosRestantes--;
+      j.monstruoHp = j.oleada.hp;
+      j._timerMonstruo = 0;
+    }
+  }
+
   function ganarOleada() {
     g.oro += j.oleada.oro;
     g.taps += j.oleada.taps;
+    if (j.oleada.jefe) {
+      g.tickets.companeros += P.ticketsCompaneroJefe;
+      g.tickets.habilidades += P.ticketsHabilidadJefe;
+      g.diamantes += P.diamantesJefe;
+    }
     if (g.etapa > g.etapaMaxima) g.etapaMaxima = g.etapa;
     anotar("¡Etapa " + g.etapa + " vencida! +" + j.formato(j.oleada.oro) + " oro, +" + j.oleada.taps + " taps");
     g.etapa++;
@@ -118,7 +161,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
 
   function perderOleada() {
-    anotar("La abeja cayó en la etapa " + g.etapa + ". ¡Buscá mejor equipo en la colmena!");
+    const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;
+    anotar("La abeja cayó en la etapa " + g.etapa + ". " +
+      (tieneTickets ? "¡Usá tus tickets en Compañeros o Habilidades!" : "¡Buscá mejor equipo en la colmena!"));
     if (g.etapa > 1) g.etapa--;
     j.descansando = PAUSA_ENTRE_OLEADAS;
     empezarOleada();
@@ -199,6 +244,86 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     g.colmena++;
     anotar("¡Colmena mejorada a nivel " + g.colmena + "!");
     return true;
+  };
+
+  // ------------------------------------------------------------ Compañeros y habilidades
+  // tipo = "companeros" o "habilidades"
+
+  // Rarezas de los mejores que se usan (hasta 5), de mejor a peor
+  j.equipados = function (tipo) {
+    const max = tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas;
+    const lista = [];
+    const col = g.coleccion[tipo];
+    for (let r = col.length - 1; r >= 0 && lista.length < max; r--) {
+      for (let k = 0; k < col[r] && lista.length < max; k++) lista.push(r);
+    }
+    return lista;
+  };
+
+  // Daño de un golpe de todos los compañeros juntos
+  j.danoCompaneros = function () {
+    return j.equipados("companeros").reduce(function (suma, r) {
+      return suma + P.companeroDano * B.rarezasGacha[r].mult * j.stats.atk;
+    }, 0);
+  };
+
+  j.dpsCompaneros = function () { return j.danoCompaneros() * P.companeroGolpesPorSeg; };
+  j.dpsHabilidades = function () {
+    return j.equipados("habilidades").reduce(function (suma, r) {
+      return suma + (P.habilidadDano * B.rarezasGacha[r].mult * j.stats.atk) / P.habilidadEnfriamiento;
+    }, 0);
+  };
+  j.dpsTotal = function () { return j.stats.dps + j.dpsCompaneros() + j.dpsHabilidades(); };
+
+  // Precio de una tirada. repetida = tirada grande repetida desde la pantalla de resultados.
+  j.precioSorteo = function (cantidad, repetida) {
+    const grande = cantidad === P.tiradaGrande;
+    return {
+      tickets: grande ? (repetida ? P.tiradaGrandeRepetidaTickets : P.tiradaGrande) : P.tiradaChica,
+      diamantes: grande ? P.tiradaGrandeDiamantes : P.tiradaChicaDiamantes,
+    };
+  };
+
+  // Con qué se paga: primero tickets; si no alcanzan, diamantes. null = no alcanza.
+  j.comoPagar = function (tipo, cantidad, repetida) {
+    const precio = j.precioSorteo(cantidad, repetida);
+    if (g.tickets[tipo] >= precio.tickets) return { moneda: "tickets", precio: precio.tickets };
+    if (g.diamantes >= precio.diamantes) return { moneda: "diamantes", precio: precio.diamantes };
+    return null;
+  };
+
+  function sortearUna(tipo) {
+    const prob = B.rarezasGacha.map(function (r) { return tipo === "companeros" ? r.probCompanero : r.probHabilidad; });
+    g.garantia[tipo]++;
+    const MITICO = 3; // índice de Mítico en rarezasGacha
+    const garantizada = g.garantia[tipo] >= P.garantiaCada;
+    let total = 0;
+    for (let i = 0; i < prob.length; i++) if (!garantizada || i >= MITICO) total += prob[i];
+    let tirada = azar() * total, rareza = prob.length - 1;
+    for (let i = 0; i < prob.length; i++) {
+      if (garantizada && i < MITICO) continue;
+      if (tirada < prob[i]) { rareza = i; break; }
+      tirada -= prob[i];
+    }
+    if (rareza >= MITICO) g.garantia[tipo] = 0;
+    return rareza;
+  }
+
+  // Hace una tirada de 15 o 35. Devuelve los resultados o null si no alcanza.
+  j.sortear = function (tipo, cantidad, repetida) {
+    const pago = j.comoPagar(tipo, cantidad, repetida);
+    if (!pago) return null;
+    if (pago.moneda === "tickets") g.tickets[tipo] -= pago.precio;
+    else g.diamantes -= pago.precio;
+    const resultados = B.rarezasGacha.map(function () { return 0; });
+    for (let k = 0; k < cantidad; k++) {
+      const r = sortearUna(tipo);
+      resultados[r]++;
+      g.coleccion[tipo][r]++;
+    }
+    j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados };
+    if (tipo === "habilidades") j._timerHabilidades = [];
+    return resultados;
   };
 
   // ------------------------------------------------------------ Clase y stats

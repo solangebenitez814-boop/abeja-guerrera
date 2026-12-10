@@ -43,6 +43,22 @@ PARAMS = [
     ("Crecimiento costo colmena por nivel", "colmenaCostoCrecimiento", "0.3 = cada nivel cuesta 30 % más"),
     ("Niveles de ítem por nivel de colmena", "nivelItemPorColmena", "Nivel del ítem = nivel de colmena × esto"),
     ("Crecimiento stat de ítem por nivel de ítem", "itemCrecimiento", ""),
+    ("Compañeros equipados a la vez", "companerosEquipados", ""),
+    ("Daño de compañero Normal (× ATK abeja)", "companeroDano", "Daño por golpe de un compañero Normal, × ATK de la abeja"),
+    ("Golpes por segundo de un compañero", "companeroGolpesPorSeg", ""),
+    ("Habilidades equipadas a la vez", "habilidadesEquipadas", ""),
+    ("Daño de habilidad Normal (× ATK abeja)", "habilidadDano", "Daño por uso de una habilidad Normal, × ATK de la abeja"),
+    ("Enfriamiento de habilidad (seg)", "habilidadEnfriamiento", "Segundos entre usos"),
+    ("Gacha: tirada chica (cantidad)", "tiradaChica", ""),
+    ("Gacha: tirada grande (cantidad)", "tiradaGrande", ""),
+    ("Gacha: tirada de 35 repetida desde la pantalla de resultados (tickets)", "tiradaGrandeRepetidaTickets", "Precio en tickets de repetir la tirada grande"),
+    ("Gacha: tirada chica sin tickets (diamantes)", "tiradaChicaDiamantes", ""),
+    ("Gacha: tirada grande sin tickets (diamantes)", "tiradaGrandeDiamantes", ""),
+    ("Garantía: Mítico o mejor cada N tiradas", "garantiaCada", ""),
+    ("Tickets de compañero por vencer un jefe", "ticketsCompaneroJefe", ""),
+    ("Tickets de habilidad por vencer un jefe", "ticketsHabilidadJefe", ""),
+    ("Diamantes por vencer un jefe", "diamantesJefe", ""),
+    ("Tickets de regalo al empezar (cada tienda)", "ticketsIniciales", ""),
 ]
 
 
@@ -101,8 +117,17 @@ def main(xlsx_path):
     maps = [{"nombre": r[1], "saltoHp": num(r[4]), "saltoAtk": num(r[5]), "saltoOro": num(r[6]), "tapsExtra": num(r[7])}
             for r in wb["Mapas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
     table("mapas", "Mapas de 100 niveles", "Mapas", "nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada", maps)
+    ch = wb["Compañeros y habilidades"]
+    names = {r[0]: r[1] for r in ch.iter_rows(min_row=2, max_row=9, values_only=True) if isinstance(r[0], int)}
+    mults = {r[0]: r[2] for r in ch.iter_rows(min_row=2, max_row=9, values_only=True) if isinstance(r[0], int)}
+    gacha = [{"nombre": names[r[0]], "mult": num(mults[r[0]]), "probCompanero": num(r[2]), "probHabilidad": num(r[5])}
+             for r in ch.iter_rows(min_row=16, max_row=23, values_only=True) if isinstance(r[0], int)]
+    table("rarezasGacha", "Rarezas de compañeros y habilidades", "Compañeros y habilidades",
+          "nombre, multiplicador de poder, probabilidad en la tienda de compañeros y en la de habilidades", gacha)
     lines.append("};")
 
+    if any("null" in l for l in lines):
+        sys.exit("Hay celdas vacías: abrí la planilla, guardala (para que calcule las fórmulas) y volvé a exportar.")
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"OK -> {os.path.normpath(OUT)}")

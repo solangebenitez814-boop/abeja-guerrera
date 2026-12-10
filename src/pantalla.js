@@ -18,7 +18,11 @@ let estado = runtimeScene.__abeja;
 if (!estado) {
   let guardado = null;
   try { guardado = JSON.parse(window.localStorage.getItem(CLAVE_GUARDADO) || "null"); } catch (e) { guardado = null; }
-  estado = runtimeScene.__abeja = { juego: A.crearJuego(A.BALANCE, guardado), velocidad: 0, timerGuardar: 0 };
+  estado = runtimeScene.__abeja = {
+    juego: A.crearJuego(A.BALANCE, guardado), velocidad: 0, timerGuardar: 0,
+    tienda: null,          // null, "companeros" o "habilidades"
+    verResultados: false,  // true = mostrando "¡Enhorabuena por conseguir!"
+  };
   const guardar = function () {
     try { window.localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(estado.juego.guardado)); } catch (e) {}
   };
@@ -73,14 +77,25 @@ const btnColmena = obj("BtnColmena"), btnMejorar = obj("BtnMejorar");
 const btnEquipar = obj("BtnEquipar"), btnDescartar = obj("BtnDescartar");
 const btnVelocidad = obj("BtnVelocidad"), btnReiniciar = obj("BtnReiniciar");
 const botonesClase = [null, obj("BtnMago"), obj("BtnArquero"), obj("BtnEspadachin")];
+const btnCompaneros = obj("BtnCompaneros"), btnHabilidades = obj("BtnHabilidades");
+const btnSortear15 = obj("BtnSortear15"), btnSortear35 = obj("BtnSortear35"), btnCerrarTienda = obj("BtnCerrarTienda");
+const P = A.BALANCE.parametros;
 
 if (eligiendo) {
+  estado.tienda = null;
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
+} else if (estado.tienda) {
+  // Tienda abierta: solo funcionan sus botones
+  if (tocado(btnSortear15)) { if (j.sortear(estado.tienda, P.tiradaChica, false)) estado.verResultados = true; }
+  else if (tocado(btnSortear35)) { if (j.sortear(estado.tienda, P.tiradaGrande, estado.verResultados)) estado.verResultados = true; }
+  else if (tocado(btnCerrarTienda)) { if (estado.verResultados) estado.verResultados = false; else estado.tienda = null; }
 } else {
   if (tocado(btnColmena) && j.puedeTocarColmena()) j.tocarColmena();
   else if (tocado(btnMejorar)) j.mejorarColmena();
   else if (tocado(btnEquipar)) j.equipar();
   else if (tocado(btnDescartar)) j.descartar();
+  else if (tocado(btnCompaneros)) { estado.tienda = "companeros"; estado.verResultados = false; }
+  else if (tocado(btnHabilidades)) { estado.tienda = "habilidades"; estado.verResultados = false; }
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % VELOCIDADES.length;
   else if (tocado(btnReiniciar)) {
     try { window.localStorage.removeItem(CLAVE_GUARDADO); } catch (e) {}
@@ -94,9 +109,9 @@ eligiendo = j.necesitaElegirClase(); // puede haber cambiado con el toque
 // ---------- Textos de arriba ----------
 const o = j.oleada;
 texto(obj("TxtEtapa"), "Etapa " + o.etapa + " · " + o.mapa + " " + o.nivel + (o.jefe ? "  ¡JEFE!" : ""));
-texto(obj("TxtRecursos"), "Oro: " + f(g.oro) + "     Taps: " + g.taps + "     Clase: " + j.clase().nombre);
+texto(obj("TxtRecursos"), "Oro " + f(g.oro) + "  ·  Taps " + g.taps + "  ·  Diamantes " + f(g.diamantes) + "  ·  " + j.clase().nombre);
 const s = j.stats;
-texto(obj("TxtStats"), "ATK " + f(s.atk) + "   HP " + f(s.hp) + "   DEF " + f(s.def) + "   DPS " + f(s.dps));
+texto(obj("TxtStats"), "ATK " + f(s.atk) + "   HP " + f(s.hp) + "   DEF " + f(s.def) + "   Daño/seg " + f(j.dpsTotal()));
 texto(btnVelocidad, "x" + VELOCIDADES[estado.velocidad]);
 
 // ---------- Pelea ----------
@@ -166,6 +181,10 @@ fondoBoton(btnMejorar, j.puedeMejorar(), "120;200;255");
 fondoBoton(btnEquipar, true, "120;230;120");
 fondoBoton(btnDescartar, true, "230;150;120");
 fondoBoton(btnVelocidad, true, "220;220;220");
+texto(btnCompaneros, "Compañeros\n" + g.tickets.companeros + " tickets");
+texto(btnHabilidades, "Habilidades\n" + g.tickets.habilidades + " tickets");
+fondoBoton(btnCompaneros, true, "255;170;220");
+fondoBoton(btnHabilidades, true, "170;200;255");
 fondoBoton(btnReiniciar, true, "220;220;220");
 
 // ---------- Equipo (10 espacios, ordenados de arriba a abajo y de izquierda a derecha) ----------
@@ -181,7 +200,49 @@ for (let i = 0; i < espacios.length && i < A.BALANCE.equipo.length; i++) {
 }
 
 // ---------- Registro ----------
-texto(obj("TxtRegistro"), j.registro.join("\n"));
+texto(obj("TxtRegistro"), j.registro.slice(-3).join("\n"));
+
+// ---------- Tiendas de compañeros y habilidades ----------
+const enTienda = !!estado.tienda && !eligiendo;
+const txtTienda = obj("TxtTienda"), txtTiendaDetalle = obj("TxtTiendaDetalle");
+[txtTienda, txtTiendaDetalle, btnSortear15, btnSortear35, btnCerrarTienda].forEach(function (o2) { mostrar(o2, enTienda); });
+if (enTienda) {
+  const tipo = estado.tienda, nombreTienda = tipo === "companeros" ? "COMPAÑEROS" : "HABILIDADES";
+  const RG = A.BALANCE.rarezasGacha;
+  rect(pintorArriba, 0, 0, 720, 1280, "20;14;30", 235);
+  texto(txtTienda, "TIENDA DE " + nombreTienda + "\nTickets: " + g.tickets[tipo] + "     Diamantes: " + f(g.diamantes) +
+    "\nMítico o mejor asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " tiradas");
+  let detalle;
+  if (estado.verResultados && j.ultimoSorteo) {
+    detalle = "¡Enhorabuena por conseguir!\n\n";
+    j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) detalle += RG[r].nombre + "  ×" + n + "\n"; });
+  } else {
+    const usados = j.equipados(tipo);
+    detalle = "Usando los " + (tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas) + " mejores:\n";
+    if (usados.length === 0) detalle += "(todavía ninguno)\n";
+    usados.forEach(function (r) { detalle += "· " + (tipo === "companeros" ? "Compañero " : "Habilidad ") + RG[r].nombre + "\n"; });
+    detalle += "\nDaño extra: +" + f(tipo === "companeros" ? j.dpsCompaneros() : j.dpsHabilidades()) + " por segundo";
+    const total = g.coleccion[tipo].reduce(function (a, b) { return a + b; }, 0);
+    detalle += "\nTenés " + total + " en total";
+  }
+  texto(txtTiendaDetalle, detalle);
+  const etiquetaPrecio = function (cantidad, repetida) {
+    const pago = j.comoPagar(tipo, cantidad, repetida), precio = j.precioSorteo(cantidad, repetida);
+    if (!pago) return "Sortear " + cantidad + "\n" + precio.tickets + " tickets\no " + precio.diamantes + " diamantes";
+    return "Sortear " + cantidad + "\n" + pago.precio + " " + pago.moneda;
+  };
+  texto(btnSortear15, etiquetaPrecio(P.tiradaChica, false));
+  texto(btnSortear35, etiquetaPrecio(P.tiradaGrande, estado.verResultados));
+  texto(btnCerrarTienda, "Volver");
+  const fondoArriba = function (b, activo, c) {
+    const cc = caja(b, 14);
+    rect(pintorArriba, cc.x1, cc.y1, cc.x2, cc.y2, activo ? c : "90;90;90");
+    ponerColor(b, activo ? "0;0;0" : "170;170;170");
+  };
+  fondoArriba(btnSortear15, !!j.comoPagar(tipo, P.tiradaChica, false), "255;209;26");
+  fondoArriba(btnSortear35, !!j.comoPagar(tipo, P.tiradaGrande, estado.verResultados), "255;209;26");
+  fondoArriba(btnCerrarTienda, true, "220;220;220");
+}
 
 // ---------- Elegir clase ----------
 mostrar(obj("TxtElegirClase"), eligiendo);

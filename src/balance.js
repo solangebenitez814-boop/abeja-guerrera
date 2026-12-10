@@ -12,10 +12,10 @@ gdjs.abeja.BALANCE = {
     abejaCritico: 0.05,  // 0.05 = 5 %
     abejaDanoCritico: 1.5,  // 1.5 = el crítico pega 50 % más
     etapaElegirClase: 20,  // Al vencer esta etapa se elige clase
-    monstruoHp: 30,
-    monstruoHpCrecimiento: 0.04,  // 0.025 = +2,5 % por nivel
-    monstruoAtk: 4,
-    monstruoAtkCrecimiento: 0.03,
+    monstruoHp: 40,
+    monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
+    monstruoAtk: 5,
+    monstruoAtkCrecimiento: 0.035,
     monstruosPorOleada: 5,
     jefeCada: 10,
     jefeHp: 8,
@@ -30,6 +30,22 @@ gdjs.abeja.BALANCE = {
     colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,
+    companerosEquipados: 5,
+    companeroDano: 0.2,  // Daño por golpe de un compañero Normal, × ATK de la abeja
+    companeroGolpesPorSeg: 1,
+    habilidadesEquipadas: 5,
+    habilidadDano: 1.5,  // Daño por uso de una habilidad Normal, × ATK de la abeja
+    habilidadEnfriamiento: 10,  // Segundos entre usos
+    tiradaChica: 15,
+    tiradaGrande: 35,
+    tiradaGrandeRepetidaTickets: 30,  // Precio en tickets de repetir la tirada grande
+    tiradaChicaDiamantes: 300,
+    tiradaGrandeDiamantes: 600,
+    garantiaCada: 50,
+    ticketsCompaneroJefe: 1,
+    ticketsHabilidadJefe: 1,
+    diamantesJefe: 5,
+    ticketsIniciales: 15,
     colmenaNivelMaximo: 30,
   },
   // ---- Rarezas (hoja Rarezas) ----
@@ -74,14 +90,26 @@ gdjs.abeja.BALANCE = {
   // nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada
   mapas: [
     {"nombre": "Normal", "saltoHp": 1, "saltoAtk": 1, "saltoOro": 1, "tapsExtra": 0},
-    {"nombre": "Medio", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 1},
-    {"nombre": "Difícil", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 2},
-    {"nombre": "HARD", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 3},
-    {"nombre": "Infierno 1", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 4},
-    {"nombre": "Infierno 2", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 5},
-    {"nombre": "Infierno 3", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 6},
-    {"nombre": "Infierno 4", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 7},
-    {"nombre": "Infierno 5", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 8},
-    {"nombre": "Infinito", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 4, "tapsExtra": 9},
+    {"nombre": "Medio", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 1},
+    {"nombre": "Difícil", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 2},
+    {"nombre": "HARD", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 3},
+    {"nombre": "Infierno 1", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 4},
+    {"nombre": "Infierno 2", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 5},
+    {"nombre": "Infierno 3", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 6},
+    {"nombre": "Infierno 4", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 7},
+    {"nombre": "Infierno 5", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 8},
+    {"nombre": "Infinito", "saltoHp": 8, "saltoAtk": 6, "saltoOro": 3.5, "tapsExtra": 9},
+  ],
+  // ---- Rarezas de compañeros y habilidades (hoja Compañeros y habilidades) ----
+  // nombre, multiplicador de poder, probabilidad en la tienda de compañeros y en la de habilidades
+  rarezasGacha: [
+    {"nombre": "Normal", "mult": 1, "probCompanero": 0.5, "probHabilidad": 0.5},
+    {"nombre": "Bien", "mult": 1.5, "probCompanero": 0.28, "probHabilidad": 0.28},
+    {"nombre": "Excelente", "mult": 2.2, "probCompanero": 0.14, "probHabilidad": 0.14},
+    {"nombre": "Mítico", "mult": 3.2, "probCompanero": 0.055, "probHabilidad": 0.055},
+    {"nombre": "Misterioso", "mult": 4.5, "probCompanero": 0.018, "probHabilidad": 0.018},
+    {"nombre": "Ancestral", "mult": 6.5, "probCompanero": 0.005, "probHabilidad": 0.005},
+    {"nombre": "Legendario", "mult": 9, "probCompanero": 0.0017, "probHabilidad": 0.0017},
+    {"nombre": "Exótico", "mult": 13, "probCompanero": 0.0003, "probHabilidad": 0.0003},
   ],
 };
