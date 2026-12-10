@@ -3,8 +3,8 @@
 //   arriba:  perfil (nivel, experiencia, poder), monedas y etapa
 //   centro:  la pelea con los números de daño
 //   fila:    botón AUTO y las 5 habilidades
-//   panel:   10 espacios de equipo (izquierda); la derecha queda libre
-//            (los compañeros se ven en su pantalla)
+//   panel:   inventario: 10 espacios de equipo (izquierda) y casilleros de
+//            sistemas futuros (derecha). Los compañeros se ven en su pantalla.
 //   abajo:   mejorar colmena, la colmena grande, Auto, noticias y pestañas
 // Los rectángulos de color son provisorios: ahí van los sprites del arte.
 // =====================================================================
@@ -23,9 +23,20 @@ const pintorArriba = obj("DibujoArriba");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
 
 // Zonas fijas (en píxeles de la pantalla de 720 x 1280)
-const HAB = function (i) { return { x1: 140 + 112 * i, y1: 660, x2: 228 + 112 * i, y2: 744 }; };
-const ESP = function (i) { const c = i % 4, r = Math.floor(i / 4); return { x1: 22 + 106 * c, y1: 766 + 92 * r, x2: 120 + 106 * c, y2: 852 + 92 * r }; };
-const COLMENA = { x1: 250, y1: 1054, x2: 470, y2: 1172 };
+const HAB = function (i) { return { x1: 140 + 112 * i, y1: 608, x2: 228 + 112 * i, y2: 692 }; };
+// Panel de inventario: el dibujo mide 1244x667 y se achica a 0,532 (662x355) en x 29, y 702.
+// Casilleros en el orden del dibujo (centros en px del dibujo); "extra" y los de abajo a la
+// derecha quedan para sistemas futuros (montura, artefacto, alas).
+const PANEL = { x: 29, y: 702, esc: 0.532 };
+const CASILLAS = [
+  ["arma", 139, 183], ["casco", 323, 183], ["antifaz", 507, 183], ["hombreras", 689, 183], ["extra_1", 915, 183], ["extra_2", 1097, 183],
+  ["pechera", 139, 355], ["brazalete", 323, 355], ["guantes", 507, 355], ["cinturon", 689, 355], ["extra_3", 915, 355], ["extra_4", 1097, 355],
+  ["pantalones", 139, 527], ["zapatos", 323, 527], ["montura", 507, 527], ["artefacto", 689, 527], ["alas", 915, 527],
+];
+const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.esc, y: PANEL.y + c[2] * PANEL.esc }; };
+const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla
+const sinTilde = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };
 const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
 
 // ---------- Botones ----------
@@ -103,12 +114,12 @@ U.fondoBoton(pintor, btnReiniciar, true, "200;200;200");
 // CENTRO: la pelea
 // =====================================================================
 if (!obj("SprFondo")) {
-  R(0, 172, 720, 650, "120;190;110");    // cielo/pasto provisorio si falta el dibujo del fondo
-  R(0, 470, 720, 650, "89;150;77");
+  R(0, 172, 720, 600, "120;190;110");    // cielo/pasto provisorio si falta el dibujo del fondo
+  R(0, 430, 720, 600, "89;150;77");
 }
 // Compañeros detrás de la abeja
 j.equipados("companeros").forEach(function (r, i) {
-  const x = 22 + (i % 2) * 50, y = 340 + Math.floor(i / 2) * 55;
+  const x = 22 + (i % 2) * 50, y = 300 + Math.floor(i / 2) * 50;
   R(x, y, x + 44, y + 44, U.COLORES_GACHA[r]);
 });
 // Abeja: el dibujo según nivel y clase, "respirando" (pies fijos en el piso)
@@ -127,13 +138,13 @@ if (sprAbeja) {
   }
   const respira = Math.sin(estado.tiempo * 3), sy = 0.5 * (1 + 0.025 * respira), sx = 0.5 * (1 - 0.012 * respira);
   sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy);
-  sprAbeja.setX(190 - 320 * sx / 2); sprAbeja.setY(494 - 320 * sy);
+  sprAbeja.setX(190 - 320 * sx / 2); sprAbeja.setY(454 - 320 * sy);
 } else {
-  R(110, 330, 270, 490, "255;209;26");
-  R(150, 330, 175, 490, "0;0;0"); R(205, 330, 230, 490, "0;0;0");
+  R(110, 290, 270, 450, "255;209;26");
+  R(150, 290, 175, 450, "0;0;0"); R(205, 290, 230, 450, "0;0;0");
 }
-R(100, 306, 280, 322, "0;0;0", 170);
-R(100, 306, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 322, "51;217;51");
+R(100, 266, 280, 282, "0;0;0", 170);
+R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, "51;217;51");
 U.texto(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));
 // Monstruo
 const enPelea = j.descansando <= 0;
@@ -144,11 +155,11 @@ if (enPelea) {
   if (sprMonstruo) {
     // el jefe es el mismo monstruo más grande y rojizo (hasta que llegue jefe.png)
     const esc = t / 280, salto = Math.abs(Math.sin((estado.tiempo || 0) * 4)) * 6;
-    sprMonstruo.setScale(esc); sprMonstruo.setX(cx - t / 2); sprMonstruo.setY(494 - t - salto);
+    sprMonstruo.setScale(esc); sprMonstruo.setX(cx - t / 2); sprMonstruo.setY(454 - t - salto);
     U.ponerColor(sprMonstruo, o.jefe ? "255;140;140" : "255;255;255");
-  } else R(cx - t / 2, 490 - t, cx + t / 2, 490, o.jefe ? "140;13;26" : "128;51;153");
-  R(450, 306, 630, 322, "0;0;0", 170);
-  R(450, 306, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 322, "230;51;51");
+  } else R(cx - t / 2, 450 - t, cx + t / 2, 450, o.jefe ? "140;13;26" : "128;51;153");
+  R(450, 266, 630, 282, "0;0;0", 170);
+  R(450, 266, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 282, "230;51;51");
 }
 U.texto(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Monstruos " + j.monstruosRestantes + "  ") + f(Math.max(0, j.monstruoHp)));
 // Números de daño: salen del monstruo y suben
@@ -156,7 +167,7 @@ U.texto(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Mon
   estado.numeros = estado.numeros || [];
   const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
   j.golpes.splice(0).forEach(function (gp) {
-    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 470 + Math.random() * 110, y: 400 + Math.random() * 60 });
+    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 470 + Math.random() * 110, y: 350 + Math.random() * 60 });
   });
   estado.numeros.forEach(function (n) { n.edad += dt; n.y -= 90 * dt; });
   estado.numeros = estado.numeros.filter(function (n) { return n.edad < 0.9; }).slice(-8);
@@ -175,7 +186,7 @@ U.texto(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Mon
 // =====================================================================
 // FILA DE HABILIDADES: AUTO + 5 lugares
 // =====================================================================
-R(0, 650, 720, 754, "50;36;24");
+R(0, 600, 720, 702, "50;36;24");
 U.texto(btnAuto, "AUTO\n" + (g.autoHabilidades ? "ON" : "OFF"));
 U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? "255;209;26" : "200;200;200");
 {
@@ -199,15 +210,39 @@ U.fondoBoton(pintor, btnAuto, true, g.autoHabilidades ? "255;209;26" : "200;200;
 // =====================================================================
 // PANEL DE EQUIPO (izquierda; la zona de la derecha queda libre)
 // =====================================================================
-R(8, 756, 712, 1046, "235;222;190");
 {
-  const textos = U.todos(runtimeScene, "TxtEspacio");
-  for (let i = 0; i < A.BALANCE.equipo.length; i++) {
-    const e = ESP(i), it = g.equipo[i], d = A.BALANCE.equipo[i], t = textos[i];
-    R(e.x1, e.y1, e.x2, e.y2, it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : "210;196;165");
-    U.texto(t, d.nombre + (it ? "\n\n" + d.stat + " +" + f(it.valor) : ""));
-    U.ponerColor(t, it ? "20;20;20" : "130;115;90");
-  }
+  const sprPanel = obj("SprPanel");
+  const casillas = runtimeScene.getObjects("SprCasilla") || [], iconos = runtimeScene.getObjects("SprIcono") || [];
+  const textos = runtimeScene.getObjects("TxtEspacio") || [];
+  if (sprPanel) { sprPanel.setScale(PANEL.esc); sprPanel.setX(PANEL.x); sprPanel.setY(PANEL.y); }
+  else R(PANEL.x, PANEL.y, PANEL.x + 1244 * PANEL.esc, PANEL.y + 667 * PANEL.esc, "235;222;190");
+  // espacio de equipo (índice de la planilla) de cada casillero, o -1 si es de un sistema futuro
+  const espacioDe = CASILLAS.map(function (c) {
+    return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === c[0]; });
+  });
+  let nTexto = 0;
+  CASILLAS.forEach(function (c, k) {
+    const centro = centroCasilla(c), x1 = centro.x - LADO / 2, y1 = centro.y - LADO / 2;
+    const esp = espacioDe[k], it = esp >= 0 ? g.equipo[esp] : null;
+    const color = it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : "255;255;255";
+    const cas = casillas[k], ico = iconos[k];
+    if (cas) { cas.setScale(PANEL.esc); cas.setX(x1); cas.setY(y1); U.ponerColor(cas, color); }
+    else R(x1, y1, x1 + LADO, y1 + LADO, it ? color : "215;200;170");
+    if (ico) {
+      if (ico.__icono !== c[0]) { ico.__icono = c[0]; ico.setAnimationName(c[0]); }
+      const e = PANEL.esc * 0.8;
+      ico.setScale(e); ico.setX(centro.x - 72 * e); ico.setY(centro.y - 72 * e - (it ? 8 : 0));
+      if (ico.setOpacity) ico.setOpacity(it ? 255 : esp >= 0 ? 150 : 70);
+    }
+    if (esp >= 0) {
+      const t = textos[nTexto++];
+      if (!t) return;
+      const d = A.BALANCE.equipo[esp];
+      U.texto(t, it ? d.stat + " +" + f(it.valor) : (ico ? "" : d.nombre));
+      t.setX(x1 + 6); t.setY(y1 + LADO - 24);
+      U.ponerColor(t, "255;255;255");
+    }
+  });
 }
 
 // Ítem nuevo de la colmena: ventana encima del panel de equipo
@@ -220,9 +255,9 @@ if (item && !eligiendo) {
     const e = A.BALANCE.equipo[it.espacio];
     return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "\nNv " + it.nivel + "   " + e.stat + " +" + f(it.valor);
   };
-  U.rect(pintorArriba, 8, 756, 712, 1046, "40;30;20");
-  U.rect(pintorArriba, 24, 768, 350, 950, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
-  U.rect(pintorArriba, 370, 768, 696, 950, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
+  U.rect(pintorArriba, 20, 702, 700, 1057, "40;30;20");
+  U.rect(pintorArriba, 32, 714, 352, 900, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
+  U.rect(pintorArriba, 368, 714, 688, 900, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
   U.texto(obj("TxtItemNuevo"), describir("NUEVO", n));
   U.texto(obj("TxtItemActual"), describir("EQUIPADO", actual, n.espacio));
   U.texto(btnEquipar, j.itemNuevoEsMejor() ? "Equipar (¡mejor!)" : "Equipar");
@@ -237,7 +272,7 @@ if (item && !eligiendo) {
 // =====================================================================
 // ABAJO: mejorar colmena, la colmena, Auto
 // =====================================================================
-R(0, 1046, 720, 1180, "60;44;30");
+R(0, 1057, 720, 1180, "60;44;30");
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar colmena\n" + f(j.costoMejora()) + " oro");
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
@@ -245,10 +280,10 @@ U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítem
 {
   const activa = j.puedeTocarColmena(), sprColmena = obj("SprColmena");
   if (sprColmena) {
-    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.36 * latido;
+    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.33 * latido;
     sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(1176 - 360 * esc);
     U.ponerColor(sprColmena, activa ? "255;255;255" : "150;150;150");
-    R(300, 1136, 420, 1170, "0;0;0", 170);
+    R(300, 1140, 420, 1174, "0;0;0", 170);
     U.texto(btnColmena, g.taps + " taps");
     btnColmena.setX(360 - (String(g.taps).length + 5) * 7.5);
     U.ponerColor(btnColmena, "255;255;255");
@@ -257,7 +292,7 @@ U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítem
     U.texto(btnColmena, g.taps + " taps");
     U.ponerColor(btnColmena, activa ? "0;0;0" : "60;50;40");
   }
-  R(478, 1046, 530, 1090, "150;80;220");
+  R(470, 1060, 522, 1102, "150;80;220");
   U.texto(obj("TxtColmenaNivel"), String(g.colmena));
 }
 U.texto(btnAutoColmena, "Auto\n" + (g.autoColmena ? "ON" : "OFF"));

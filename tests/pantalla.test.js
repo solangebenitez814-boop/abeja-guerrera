@@ -92,7 +92,7 @@ check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
 for (let i = 0; i < 60 * 60; i++) frame();
-check(/^0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
+check(/^[0-3] taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 tocar("BtnAuto");
 check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");

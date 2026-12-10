@@ -28,7 +28,7 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena"}
+CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio"}
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -130,6 +130,12 @@ def skins_abeja():
     return skins
 
 
+# Casilleros del panel de inventario, en el orden del dibujo (igual que CASILLAS en src/pantalla.js)
+ICONOS = ["arma", "casco", "antifaz", "hombreras", "extra_1", "extra_2",
+          "pechera", "brazalete", "guantes", "cinturon", "extra_3", "extra_4",
+          "pantalones", "zapatos", "montura", "artefacto", "alas"]
+
+
 def instance(name, x, y, z):
     return {
         "angle": 0,
@@ -166,9 +172,11 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
+        copias = spr[5] if len(spr) > 5 else 1
         if all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
             objects.append(sprite_object(spr_name, animations))
-            instances.append(instance(spr_name, x, y, z))
+            for k in range(copias):
+                instances.append(instance(spr_name, x + k, y, z))
     for obj_name, text, size, color, bold, align, positions in texts:
         objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
@@ -228,25 +236,24 @@ def main():
         ("BtnReiniciar", "Reset", 18, "0;0;0", True, "center", [(624, 82)]),
         ("TxtEtapa", "Etapa 1 · Normal 1", 26, W, True, "left", [(170, 131)]),
         # Centro: la pelea
-        ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 280)]),
-        ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 280)]),
+        ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
+        ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
         ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(8)]),
         # Fila de habilidades
-        ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(40, 676)]),
-        ("TxtHabilidad", "vacío", 14, W, True, "left", [(146 + 112 * i, 692) for i in range(5)]),
+        ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(40, 624)]),
+        ("TxtHabilidad", "vacío", 14, W, True, "left", [(146 + 112 * i, 640) for i in range(5)]),
         # Panel de equipo (la derecha queda libre)
-        ("TxtEspacio", "—", 16, W, True, "left",
-         [(28 + 106 * (i % 4), 772 + 92 * (i // 4)) for i in range(10)]),
-        ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(36, 780)]),
-        ("TxtItemActual", "EQUIPADO", 22, W, True, "left", [(382, 780)]),
-        ("BtnEquipar", "Equipar", 24, "0;0;0", True, "center", [(60, 980)]),
-        ("BtnDescartar", "Descartar", 24, "0;0;0", True, "center", [(380, 980)]),
+        ("TxtEspacio", "", 15, W, True, "left", [(40 + 90 * i, 760) for i in range(10)]),
+        ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(44, 726)]),
+        ("TxtItemActual", "EQUIPADO", 22, W, True, "left", [(380, 726)]),
+        ("BtnEquipar", "Equipar", 24, "0;0;0", True, "center", [(70, 950)]),
+        ("BtnDescartar", "Descartar", 24, "0;0;0", True, "center", [(380, 950)]),
         # Abajo: colmena
-        ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1064)]),
-        ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1128)]),
-        ("BtnColmena", "0 taps", 24, W, True, "left", [(318, 1140)]),
-        ("TxtColmenaNivel", "1", 26, W, True, "left", [(490, 1052)]),
-        ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1078)]),
+        ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1072)]),
+        ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1134)]),
+        ("BtnColmena", "0 taps", 24, W, True, "left", [(318, 1144)]),
+        ("TxtColmenaNivel", "1", 26, W, True, "left", [(482, 1066)]),
+        ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1088)]),
         ("TxtRegistro", "", 18, "255;230;150", False, "left", [(16, 1185)]),
         # Pestañas
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
@@ -266,7 +273,10 @@ def main():
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 172, 0),  # debajo de todo
                  ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
-                 ("SprColmena", [("colmena", "colmena.png")], 280, 1046)])
+                 ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
+                 ("SprPanel", [("panel", "panel_inventario.png")], 29, 702, 2),
+                 ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
+                 ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
 
     def equipar_scene(name):
         return scene(name, [
