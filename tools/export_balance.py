@@ -124,6 +124,30 @@ def main(xlsx_path):
              for r in ch.iter_rows(min_row=16, max_row=23, values_only=True) if isinstance(r[0], int)]
     table("rarezasGacha", "Rarezas de compañeros y habilidades", "Compañeros y habilidades",
           "nombre, multiplicador de poder, probabilidad en la tienda de compañeros y en la de habilidades", gacha)
+    nt = wb["Niveles de tienda"]
+    niveles, actual = {}, None
+    for r in nt.iter_rows(min_row=1, values_only=True):
+        if r[0] == "TIENDA DE COMPAÑEROS":
+            actual = niveles.setdefault("companeros", [])
+        elif r[0] == "TIENDA DE HABILIDADES":
+            actual = niveles.setdefault("habilidades", [])
+        elif actual is not None and isinstance(r[0], int):
+            actual.append({"nivel": r[0], "tiradas": r[1], "prob": [num(x or 0) for x in r[2:10]]})
+    for tipo in ("companeros", "habilidades"):
+        if len(niveles.get(tipo, [])) == 0:
+            sys.exit("Falta la tabla de la tienda de " + tipo + " en la hoja Niveles de tienda")
+        for n in niveles[tipo]:
+            if abs(sum(n["prob"]) - 1) > 1e-6:
+                sys.exit(f"Niveles de tienda: la fila del nivel {n['nivel']} ({tipo}) no suma 100 %")
+    lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
+    lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
+    lines.append("  nivelesTienda: {")
+    for tipo in ("companeros", "habilidades"):
+        lines.append(f"    {tipo}: [")
+        for n in niveles[tipo]:
+            lines.append("      " + json.dumps(n, ensure_ascii=False) + ",")
+        lines.append("    ],")
+    lines.append("  },")
     lines.append("};")
 
     if any("null" in l for l in lines):

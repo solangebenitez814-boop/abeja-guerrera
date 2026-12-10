@@ -31,19 +31,25 @@ U.texto(tabHab, "Habilidades\n" + g.tickets.habilidades + " tickets");
 U.fondoBoton(pintor, tabComp, true, tipo === "companeros" ? "255;170;220" : "110;90;110");
 U.fondoBoton(pintor, tabHab, true, tipo === "habilidades" ? "170;200;255" : "90;100;120");
 
-U.texto(obj("TxtTienda"), "TIENDA DE " + (tipo === "companeros" ? "COMPAÑEROS" : "HABILIDADES") +
+const nivel = j.nivelTienda(tipo), siguiente = j.siguienteNivelTienda(tipo);
+let mejor = 0;
+nivel.prob.forEach(function (p, r) { if (p > 0) mejor = r; });
+const asegurada = mejor >= 3 ? "Mítico o mejor" : RG[mejor].nombre;
+U.texto(obj("TxtTienda"), "TIENDA DE " + (tipo === "companeros" ? "COMPAÑEROS" : "HABILIDADES") + "  ·  NIVEL " + nivel.nivel +
+  "\n" + (siguiente ? "Faltan " + (siguiente.tiradas - g.tiradas[tipo]) + " tiradas para nivel " + siguiente.nivel : "¡Nivel máximo!") +
   "\nTickets: " + g.tickets[tipo] + "     Diamantes: " + f(g.diamantes) +
-  "\nMítico o mejor asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " tiradas");
+  "\n" + asegurada + " asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " tiradas");
 
 let detalle;
 if (estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
   detalle = "¡Enhorabuena por conseguir!\n\n";
   j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) detalle += RG[r].nombre + "  ×" + n + "\n"; });
+  if (j.ultimoSorteo.subioA) detalle += "\n¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!\nAhora salen mejores rarezas.";
 } else {
-  detalle = "Probabilidades:\n";
-  RG.forEach(function (r) {
-    const p = tipo === "companeros" ? r.probCompanero : r.probHabilidad;
-    detalle += r.nombre + "  " + (p * 100).toFixed(p < 0.01 ? 2 : 1).replace(".", ",") + " %\n";
+  detalle = "Probabilidades (nivel " + nivel.nivel + "):\n";
+  RG.forEach(function (r, i) {
+    const p = nivel.prob[i];
+    detalle += r.nombre + "  " + (p > 0 ? String(Math.round(p * 1000) / 10).replace(".", ",") + " %" : "— (con más nivel)") + "\n";
   });
   detalle += "\nCon tickets o, si no alcanzan, con diamantes.";
 }

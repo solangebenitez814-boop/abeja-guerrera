@@ -20,7 +20,7 @@ Para jugar, tocá **Vista previa** (el botón ▶️ de arriba).
 4. **Equipar** (el ítem viejo se vende) o **descartar** (da oro).
 5. El oro **mejora la colmena** (niveles 1 a 30).
 6. Al vencer la etapa 20 se **elige clase**.
-7. Los jefes dan tickets y diamantes para la **Tienda** (sortear 15 o 35 compañeros o habilidades, con Mítico o mejor asegurado cada 50).
+7. Los jefes dan tickets y diamantes para la **Tienda** (sortear 15 o 35 compañeros o habilidades, con Mítico o mejor asegurado cada 50). Cada tienda tiene **nivel 1 a 10**: sube con las tiradas que hacés ahí, y con cada nivel salen mejores rarezas (en nivel 1 solo Normal, Bien y Excelente). Los niveles están en la hoja *Niveles de tienda* de la planilla.
 8. En las pantallas **Compañeros** y **Habilidades** se eligen a mano los 5 de cada tipo que pelean junto a la abeja.
 
 El juego tiene 4 pantallas (escenas): **Juego**, **Companeros**, **Habilidades** y **Tienda**. La pelea sigue en todas.
