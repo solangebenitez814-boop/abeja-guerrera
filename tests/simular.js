@@ -23,6 +23,7 @@ function simular(horas, clase, cambios, semillaInicial) {
     if (j.necesitaElegirClase()) j.elegirClase(clase);
     while (j.puedeTocarColmena()) { j.tocarColmena(); j.itemNuevoEsMejor() ? j.equipar() : j.descartar(); }
     while (j.mejorarColmena()) { hitosColmena[j.guardado.colmena] = t; }
+    if (!(cambios && cambios.sinGacha)) for (const tipo of ["companeros", "habilidades"]) while (j.sortear(tipo, 35) || j.sortear(tipo, 15)) {}
     for (const e of etapas) if (hitosEtapa[e] === undefined && j.guardado.etapaMaxima >= e) hitosEtapa[e] = t;
   }
   return { j, hitosColmena, hitosEtapa };
@@ -42,5 +43,5 @@ if (require.main === module) {
   const r = simular(horas, clase, cambios);
   console.log("Colmena: " + [5, 10, 15, 20, 25, 30].map((n) => n + " → " + tiempo(r.hitosColmena[n])).join(" | "));
   console.log("Etapa:   " + Object.keys(r.hitosEtapa).map((e) => e + " → " + tiempo(r.hitosEtapa[e])).join(" | "));
-  console.log("Al final (" + horas + " h): etapa " + r.j.guardado.etapaMaxima + ", colmena " + r.j.guardado.colmena + ", DPS " + r.j.formato(r.j.stats.dps));
+  console.log("Al final (" + horas + " h): etapa " + r.j.guardado.etapaMaxima + ", colmena " + r.j.guardado.colmena + ", DPS total " + r.j.formato(r.j.dpsTotal()) + " (abeja " + r.j.formato(r.j.stats.dps) + "), compañeros " + JSON.stringify(r.j.guardado.coleccion.companeros));
 }

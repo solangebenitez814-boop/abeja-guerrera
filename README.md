@@ -20,6 +20,7 @@ Para jugar, tocá **Vista previa** (el botón ▶️ de arriba).
 4. **Equipar** (el ítem viejo se vende) o **descartar** (da oro).
 5. El oro **mejora la colmena** (niveles 1 a 30).
 6. Al vencer la etapa 20 se **elige clase**.
+7. Los jefes dan tickets y diamantes para las **tiendas de Compañeros y Habilidades** (sortear 15 o 35, con Mítico o mejor asegurado cada 50). Se usan los 5 mejores de cada tipo y pelean solos junto a la abeja.
 
 La partida se guarda sola. **x1/x2/x5** acelera el juego para probar y **Reset** borra la partida.
 Los dibujos son provisorios (rectángulos de colores): primero el loop, después el arte.
@@ -34,7 +35,7 @@ Los dibujos son provisorios (rectángulos de colores): primero el loop, después
 | `src/pantalla.js` | Textos, dibujos y botones de la escena. |
 | `tools/export_balance.py` | Planilla `.xlsx` → `src/balance.js`. |
 | `tools/build_project.py` | `src/*.js` → `gdevelop/game.json`. |
-| `tests/` | Pruebas: `node tests/core.test.js` y `node tests/pantalla.test.js`. |
+| `tests/` | Pruebas: `node tests/core.test.js` y `node tests/pantalla.test.js`. Ritmo del juego: `node tests/simular.js 300 2`. |
 
 ## Cambiar el balance
 

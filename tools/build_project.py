@@ -135,13 +135,21 @@ def main():
         ("TxtEquipoTitulo", "Equipo", 28, W, True, "left", [(20, 800)]),
         ("TxtEspacio", "—", 22, W, False, "left",
          [(30 + 340 * (i % 2), 850 + 46 * (i // 2)) for i in range(10)]),
-        ("TxtRegistro", "", 20, "230;220;180", False, "left", [(20, 1100)]),
+        ("TxtRegistro", "", 20, "230;220;180", False, "left", [(20, 1095)]),
+        ("BtnCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 1192)]),
+        ("BtnHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 1192)]),
+        ("TxtTienda", "TIENDA", 28, W, True, "left", [(50, 120)]),
+        ("TxtTiendaDetalle", "", 26, W, False, "left", [(50, 290)]),
+        ("BtnSortear15", "Sortear 15", 26, "0;0;0", True, "center", [(60, 900)]),
+        ("BtnSortear35", "Sortear 35", 26, "0;0;0", True, "center", [(390, 900)]),
+        ("BtnCerrarTienda", "Volver", 28, "0;0;0", True, "center", [(300, 1080)]),
         ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
         ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
         ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
         ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
     ]
-    overlay = {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin"}
+    overlay = {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
+               "TxtTienda", "TxtTiendaDetalle", "BtnSortear15", "BtnSortear35", "BtnCerrarTienda"}
 
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
@@ -153,7 +161,7 @@ def main():
     events = [
         comment("ABEJA GUERRERA · core loop\n"
                 "Toda la lógica está en los 3 bloques de código de abajo:\n"
-                "1) Números del juego (balance)  2) Lógica  3) Pantalla y botones.\n"
+                "1) Números del juego (balance)  2) Lógica  3) Pantalla, botones y tiendas.\n"
                 "Los objetos de la escena (textos y botones) se pueden mover y cambiar de tamaño de letra."),
         comment("1) NÚMEROS DEL JUEGO (sacados de la planilla de balance)"),
         js_event(["if (!gdjs.abeja || !gdjs.abeja.BALANCE) {"] + ["  " + l if l else l for l in read("balance.js")] + ["}"]),

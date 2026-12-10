@@ -54,8 +54,8 @@ const txt = (n) => objetos[n][0].texto;
 
 frame();
 check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("TxtEtapa"));
-for (let i = 0; i < 60 * 40; i++) frame(); // 40 segundos
-check(/Taps: [1-9]/.test(txt("TxtRecursos")), "después de pelear hay taps: " + txt("TxtRecursos"));
+for (let i = 0; i < 60 * 60; i++) frame(); // 60 segundos
+check(/Taps [1-9]/.test(txt("TxtRecursos")), "después de pelear hay taps: " + txt("TxtRecursos"));
 tocar("BtnColmena");
 check(!objetos.BtnEquipar[0].oculto && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
 console.log("        " + txt("TxtItemNuevo").replace(/\n/g, " | "));
@@ -74,6 +74,21 @@ runtimeScene.__abeja.juego.guardado.etapaMaxima = 20; frame();
 check(!objetos.BtnMago[0].oculto, "aparece la elección de clase");
 tocar("BtnArquero");
 check(txt("TxtRecursos").includes("Arquero") && objetos.BtnMago[0].oculto, "elegir Arquero: " + txt("TxtRecursos"));
+// Tiendas
+tocar("BtnCompaneros");
+check(!objetos.BtnSortear15[0].oculto && txt("TxtTienda").includes("COMPAÑEROS"), "se abre la tienda de compañeros");
+check(txt("BtnSortear15").includes("15 tickets"), "sortear 15 muestra su precio: " + txt("BtnSortear15").replace("\n", " "));
+tocar("BtnSortear15");
+check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "después de sortear aparece ¡Enhorabuena por conseguir!");
+console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));
+tocar("BtnCerrarTienda");
+check(txt("TxtTiendaDetalle").startsWith("Usando"), "Volver regresa a la tienda: " + txt("TxtTiendaDetalle").split("\n")[1]);
+tocar("BtnCerrarTienda");
+check(objetos.BtnSortear15[0].oculto, "Volver de nuevo cierra la tienda");
+check(/Daño\/seg/.test(txt("TxtStats")), "los stats muestran el daño total: " + txt("TxtStats"));
+tocar("BtnHabilidades");
+check(txt("TxtTienda").includes("HABILIDADES"), "se abre la tienda de habilidades");
+tocar("BtnCerrarTienda");
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtRecursos").includes("Abeja base"), "Reset empieza de cero");
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");

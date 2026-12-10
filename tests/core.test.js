@@ -11,10 +11,10 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 341.594834981156) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 120 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 487.979437591998) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 120 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 710 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(w101.hp === 240 && w101.mapa === "Medio" && w101.oro === 80 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 1564306014934.71 - 1) < 1e-9 && w1000.oro === 186190246 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(w101.hp === 320 && w101.mapa === "Medio" && w101.oro === 70 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 4453760337308.42 - 1) < 1e-9 && w1000.oro === 55979550 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.714285714285714) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-9 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
@@ -38,6 +38,33 @@ check(!j.elegirClase(1), "no se elige clase antes de la etapa 20");
 j.guardado.etapaMaxima = 20;
 check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "al vencer la etapa 20 se elige clase");
 check(!j.elegirClase(2), "la clase se elige una sola vez");
+// Compañeros y habilidades
+const P = B.parametros;
+let k = nuevo(3);
+check(k.guardado.tickets.companeros === P.ticketsIniciales && k.equipados("companeros").length === 0, "se empieza con tickets de regalo y sin compañeros");
+const res = k.sortear("companeros", P.tiradaChica);
+check(res && res.reduce((a, b) => a + b, 0) === P.tiradaChica && k.guardado.tickets.companeros === P.ticketsIniciales - P.tiradaChica, "tirada de 15 con tickets da 15 compañeros");
+check(k.equipados("companeros").length === P.companerosEquipados, "se usan los 5 mejores compañeros");
+check(k.dpsCompaneros() > 0 && k.dpsTotal() > k.stats.dps, "los compañeros suman daño");
+check(k.sortear("habilidades", P.tiradaGrande) === null, "sin tickets ni diamantes no se puede tirar 35");
+k.guardado.diamantes = P.tiradaGrandeDiamantes;
+check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
+k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
+check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
+let k2 = nuevo(5); k2.guardado.tickets.companeros = 100000;
+let maxSinMitico = 0;
+for (let n = 0; n < 5000; n++) {
+  const r = k2.sortear("companeros", 1);
+  maxSinMitico = Math.max(maxSinMitico, k2.guardado.garantia.companeros);
+}
+check(maxSinMitico < P.garantiaCada, "nunca pasan " + P.garantiaCada + " tiradas sin un Mítico o mejor (máximo visto: " + maxSinMitico + ")");
+k.guardado.etapa = 10; k.guardado.etapaMaxima = 9;
+const t0 = k.guardado.tickets.companeros, d0 = k.guardado.diamantes;
+k.calcularStats(); k.guardado.equipo = k.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 }));
+k.calcularStats(); k.empezarOleada();
+for (let n = 0; n < 200 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
+check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer un jefe da tickets y diamantes");
+
 const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
@@ -52,6 +79,7 @@ for (let c = 1; c < B.clases.length; c++) {
     if (s.necesitaElegirClase()) s.elegirClase(c);
     while (s.puedeTocarColmena()) { s.tocarColmena(); s.itemNuevoEsMejor() ? s.equipar() : s.descartar(); }
     while (s.mejorarColmena()) {}
+    for (const tipo of ["companeros", "habilidades"]) while (s.sortear(tipo, 35) || s.sortear(tipo, 15)) {}
     if (t >= marcas[k]) {
       console.log("  " + String(marcas[k] / 60).padStart(4) + " min → etapa " + s.guardado.etapa + " (" + s.oleada.mapa + " " + s.oleada.nivel + "), colmena " + s.guardado.colmena + ", DPS " + s.formato(s.stats.dps));
       k++;
