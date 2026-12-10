@@ -26,7 +26,8 @@ const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, o
 // Fila redonda: AUTO, poder base y 5 habilidades (casilleros de 80, centros cada 102 px)
 const FILA = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: 606, x2: cx + 40, y2: 686, cx: cx }; };
 const HAB = function (i) { return FILA(i + 2); };
-// Panel de inventario: el dibujo mide 1244x667 y se estira a todo el ancho (720x355) desde y 702.
+// Panel de inventario + madera de abajo: un solo dibujo de 720x578 desde y 702. Las casillas
+// usan las medidas del panel viejo (1244x667 estirado a 720x355), que coinciden con este.
 // Casilleros en el orden del dibujo (centros en px del dibujo); "extra" y los de abajo a la
 // derecha quedan para sistemas futuros (montura, artefacto, alas).
 const PANEL = { x: 0, y: 702, esc: 0.532, escX: 720 / 1244 };
@@ -253,7 +254,7 @@ if (sprPoder) {
   const sprPanel = obj("SprPanel");
   const casillas = runtimeScene.getObjects("SprCasilla") || [], iconos = runtimeScene.getObjects("SprIcono") || [];
   const textos = runtimeScene.getObjects("TxtEspacio") || [];
-  if (sprPanel) { sprPanel.setScaleX(PANEL.escX); sprPanel.setScaleY(PANEL.esc); sprPanel.setX(PANEL.x); sprPanel.setY(PANEL.y); }
+  if (sprPanel) { sprPanel.setScale(1); sprPanel.setX(0); sprPanel.setY(PANEL.y); } // panel + madera de abajo (720x578)
   else R(PANEL.x, PANEL.y, PANEL.x + 1244 * PANEL.escX, PANEL.y + 667 * PANEL.esc, "235;222;190");
   // espacio de equipo (índice de la planilla) de cada casillero, o -1 si es de un sistema futuro
   const espacioDe = CASILLAS.map(function (c) {
@@ -311,10 +312,10 @@ if (item && !eligiendo) {
 // =====================================================================
 // ABAJO: mejorar colmena, la colmena, Auto
 // =====================================================================
-if (!obj("SprFondoAbajo")) R(0, 1057, 720, 1180, "60;44;30"); // si no, el fondo de madera
+if (!obj("SprPanel")) R(0, 1057, 720, 1180, "60;44;30"); // si no, el fondo de madera
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar colmena\n" + f(j.costoMejora()) + " oro");
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
-if (obj("SprFondoAbajo")) R(26, 1130, 160, 1176, "0;0;0", 130);
+if (obj("SprPanel")) R(26, 1130, 160, 1176, "0;0;0", 130);
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
 // Colmena grande (el dibujo, o un rectángulo provisorio si falta)
 {
@@ -339,7 +340,7 @@ U.texto(btnAutoColmena, "Auto\n" + (g.autoColmena ? "ON" : "OFF"));
 U.fondoBoton(pintor, btnAutoColmena, true, g.autoColmena ? "255;209;26" : "200;200;200");
 
 // Noticias: lo último que pasó
-R(0, 1180, 720, 1212, "0;0;0", obj("SprFondoAbajo") ? 140 : 200);
+R(0, 1180, 720, 1212, "0;0;0", obj("SprPanel") ? 140 : 200);
 U.texto(obj("TxtRegistro"), j.registro.length ? j.registro[j.registro.length - 1] : "¡Bienvenida, abeja guerrera!");
 
 // =====================================================================
@@ -353,7 +354,7 @@ const pestanas = [
 ];
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
-  if (!obj("SprFondoAbajo") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");
+  if (!obj("SprPanel") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");
   R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 0 ? 255 : 200);
   U.texto(p[0], p[1]);
   U.ponerColor(p[0], "0;0;0");
