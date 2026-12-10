@@ -4,8 +4,11 @@ Uso:  python tools/build_project.py
 
 - src/balance.js   números del juego (generado por tools/export_balance.py)
 - src/core.js      lógica del core loop
-- src/pantalla.js  textos, dibujos y botones
-Cada archivo se mete en un bloque de código JavaScript de la escena "Juego".
+- src/comun.js     ayudas compartidas por todas las pantallas
+- src/pantalla.js  pantalla "Juego"
+- src/equipar.js   pantallas "Companeros" y "Habilidades"
+- src/tienda.js    pantalla "Tienda"
+Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
 import json
 import os
@@ -114,65 +117,29 @@ def comment(text):
             "comment": text, "comment2": ""}
 
 
-def main():
+def scene(name, texts, overlay, code_file, intro):
     W = "255;255;255"
-    # (objeto, texto inicial, tamaño, color, negrita, alineación, posiciones)
-    texts = [
-        ("TxtEtapa", "Etapa 1 · Normal 1", 30, W, True, "left", [(20, 15)]),
-        ("BtnVelocidad", "x1", 26, "0;0;0", True, "center", [(530, 22)]),
-        ("BtnReiniciar", "Reset", 26, "0;0;0", True, "center", [(610, 22)]),
-        ("TxtRecursos", "Oro: 0     Taps: 0     Clase: Abeja base", 24, W, False, "left", [(20, 62)]),
-        ("TxtStats", "ATK 10   HP 100   DEF 5   DPS 10", 24, W, False, "left", [(20, 96)]),
-        ("TxtAbeja", "Abeja", 22, W, False, "left", [(110, 380)]),
-        ("TxtMonstruo", "Monstruos: 5", 22, W, False, "left", [(470, 380)]),
-        ("TxtColmena", "Colmena nivel 1", 26, W, True, "left", [(20, 445)]),
-        ("BtnColmena", "TOCAR COLMENA\n(0 taps)", 36, "0;0;0", True, "center", [(225, 520)]),
-        ("TxtItemNuevo", "NUEVO", 24, W, False, "left", [(40, 500)]),
-        ("TxtItemActual", "EQUIPADO", 24, W, False, "left", [(390, 500)]),
-        ("BtnEquipar", "Equipar", 28, "0;0;0", True, "center", [(60, 650)]),
-        ("BtnDescartar", "Descartar", 28, "0;0;0", True, "center", [(390, 650)]),
-        ("BtnMejorar", "Mejorar: 500 oro", 26, "0;0;0", True, "center", [(230, 730)]),
-        ("TxtEquipoTitulo", "Equipo", 28, W, True, "left", [(20, 800)]),
-        ("TxtEspacio", "—", 22, W, False, "left",
-         [(30 + 340 * (i % 2), 850 + 46 * (i // 2)) for i in range(10)]),
-        ("TxtRegistro", "", 20, "230;220;180", False, "left", [(20, 1095)]),
-        ("BtnCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 1192)]),
-        ("BtnHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 1192)]),
-        ("TxtTienda", "TIENDA", 28, W, True, "left", [(50, 120)]),
-        ("TxtTiendaDetalle", "", 26, W, False, "left", [(50, 290)]),
-        ("BtnSortear15", "Sortear 15", 26, "0;0;0", True, "center", [(60, 900)]),
-        ("BtnSortear35", "Sortear 35", 26, "0;0;0", True, "center", [(390, 900)]),
-        ("BtnCerrarTienda", "Volver", 28, "0;0;0", True, "center", [(300, 1080)]),
-        ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
-        ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
-        ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
-        ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
-    ]
-    overlay = {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
-               "TxtTienda", "TxtTiendaDetalle", "BtnSortear15", "BtnSortear35", "BtnCerrarTienda"}
-
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
-    for name, text, size, color, bold, align, positions in texts:
-        objects.append(text_object(name, text, size, color, bold, align))
+    for obj_name, text, size, color, bold, align, positions in texts:
+        objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
-            instances.append(instance(name, x, y, 60 if name in overlay else 10))
+            instances.append(instance(obj_name, x, y, 60 if obj_name in overlay else 10))
+
+    def guarded(file, check):
+        return js_event([f"if (!gdjs.abeja || !{check}) {{"] + ["  " + l if l else l for l in read(file)] + ["}"])
 
     events = [
-        comment("ABEJA GUERRERA · core loop\n"
-                "Toda la lógica está en los 3 bloques de código de abajo:\n"
-                "1) Números del juego (balance)  2) Lógica  3) Pantalla, botones y tiendas.\n"
-                "Los objetos de la escena (textos y botones) se pueden mover y cambiar de tamaño de letra."),
-        comment("1) NÚMEROS DEL JUEGO (sacados de la planilla de balance)"),
-        js_event(["if (!gdjs.abeja || !gdjs.abeja.BALANCE) {"] + ["  " + l if l else l for l in read("balance.js")] + ["}"]),
-        comment("2) LÓGICA DEL CORE LOOP (pelea, colmena, equipo, clases)"),
-        js_event(["if (!gdjs.abeja || !gdjs.abeja.crearJuego) {"] + ["  " + l if l else l for l in read("core.js")] + ["}"]),
-        comment("3) PANTALLA Y BOTONES (se ejecuta en cada frame)"),
-        js_event(read("pantalla.js")),
+        comment(intro),
+        comment("Bloques compartidos por todas las pantallas (no hace falta tocarlos): números del juego, lógica y ayudas."),
+        guarded("balance.js", "gdjs.abeja.BALANCE"),
+        guarded("core.js", "gdjs.abeja.crearJuego"),
+        guarded("comun.js", "gdjs.abeja.ui"),
+        comment("Esta pantalla (se ejecuta en cada frame)"),
+        js_event(read(code_file)),
     ]
-
-    layout = {
-        "b": 18, "disableInputWhenNotFocused": True, "mangledName": "Juego", "name": "Juego",
+    return {
+        "b": 18, "disableInputWhenNotFocused": True, "mangledName": name, "name": name,
         "r": 38, "standardSortMethod": True, "stopSoundsOnStartup": True, "title": "", "v": 30,
         "uiSettings": {"grid": False, "gridType": "rectangular", "gridWidth": 32, "gridHeight": 32, "gridDepth": 32,
                        "gridOffsetX": 0, "gridOffsetY": 0, "gridOffsetZ": 0, "gridColor": 10401023, "gridAlpha": 0.8,
@@ -196,6 +163,68 @@ def main():
         }],
         "behaviorsSharedData": [],
     }
+
+
+def main():
+    W = "255;255;255"
+    juego = scene("Juego", [
+        ("TxtEtapa", "Etapa 1 · Normal 1", 30, W, True, "left", [(20, 15)]),
+        ("BtnVelocidad", "x1", 26, "0;0;0", True, "center", [(530, 22)]),
+        ("BtnReiniciar", "Reset", 26, "0;0;0", True, "center", [(610, 22)]),
+        ("TxtRecursos", "Oro 0", 24, W, False, "left", [(20, 62)]),
+        ("TxtStats", "ATK 10", 24, W, False, "left", [(20, 96)]),
+        ("TxtAbeja", "Abeja", 22, W, False, "left", [(110, 380)]),
+        ("TxtMonstruo", "Monstruos: 5", 22, W, False, "left", [(470, 380)]),
+        ("TxtColmena", "Colmena nivel 1", 26, W, True, "left", [(20, 445)]),
+        ("BtnColmena", "TOCAR COLMENA\n(0 taps)", 36, "0;0;0", True, "center", [(225, 520)]),
+        ("TxtItemNuevo", "NUEVO", 24, W, False, "left", [(40, 500)]),
+        ("TxtItemActual", "EQUIPADO", 24, W, False, "left", [(390, 500)]),
+        ("BtnEquipar", "Equipar", 28, "0;0;0", True, "center", [(60, 650)]),
+        ("BtnDescartar", "Descartar", 28, "0;0;0", True, "center", [(390, 650)]),
+        ("BtnMejorar", "Mejorar: 500 oro", 26, "0;0;0", True, "center", [(230, 730)]),
+        ("TxtEquipoTitulo", "Equipo", 28, W, True, "left", [(20, 800)]),
+        ("TxtEspacio", "—", 22, W, False, "left",
+         [(30 + 340 * (i % 2), 850 + 46 * (i // 2)) for i in range(10)]),
+        ("TxtRegistro", "", 20, "230;220;180", False, "left", [(20, 1095)]),
+        ("BtnCompaneros", "Compañeros", 24, "0;0;0", True, "center", [(40, 1195)]),
+        ("BtnHabilidades", "Habilidades", 24, "0;0;0", True, "center", [(285, 1195)]),
+        ("BtnTienda", "Tienda", 24, "0;0;0", True, "center", [(530, 1195)]),
+        ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
+        ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
+        ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
+        ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
+    ], {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin"}, "pantalla.js",
+        "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
+        "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
+        "Otras pantallas: Companeros, Habilidades y Tienda.")
+
+    def equipar_scene(name):
+        return scene(name, [
+            ("TxtTitulo", name.upper(), 32, W, True, "left", [(30, 25)]),
+            ("BtnLugar", "Lugar", 20, "0;0;0", True, "center", [(32 + 138 * i, 150) for i in range(5)]),
+            ("TxtAyuda", "", 22, "230;220;180", False, "left", [(30, 245)]),
+            ("BtnRareza", "—", 24, "0;0;0", True, "left", [(50, 330 + 72 * i) for i in range(8)]),
+            ("TxtVacio", "", 26, W, False, "left", [(50, 340)]),
+            ("BtnMejores", "Equipar los mejores", 26, "0;0;0", True, "center", [(40, 950)]),
+            ("BtnIrTienda", "Ir a la Tienda", 26, "0;0;0", True, "center", [(420, 950)]),
+            ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),
+        ], set(), "equipar.js",
+            f"PANTALLA {name.upper()}: elegir cuáles se usan (hasta 5).\n"
+            "BtnLugar = los 5 lugares (de izquierda a derecha). BtnRareza = la lista de los que tenés, de mejor a peor.")
+
+    tienda = scene("Tienda", [
+        ("TabCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 30)]),
+        ("TabHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 30)]),
+        ("TxtTienda", "TIENDA", 28, W, True, "left", [(40, 150)]),
+        ("TxtTiendaDetalle", "", 26, W, False, "left", [(40, 300)]),
+        ("BtnSortear15", "Sortear 15", 26, "0;0;0", True, "center", [(60, 900)]),
+        ("BtnSortear35", "Sortear 35", 26, "0;0;0", True, "center", [(390, 900)]),
+        ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),
+    ], set(), "tienda.js",
+        "PANTALLA TIENDA: los sorteos de compañeros y de habilidades.\n"
+        "Arriba se elige la tienda. Sortear 15 o 35: con tickets o, si no alcanzan, con diamantes.")
+
+    layouts = [juego, equipar_scene("Companeros"), equipar_scene("Habilidades"), tienda]
 
     project = {
         "firstLayout": "Juego",
@@ -222,7 +251,7 @@ def main():
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],
         "variables": [],
-        "layouts": [layout],
+        "layouts": layouts,
         "externalEvents": [],
         "eventsFunctionsExtensions": [],
         "externalLayouts": [],
