@@ -112,4 +112,32 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Legendario", "mult": 9, "probCompanero": 0.0017, "probHabilidad": 0.0017},
     {"nombre": "Exótico", "mult": 13, "probCompanero": 0.0003, "probHabilidad": 0.0003},
   ],
+  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
+  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)
+  nivelesTienda: {
+    companeros: [
+      {"nivel": 1, "tiradas": 0, "prob": [0.7, 0.25, 0.05, 0, 0, 0, 0, 0]},
+      {"nivel": 2, "tiradas": 15, "prob": [0.62, 0.28, 0.09, 0.01, 0, 0, 0, 0]},
+      {"nivel": 3, "tiradas": 35, "prob": [0.55, 0.3, 0.12, 0.03, 0, 0, 0, 0]},
+      {"nivel": 4, "tiradas": 60, "prob": [0.48, 0.31, 0.15, 0.05, 0.01, 0, 0, 0]},
+      {"nivel": 5, "tiradas": 90, "prob": [0.42, 0.31, 0.17, 0.07, 0.025, 0.005, 0, 0]},
+      {"nivel": 6, "tiradas": 130, "prob": [0.37, 0.3, 0.19, 0.09, 0.035, 0.012, 0.003, 0]},
+      {"nivel": 7, "tiradas": 180, "prob": [0.32, 0.29, 0.21, 0.11, 0.045, 0.019, 0.005, 0.001]},
+      {"nivel": 8, "tiradas": 250, "prob": [0.28, 0.28, 0.22, 0.12, 0.06, 0.027, 0.01, 0.003]},
+      {"nivel": 9, "tiradas": 350, "prob": [0.24, 0.27, 0.23, 0.13, 0.075, 0.035, 0.015, 0.005]},
+      {"nivel": 10, "tiradas": 500, "prob": [0.2, 0.26, 0.24, 0.14, 0.09, 0.045, 0.02, 0.005]},
+    ],
+    habilidades: [
+      {"nivel": 1, "tiradas": 0, "prob": [0.7, 0.25, 0.05, 0, 0, 0, 0, 0]},
+      {"nivel": 2, "tiradas": 15, "prob": [0.62, 0.28, 0.09, 0.01, 0, 0, 0, 0]},
+      {"nivel": 3, "tiradas": 35, "prob": [0.55, 0.3, 0.12, 0.03, 0, 0, 0, 0]},
+      {"nivel": 4, "tiradas": 60, "prob": [0.48, 0.31, 0.15, 0.05, 0.01, 0, 0, 0]},
+      {"nivel": 5, "tiradas": 90, "prob": [0.42, 0.31, 0.17, 0.07, 0.025, 0.005, 0, 0]},
+      {"nivel": 6, "tiradas": 130, "prob": [0.37, 0.3, 0.19, 0.09, 0.035, 0.012, 0.003, 0]},
+      {"nivel": 7, "tiradas": 180, "prob": [0.32, 0.29, 0.21, 0.11, 0.045, 0.019, 0.005, 0.001]},
+      {"nivel": 8, "tiradas": 250, "prob": [0.28, 0.28, 0.22, 0.12, 0.06, 0.027, 0.01, 0.003]},
+      {"nivel": 9, "tiradas": 350, "prob": [0.24, 0.27, 0.23, 0.13, 0.075, 0.035, 0.015, 0.005]},
+      {"nivel": 10, "tiradas": 500, "prob": [0.2, 0.26, 0.24, 0.14, 0.09, 0.045, 0.02, 0.005]},
+    ],
+  },
 };

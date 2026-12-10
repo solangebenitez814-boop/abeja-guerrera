@@ -215,8 +215,8 @@ def main():
     tienda = scene("Tienda", [
         ("TabCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 30)]),
         ("TabHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 30)]),
-        ("TxtTienda", "TIENDA", 28, W, True, "left", [(40, 150)]),
-        ("TxtTiendaDetalle", "", 26, W, False, "left", [(40, 300)]),
+        ("TxtTienda", "TIENDA", 28, W, True, "left", [(40, 140)]),
+        ("TxtTiendaDetalle", "", 26, W, False, "left", [(40, 340)]),
         ("BtnSortear15", "Sortear 15", 26, "0;0;0", True, "center", [(60, 900)]),
         ("BtnSortear35", "Sortear 35", 26, "0;0;0", True, "center", [(390, 900)]),
         ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),

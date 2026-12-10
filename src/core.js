@@ -28,6 +28,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
         garantia: { companeros: 0, habilidades: 0 }, // tiradas desde el último Mítico o mejor
         equipados: null, // { companeros: [rareza o -1 por lugar], habilidades: [...] }
+        tiradas: null,   // { companeros, habilidades }: tiradas hechas en cada tienda (suben su nivel)
       },
       guardado || {}
     ),
@@ -325,20 +326,39 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return null;
   };
 
+  // ---- Nivel de cada tienda: sube con las tiradas hechas en esa tienda ----
+  j.nivelTienda = function (tipo) {
+    const niveles = B.nivelesTienda[tipo];
+    let n = niveles[0];
+    for (let i = 0; i < niveles.length; i++) if (g.tiradas[tipo] >= niveles[i].tiradas) n = niveles[i];
+    return n;
+  };
+  // Siguiente nivel (o null si está al máximo)
+  j.siguienteNivelTienda = function (tipo) {
+    const actual = j.nivelTienda(tipo);
+    return B.nivelesTienda[tipo].filter(function (n) { return n.nivel === actual.nivel + 1; })[0] || null;
+  };
+
   function sortearUna(tipo) {
-    const prob = B.rarezasGacha.map(function (r) { return tipo === "companeros" ? r.probCompanero : r.probHabilidad; });
+    const prob = j.nivelTienda(tipo).prob;
+    g.tiradas[tipo]++;
     g.garantia[tipo]++;
+    // Garantía: Mítico o mejor; si el nivel de la tienda todavía no da Mítico, la mejor rareza que da
+    let mejorPosible = 0;
+    for (let i = 0; i < prob.length; i++) if (prob[i] > 0) mejorPosible = i;
     const MITICO = 3; // índice de Mítico en rarezasGacha
+    const piso = Math.min(MITICO, mejorPosible);
     const garantizada = g.garantia[tipo] >= P.garantiaCada;
     let total = 0;
-    for (let i = 0; i < prob.length; i++) if (!garantizada || i >= MITICO) total += prob[i];
-    let tirada = azar() * total, rareza = prob.length - 1;
+    for (let i = 0; i < prob.length; i++) if (!garantizada || i >= piso) total += prob[i];
+    let tirada = azar() * total, rareza = mejorPosible;
     for (let i = 0; i < prob.length; i++) {
-      if (garantizada && i < MITICO) continue;
+      if (garantizada && i < piso) continue;
+      if (prob[i] <= 0) continue;
       if (tirada < prob[i]) { rareza = i; break; }
       tirada -= prob[i];
     }
-    if (rareza >= MITICO) g.garantia[tipo] = 0;
+    if (rareza >= piso && garantizada || rareza >= MITICO) g.garantia[tipo] = 0;
     return rareza;
   }
 
@@ -349,12 +369,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (pago.moneda === "tickets") g.tickets[tipo] -= pago.precio;
     else g.diamantes -= pago.precio;
     const resultados = B.rarezasGacha.map(function () { return 0; });
+    const nivelAntes = j.nivelTienda(tipo).nivel;
     for (let k = 0; k < cantidad; k++) {
       const r = sortearUna(tipo);
       resultados[r]++;
       g.coleccion[tipo][r]++;
     }
-    j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados };
+    const nivelDespues = j.nivelTienda(tipo).nivel;
+    j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados, subioA: nivelDespues > nivelAntes ? nivelDespues : 0 };
     j.rellenarVacios(tipo); // si tenías lugares vacíos, se llenan solos con lo mejor que salió
     return resultados;
   };
@@ -409,6 +431,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const s = i === 0 ? String(Math.floor(n)) : n < 10 ? n.toFixed(1) : String(Math.floor(n));
     return s.replace(".", ",") + sufijos[i];
   };
+
+  // Partidas guardadas antes de los niveles de tienda: las tiradas hechas = lo que tenés
+  if (!g.tiradas) {
+    const suma = function (l) { return l.reduce(function (a, b) { return a + b; }, 0); };
+    g.tiradas = { companeros: suma(g.coleccion.companeros), habilidades: suma(g.coleccion.habilidades) };
+  }
 
   // Partidas guardadas antes de poder equipar a mano: se equipan los mejores
   if (!g.equipados) {

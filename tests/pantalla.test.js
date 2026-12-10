@@ -94,13 +94,13 @@ check(!oculto("TxtVacio") && oculto("BtnRareza"), "sin compañeros avisa que se 
 console.log("Pantalla Tienda:");
 tocar("BtnIrTienda"); frame();
 check(actual.nombre === "Tienda" && txt("TxtTienda").includes("COMPAÑEROS"), "Ir a la Tienda abre la tienda de compañeros");
-check(txt("TxtTiendaDetalle").startsWith("Probabilidades"), "la tienda muestra las probabilidades");
+check(txt("TxtTiendaDetalle").startsWith("Probabilidades (nivel"), "la tienda muestra las probabilidades");
 tocar("BtnSortear15");
 check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "sortear 15 muestra ¡Enhorabuena por conseguir!");
 console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));
 check(txt("BtnVolver") === "Volver a la tienda", "desde resultados se vuelve a la tienda");
 tocar("BtnVolver");
-check(txt("TxtTiendaDetalle").startsWith("Probabilidades"), "Volver regresa a la tienda");
+check(txt("TxtTiendaDetalle").startsWith("Probabilidades (nivel"), "Volver regresa a la tienda");
 tocar("TabHabilidades");
 check(txt("TxtTienda").includes("HABILIDADES"), "la pestaña cambia a la tienda de habilidades");
 tocar("BtnSortear15");
