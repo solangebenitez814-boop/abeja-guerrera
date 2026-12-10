@@ -1,0 +1,258 @@
+// =====================================================================
+// LÓGICA DEL JUEGO (core loop). No dibuja nada: solo números y reglas.
+// 1. La abeja pelea sola contra la oleada (pelea con el monstruo de adelante).
+// 2. Al vencerla gana oro y taps de colmena y pasa a la etapa siguiente.
+//    Si pierde, vuelve una etapa para seguir juntando oro y taps.
+// 3. Cada tap en la colmena da 1 ítem (rareza según el nivel de colmena).
+// 4. El ítem se equipa (el viejo se vende) o se descarta por oro.
+// 5. El oro mejora la colmena.  6. Al vencer la etapa indicada se elige clase.
+// Todas las fórmulas son las mismas de la planilla de balance.
+// =====================================================================
+gdjs.abeja = gdjs.abeja || {};
+gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
+  const P = B.parametros;
+  const azar = aleatorio || Math.random;
+  const PAUSA_ENTRE_OLEADAS = 0.6; // segundos de "caminar" entre oleadas
+  const ATAQUES_MONSTRUO_POR_SEG = 1;
+  const CONSTANTE_DEFENSA = 100; // daño recibido = ATK × 100 / (100 + DEF)
+
+  const j = {
+    B: B,
+    guardado: Object.assign(
+      { etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, equipo: [], itemNuevo: null },
+      guardado || {}
+    ),
+    registro: [],
+    oleada: null,
+    monstruosRestantes: 0,
+    monstruoHp: 0,
+    abejaHp: 0,
+    stats: null,
+    descansando: 0,
+    _timerAbeja: 0,
+    _timerMonstruo: 0,
+  };
+  const g = j.guardado;
+  while (g.equipo.length < B.equipo.length) g.equipo.push(null);
+
+  // ------------------------------------------------------------ Oleadas
+  j.datosOleada = function (etapa) {
+    const mapaIndice = Math.floor((etapa - 1) / 100);
+    const nivel = ((etapa - 1) % 100) + 1;
+    const ultimo = B.mapas.length - 1;
+    let multHp = 1, multAtk = 1, multOro = 1;
+    for (let i = 0; i <= mapaIndice; i++) {
+      const m = B.mapas[Math.min(i, ultimo)]; // después de Infinito se repite su salto cada 100 niveles
+      multHp *= m.saltoHp; multAtk *= m.saltoAtk; multOro *= m.saltoOro;
+    }
+    const mapa = B.mapas[Math.min(mapaIndice, ultimo)];
+    const jefe = nivel % P.jefeCada === 0;
+    return {
+      etapa: etapa,
+      mapa: mapa.nombre,
+      nivel: nivel,
+      jefe: jefe,
+      monstruos: jefe ? 1 : P.monstruosPorOleada,
+      hp: P.monstruoHp * Math.pow(1 + P.monstruoHpCrecimiento, nivel - 1) * multHp * (jefe ? P.jefeHp : 1),
+      atk: P.monstruoAtk * Math.pow(1 + P.monstruoAtkCrecimiento, nivel - 1) * multAtk * (jefe ? P.jefeAtk : 1),
+      oro: Math.round(P.oro * Math.pow(1 + P.oroCrecimiento, nivel - 1) * multOro * (jefe ? P.jefeOro : 1)),
+      taps: Math.round(P.taps + P.tapsPorNivel * nivel) + mapa.tapsExtra + (jefe ? P.jefeTaps : 0),
+    };
+  };
+
+  function empezarOleada() {
+    j.oleada = j.datosOleada(g.etapa);
+    j.monstruosRestantes = j.oleada.monstruos;
+    j.monstruoHp = j.oleada.hp;
+    j.abejaHp = j.stats.hp;
+    j._timerAbeja = 0;
+    j._timerMonstruo = 0;
+  }
+
+  j.necesitaElegirClase = function () {
+    return g.clase === 0 && g.etapaMaxima >= P.etapaElegirClase;
+  };
+
+  j.danoRecibido = function (atkMonstruo) {
+    return (atkMonstruo * CONSTANTE_DEFENSA) / (CONSTANTE_DEFENSA + j.stats.def);
+  };
+
+  // Avanza el juego "dt" segundos. Se llama una vez por frame.
+  j.avanzar = function (dt) {
+    if (j.necesitaElegirClase()) return; // pausa hasta elegir clase
+    if (j.descansando > 0) { j.descansando -= dt; return; }
+
+    // La abeja ataca al monstruo de adelante
+    j._timerAbeja += dt;
+    const intervaloAbeja = 1 / Math.max(0.01, j.stats.velocidad);
+    while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
+      j._timerAbeja -= intervaloAbeja;
+      const critico = azar() < j.stats.critico;
+      j.monstruoHp -= j.stats.atk * (critico ? j.stats.danoCritico : 1);
+      if (j.monstruoHp <= 0) {
+        j.monstruosRestantes--;
+        j.monstruoHp = j.oleada.hp;
+        j._timerMonstruo = 0;
+      }
+    }
+    if (j.monstruosRestantes <= 0) return ganarOleada();
+
+    // Solo el monstruo de adelante le pega a la abeja
+    j._timerMonstruo += dt;
+    const intervaloMonstruo = 1 / ATAQUES_MONSTRUO_POR_SEG;
+    while (j._timerMonstruo >= intervaloMonstruo) {
+      j._timerMonstruo -= intervaloMonstruo;
+      j.abejaHp -= j.danoRecibido(j.oleada.atk);
+      if (j.abejaHp <= 0) return perderOleada();
+    }
+  };
+
+  function ganarOleada() {
+    g.oro += j.oleada.oro;
+    g.taps += j.oleada.taps;
+    if (g.etapa > g.etapaMaxima) g.etapaMaxima = g.etapa;
+    anotar("¡Etapa " + g.etapa + " vencida! +" + j.formato(j.oleada.oro) + " oro, +" + j.oleada.taps + " taps");
+    g.etapa++;
+    j.descansando = PAUSA_ENTRE_OLEADAS;
+    empezarOleada();
+  }
+
+  function perderOleada() {
+    anotar("La abeja cayó en la etapa " + g.etapa + ". ¡Buscá mejor equipo en la colmena!");
+    if (g.etapa > 1) g.etapa--;
+    j.descansando = PAUSA_ENTRE_OLEADAS;
+    empezarOleada();
+  }
+
+  // ------------------------------------------------------------ Colmena
+  j.colmenaAlMaximo = function () { return g.colmena >= P.colmenaNivelMaximo; };
+  j.costoMejora = function () {
+    return j.colmenaAlMaximo() ? 0 : Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
+  };
+  j.puedeMejorar = function () { return !j.colmenaAlMaximo() && g.oro >= j.costoMejora(); };
+  j.puedeTocarColmena = function () { return g.taps > 0 && !g.itemNuevo; };
+  j.nivelItem = function () { return g.colmena * P.nivelItemPorColmena; };
+
+  // Probabilidad de cada rareza en un nivel de colmena (igual que la hoja Colmena)
+  j.probabilidades = function (nivelColmena) {
+    const pesos = B.rarezas.map(function (r) {
+      if (nivelColmena < r.aparece || nivelColmena >= r.dejaDeSalir) return 0;
+      return r.peso * Math.pow(1 + r.cambioPeso, nivelColmena - r.aparece);
+    });
+    const total = pesos.reduce(function (a, b) { return a + b; }, 0);
+    return pesos.map(function (p) { return total > 0 ? p / total : 0; });
+  };
+
+  j.valorItem = function (espacio, rareza, nivel) {
+    return B.equipo[espacio].base * B.rarezas[rareza].mult * Math.pow(1 + P.itemCrecimiento, nivel - 1);
+  };
+
+  j.tocarColmena = function () {
+    if (!j.puedeTocarColmena()) return null;
+    g.taps--;
+    const prob = j.probabilidades(g.colmena);
+    let tirada = azar(), acumulado = 0, rareza = 0;
+    for (let i = 0; i < prob.length; i++) {
+      if (prob[i] <= 0) continue;
+      rareza = i;
+      acumulado += prob[i];
+      if (tirada < acumulado) break;
+    }
+    const espacio = Math.floor(azar() * B.equipo.length);
+    const nivel = j.nivelItem();
+    g.itemNuevo = { espacio: espacio, rareza: rareza, nivel: nivel, valor: j.valorItem(espacio, rareza, nivel) };
+    return g.itemNuevo;
+  };
+
+  j.oroAlDescartar = function (item) { return item ? B.rarezas[item.rareza].oroDescartar : 0; };
+
+  j.itemNuevoEsMejor = function () {
+    const n = g.itemNuevo;
+    if (!n) return false;
+    const actual = g.equipo[n.espacio];
+    return !actual || n.valor > actual.valor;
+  };
+
+  // Equipa el ítem nuevo. El que estaba en ese espacio se vende por oro.
+  j.equipar = function () {
+    const n = g.itemNuevo;
+    if (!n) return;
+    const viejo = g.equipo[n.espacio];
+    if (viejo) g.oro += j.oroAlDescartar(viejo);
+    g.equipo[n.espacio] = n;
+    g.itemNuevo = null;
+    const hpAntes = j.stats.hp;
+    j.calcularStats();
+    j.abejaHp = Math.min(j.stats.hp, j.abejaHp + (j.stats.hp - hpAntes));
+  };
+
+  j.descartar = function () {
+    const n = g.itemNuevo;
+    if (!n) return;
+    g.oro += j.oroAlDescartar(n);
+    g.itemNuevo = null;
+  };
+
+  j.mejorarColmena = function () {
+    if (!j.puedeMejorar()) return false;
+    g.oro -= j.costoMejora();
+    g.colmena++;
+    anotar("¡Colmena mejorada a nivel " + g.colmena + "!");
+    return true;
+  };
+
+  // ------------------------------------------------------------ Clase y stats
+  j.clase = function () { return B.clases[Math.min(g.clase, B.clases.length - 1)]; };
+
+  // 1 = Mago, 2 = Arquero, 3 = Espadachín. Se elige una sola vez.
+  j.elegirClase = function (indice) {
+    if (!j.necesitaElegirClase() || indice <= 0 || indice >= B.clases.length) return false;
+    g.clase = indice;
+    j.calcularStats();
+    j.abejaHp = j.stats.hp;
+    anotar("¡Ahora sos " + B.clases[indice].nombre + "!");
+    return true;
+  };
+
+  // Supuesto: la clase multiplica el total (base + equipo).
+  j.calcularStats = function () {
+    let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
+    for (let i = 0; i < g.equipo.length; i++) {
+      const it = g.equipo[i];
+      if (!it) continue;
+      const stat = B.equipo[i].stat;
+      if (stat === "ATK") atk += it.valor;
+      else if (stat === "HP") hp += it.valor;
+      else if (stat === "DEF") def += it.valor;
+    }
+    const c = j.clase();
+    j.stats = {
+      hp: hp * c.hp,
+      atk: atk * c.atk,
+      def: def * c.def,
+      velocidad: P.abejaVelocidad * c.velocidad,
+      critico: P.abejaCritico + c.critico,
+      danoCritico: P.abejaDanoCritico + c.danoCritico,
+    };
+    j.stats.dps = j.stats.atk * j.stats.velocidad * (1 + j.stats.critico * (j.stats.danoCritico - 1));
+  };
+
+  // ------------------------------------------------------------ Utilidades
+  function anotar(texto) {
+    j.registro.push(texto);
+    if (j.registro.length > 5) j.registro.shift();
+  }
+
+  // Números cortos: 1234 → "1,2K", 5600000 → "5,6M"
+  j.formato = function (n) {
+    const sufijos = ["", "K", "M", "B", "T", "aa", "ab", "ac", "ad", "ae"];
+    let i = 0;
+    while (Math.abs(n) >= 1000 && i < sufijos.length - 1) { n /= 1000; i++; }
+    const s = i === 0 ? String(Math.floor(n)) : n < 10 ? n.toFixed(1) : String(Math.floor(n));
+    return s.replace(".", ",") + sufijos[i];
+  };
+
+  j.calcularStats();
+  empezarOleada();
+  return j;
+};

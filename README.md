@@ -1,0 +1,45 @@
+# Abeja Guerrera 🐝
+
+Idle RPG para celular hecho con **GDevelop** (editor web, no hace falta instalar nada).
+Sos una abeja guerrera que pelea contra oleadas de monstruos, junta equipamiento en la colmena
+y elige clase (Mago, Arquero o Espadachín).
+
+## Abrir el juego en GDevelop
+
+👉 [Abrir Abeja Guerrera en el editor web de GDevelop](https://editor.gdevelop.io/?project=https%3A%2F%2Fraw.githubusercontent.com%2Fsolangebenitez814-boop%2Fabeja-guerrera%2Fmain%2Fgdevelop%2Fgame.json)
+
+El link funciona cuando el repositorio es público y el código está en la rama `main`.
+Al abrirlo, guardalo en tu cuenta con **Archivo → Guardar como → GDevelop Cloud** para no perder los cambios.
+Para jugar, tocá **Vista previa** (el botón ▶️ de arriba).
+
+## El core loop (lo que ya funciona)
+
+1. La abeja pelea sola contra la oleada (con el monstruo de adelante). Cada 10 niveles hay jefe.
+2. Ganar da oro y taps de colmena. Perder hace volver una etapa.
+3. **Tocar la colmena** gasta 1 tap y da 1 ítem (rareza según el nivel de colmena).
+4. **Equipar** (el ítem viejo se vende) o **descartar** (da oro).
+5. El oro **mejora la colmena** (niveles 1 a 30).
+6. Al vencer la etapa 20 se **elige clase**.
+
+La partida se guarda sola. **x1/x2/x5** acelera el juego para probar y **Reset** borra la partida.
+Los dibujos son provisorios (rectángulos de colores): primero el loop, después el arte.
+
+## Dónde está cada cosa
+
+| Archivo | Qué hay |
+|---|---|
+| `gdevelop/game.json` | El proyecto de GDevelop (se arma solo, no editarlo a mano). |
+| `src/balance.js` | Los números del juego, exportados de la planilla de balance. |
+| `src/core.js` | La lógica del core loop (pelea, colmena, ítems, clases). |
+| `src/pantalla.js` | Textos, dibujos y botones de la escena. |
+| `tools/export_balance.py` | Planilla `.xlsx` → `src/balance.js`. |
+| `tools/build_project.py` | `src/*.js` → `gdevelop/game.json`. |
+| `tests/` | Pruebas: `node tests/core.test.js` y `node tests/pantalla.test.js`. |
+
+## Cambiar el balance
+
+```
+pip install openpyxl
+python tools/export_balance.py abeja_guerrera_balance.xlsx
+python tools/build_project.py
+```

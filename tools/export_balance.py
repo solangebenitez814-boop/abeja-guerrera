@@ -1,0 +1,114 @@
+"""Lee la planilla de balance (.xlsx) y genera src/balance.js.
+
+Uso:  python tools/export_balance.py ruta/a/abeja_guerrera_balance.xlsx
+Requiere: pip install openpyxl
+Después hay que volver a armar el proyecto: python tools/build_project.py
+
+La planilla tiene que estar guardada con los valores calculados (abrirla y
+guardarla en Excel o Google Sheets alcanza).
+"""
+import json
+import os
+import sys
+
+import openpyxl
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "src", "balance.js")
+
+# Etiqueta en la hoja "Parametros" -> (nombre en el código, comentario)
+PARAMS = [
+    ("HP base de la abeja", "abejaHp", "Vida de la abeja sin equipo"),
+    ("ATK base de la abeja", "abejaAtk", "Ataque de la abeja sin equipo"),
+    ("DEF base de la abeja", "abejaDef", "Defensa de la abeja sin equipo"),
+    ("Velocidad de ataque base (ataques/seg)", "abejaVelocidad", "Ataques por segundo"),
+    ("Prob. de crítico base", "abejaCritico", "0.05 = 5 %"),
+    ("Daño crítico base", "abejaDanoCritico", "1.5 = el crítico pega 50 % más"),
+    ("Etapa en que se elige clase", "etapaElegirClase", "Al vencer esta etapa se elige clase"),
+    ("HP de un monstruo en Normal nivel 1", "monstruoHp", ""),
+    ("Crecimiento HP monstruo por nivel dentro del mapa", "monstruoHpCrecimiento", "0.025 = +2,5 % por nivel"),
+    ("ATK de un monstruo en Normal nivel 1", "monstruoAtk", ""),
+    ("Crecimiento ATK monstruo por nivel dentro del mapa", "monstruoAtkCrecimiento", ""),
+    ("Monstruos por oleada normal", "monstruosPorOleada", ""),
+    ("Jefe cada N niveles del mapa", "jefeCada", ""),
+    ("Multiplicador HP jefe", "jefeHp", ""),
+    ("Multiplicador ATK jefe", "jefeAtk", ""),
+    ("Oro por oleada en Normal nivel 1", "oro", ""),
+    ("Crecimiento oro por nivel dentro del mapa", "oroCrecimiento", ""),
+    ("Multiplicador oro jefe", "jefeOro", ""),
+    ("Taps de colmena por oleada (base)", "taps", ""),
+    ("Taps extra por cada nivel del mapa", "tapsPorNivel", ""),
+    ("Taps extra por vencer jefe", "jefeTaps", ""),
+    ("Costo colmena nivel 1→2 (oro)", "colmenaCosto", "Oro para pasar la colmena de nivel 1 a 2"),
+    ("Crecimiento costo colmena por nivel", "colmenaCostoCrecimiento", "0.3 = cada nivel cuesta 30 % más"),
+    ("Niveles de ítem por nivel de colmena", "nivelItemPorColmena", "Nivel del ítem = nivel de colmena × esto"),
+    ("Crecimiento stat de ítem por nivel de ítem", "itemCrecimiento", ""),
+]
+
+
+def num(v):
+    return int(v) if isinstance(v, float) and v.is_integer() else v
+
+
+def main(xlsx_path):
+    wb = openpyxl.load_workbook(xlsx_path, data_only=True)
+
+    raw = {r[0]: r[1] for r in wb["Parametros"].iter_rows(min_row=2, values_only=True) if r[0]}
+    lines = ["// ARCHIVO GENERADO por tools/export_balance.py a partir de la planilla de balance.",
+             "// Podés cambiar los números acá mismo (en GDevelop) para probar, pero lo ideal es",
+             "// cambiarlos en la planilla y volver a exportar, así no se pierden.",
+             "gdjs.abeja = gdjs.abeja || {};",
+             "gdjs.abeja.BALANCE = {",
+             "  // ---- Parámetros generales (hoja Parametros) ----",
+             "  parametros: {"]
+    for label, key, note in PARAMS:
+        if label not in raw:
+            sys.exit(f"Falta '{label}' en la hoja Parametros")
+        comment = f"  // {note}" if note else ""
+        lines.append(f"    {key}: {json.dumps(num(raw[label]))},{comment}")
+    lines.append("    colmenaNivelMaximo: %d," % sum(1 for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)))
+    lines.append("  },")
+
+    def table(key, title, sheet, header, rows):
+        lines.append(f"  // ---- {title} (hoja {sheet}) ----")
+        lines.append(f"  // {header}")
+        lines.append(f"  {key}: [")
+        for r in rows:
+            lines.append("    " + json.dumps(r, ensure_ascii=False) + ",")
+        lines.append("  ],")
+
+    rar = [r for r in wb["Rarezas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    table("rarezas", "Rarezas", "Rarezas",
+          "nombre, multiplicador de stats, aparece en colmena nivel, peso, cambio de peso por nivel, deja de salir en nivel, oro al descartar",
+          [{"nombre": r[1], "mult": num(r[2]), "aparece": r[3], "peso": num(r[4]), "cambioPeso": num(r[5]),
+            "dejaDeSalir": r[6], "oroDescartar": num(r[7])} for r in rar])
+
+    cls = []
+    for r in wb["Clases"].iter_rows(min_row=2, values_only=True):
+        if r[0] is None or r[0] == "Stats sin equipo":
+            break
+        cls.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "velocidad": num(r[4]),
+                    "critico": num(r[5]), "danoCritico": num(r[6]), "rol": r[7] or ""})
+    table("clases", "Clases", "Clases", "multiplicadores de hp, atk, def y velocidad; critico y danoCritico se suman", cls)
+
+    slots = []
+    for r in wb["Equipamiento"].iter_rows(min_row=2, values_only=True):
+        if r[1] not in ("ATK", "HP", "DEF"):
+            break
+        slots.append({"nombre": r[0], "stat": r[1], "base": num(r[2])})
+    table("equipo", "Espacios de equipo", "Equipamiento", "nombre, stat principal, valor base", slots)
+
+    maps = [{"nombre": r[1], "saltoHp": num(r[4]), "saltoAtk": num(r[5]), "saltoOro": num(r[6]), "tapsExtra": num(r[7])}
+            for r in wb["Mapas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    table("mapas", "Mapas de 100 niveles", "Mapas", "nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada", maps)
+    lines.append("};")
+
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"OK -> {os.path.normpath(OUT)}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    main(sys.argv[1])
