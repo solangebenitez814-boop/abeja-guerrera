@@ -311,9 +311,10 @@ if (item && !eligiendo) {
 // =====================================================================
 // ABAJO: mejorar colmena, la colmena, Auto
 // =====================================================================
-R(0, 1057, 720, 1180, "60;44;30");
+if (!obj("SprFondoAbajo")) R(0, 1057, 720, 1180, "60;44;30"); // si no, el fondo de madera
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar colmena\n" + f(j.costoMejora()) + " oro");
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
+if (obj("SprFondoAbajo")) R(26, 1130, 160, 1176, "0;0;0", 130);
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
 // Colmena grande (el dibujo, o un rectángulo provisorio si falta)
 {
@@ -338,7 +339,7 @@ U.texto(btnAutoColmena, "Auto\n" + (g.autoColmena ? "ON" : "OFF"));
 U.fondoBoton(pintor, btnAutoColmena, true, g.autoColmena ? "255;209;26" : "200;200;200");
 
 // Noticias: lo último que pasó
-R(0, 1180, 720, 1212, "0;0;0", 200);
+R(0, 1180, 720, 1212, "0;0;0", obj("SprFondoAbajo") ? 140 : 200);
 U.texto(obj("TxtRegistro"), j.registro.length ? j.registro[j.registro.length - 1] : "¡Bienvenida, abeja guerrera!");
 
 // =====================================================================
@@ -352,7 +353,7 @@ const pestanas = [
 ];
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
-  R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");
+  if (!obj("SprFondoAbajo") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");
   R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 0 ? 255 : 200);
   U.texto(p[0], p[1]);
   U.ponerColor(p[0], "0;0;0");
