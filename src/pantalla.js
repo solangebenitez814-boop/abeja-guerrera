@@ -102,16 +102,18 @@ U.fondoBoton(pintor, btnReiniciar, true, "200;200;200");
 // =====================================================================
 // CENTRO: la pelea
 // =====================================================================
-R(0, 172, 720, 650, "120;190;110");      // cielo/pasto provisorio (acá va fondo_normal.png)
-R(0, 470, 720, 650, "89;150;77");        // piso
+if (!obj("SprFondo")) {
+  R(0, 172, 720, 650, "120;190;110");    // cielo/pasto provisorio si falta el dibujo del fondo
+  R(0, 470, 720, 650, "89;150;77");
+}
 // Compañeros detrás de la abeja
 j.equipados("companeros").forEach(function (r, i) {
   const x = 22 + (i % 2) * 50, y = 340 + Math.floor(i / 2) * 55;
   R(x, y, x + 44, y + 44, U.COLORES_GACHA[r]);
 });
 // Abeja: el dibujo según nivel y clase, "respirando" (pies fijos en el piso)
+estado.tiempo = (estado.tiempo || 0) + Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 if (sprAbeja) {
-  estado.tiempo = (estado.tiempo || 0) + Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
   const skin = j.skinAbeja();
   if (sprAbeja.__skin !== skin) {
     sprAbeja.__skin = skin;
@@ -135,9 +137,16 @@ R(100, 306, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 322, "51;217;51");
 U.texto(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));
 // Monstruo
 const enPelea = j.descansando <= 0;
+const sprMonstruo = obj("SprMonstruo");
+U.mostrar(sprMonstruo, enPelea);
 if (enPelea) {
   const t = o.jefe ? 200 : 140, cx = 540;
-  R(cx - t / 2, 490 - t, cx + t / 2, 490, o.jefe ? "140;13;26" : "128;51;153");
+  if (sprMonstruo) {
+    // el jefe es el mismo monstruo más grande y rojizo (hasta que llegue jefe.png)
+    const esc = t / 280, salto = Math.abs(Math.sin((estado.tiempo || 0) * 4)) * 6;
+    sprMonstruo.setScale(esc); sprMonstruo.setX(cx - t / 2); sprMonstruo.setY(494 - t - salto);
+    U.ponerColor(sprMonstruo, o.jefe ? "255;140;140" : "255;255;255");
+  } else R(cx - t / 2, 490 - t, cx + t / 2, 490, o.jefe ? "140;13;26" : "128;51;153");
   R(450, 306, 630, 322, "0;0;0", 170);
   R(450, 306, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 322, "230;51;51");
 }
@@ -232,14 +241,22 @@ R(0, 1046, 720, 1180, "60;44;30");
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar colmena\n" + f(j.costoMejora()) + " oro");
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
-// Colmena grande (provisoria; acá va colmena.png)
+// Colmena grande (el dibujo, o un rectángulo provisorio si falta)
 {
-  const activa = j.puedeTocarColmena();
-  R(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2, activa ? "255;176;0" : "150;120;70");
-  R(COLMENA.x1, COLMENA.y1 + 6, COLMENA.x2, COLMENA.y1 + 12, "150;90;0");
-  R(COLMENA.x1, COLMENA.y2 - 12, COLMENA.x2, COLMENA.y2 - 6, "150;90;0");
-  U.texto(btnColmena, "COLMENA\n" + g.taps + " taps");
-  U.ponerColor(btnColmena, activa ? "0;0;0" : "60;50;40");
+  const activa = j.puedeTocarColmena(), sprColmena = obj("SprColmena");
+  if (sprColmena) {
+    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.36 * latido;
+    sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(1176 - 360 * esc);
+    U.ponerColor(sprColmena, activa ? "255;255;255" : "150;150;150");
+    R(300, 1136, 420, 1170, "0;0;0", 170);
+    U.texto(btnColmena, g.taps + " taps");
+    btnColmena.setX(360 - (String(g.taps).length + 5) * 7.5);
+    U.ponerColor(btnColmena, "255;255;255");
+  } else {
+    R(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2, activa ? "255;176;0" : "150;120;70");
+    U.texto(btnColmena, g.taps + " taps");
+    U.ponerColor(btnColmena, activa ? "0;0;0" : "60;50;40");
+  }
   R(478, 1046, 530, 1090, "150;80;220");
   U.texto(obj("TxtColmenaNivel"), String(g.colmena));
 }

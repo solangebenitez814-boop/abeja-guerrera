@@ -27,6 +27,10 @@ def read(name):
         return f.read().rstrip("\n").split("\n")
 
 
+# Textos que van encima del dibujo del fondo: con borde negro para que se lean
+CON_BORDE = {"TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena"}
+
+
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
     r, g, b = (int(x) for x in color.split(";"))
     return {
@@ -47,11 +51,11 @@ def text_object(name, text, size=24, color="255;255;255", bold=False, align="lef
         "color": {"b": b, "g": g, "r": r},
         "content": {
             "bold": bold,
-            "isOutlineEnabled": False,
+            "isOutlineEnabled": name in CON_BORDE,
             "isShadowEnabled": False,
             "italic": False,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0" if name in CON_BORDE else "255;255;255",
+            "outlineThickness": 4 if name in CON_BORDE else 2,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -159,10 +163,12 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
-    for spr_name, animations, x, y in sprites:
+    for spr in sprites:
+        spr_name, animations, x, y = spr[:4]
+        z = spr[4] if len(spr) > 4 else 5
         if all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
             objects.append(sprite_object(spr_name, animations))
-            instances.append(instance(spr_name, x, y, 5))
+            instances.append(instance(spr_name, x, y, z))
     for obj_name, text, size, color, bold, align, positions in texts:
         objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
@@ -238,7 +244,7 @@ def main():
         # Abajo: colmena
         ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1064)]),
         ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1128)]),
-        ("BtnColmena", "COLMENA\n0 taps", 28, "0;0;0", True, "center", [(296, 1074)]),
+        ("BtnColmena", "0 taps", 24, W, True, "left", [(318, 1140)]),
         ("TxtColmenaNivel", "1", 26, W, True, "left", [(490, 1052)]),
         ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1078)]),
         ("TxtRegistro", "", 18, "255;230;150", False, "left", [(16, 1185)]),
@@ -257,7 +263,10 @@ def main():
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
-        sprites=[("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12)])
+        sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 172, 0),  # debajo de todo
+                 ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
+                 ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
+                 ("SprColmena", [("colmena", "colmena.png")], 280, 1046)])
 
     def equipar_scene(name):
         return scene(name, [

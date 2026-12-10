@@ -27,6 +27,7 @@ function crearObjeto(def, inst) {
     o.anim = def.animations[0].name;
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
     o.getAnimationName = () => o.anim;
+    o.setColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); o.color = c; };
     o.setScale = (v) => { o.sx = o.sy = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
   }
   if (def.type === "PrimitiveDrawing::Drawer") {
@@ -91,7 +92,7 @@ check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
 for (let i = 0; i < 60 * 60; i++) frame();
-check(/ 0 taps/.test(txt("BtnColmena")) || /\n0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
+check(/^0 taps/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 tocar("BtnAuto");
 check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");
@@ -148,7 +149,7 @@ console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
-check(actual.objetos.SprAbeja[0].anim === "base", "sin el dibujo del Arquero 15 la abeja sigue con el dibujo base");
+check(actual.objetos.SprAbeja[0].anim === "arquero_15", "elegir Arquero cambia el dibujo a arquero_15");
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtNombre").includes("Abeja base"), "Reset empieza de cero");
