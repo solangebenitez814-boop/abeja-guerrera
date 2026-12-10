@@ -79,7 +79,8 @@ const s = j.stats, o = j.oleada;
 // =====================================================================
 // ARRIBA: perfil, monedas y etapa
 // =====================================================================
-R(0, 0, 720, 172, "60;44;30");
+// (el fondo de pradera cubre desde arriba de todo hasta la fila de habilidades)
+if (!obj("SprFondo")) R(0, 0, 720, 172, "60;44;30");
 // Avatar con el nivel (si no está el dibujo, un cuadrado provisorio)
 const sprAvatar = obj("SprAvatar"), sprAbeja = obj("SprAbeja");
 if (sprAvatar) {
@@ -191,7 +192,7 @@ U.texto(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Mon
 // =====================================================================
 // FILA DE HABILIDADES: AUTO + 5 lugares
 // =====================================================================
-R(0, 600, 720, 702, "50;36;24");
+if (!obj("SprFondo")) R(0, 600, 720, 702, "50;36;24");
 // AUTO (dibujo; apagado se ve gris y dice OFF)
 const sprAuto = obj("SprAuto");
 if (sprAuto) {
@@ -230,7 +231,7 @@ if (sprPoder) {
     }
     const carga = j.cargaHabilidad(i), nombre = A.BALANCE.rarezasGacha[r].nombre;
     if (m) {
-      if (m.setOpacity) m.setOpacity(carga >= 1 ? 255 : 170);
+      if (m.setOpacity) m.setOpacity(carga >= 1 ? 255 : 210);
       R(h.x1 + 8, h.y2 + 3, h.x2 - 8, h.y2 + 9, "0;0;0", 200);
       R(h.x1 + 8, h.y2 + 3, h.x1 + 8 + (h.x2 - h.x1 - 16) * carga, h.y2 + 9, carga >= 1 ? "255;230;80" : "120;200;255");
       U.texto(t, nombre);
