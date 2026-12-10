@@ -173,6 +173,7 @@ def main():
         ("BtnReiniciar", "Reset", 26, "0;0;0", True, "center", [(610, 22)]),
         ("TxtRecursos", "Oro 0", 24, W, False, "left", [(20, 62)]),
         ("TxtStats", "ATK 10", 24, W, False, "left", [(20, 96)]),
+        ("TxtNivel", "NIVEL 1", 24, W, True, "left", [(45, 150)]),
         ("TxtAbeja", "Abeja", 22, W, False, "left", [(110, 380)]),
         ("TxtMonstruo", "Monstruos: 5", 22, W, False, "left", [(470, 380)]),
         ("TxtColmena", "Colmena nivel 1", 26, W, True, "left", [(20, 445)]),

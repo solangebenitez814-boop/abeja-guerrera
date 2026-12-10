@@ -48,6 +48,13 @@ U.texto(btnVelocidad, "x" + U.VELOCIDADES[estado.velocidad]);
 // ---------- Pelea ----------
 U.rect(pintor, 20, 135, 700, 420, "89;140;77"); // pasto de la zona de pelea
 const txtAbeja = obj("TxtAbeja"), txtMonstruo = obj("TxtMonstruo");
+// Barra de nivel: se llena con la experiencia de la colmena; al llegar al final, sube de nivel
+{
+  const xpMax = j.experienciaParaSubir(), lleno = xpMax > 0 ? Math.min(1, g.experiencia / xpMax) : 1;
+  U.rect(pintor, 30, 145, 690, 182, "0;0;0", 170);
+  U.rect(pintor, 30, 145, 30 + 660 * lleno, 182, "80;170;255");
+  U.texto(obj("TxtNivel"), "NIVEL " + g.nivel + "   " + (xpMax > 0 ? f(g.experiencia) + " / " + f(xpMax) + " exp" : "MÁXIMO"));
+}
 if (txtAbeja) {
   const x = txtAbeja.getX(), y = txtAbeja.getY();
   // Abeja provisoria: cuadrado amarillo con rayas negras
@@ -62,10 +69,7 @@ if (txtAbeja) {
   U.rect(pintor, x - 40, y - 190, x + 190, y - 160, "0;0;0", 150);
   U.rect(pintor, x - 40, y - 190, x - 40 + 230 * Math.max(0, j.abejaHp / s.hp), y - 160, "51;217;51");
   U.texto(txtAbeja, "Abeja nv " + g.nivel + "  " + f(Math.max(0, j.abejaHp)) + " / " + f(s.hp));
-  // Barra de experiencia (azul): se llena tocando la colmena
-  const xpMax = j.experienciaParaSubir();
-  U.rect(pintor, x - 40, y - 155, x + 190, y - 145, "0;0;0", 150);
-  U.rect(pintor, x - 40, y - 155, x - 40 + 230 * (xpMax > 0 ? Math.min(1, g.experiencia / xpMax) : 1), y - 145, "80;170;255");
+
 }
 if (txtMonstruo) {
   const x = txtMonstruo.getX(), y = txtMonstruo.getY();
