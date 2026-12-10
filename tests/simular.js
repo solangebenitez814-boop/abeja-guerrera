@@ -16,7 +16,7 @@ function simular(horas, clase, cambios, semillaInicial) {
   const azar = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   const j = gdjs.abeja.crearJuego(B, null, azar);
   const dt = 0.1, fin = horas * 3600;
-  const hitosColmena = {}, hitosEtapa = {};
+  const hitosColmena = {}, hitosEtapa = {}, hitosNivel = {};
   const etapas = [20, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
   for (let t = 0; t < fin; t += dt) {
     j.avanzar(dt);
@@ -24,9 +24,10 @@ function simular(horas, clase, cambios, semillaInicial) {
     while (j.puedeTocarColmena()) { j.tocarColmena(); j.itemNuevoEsMejor() ? j.equipar() : j.descartar(); }
     while (j.mejorarColmena()) { hitosColmena[j.guardado.colmena] = t; }
     if (!(cambios && cambios.sinGacha)) for (const tipo of ["companeros", "habilidades"]) while (j.sortear(tipo, 35) || j.sortear(tipo, 15)) {}
+    for (const n of [15, 25, 50, 75, 100]) if (hitosNivel[n] === undefined && j.guardado.nivel >= n) hitosNivel[n] = t;
     for (const e of etapas) if (hitosEtapa[e] === undefined && j.guardado.etapaMaxima >= e) hitosEtapa[e] = t;
   }
-  return { j, hitosColmena, hitosEtapa };
+  return { j, hitosColmena, hitosEtapa, hitosNivel };
 }
 
 function tiempo(seg) {
@@ -43,5 +44,6 @@ if (require.main === module) {
   const r = simular(horas, clase, cambios);
   console.log("Colmena: " + [5, 10, 15, 20, 25, 30].map((n) => n + " → " + tiempo(r.hitosColmena[n])).join(" | "));
   console.log("Etapa:   " + Object.keys(r.hitosEtapa).map((e) => e + " → " + tiempo(r.hitosEtapa[e])).join(" | "));
-  console.log("Al final (" + horas + " h): etapa " + r.j.guardado.etapaMaxima + ", colmena " + r.j.guardado.colmena + ", DPS total " + r.j.formato(r.j.dpsTotal()) + " (abeja " + r.j.formato(r.j.stats.dps) + "), compañeros " + JSON.stringify(r.j.guardado.coleccion.companeros));
+  console.log("Abeja:   " + Object.keys(r.hitosNivel).map((n) => "nivel " + n + " → " + tiempo(r.hitosNivel[n])).join(" | "));
+  console.log("Al final (" + horas + " h): nivel abeja " + r.j.guardado.nivel + ", etapa " + r.j.guardado.etapaMaxima + ", colmena " + r.j.guardado.colmena + ", DPS total " + r.j.formato(r.j.dpsTotal()) + " (abeja " + r.j.formato(r.j.stats.dps) + "), compañeros " + JSON.stringify(r.j.guardado.coleccion.companeros));
 }

@@ -128,7 +128,7 @@ tocar("BtnVolver"); frame();
 check(actual.nombre === "Juego", "volver al juego");
 
 console.log("Clase y reset:");
-gdjs.abeja.estado.juego.guardado.etapaMaxima = 20; frame();
+gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
 check(txt("TxtRecursos").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtRecursos"));

@@ -24,7 +24,7 @@ PARAMS = [
     ("Velocidad de ataque base (ataques/seg)", "abejaVelocidad", "Ataques por segundo"),
     ("Prob. de crítico base", "abejaCritico", "0.05 = 5 %"),
     ("Daño crítico base", "abejaDanoCritico", "1.5 = el crítico pega 50 % más"),
-    ("Etapa en que se elige clase", "etapaElegirClase", "Al vencer esta etapa se elige clase"),
+    ("Nivel de abeja en que se elige clase", "nivelElegirClase", "Al llegar a este nivel de abeja se elige clase"),
     ("HP de un monstruo en Normal nivel 1", "monstruoHp", ""),
     ("Crecimiento HP monstruo por nivel dentro del mapa", "monstruoHpCrecimiento", "0.025 = +2,5 % por nivel"),
     ("ATK de un monstruo en Normal nivel 1", "monstruoAtk", ""),
@@ -58,6 +58,11 @@ PARAMS = [
     ("Tickets de compañero por vencer un jefe", "ticketsCompaneroJefe", ""),
     ("Tickets de habilidad por vencer un jefe", "ticketsHabilidadJefe", ""),
     ("Diamantes por vencer un jefe", "diamantesJefe", ""),
+    ("Experiencia por tap de colmena (× nivel de colmena)", "experienciaPorTap", "La abeja sube de nivel solo con la colmena"),
+    ("Experiencia para pasar de nivel 1 a 2", "experienciaBase", "Experiencia del primer nivel"),
+    ("Crecimiento de experiencia por nivel", "experienciaCrecimiento", "Cada nivel pide este % más"),
+    ("Bonus de HP, ATK y DEF por nivel de abeja", "nivelBonus", "0.01 = +1 % por nivel"),
+    ("Nivel máximo de abeja", "nivelMaximo", "Tope de nivel de la abeja"),
     ("Tickets de regalo al empezar (cada tienda)", "ticketsIniciales", ""),
 ]
 

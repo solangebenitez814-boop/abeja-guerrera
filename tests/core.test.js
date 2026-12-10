@@ -34,9 +34,29 @@ j.guardado.oro = 1e12;
 check(j.mejorarColmena() && j.guardado.colmena === 2, "el oro mejora la colmena");
 j.guardado.colmena = 30;
 check(!j.mejorarColmena(), "la colmena no pasa de 30");
-check(!j.elegirClase(1), "no se elige clase antes de la etapa 20");
-j.guardado.etapaMaxima = 20;
-check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "al vencer la etapa 20 se elige clase");
+check(!j.elegirClase(1), "no se elige clase antes del nivel 15");
+// Nivel de la abeja: sube solo con la colmena
+const PA = B.parametros;
+let a = nuevo(21);
+check(a.guardado.nivel === 1 && a.guardado.experiencia === 0, "la abeja arranca en nivel 1");
+a.guardado.etapaMaxima = 500; a.guardado.oro = 1e9;
+check(a.guardado.nivel === 1, "vencer etapas u oro no suben el nivel");
+const atk1 = a.stats.atk;
+a.guardado.taps = 1; a.tocarColmena(); a.descartar();
+check(a.guardado.experiencia === PA.experienciaPorTap, "cada tap de colmena da " + PA.experienciaPorTap + " de experiencia");
+a.guardado.taps = 10000;
+while (a.guardado.nivel < 2) { a.tocarColmena(); a.descartar(); }
+check(a.stats.atk > atk1, "subir de nivel sube los stats");
+a.guardado.colmena = 10; const xpAntes = a.guardado.experiencia; a.tocarColmena(); a.descartar();
+check(a.guardado.experiencia - xpAntes === 10 * PA.experienciaPorTap || a.guardado.nivel > 2, "con colmena 10 cada tap da 10 veces más");
+while (a.guardado.nivel < PA.nivelElegirClase - 1) { a.tocarColmena(); a.descartar(); }
+check(!a.necesitaElegirClase(), "en nivel 14 todavía no se elige clase");
+while (a.guardado.nivel < PA.nivelElegirClase) { a.tocarColmena(); a.descartar(); }
+check(a.necesitaElegirClase() && a.elegirClase(3) && a.clase().nombre === "Espadachín", "a nivel 15 se elige clase");
+a.guardado.nivel = PA.nivelMaximo; a.tocarColmena(); a.descartar();
+check(a.guardado.nivel === PA.nivelMaximo && a.experienciaParaSubir() === 0, "nivel máximo " + PA.nivelMaximo);
+j.guardado.nivel = PA.nivelElegirClase;
+check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "con nivel 15 se elige Mago");
 check(!j.elegirClase(2), "la clase se elige una sola vez");
 // Compañeros y habilidades
 const P = B.parametros;

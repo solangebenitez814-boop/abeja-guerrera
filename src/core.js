@@ -5,7 +5,7 @@
 //    Si pierde, vuelve una etapa para seguir juntando oro y taps.
 // 3. Cada tap en la colmena da 1 ítem (rareza según el nivel de colmena).
 // 4. El ítem se equipa (el viejo se vende) o se descarta por oro.
-// 5. El oro mejora la colmena.  6. Al vencer la etapa indicada se elige clase.
+// 5. El oro mejora la colmena.  6. Cada tap da experiencia: la abeja sube de nivel y a nivel 15 elige clase.
 // 7. Los jefes dan tickets y diamantes para las 2 tiendas de sorteo
 //    (compañeros y habilidades). Se equipan a mano hasta 5 de cada tipo.
 // Todas las fórmulas son las mismas de la planilla de balance.
@@ -22,7 +22,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, equipo: [], itemNuevo: null,
+        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, equipo: [], itemNuevo: null,
         diamantes: 0,
         tickets: { companeros: P.ticketsIniciales, habilidades: P.ticketsIniciales },
         coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
@@ -85,8 +85,32 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.empezarOleada = empezarOleada; // vuelve a empezar la oleada de la etapa actual
 
   j.necesitaElegirClase = function () {
-    return g.clase === 0 && g.etapaMaxima >= P.etapaElegirClase;
+    return g.clase === 0 && g.nivel >= P.nivelElegirClase;
   };
+
+  // ------------------------------------------------------------ Nivel de la abeja (solo sube con la colmena)
+  j.experienciaParaSubir = function () {
+    if (g.nivel >= P.nivelMaximo) return 0;
+    return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, g.nivel - 1));
+  };
+  j.experienciaPorTap = function () { return P.experienciaPorTap * g.colmena; };
+  function ganarExperiencia(xp) {
+    if (g.nivel >= P.nivelMaximo) return;
+    g.experiencia += xp;
+    const antes = g.nivel;
+    while (g.nivel < P.nivelMaximo && g.experiencia >= j.experienciaParaSubir()) {
+      g.experiencia -= j.experienciaParaSubir();
+      g.nivel++;
+    }
+    if (g.nivel >= P.nivelMaximo) g.experiencia = 0;
+    if (g.nivel > antes) {
+      const hpAntes = j.stats.hp;
+      j.calcularStats();
+      j.abejaHp = Math.min(j.stats.hp, j.abejaHp + (j.stats.hp - hpAntes));
+      anotar("¡La abeja subió a nivel " + g.nivel + "!");
+      if (j.necesitaElegirClase()) anotar("¡Nivel " + P.nivelElegirClase + "! Elegí tu clase.");
+    }
+  }
 
   j.danoRecibido = function (atkMonstruo) {
     return (atkMonstruo * CONSTANTE_DEFENSA) / (CONSTANTE_DEFENSA + j.stats.def);
@@ -198,6 +222,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.tocarColmena = function () {
     if (!j.puedeTocarColmena()) return null;
     g.taps--;
+    ganarExperiencia(j.experienciaPorTap());
     const prob = j.probabilidades(g.colmena);
     let tirada = azar(), acumulado = 0, rareza = 0;
     for (let i = 0; i < prob.length; i++) {
@@ -394,7 +419,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return true;
   };
 
-  // Supuesto: la clase multiplica el total (base + equipo).
+  // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
     let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
     for (let i = 0; i < g.equipo.length; i++) {
@@ -405,11 +430,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       else if (stat === "HP") hp += it.valor;
       else if (stat === "DEF") def += it.valor;
     }
-    const c = j.clase();
+    const c = j.clase(), n = 1 + (g.nivel - 1) * P.nivelBonus;
     j.stats = {
-      hp: hp * c.hp,
-      atk: atk * c.atk,
-      def: def * c.def,
+      hp: hp * c.hp * n,
+      atk: atk * c.atk * n,
+      def: def * c.def * n,
       velocidad: P.abejaVelocidad * c.velocidad,
       critico: P.abejaCritico + c.critico,
       danoCritico: P.abejaDanoCritico + c.danoCritico,

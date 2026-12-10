@@ -19,7 +19,7 @@ Para jugar, tocá **Vista previa** (el botón ▶️ de arriba).
 3. **Tocar la colmena** gasta 1 tap y da 1 ítem (rareza según el nivel de colmena).
 4. **Equipar** (el ítem viejo se vende) o **descartar** (da oro).
 5. El oro **mejora la colmena** (niveles 1 a 30).
-6. Al vencer la etapa 20 se **elige clase**.
+6. Cada tap de colmena da **experiencia** a la abeja (más cuanto más nivel tiene la colmena). La abeja sube de nivel solo así, cada nivel le da +1 % de HP, ATK y DEF, y a **nivel 15 elige clase**. Ver la hoja *Niveles de abeja* de la planilla.
 7. Los jefes dan tickets y diamantes para la **Tienda** (sortear 15 o 35 compañeros o habilidades, con Mítico o mejor asegurado cada 50). Cada tienda tiene **nivel 1 a 10**: sube con las tiradas que hacés ahí, y con cada nivel salen mejores rarezas (en nivel 1 solo Normal, Bien y Excelente). Los niveles están en la hoja *Niveles de tienda* de la planilla.
 8. En las pantallas **Compañeros** y **Habilidades** se eligen a mano los 5 de cada tipo que pelean junto a la abeja.
 
