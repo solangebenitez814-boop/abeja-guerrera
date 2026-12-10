@@ -272,14 +272,13 @@ def main():
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 0, 0),  # debajo de todo
-                 ("SprFondoAbajo", [("madera", "fondo_abajo.png")], 0, 1057, 0),
                  ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
-                 ("SprPanel", [("panel", "panel_inventario.png")], 0, 702, 2),
+                 ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
 
