@@ -73,6 +73,22 @@
         "userAdded": true
       },
       {
+        "file": "arte/abeja_arquero_30.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_30.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/abeja_base.png",
         "kind": "image",
         "metadata": "",
@@ -89,10 +105,42 @@
         "userAdded": true
       },
       {
+        "file": "arte/abeja_espadachin_30.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_30.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/abeja_mago_15.png",
         "kind": "image",
         "metadata": "",
         "name": "arte/abeja_mago_15.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_30.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_30.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_70.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -1246,6 +1294,66 @@
               ]
             },
             {
+              "name": "mago_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "arquero_15",
               "useMultipleDirections": false,
               "directions": [
@@ -1276,6 +1384,66 @@
               ]
             },
             {
+              "name": "arquero_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "espadachin_15",
               "useMultipleDirections": false,
               "directions": [
@@ -1287,6 +1455,66 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_espadachin_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_70.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
