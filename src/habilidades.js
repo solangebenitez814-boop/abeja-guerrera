@@ -294,9 +294,9 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
     const caja = FP(110, 375);
     if (k < 0) {
       centrar(t.Titulo, "Cómo funcionan", FP(491, 0).x, FP(0, 34).y);
-      poner(t.Descripcion, partir("La primera copia desbloquea la habilidad y las repetidas la suben de nivel.", 50) + "\n" +
-        partir("Posesión: cada habilidad que tenés suma Vida, Ataque y Defensa, aunque no esté equipada. Cuanto más nivel, más suma.", 50) + "\n" +
-        "Equipá hasta 5: con AUTO se usan solas.", caja.x, caja.y);
+      poner(t.Descripcion, partir("La primera copia desbloquea la habilidad y las repetidas la suben de nivel.", 40) + "\n" +
+        partir("Posesión: cada habilidad que tenés suma Vida, Ataque y Defensa, aunque no esté equipada. Cuanto más nivel, más suma.", 40) + "\n" +
+        partir("Equipá hasta 5: con AUTO se usan solas.", 40), caja.x, caja.y);
       poner(t.PosesionTitulo, "Tienda", FP(125, 0).x, F_POSESION.cy - 12);
       poner(t.Posesion, "Se consiguen en la Tienda de habilidades", FP(F_POSESION_OSCURO + 18, 0).x, F_POSESION.cy - 11);
       ["Rareza", "Nombre", "Nivel", "Copias", "Enfriamiento"].forEach(function (n) { U.mostrar(t[n], false); });
@@ -307,7 +307,7 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
       const P = A.BALANCE.parametros, nv = Math.max(1, n);
       centrar(t.Titulo, "Detalles de Habilidad", FP(491, 0).x, FP(0, 34).y);
       derecha(t.Rareza, RG[h.rareza].nombre, FP(925, 0).x, FP(0, 165).y);
-      U.ponerColor(t.Rareza, U.COLORES_GACHA[h.rareza] === "190;190;190" ? "90;80;70" : "90;60;30");
+      U.ponerColor(t.Rareza, U.COLORES_GACHA[h.rareza]); // del color de su rareza (con borde negro para que se lea)
       if (detIcono) {
         const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
         if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
@@ -324,9 +324,8 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
       // Descripción, enfriamiento y posesión
       const pctDano = Math.round(h.dano * 100 * (1 + P.habilidadDanoPorNivel * (nv - 1)) * 10) / 10;
       poner(t.Descripcion, partir("Causa un " + String(pctDano).replace(".", ",") + "% del ataque como daño (" + f(j.danoHabilidad(k)) + ")." +
-        (h.efecto ? " " + h.efecto + " (efecto próximamente)." : ""), 50) +
-        "\nNivel máximo: " + h.nivelMaximo, caja.x, caja.y);
-      poner(t.Enfriamiento, "⌛ " + h.enfriamiento + " s", caja.x, FP(0, 580).y);
+        (h.efecto ? " " + h.efecto + " (efecto próximamente)." : ""), 40), caja.x, caja.y);
+      poner(t.Enfriamiento, "⌛ " + h.enfriamiento + " s        Nivel máximo: " + h.nivelMaximo, caja.x, FP(0, 578).y);
       poner(t.PosesionTitulo, "Posesión", FP(125, 0).x, F_POSESION.cy - 12);
       poner(t.Posesion, "Vida, Ataque, Defensa +" + pct(h.posesion * nv) + (tiene ? "" : " (al tenerla)"), FP(F_POSESION_OSCURO + 18, 0).x, F_POSESION.cy - 11);
       centrar(btnEquipar, !tiene ? "Ir a la Tienda" : equipada ? "Quitar" : "Equipar", F_AZUL.cx, F_AZUL.cy - 16);
