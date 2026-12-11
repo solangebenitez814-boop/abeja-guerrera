@@ -383,7 +383,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const n = j.nivelHabilidad(k);
     return n === 0 ? 1 : P.habilidadCopiasBase + (n - 1);
   };
-  j.puedeSubirHabilidad = function (k) { return j.tieneHabilidad(k) && g.misHabilidades[k].copias >= j.copiasParaSubir(k); };
+  j.habilidadAlMaximo = function (k) { return j.nivelHabilidad(k) >= H[k].nivelMaximo; };
+  j.puedeSubirHabilidad = function (k) { return j.tieneHabilidad(k) && !j.habilidadAlMaximo(k) && g.misHabilidades[k].copias >= j.copiasParaSubir(k); };
   // Daño de un uso (× ATK actual). Si no la tenés, como si fuera nivel 1.
   j.danoHabilidad = function (k, nivel) {
     const n = nivel || Math.max(1, j.nivelHabilidad(k));

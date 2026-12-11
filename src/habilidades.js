@@ -98,7 +98,7 @@ if (toque && estado.detalle !== undefined) {
     else avisar("Los 5 lugares están llenos: sacá una primero.");
   } else if (k >= 0 && U.tocado(toque, btnMejorar)) {
     if (j.subirHabilidad(k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelHabilidad(k) + "!");
-    else avisar("Faltan copias para mejorarla.");
+    else avisar(j.habilidadAlMaximo(k) ? "Ya está en su nivel máximo." : "Faltan copias para mejorarla.");
   }
   toque = null;
 }
@@ -214,7 +214,7 @@ R(16, GRILLA.y1 - 4, 704, GRILLA.y2 + 4, "120;80;45", 90);
     const m = j.miHabilidad(k), pide = j.copiasParaSubir(k), tengo = tiene ? m.copias : 0, puede = j.puedeSubirHabilidad(k);
     R(c.x1 - 2, barra.y1, c.x2 + 2, barra.y2, "50;35;25");
     if (tengo > 0) R(c.x1, barra.y1 + 2, c.x1 + (LADO * Math.min(1, tengo / pide)), barra.y2 - 2, puede ? "90;210;70" : "120;200;255");
-    centrar(copias[n], tengo + "/" + pide, c.cx, barra.y1 - 1);
+    centrar(copias[n], j.habilidadAlMaximo(k) ? "MÁX" : tengo + "/" + pide, c.cx, barra.y1 - 1);
     U.mostrar(copias[n], true);
     // Marcas: candado (no la tenés), "+" (se puede equipar), flecha verde (se puede mejorar)
     if (!tiene) { if (candados[n]) ubicar(candados[n], c.x2 - 30, c.y1 - 10, 0.4); else R(c.x2 - 26, c.y1 - 6, c.x2 + 4, c.y1 + 22, "230;190;60"); }
@@ -284,7 +284,8 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
         "  (" + f(j.danoHabilidad(k)) + ")\nEnfriamiento: " + h.enfriamiento + " s\n" +
         (h.efecto ? partir("Efecto: " + h.efecto + " (próximamente)", 40) + "\n" : "") +
         "\nPosesión: Vida, Ataque y Defensa +" + pct(h.posesion * Math.max(1, n)) + (tiene ? "" : " al tenerla") +
-        "\nCopias: " + (tiene ? j.miHabilidad(k).copias : 0) + " / " + j.copiasParaSubir(k);
+        "\nCopias: " + (tiene ? j.miHabilidad(k).copias : 0) + " / " + j.copiasParaSubir(k) +
+        "\nNivel máximo: " + h.nivelMaximo + (j.habilidadAlMaximo(k) ? "  (¡llegaste!)" : "");
       U.texto(btnEquipar, equipada ? "Quitar" : "Equipar");
       U.texto(btnMejorar, "Mejorar");
       U.mostrar(btnEquipar, tiene); U.mostrar(btnMejorar, tiene);

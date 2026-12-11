@@ -121,6 +121,8 @@ const sinTener = BH.findIndex((x, i) => !hb.tieneHabilidad(i));
 check(!hb.equiparGacha("habilidades", sinTener) && !hb.subirHabilidad(sinTener), "no se puede equipar ni mejorar una que no tenés");
 hb.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 10; });
 check(hb.subirTodas() > 0 && hb.habilidadesPorPoder().every((x) => !hb.puedeSubirHabilidad(x)), "Mejorar automático sube todo lo posible");
+hb.guardado.misHabilidades[hk].nivel = BH[hk].nivelMaximo; hb.guardado.misHabilidades[hk].copias = 1e6;
+check(!hb.subirHabilidad(hk) && BH[0].nivelMaximo === 300 && BH[37].nivelMaximo === 60, "no pasa de su nivel máximo (Normal 300 … Exótico 60)");
 const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] } });
 check(hv.habilidadesPorPoder().length === 4 && hv.guardado.misHabilidades[0].copias === 1 && hv.equipados("habilidades").length === 4, "partida vieja: las copias por rareza pasan a habilidades con nombre");
 

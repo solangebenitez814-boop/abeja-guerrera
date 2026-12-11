@@ -137,9 +137,9 @@ def main(xlsx_path):
         if r[3] not in nombres_gacha:
             sys.exit(f"Habilidades: la rareza '{r[3]}' de '{r[1]}' no existe")
         habs.append({"nombre": r[1], "corto": r[2], "rareza": nombres_gacha.index(r[3]), "enfriamiento": num(r[4]),
-                     "dano": num(round(r[5] / 100, 4)), "posesion": num(round(r[6], 4)), "efecto": r[8] or ""})
+                     "dano": num(round(r[5] / 100, 4)), "posesion": num(round(r[6], 4)), "efecto": r[8] or "", "nivelMaximo": r[10]})
     table("habilidades", "Habilidades (38, como Legend of Mushroom)", "Habilidades",
-          "nombre, nombre corto, rareza (0 = Normal ... 7 = Exótico), enfriamiento en seg, daño × ATK, posesión por nivel, efecto extra (todavía no se usa)", habs)
+          "nombre, nombre corto, rareza (0 = Normal ... 7 = Exótico), enfriamiento en seg, daño × ATK, posesión por nivel, efecto extra (todavía no se usa), nivel máximo", habs)
     nt = wb["Niveles de tienda"]
     niveles, actual = {}, None
     for r in nt.iter_rows(min_row=1, values_only=True):
