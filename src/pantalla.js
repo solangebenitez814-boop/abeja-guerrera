@@ -42,6 +42,13 @@ const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla
 const sinTilde = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };
 const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
+const CARTEL_ZONA = { x1: 414, y1: 1046, x2: 486, y2: 1136 }; // cartelito violeta con el nivel de la colmena
+// Ventana "Mejora de Colmena": plantilla ventana_colmena.png (756x1344) a escala 0,88; vc() pasa medidas de la plantilla a la pantalla
+const VC = { x: 27, y: 20, esc: 0.88 };
+const vc = function (x, y) { return [VC.x + x * VC.esc, VC.y + y * VC.esc]; };
+const zona = function (x1, y1, x2, y2) { const a = vc(x1, y1), b = vc(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
+const MEJ_VENTANA = zona(30, 50, 726, 1250), MEJ_COMPRAR = zona(437, 875, 667, 965), MEJ_BOTON = zona(257, 1030, 505, 1105), MEJ_CERRAR = zona(325, 1220, 430, 1320);
+const dentroZ = function (z) { return dentro(z.x1, z.y1, z.x2, z.y2); };
 
 // ---------- Botones ----------
 const btnColmena = obj("BtnColmena"), btnMejorar = obj("BtnMejorar"), btnAutoColmena = obj("BtnAutoColmena");
@@ -53,11 +60,16 @@ const hayItem = function () { return !!g.itemNuevo; };
 
 if (j.necesitaElegirClase()) {
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
+} else if (toque && estado.verMejora) {
+  // Ventana "Mejora de Colmena": Comprar paga, Mejorar sube el nivel; la X o tocar afuera la cierra
+  if (dentroZ(MEJ_COMPRAR)) { if (!j.pagarMejoraColmena() && !j.mejoraColmenaPagada()) estado.mensaje = j.colmenaAlMaximo() ? "La colmena ya está al máximo." : "Te falta oro para mejorar la colmena."; }
+  else if (dentroZ(MEJ_BOTON)) j.terminarMejoraColmena();
+  else if (dentroZ(MEJ_CERRAR) || !dentroZ(MEJ_VENTANA)) estado.verMejora = false;
 } else if (toque) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
+  else if (tocado(btnMejorar) || dentro(CARTEL_ZONA.x1, CARTEL_ZONA.y1, CARTEL_ZONA.x2, CARTEL_ZONA.y2)) estado.verMejora = true;
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
-  else if (tocado(btnMejorar)) j.mejorarColmena();
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
@@ -343,7 +355,7 @@ if (item && !eligiendo) {
 // ABAJO: mejorar colmena, la colmena, Auto
 // =====================================================================
 if (!obj("SprPanel")) R(0, 1057, 720, 1180, "60;44;30"); // si no, el fondo de madera
-U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar colmena\n" + f(j.costoMejora()) + " oro");
+U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar\ncolmena"); // abre la ventana Mejora de Colmena
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
 if (obj("SprPanel")) R(26, 1130, 160, 1176, "0;0;0", 130);
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
@@ -432,5 +444,75 @@ if (eligiendo) {
   for (let i = 1; i < botonesClase.length; i++) {
     const b = botonesClase[i];
     if (b) { const c = U.caja(b, 18); U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, "255;209;26"); U.ponerColor(b, "0;0;0"); }
+  }
+}
+
+// =====================================================================
+// Ventana "Mejora de Colmena" (como "Mejora de Lámpara Mágica" de LoM, con la plantilla de Macarena)
+// =====================================================================
+{
+  const ver = !!estado.verMejora && !j.necesitaElegirClase();
+  const ventana = obj("SprVentanaColmena"), encima = obj("DibujoFicha") || pintorArriba;
+  const nombres = U.todos(runtimeScene, "TxtMejNombre"), ahora = U.todos(runtimeScene, "TxtMejAhora"), sig = U.todos(runtimeScene, "TxtMejSig");
+  const monedas = runtimeScene.getObjects("SprMejMoneda") || [];
+  ["TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejNivel", "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton"]
+    .forEach(function (n) { U.mostrar(obj(n), ver); });
+  nombres.concat(ahora, sig, monedas).forEach(function (o) { U.mostrar(o, ver); });
+  U.mostrar(ventana, ver);
+  if (ver) {
+    const P2 = function (x, y) { return vc(x, y); };
+    const maximo = j.colmenaAlMaximo(), pagada = j.mejoraColmenaPagada();
+    const pa = j.probabilidades(g.colmena), ps = maximo ? null : j.probabilidades(g.colmena + 1);
+    U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 140); // oscurece lo de atrás
+    if (ventana) { ventana.setScale(VC.esc); ventana.setX(VC.x); ventana.setY(VC.y); }
+    else U.rect(pintorArriba, MEJ_VENTANA.x1, MEJ_VENTANA.y1, MEJ_VENTANA.x2, MEJ_VENTANA.y2, "245;232;200");
+    // título en la cinta oscura
+    U.centrarEn(obj("TxtMejTitulo"), "Mejora de Colmena", P2(378, 0)[0], P2(0, 103)[1]);
+    // contadores: oro (con la moneda) e ítems
+    const m0 = monedas[0], b1 = zona(110, 170, 266, 207), b2 = zona(293, 170, 453, 207);
+    if (m0) { m0.setScale(0.2); m0.setX(b1.x1 - 12); m0.setY(b1.y1 - 2); }
+    U.centrarEn(obj("TxtMejOro"), f(g.oro), (b1.x1 + 22 + b1.x2) / 2, (b1.y1 + b1.y2) / 2);
+    U.centrarEn(obj("TxtMejItems"), "Ítems nv " + j.nivelItem(), (b2.x1 + b2.x2) / 2, (b2.y1 + b2.y2) / 2);
+    // franja clara: Nivel actual >> Siguiente nivel
+    const tira = zona(93, 233, 675, 283);
+    U.centrarEn(obj("TxtMejNivel"), "Nivel actual: " + g.colmena + "   »   " + (maximo ? "Nivel máximo" : "Siguiente nivel: " + (g.colmena + 1)), (tira.x1 + tira.x2) / 2, (tira.y1 + tira.y2) / 2);
+    // 12 filas (una por rareza de equipo): se pintan encima de las 11 filas de la plantilla
+    const zonaFilas = zona(96, 290, 668, 780);
+    U.rect(encima, zonaFilas.x1, zonaFilas.y1, zonaFilas.x2, zonaFilas.y2, "247;236;212");
+    const alto = (zonaFilas.y2 - zonaFilas.y1) / 12, medio = P2(430, 0)[0];
+    const fmt = function (p) { return String(Math.round(p * 1000) / 10).replace(".", ",") + "%"; };
+    const aclarar = function (c) { return c.split(";").map(function (v) { return Math.round(+v + (255 - v) * 0.45); }).join(";"); };
+    A.BALANCE.rarezas.forEach(function (r, i) {
+      const y1 = zonaFilas.y1 + i * alto + 2, y2 = y1 + alto - 4, cy = (y1 + y2) / 2, color = U.COLORES_RAREZA[i];
+      const x1 = P2(103, 0)[0], x2 = P2(662, 0)[0];
+      U.rect(encima, x1, y1, medio, y2, color, 255);
+      U.rect(encima, medio, y1, x2, y2, aclarar(color), 255);
+      U.centrarEn(nombres[i], r.nombre, (x1 + P2(312, 0)[0]) / 2, cy);
+      U.centrarEn(ahora[i], fmt(pa[i]), (P2(312, 0)[0] + medio) / 2, cy);
+      U.centrarEn(sig[i], ps ? fmt(ps[i]) : "—", (medio + x2) / 2, cy);
+    });
+    // cinta de abajo, texto y barra de progreso (se llena al pagar)
+    U.centrarEn(obj("TxtMejCinta"), "Mejora de Colmena", P2(378, 0)[0], P2(0, 822)[1]);
+    const desc = obj("TxtMejDesc"), zd = zona(100, 872, 425, 940);
+    if (desc) { U.texto(desc, "Mejorar te da más probabilidades\nde conseguir equipamiento\navanzado"); desc.setX(zd.x1 + 2); desc.setY(zd.y1); }
+    const barra = zona(103, 950, 418, 978), costo = j.costoMejora();
+    const lleno = maximo || pagada ? 1 : Math.min(1, costo > 0 ? g.oro / costo : 1);
+    U.rect(encima, barra.x1 + 2, barra.y1 + 2, barra.x1 + 2 + (barra.x2 - barra.x1 - 4) * lleno, barra.y2 - 2, pagada || maximo ? "140;210;60" : "230;180;60");
+    U.centrarEn(obj("TxtMejBarra"), maximo ? "Máximo" : pagada ? "¡Listo para mejorar!" : f(Math.min(g.oro, costo)) + " / " + f(costo), (barra.x1 + barra.x2) / 2, (barra.y1 + barra.y2) / 2);
+    // botón verde: Comprar (paga el oro). Ya pagado o al máximo, queda gris.
+    const comprar = obj("TxtMejComprar"), m1 = monedas[1], pc = MEJ_COMPRAR;
+    if (pagada || maximo) {
+      U.rect(encima, pc.x1 + 4, pc.y1 + 4, pc.x2 - 4, pc.y2 - 6, "120;120;120", 235);
+      U.centrarEn(comprar, maximo ? "Máximo" : "Pagado", (pc.x1 + pc.x2) / 2, (pc.y1 + pc.y2) / 2 - 2);
+      if (m1) U.mostrar(m1, false);
+    } else {
+      U.centrarEn(comprar, "Comprar\n     " + f(costo), (pc.x1 + pc.x2) / 2, (pc.y1 + pc.y2) / 2 - 2);
+      if (comprar) U.ponerColor(comprar, j.puedeMejorar() ? "255;255;255" : "255;150;150");
+      if (m1 && comprar) { const a = comprar.getAABB(); m1.setScale(0.17); m1.setX((pc.x1 + pc.x2) / 2 - 38); m1.setY(a.max[1] - 30); }
+    }
+    // botón gris "Mejorar": se pone verde cuando ya pagaste
+    const pb = MEJ_BOTON;
+    if (pagada) U.rect(encima, pb.x1 + 6, pb.y1 + 6, pb.x2 - 6, pb.y2 - 10, "100;180;50", 245);
+    U.centrarEn(obj("TxtMejBoton"), "Mejorar", (pb.x1 + pb.x2) / 2, (pb.y1 + pb.y2) / 2 - 3);
   }
 }

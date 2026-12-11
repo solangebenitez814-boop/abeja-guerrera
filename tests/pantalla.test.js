@@ -94,6 +94,21 @@ check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
+// Ventana "Mejora de Colmena"
+{
+  const xy = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
+  const jj = gdjs.abeja.estado.juego, nivel0 = jj.guardado.colmena;
+  xy(440, 1095);
+  check(!oculto("TxtMejTitulo") && actual.objetos.TxtMejNombre.length === 12 && txt("TxtMejNivel").includes("Nivel actual: " + nivel0),
+    "el cartelito del nivel abre Mejora de Colmena (12 rarezas): " + txt("TxtMejNivel"));
+  jj.guardado.oro = 1e9;
+  xy(513, 830);
+  check(txt("TxtMejBarra") === "¡Listo para mejorar!" && jj.guardado.colmena === nivel0, "Comprar paga y llena la barra (todavía no sube)");
+  xy(362, 959);
+  check(jj.guardado.colmena === nivel0 + 1 && txt("TxtMejNivel").includes("Nivel actual: " + (nivel0 + 1)), "Mejorar sube la colmena a " + jj.guardado.colmena);
+  xy(362, 1138);
+  check(oculto("TxtMejTitulo"), "la X cierra la ventana");
+}
 tocar("BtnAuto");
 check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");
 tocar("BtnAuto");

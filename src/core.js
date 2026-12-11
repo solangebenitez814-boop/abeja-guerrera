@@ -244,6 +244,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // Probabilidad de cada rareza en un nivel de colmena (igual que la hoja Colmena)
   j.probabilidades = function (nivelColmena) {
+    // si la planilla trae la tabla por nivel (hoja Colmena), se usa tal cual
+    if (B.probColmena && B.probColmena[nivelColmena - 1]) return B.probColmena[nivelColmena - 1].slice();
     const pesos = B.rarezas.map(function (r) {
       if (nivelColmena < r.aparece || nivelColmena >= r.dejaDeSalir) return 0;
       return r.peso * Math.pow(1 + r.cambioPeso, nivelColmena - r.aparece);
@@ -304,8 +306,25 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
 
   j.mejorarColmena = function () {
+    if (g.colmenaPagada) return j.terminarMejoraColmena();
     if (!j.puedeMejorar()) return false;
     g.oro -= j.costoMejora();
+    g.colmena++;
+    anotar("¡Colmena mejorada a nivel " + g.colmena + "!");
+    return true;
+  };
+  // Ventana "Mejora de Colmena" (como la lámpara de LoM): primero se paga con "Comprar"
+  // (la barra se llena) y después el botón "Mejorar" sube el nivel.
+  j.mejoraColmenaPagada = function () { return !!g.colmenaPagada; };
+  j.pagarMejoraColmena = function () {
+    if (g.colmenaPagada || !j.puedeMejorar()) return false;
+    g.oro -= j.costoMejora();
+    g.colmenaPagada = true;
+    return true;
+  };
+  j.terminarMejoraColmena = function () {
+    if (!g.colmenaPagada) return false;
+    g.colmenaPagada = false;
     g.colmena++;
     anotar("¡Colmena mejorada a nivel " + g.colmena + "!");
     return true;

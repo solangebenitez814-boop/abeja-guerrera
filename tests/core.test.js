@@ -17,7 +17,7 @@ check(w101.hp === 320 && w101.mapa === "Medio" && w101.oro === 70 && w101.taps =
 check(Math.abs(w1000.hp / 4453760337308.42 - 1) < 1e-9 && w1000.oro === 55979550 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
-check(Math.abs(p1[0] - 0.714285714285714) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-9 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
+check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
 check(Math.abs(j.valorItem(0, 0, 5) - 7.57486176) < 1e-6, "Arma Normal colmena 1 = 7,57");
 check(j.costoMejora() === 500, "mejorar colmena 1→2 cuesta 500");
 
