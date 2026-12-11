@@ -6,7 +6,8 @@ Uso:  python tools/build_project.py
 - src/core.js      lógica del core loop
 - src/comun.js     ayudas compartidas por todas las pantallas
 - src/pantalla.js  pantalla "Juego"
-- src/equipar.js   pantallas "Companeros" y "Habilidades"
+- src/equipar.js   pantalla "Companeros"
+- src/habilidades.js pantalla "Habilidades" (como Legend of Mushroom)
 - src/tienda.js    pantalla "Tienda"
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
@@ -29,7 +30,11 @@ def read(name):
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
 CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa",
-             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto"}
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto",
+             # pantalla Habilidades
+             "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
+             "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto"}
+N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -297,6 +302,48 @@ def main():
             f"PANTALLA {name.upper()}: elegir cuáles se usan (hasta 5).\n"
             "BtnLugar = los 5 lugares (de izquierda a derecha). BtnRareza = la lista de los que tenés, de mejor a peor.")
 
+    fuera = (-500, -500)
+    iconos_hab = [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    habilidades = scene("Habilidades", [
+        ("TxtTitulo", "Habilidad", 44, "255;235;150", True, "left", [(250, 30)]),
+        ("BtnInfo", "i", 30, "0;0;0", True, "center", [(660, 20)]),
+        ("TxtPlan", "Plan 1", 26, W, True, "left", [(80, 148)]),
+        ("TxtEnUso", "En uso", 30, "110;80;50", True, "left", [(560, 146)]),
+        ("TxtLugarNombre", "+", 17, W, True, "left", [fuera] * 5),
+        ("TxtLugarNivel", "Lv.1", 18, W, True, "left", [fuera] * 5),
+        ("TxtPosesionTitulo", "Posesión total:", 23, W, True, "left", [(36, 386)]),
+        ("TxtPosesion", "Vida, Ataque, Defensa +0%", 23, "130;240;100", True, "left", [(222, 386)]),
+        ("TxtHabNombre", "—", 16, W, True, "left", [fuera] * N_HABILIDADES),
+        ("TxtHabNivel", "Lv.1", 18, W, True, "left", [fuera] * N_HABILIDADES),
+        ("TxtHabCopias", "0/1", 16, W, True, "left", [fuera] * N_HABILIDADES),
+        ("TxtMensaje", "", 20, "255;240;200", True, "left", [(60, 1066)]),
+        ("BtnEquiparAuto", "Equipar\nautomático", 24, W, True, "center", [(130, 1122)]),
+        ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
+        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
+        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+        # Ficha de una habilidad (ventana encima de todo)
+        ("TxtDetalle", "", 24, "60;40;20", False, "left", [(80, 390)]),
+        ("BtnDetEquipar", "Equipar", 26, "0;0;0", True, "center", [(100, 900)]),
+        ("BtnDetMejorar", "Mejorar", 26, "0;0;0", True, "center", [(290, 900)]),
+        ("BtnDetCerrar", "Cerrar", 26, "0;0;0", True, "center", [(490, 900)]),
+    ], {"TxtDetalle", "BtnDetEquipar", "BtnDetMejorar", "BtnDetCerrar"}, "habilidades.js",
+        "PANTALLA HABILIDADES (como Legend of Mushroom): cinta con título, las 5 en uso, posesión total,\n"
+        "grilla de 5 columnas con todas las habilidades (se arrastra), Equipar automático y Mejorar automático.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprCinta", [("cinta", "cinta_titulo.png")], 41, 0, 5),
+                 ("SprInfo", [("info", "boton_info.png")], 640, 8, 5),
+                 ("SprLugarIcono", iconos_hab, *fuera, 5, 5),
+                 ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
+                 ("SprHabIcono", iconos_hab, *fuera, 5, N_HABILIDADES),
+                 ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, N_HABILIDADES),
+                 ("SprHabMas", [("mas", "mas.png")], *fuera, 6, N_HABILIDADES),
+                 ("SprHabFlecha", [("flecha", "flecha_mejora.png")], *fuera, 6, N_HABILIDADES),
+                 ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
+                 ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
+                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5)])
+
     tienda = scene("Tienda", [
         ("TabCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 30)]),
         ("TabHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 30)]),
@@ -310,7 +357,7 @@ def main():
         "PANTALLA TIENDA: los sorteos de compañeros y de habilidades.\n"
         "Arriba se elige la tienda. Sortear 15 o 35: con tickets o, si no alcanzan, con diamantes.")
 
-    layouts = [juego, equipar_scene("Companeros"), equipar_scene("Habilidades"), tienda]
+    layouts = [juego, equipar_scene("Companeros"), habilidades, tienda]
 
     project = {
         "firstLayout": "Juego",

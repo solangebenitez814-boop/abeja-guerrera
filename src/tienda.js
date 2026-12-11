@@ -53,6 +53,9 @@ let detalle;
 if (estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
   detalle = "¡Enhorabuena por conseguir!\n\n";
   j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) detalle += RG[r].nombre + "  ×" + n + "\n"; });
+  if (j.ultimoSorteo.nuevas && j.ultimoSorteo.nuevas.length) {
+    detalle += "\n¡Nuevas!  " + j.ultimoSorteo.nuevas.map(function (k) { return A.BALANCE.habilidades[k].nombre; }).join(", ").replace(/(([^,]*,){2})/g, "$1\n") + "\n";
+  }
   if (j.ultimoSorteo.subioA) detalle += "\n¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!\nAhora salen mejores rarezas.";
 } else {
   detalle = "Probabilidades (nivel " + nivel.nivel + "):\n";

@@ -100,6 +100,30 @@ const golpesAntes = h.golpes.length; h.golpes.length = 0;
 check(h.usarHabilidad(0) && h.cargaHabilidad(0) === 0 && h.golpes.some((x) => x.tipo === "habilidad"), "tocarla la usa y vuelve a cargar");
 check(!h.usarHabilidad(0), "no se puede usar de nuevo hasta que cargue");
 
+// Habilidades con nombre (como Legend of Mushroom)
+const BH = B.habilidades;
+check(BH.length === 38 && BH[0].nombre === "Doble Aguijón" && BH[37].rareza === 7, "38 habilidades cargadas de la planilla");
+let hb = nuevo(21);
+check(hb.posesionTotal() === 0 && hb.habilidadesPorPoder().length === 0, "se empieza sin habilidades");
+const atk0 = hb.stats.atk;
+hb.sortear("habilidades", 15);
+const tengo = hb.habilidadesPorPoder();
+check(tengo.length > 0 && tengo.every((x) => BH[x].rareza <= 2), "sortear da habilidades con nombre (" + tengo.map((x) => BH[x].nombre).join(", ") + ")");
+const copiasTot = hb.guardado.misHabilidades.reduce((a, m) => a + (m.nivel > 0 ? 1 + m.copias : 0), 0);
+check(copiasTot === 15, "las 15 copias quedan guardadas (la primera desbloquea, las otras se juntan)");
+check(Math.abs(hb.posesionTotal() - tengo.reduce((a, x) => a + BH[x].posesion, 0)) < 1e-9 && hb.stats.atk > atk0, "la posesión suma Vida, Ataque y Defensa: +" + Math.round(hb.posesionTotal() * 1000) / 10 + "%");
+check(hb.equipados("habilidades").length === Math.min(5, tengo.length) && hb.equipados("habilidades")[0] === tengo[0], "se equipan solas las más fuertes");
+const hk = tengo[0]; hb.guardado.misHabilidades[hk].copias = 5;
+check(hb.copiasParaSubir(hk) === 2 && hb.subirHabilidad(hk) && hb.nivelHabilidad(hk) === 2 && hb.guardado.misHabilidades[hk].copias === 3, "nivel 1 → 2 gasta 2 copias");
+check(hb.copiasParaSubir(hk) === 3 && hb.subirHabilidad(hk) && hb.nivelHabilidad(hk) === 3 && !hb.subirHabilidad(hk), "nivel 2 → 3 gasta 3 (como LoM: Lv.2 pide 3)");
+check(Math.abs(hb.danoHabilidad(hk) / (BH[hk].dano * hb.stats.atk) - (1 + 2 * P.habilidadDanoPorNivel)) < 1e-9, "el daño sube con el nivel");
+const sinTener = BH.findIndex((x, i) => !hb.tieneHabilidad(i));
+check(!hb.equiparGacha("habilidades", sinTener) && !hb.subirHabilidad(sinTener), "no se puede equipar ni mejorar una que no tenés");
+hb.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 10; });
+check(hb.subirTodas() > 0 && hb.habilidadesPorPoder().every((x) => !hb.puedeSubirHabilidad(x)), "Mejorar automático sube todo lo posible");
+const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] } });
+check(hv.habilidadesPorPoder().length === 4 && hv.guardado.misHabilidades[0].copias === 1 && hv.equipados("habilidades").length === 4, "partida vieja: las copias por rareza pasan a habilidades con nombre");
+
 // Niveles de tienda
 let kn = nuevo(9); kn.guardado.tickets.companeros = 100000;
 check(kn.nivelTienda("companeros").nivel === 1, "la tienda arranca en nivel 1");

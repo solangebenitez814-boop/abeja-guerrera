@@ -230,16 +230,16 @@ if (sprPoder) {
       U.texto(t, m ? "" : "vacío"); U.ponerColor(t, "170;160;150");
       continue;
     }
-    const carga = j.cargaHabilidad(i), nombre = A.BALANCE.rarezasGacha[r].nombre;
+    const carga = j.cargaHabilidad(i), hab = A.BALANCE.habilidades[r], nombre = hab.corto, rareza = hab.rareza;
     if (m) {
       if (m.setOpacity) m.setOpacity(carga >= 1 ? 255 : 210);
       R(h.x1 + 8, h.y2 + 3, h.x2 - 8, h.y2 + 9, "0;0;0", 200);
       R(h.x1 + 8, h.y2 + 3, h.x1 + 8 + (h.x2 - h.x1 - 16) * carga, h.y2 + 9, carga >= 1 ? "255;230;80" : "120;200;255");
       U.texto(t, nombre);
       t.setX(h.cx - nombre.length * 4.2); t.setY(h.y1 + 31);
-      U.ponerColor(t, U.COLORES_GACHA[r]);
+      U.ponerColor(t, U.COLORES_GACHA[rareza]);
     } else {
-      R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[r]);
+      R(h.x1, h.y1, h.x2, h.y2, U.COLORES_GACHA[rareza]);
       R(h.x1, h.y1, h.x2, h.y1 + (h.y2 - h.y1) * (1 - carga), "0;0;0", 150);
       U.texto(t, nombre); U.ponerColor(t, "0;0;0");
     }

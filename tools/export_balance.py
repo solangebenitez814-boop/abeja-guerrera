@@ -47,8 +47,8 @@ PARAMS = [
     ("Daño de compañero Normal (× ATK abeja)", "companeroDano", "Daño por golpe de un compañero Normal, × ATK de la abeja"),
     ("Golpes por segundo de un compañero", "companeroGolpesPorSeg", ""),
     ("Habilidades equipadas a la vez", "habilidadesEquipadas", ""),
-    ("Daño de habilidad Normal (× ATK abeja)", "habilidadDano", "Daño por uso de una habilidad Normal, × ATK de la abeja"),
-    ("Enfriamiento de habilidad (seg)", "habilidadEnfriamiento", "Segundos entre usos"),
+    ("Mejora de daño de habilidad por nivel", "habilidadDanoPorNivel", "0.1 = +10 % de daño por nivel de la habilidad"),
+    ("Copias para subir de nivel 1→2 (habilidad)", "habilidadCopiasBase", "Nivel N pide esto + (N − 1) copias"),
     ("Gacha: tirada chica (cantidad)", "tiradaChica", ""),
     ("Gacha: tirada grande (cantidad)", "tiradaGrande", ""),
     ("Gacha: tirada de 35 repetida desde la pantalla de resultados (tickets)", "tiradaGrandeRepetidaTickets", "Precio en tickets de repetir la tirada grande"),
@@ -129,6 +129,17 @@ def main(xlsx_path):
              for r in ch.iter_rows(min_row=16, max_row=23, values_only=True) if isinstance(r[0], int)]
     table("rarezasGacha", "Rarezas de compañeros y habilidades", "Compañeros y habilidades",
           "nombre, multiplicador de poder, probabilidad en la tienda de compañeros y en la de habilidades", gacha)
+    nombres_gacha = [x["nombre"] for x in gacha]
+    habs = []
+    for r in wb["Habilidades"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        if r[3] not in nombres_gacha:
+            sys.exit(f"Habilidades: la rareza '{r[3]}' de '{r[1]}' no existe")
+        habs.append({"nombre": r[1], "corto": r[2], "rareza": nombres_gacha.index(r[3]), "enfriamiento": num(r[4]),
+                     "dano": num(round(r[5] / 100, 4)), "posesion": num(round(r[6], 4)), "efecto": r[8] or ""})
+    table("habilidades", "Habilidades (38, como Legend of Mushroom)", "Habilidades",
+          "nombre, nombre corto, rareza (0 = Normal ... 7 = Exótico), enfriamiento en seg, daño × ATK, posesión por nivel, efecto extra (todavía no se usa)", habs)
     nt = wb["Niveles de tienda"]
     niveles, actual = {}, None
     for r in nt.iter_rows(min_row=1, values_only=True):
