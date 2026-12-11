@@ -1,0 +1,302 @@
+// =====================================================================
+// PANTALLA "Habilidades" (misma distribución que Legend of Mushroom):
+//   1. cinta roja con el título y el botón (i)
+//   2. panel de las 5 habilidades en uso ("Plan 1")
+//   3. posesión total: lo que suman a Vida, Ataque y Defensa todas las que tenés
+//   4. grilla de 5 columnas con TODAS las habilidades (se arrastra para ver más)
+//   5. botones "Equipar automático" y "Mejorar automático"
+//   6. pestañas de abajo
+// Tocá una habilidad para ver su ficha, equiparla, sacarla o mejorarla.
+// Los rectángulos de color van detrás de los íconos (habilidad_01.png ... _38.png).
+// =====================================================================
+const A = gdjs.abeja, U = A.ui;
+const estado = U.estado();
+const j = estado.juego, g = j.guardado, f = j.formato, H = A.BALANCE.habilidades, RG = A.BALANCE.rarezasGacha;
+const obj = function (n) { return U.obj(runtimeScene, n); };
+const todos = function (n) { return runtimeScene.getObjects(n) || []; };
+
+U.avanzar(runtimeScene);
+
+const pintor = obj("Dibujo"), arriba = obj("DibujoArriba");
+const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
+const RA = function (x1, y1, x2, y2, c, op) { U.rect(arriba, x1, y1, x2, y2, c, op); };
+const pct = function (x) { return String(Math.round(x * 1000) / 10).replace(".", ",") + "%"; };
+// Pone un texto centrado en cx (y arriba en y)
+const centrar = function (t, s, cx, y) {
+  if (!t) return;
+  U.texto(t, s);
+  const a = t.getAABB();
+  t.setX(cx - (a.max[0] - a.min[0]) / 2); t.setY(y);
+};
+const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };
+// Parte un texto largo en renglones de hasta n letras
+const partir = function (s, n) {
+  const out = []; let linea = "";
+  String(s).split(" ").forEach(function (p) {
+    if (linea && (linea + " " + p).length > n) { out.push(linea); linea = p; } else linea = linea ? linea + " " + p : p;
+  });
+  if (linea) out.push(linea);
+  return out.join("\n");
+};
+
+// ---------- Zonas (pantalla de 720 x 1280) ----------
+const COL = function (c) { return 84 + 138 * c; };           // centro de cada columna (5 columnas)
+const LADO = 112;                                            // lado de un casillero de la grilla
+const LUGAR = function (i) { const cx = COL(i); return { x1: cx - 58, y1: 206, x2: cx + 58, y2: 322, cx: cx }; };
+const GRILLA = { y1: 432, y2: 1060, fila: 150 };
+const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
+const BTN_AUTO = [{ x1: 56, y1: 1098, x2: 328, y2: 1207 }, { x1: 392, y1: 1098, x2: 664, y2: 1207 }];
+const DETALLE = { x1: 50, y1: 360, x2: 670, y2: 980 };
+const INFO = { x1: 640, y1: 8, x2: 704, y2: 72 };
+
+// Orden de la grilla: primero las que tenés (de mejor a peor rareza), después las que no (de menor a mayor)
+const orden = H.map(function (h, k) { return k; }).sort(function (a, b) {
+  const ta = j.tieneHabilidad(a), tb = j.tieneHabilidad(b);
+  if (ta !== tb) return ta ? -1 : 1;
+  if (ta) return H[b].rareza - H[a].rareza || j.nivelHabilidad(b) - j.nivelHabilidad(a) || a - b;
+  return H[a].rareza - H[b].rareza || a - b;
+});
+const filas = Math.ceil(H.length / 5);
+const scrollMaximo = Math.max(0, filas * GRILLA.fila - (GRILLA.y2 - GRILLA.y1));
+const casillero = function (n) { // n = posición en la grilla
+  const cx = COL(n % 5), y1 = GRILLA.y1 + 8 + Math.floor(n / 5) * GRILLA.fila - (estado.scrollHab || 0);
+  return { x1: cx - LADO / 2, y1: y1, x2: cx + LADO / 2, y2: y1 + LADO, cx: cx };
+};
+const dentroGrilla = function (y1, y2) { return y1 >= GRILLA.y1 && y2 <= GRILLA.y2; };
+
+// ---------- Toques y arrastre (para mover la grilla) ----------
+let toque = null;
+{
+  const entrada = runtimeScene.getGame().getInputManager();
+  const xy = runtimeScene.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
+  if (entrada.isMouseButtonPressed && entrada.isMouseButtonPressed(0)) {
+    if (!estado.arrastre) estado.arrastre = { y: xy[1], scroll: estado.scrollHab || 0, movio: false, enGrilla: xy[1] >= GRILLA.y1 && xy[1] <= GRILLA.y2 };
+    const d = xy[1] - estado.arrastre.y;
+    if (Math.abs(d) > 12) estado.arrastre.movio = true;
+    if (estado.arrastre.movio && estado.arrastre.enGrilla && estado.detalle === undefined) estado.scrollHab = estado.arrastre.scroll - d;
+  } else {
+    const t = U.toque(runtimeScene);
+    if (t && !(estado.arrastre && estado.arrastre.movio)) toque = t;
+    estado.arrastre = null;
+  }
+  if (entrada.getMouseWheelDelta && entrada.getMouseWheelDelta()) estado.scrollHab = (estado.scrollHab || 0) - entrada.getMouseWheelDelta() / 2;
+  estado.scrollHab = Math.max(0, Math.min(scrollMaximo, estado.scrollHab || 0));
+}
+const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2; };
+const avisar = function (s) { estado.mensaje = s; estado.timerMensaje = 3; };
+
+const btnEquipar = obj("BtnDetEquipar"), btnMejorar = obj("BtnDetMejorar"), btnCerrar = obj("BtnDetCerrar");
+// estado.detalle: n° de habilidad con la ficha abierta, -1 = ventana de ayuda (i), undefined = cerrada
+if (toque && estado.detalle !== undefined) {
+  const k = estado.detalle;
+  if (U.tocado(toque, btnCerrar) || !dentro(DETALLE)) estado.detalle = undefined;
+  else if (k >= 0 && U.tocado(toque, btnEquipar)) {
+    const lugar = g.equipados.habilidades.indexOf(k);
+    if (lugar >= 0) { j.quitarGacha("habilidades", lugar); avisar("Sacaste " + H[k].nombre + "."); estado.detalle = undefined; }
+    else if (!j.tieneHabilidad(k)) avisar("Todavía no la tenés: conseguila en la Tienda.");
+    else if (j.equiparGacha("habilidades", k)) { avisar("Equipaste " + H[k].nombre + "."); estado.detalle = undefined; }
+    else avisar("Los 5 lugares están llenos: sacá una primero.");
+  } else if (k >= 0 && U.tocado(toque, btnMejorar)) {
+    if (j.subirHabilidad(k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelHabilidad(k) + "!");
+    else avisar(j.habilidadAlMaximo(k) ? "Ya está en su nivel máximo." : "Faltan copias para mejorarla.");
+  }
+  toque = null;
+}
+if (toque) {
+  if (dentro(INFO)) estado.detalle = -1;
+  else if (dentro(NAV(0))) return U.irA(runtimeScene, "Juego");
+  else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
+  else if (dentro(NAV(3))) { estado.tienda = "habilidades"; estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
+  else if (dentro(BTN_AUTO[0])) {
+    j.equiparMejores("habilidades");
+    avisar(j.equipados("habilidades").length ? "Equipaste las más fuertes." : "Todavía no tenés habilidades: conseguilas en la Tienda.");
+  } else if (dentro(BTN_AUTO[1])) {
+    const subidas = j.subirTodas();
+    avisar(subidas ? "¡Mejoraste " + subidas + " nivel" + (subidas > 1 ? "es" : "") + "!" : "Ninguna tiene copias suficientes para mejorar.");
+  } else if (dentro({ x1: 36, y1: 138, x2: 300, y2: 190 })) avisar("Por ahora hay un solo plan.");
+  else {
+    for (let i = 0; i < j.lugares("habilidades"); i++) {
+      if (!dentro(LUGAR(i))) continue;
+      const k = g.equipados.habilidades[i];
+      if (k >= 0) estado.detalle = k; else avisar("Tocá una habilidad de abajo para equiparla.");
+    }
+    if (toque.y >= GRILLA.y1 && toque.y <= GRILLA.y2) {
+      orden.forEach(function (k, n) { if (dentro(casillero(n))) estado.detalle = k; });
+    }
+  }
+}
+if (estado.timerMensaje > 0) { estado.timerMensaje -= runtimeScene.getTimeManager().getElapsedTime() / 1000; if (estado.timerMensaje <= 0) estado.mensaje = ""; }
+
+// =====================================================================
+// 1. Fondo de madera y cinta con el título
+// =====================================================================
+if (!obj("SprFondoMadera")) R(0, 0, 720, 1280, "170;120;70");
+const cinta = obj("SprCinta");
+if (cinta) ubicar(cinta, 41, 0, 0.55); else R(60, 14, 660, 100, "200;50;50");
+centrar(obj("TxtTitulo"), "Habilidad", 360, 30);
+const info = obj("SprInfo");
+if (info) ubicar(info, INFO.x1, INFO.y1, 0.66); else R(INFO.x1, INFO.y1, INFO.x2, INFO.y2, "255;200;40");
+U.mostrar(obj("BtnInfo"), !info);
+
+// Dibujo de un casillero de habilidad: fondo del color de la rareza, nombre corto y nivel
+const dibujarHabilidad = function (k, c, txtNombre, txtNivel, icono) {
+  const tiene = j.tieneHabilidad(k);
+  R(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y2 + 4, "70;45;25");
+  R(c.x1, c.y1, c.x2, c.y2, U.COLORES_GACHA[H[k].rareza]);
+  if (icono) {
+    const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
+    if (icono.__anim !== anim) { icono.__anim = anim; icono.setAnimationName(anim); }
+    ubicar(icono, c.x1 + 2, c.y1 + 2, (LADO - 4) / 224);
+    if (icono.setOpacity) icono.setOpacity(tiene ? 255 : 110);
+    U.mostrar(txtNombre, false);
+  } else {
+    U.mostrar(txtNombre, true);
+    centrar(txtNombre, H[k].corto, c.cx, c.y1 + 36);
+  }
+  if (!tiene) R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 120);
+  U.mostrar(txtNivel, tiene);
+  if (tiene) { U.texto(txtNivel, "Lv." + j.nivelHabilidad(k)); txtNivel.setX(c.x1 + 8); txtNivel.setY(c.y2 - 30); }
+};
+
+// =====================================================================
+// 2. Panel de las habilidades en uso
+// =====================================================================
+R(16, 120, 704, 368, "110;70;35");
+R(24, 128, 696, 360, "250;236;205");
+R(36, 138, 300, 190, "120;80;45");
+U.texto(obj("TxtPlan"), "Plan 1  ▾");
+U.texto(obj("TxtEnUso"), "En uso");
+{
+  const nombres = todos("TxtLugarNombre"), niveles = todos("TxtLugarNivel");
+  const mases = todos("SprLugarMas"), iconos = todos("SprLugarIcono");
+  for (let i = 0; i < 5; i++) {
+    const c = LUGAR(i), k = i < j.lugares("habilidades") ? g.equipados.habilidades[i] : -1;
+    if (k >= 0) {
+      dibujarHabilidad(k, c, nombres[i], niveles[i], iconos[i]);
+      U.mostrar(mases[i], false);
+    } else {
+      R(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y2 + 4, "150;150;150");
+      R(c.x1, c.y1, c.x2, c.y2, "110;110;110");
+      U.mostrar(nombres[i], !mases[i]); U.mostrar(niveles[i], false); U.mostrar(iconos[i], false);
+      if (mases[i]) ubicar(mases[i], c.cx - 29, c.y1 + 29, 0.6); else centrar(nombres[i], "+", c.cx, c.y1 + 36);
+    }
+  }
+}
+
+// =====================================================================
+// 3. Posesión total
+// =====================================================================
+R(16, 376, 704, 424, "90;55;25");
+U.texto(obj("TxtPosesionTitulo"), "Posesión total:");
+U.texto(obj("TxtPosesion"), "Vida, Ataque, Defensa +" + pct(j.posesionTotal()));
+
+// =====================================================================
+// 4. Grilla con todas las habilidades
+// =====================================================================
+R(16, GRILLA.y1 - 4, 704, GRILLA.y2 + 4, "120;80;45", 90);
+{
+  const nombres = todos("TxtHabNombre"), niveles = todos("TxtHabNivel"), copias = todos("TxtHabCopias");
+  const candados = todos("SprHabCandado"), mases = todos("SprHabMas"), flechas = todos("SprHabFlecha"), iconos = todos("SprHabIcono");
+  orden.forEach(function (k, n) {
+    const c = casillero(n), barra = { y1: c.y2 + 8, y2: c.y2 + 30 };
+    const visible = dentroGrilla(c.y1 - 4, barra.y2);
+    const tiene = j.tieneHabilidad(k), equipada = g.equipados.habilidades.indexOf(k) >= 0;
+    [nombres[n], niveles[n], copias[n], candados[n], mases[n], flechas[n], iconos[n]].forEach(function (o) { U.mostrar(o, false); });
+    if (!visible) {
+      // Fila cortada arriba o abajo: solo el pedacito de color que entra
+      const y1 = Math.max(GRILLA.y1, c.y1), y2 = Math.min(GRILLA.y2, c.y2);
+      if (y2 > y1) R(c.x1, y1, c.x2, y2, U.COLORES_GACHA[H[k].rareza], 120);
+      return;
+    }
+    dibujarHabilidad(k, c, nombres[n], niveles[n], iconos[n]);
+    if (equipada) { R(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y1, "255;220;60"); R(c.x1 - 4, c.y2, c.x2 + 4, c.y2 + 4, "255;220;60"); }
+    // Barra de copias: x / las que pide para subir (0/1 = no la tenés)
+    const m = j.miHabilidad(k), pide = j.copiasParaSubir(k), tengo = tiene ? m.copias : 0, puede = j.puedeSubirHabilidad(k);
+    R(c.x1 - 2, barra.y1, c.x2 + 2, barra.y2, "50;35;25");
+    if (tengo > 0) R(c.x1, barra.y1 + 2, c.x1 + (LADO * Math.min(1, tengo / pide)), barra.y2 - 2, puede ? "90;210;70" : "120;200;255");
+    centrar(copias[n], j.habilidadAlMaximo(k) ? "MÁX" : tengo + "/" + pide, c.cx, barra.y1 - 1);
+    U.mostrar(copias[n], true);
+    // Marcas: candado (no la tenés), "+" (se puede equipar), flecha verde (se puede mejorar)
+    if (!tiene) { if (candados[n]) ubicar(candados[n], c.x2 - 30, c.y1 - 10, 0.4); else R(c.x2 - 26, c.y1 - 6, c.x2 + 4, c.y1 + 22, "230;190;60"); }
+    else if (!equipada) { if (mases[n]) ubicar(mases[n], c.x2 - 32, c.y1 - 12, 0.42); else R(c.x2 - 22, c.y1 - 6, c.x2 + 4, c.y1 + 20, "255;255;255"); }
+    if (puede) { if (flechas[n]) ubicar(flechas[n], c.x2 - 30, c.y2 - 36, 0.42); else R(c.x2 - 20, c.y2 - 28, c.x2 + 4, c.y2, "90;210;70"); }
+  });
+  for (let n = orden.length; n < nombres.length; n++) U.mostrar(nombres[n], false);
+}
+centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "Tocá una habilidad para ver su ficha." : "Conseguí habilidades en la Tienda."), 360, 1066);
+
+// =====================================================================
+// 5. Botones automáticos
+// =====================================================================
+[["SprBotonAzul", "BtnEquiparAuto", "Equipar\nautomático", "60;110;200"], ["SprBotonVerde", "BtnMejorarAuto", "Mejorar\nautomático", "90;170;60"]].forEach(function (b, i) {
+  const c = BTN_AUTO[i], spr = obj(b[0]);
+  if (spr) ubicar(spr, c.x1, c.y1, 0.85); else R(c.x1 + 8, c.y1 + 16, c.x2 - 8, c.y2 - 16, b[3]);
+  centrar(obj(b[1]), b[2], (c.x1 + c.x2) / 2, c.y1 + 24);
+});
+
+// =====================================================================
+// 6. Pestañas de abajo (Habilidades marcada)
+// =====================================================================
+{
+  const pestanas = [[obj("BtnNavJuego"), "Pelea", "255;209;26"], [obj("BtnCompaneros"), "Compañeros", "255;170;220"],
+    [obj("BtnHabilidades"), "Habilidades", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
+  const sprNavTienda = obj("SprNavTienda");
+  pestanas.forEach(function (p, i) {
+    const c = NAV(i);
+    if (i === 3 && sprNavTienda) { U.texto(p[0], ""); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
+    R(c.x1, c.y1, c.x2, c.y2, "90;70;50");
+    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 2 ? 255 : 170);
+    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);
+    U.ponerColor(p[0], "0;0;0");
+  });
+}
+
+// =====================================================================
+// Ventana encima de todo: ficha de una habilidad o ayuda (i)
+// =====================================================================
+{
+  const abierta = estado.detalle !== undefined, k = estado.detalle;
+  const txt = obj("TxtDetalle"), detIcono = obj("SprDetIcono");
+  U.mostrar(detIcono, false);
+  [txt, btnEquipar, btnMejorar, btnCerrar].forEach(function (o) { U.mostrar(o, abierta); });
+  if (abierta) {
+    const d = DETALLE;
+    RA(0, 0, 720, 1280, "0;0;0", 170);
+    RA(d.x1, d.y1, d.x2, d.y2, "110;70;35");
+    RA(d.x1 + 8, d.y1 + 8, d.x2 - 8, d.y2 - 8, "250;236;205");
+    let s;
+    if (k < 0) {
+      s = "CÓMO FUNCIONAN LAS HABILIDADES\n\n" +
+        partir("Se consiguen en la Tienda de habilidades. La primera copia la desbloquea y las repetidas sirven para subirla de nivel.", 40) + "\n\n" +
+        partir("Posesión: cada habilidad que tenés suma Vida, Ataque y Defensa, aunque no esté equipada. Cuanto más nivel, más suma.", 40) + "\n\n" +
+        partir("Equipá hasta 5: con AUTO se usan solas en la pelea.", 40);
+      U.mostrar(btnEquipar, false); U.mostrar(btnMejorar, false);
+    } else {
+      const h = H[k], tiene = j.tieneHabilidad(k), n = j.nivelHabilidad(k), equipada = g.equipados.habilidades.indexOf(k) >= 0;
+      RA(d.x2 - 144, d.y1 + 24, d.x2 - 24, d.y1 + 144, U.COLORES_GACHA[h.rareza]);
+      if (detIcono) {
+        const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
+        if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
+        ubicar(detIcono, d.x2 - 144, d.y1 + 24, 120 / 224);
+      }
+      s = partir(h.nombre, 24) + "\n" + RG[h.rareza].nombre + (tiene ? "   Lv." + n : "   (no la tenés)") + "\n\n\n" +
+        "Daño: " + Math.round(h.dano * 100 * (1 + A.BALANCE.parametros.habilidadDanoPorNivel * (Math.max(1, n) - 1))) + "% del ataque" +
+        "  (" + f(j.danoHabilidad(k)) + ")\nEnfriamiento: " + h.enfriamiento + " s\n" +
+        (h.efecto ? partir("Efecto: " + h.efecto + " (próximamente)", 40) + "\n" : "") +
+        "\nPosesión: Vida, Ataque y Defensa +" + pct(h.posesion * Math.max(1, n)) + (tiene ? "" : " al tenerla") +
+        "\nCopias: " + (tiene ? j.miHabilidad(k).copias : 0) + " / " + j.copiasParaSubir(k) +
+        "\nNivel máximo: " + h.nivelMaximo + (j.habilidadAlMaximo(k) ? "  (¡llegaste!)" : "");
+      U.texto(btnEquipar, equipada ? "Quitar" : "Equipar");
+      U.texto(btnMejorar, "Mejorar");
+      U.mostrar(btnEquipar, tiene); U.mostrar(btnMejorar, tiene);
+      if (tiene) {
+        U.fondoBoton(arriba, btnEquipar, true, equipada ? "230;140;120" : "120;170;255");
+        U.fondoBoton(arriba, btnMejorar, j.puedeSubirHabilidad(k), "120;220;100");
+      }
+    }
+    U.texto(txt, s);
+    if (txt) { txt.setX(d.x1 + 30); txt.setY(d.y1 + 30); }
+    U.texto(btnCerrar, "Cerrar");
+    U.fondoBoton(arriba, btnCerrar, true, "220;220;220");
+  }
+}

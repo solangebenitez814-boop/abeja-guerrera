@@ -1,5 +1,6 @@
 // =====================================================================
-// PANTALLAS "Compañeros" y "Habilidades": elegir cuáles se usan (hasta 5).
+// PANTALLA "Compañeros": elegir cuáles se usan (hasta 5).
+// (La de Habilidades ahora es src/habilidades.js, como Legend of Mushroom.)
 // - Tocá una rareza de la lista para equipar uno en el primer lugar libre.
 // - Tocá un lugar de arriba para sacarlo.
 // El mismo código sirve para las dos pantallas: mira el nombre de la escena.

@@ -28,7 +28,7 @@ function crearObjeto(def, inst) {
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
     o.getAnimationName = () => o.anim;
     o.setColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); o.color = c; };
-    o.setScale = (v) => { o.sx = o.sy = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
+    o.setScale = (v) => { o.sx = o.sy = v; }; o.setOpacity = (v) => { o.opacidad = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
   }
   if (def.type === "PrimitiveDrawing::Drawer") {
     o.setFillColor = color; o.setFillOpacity = () => {};
@@ -37,7 +37,7 @@ function crearObjeto(def, inst) {
   return o;
 }
 
-let soltado = false, cursor = [0, 0];
+let soltado = false, presionado = false, cursor = [0, 0];
 function cargarEscena(nombre) {
   const escena = proyecto.layouts.find((l) => l.name === nombre);
   if (!escena) throw new Error("No existe la escena " + nombre);
@@ -50,7 +50,7 @@ function cargarEscena(nombre) {
   const rs = {
     getName: () => nombre,
     getObjects: (n) => objetos[n] || [],
-    getGame: () => ({ getInputManager: () => ({ isMouseButtonReleased: () => soltado, getCursorX: () => cursor[0], getCursorY: () => cursor[1] }) }),
+    getGame: () => ({ getInputManager: () => ({ isMouseButtonReleased: () => soltado, isMouseButtonPressed: () => presionado, getCursorX: () => cursor[0], getCursorY: () => cursor[1] }) }),
     getLayer: () => ({ convertCoords: (x, y) => [x, y] }),
     getTimeManager: () => ({ getElapsedTime: () => 16.67 }),
   };
@@ -125,25 +125,51 @@ tocar("BtnSortear15");
 check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades");
 tocar("BtnVolver"); tocar("BtnVolver"); frame();
 check(actual.nombre === "Juego", "Volver al juego");
-check(txt("BtnCompaneros").includes("5/5") && txt("BtnHabilidades").includes("5/5"), "después de sortear se llenan los 5 lugares: " + txt("BtnCompaneros").replace("\n", " "));
+const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
+check(txt("BtnCompaneros").includes("5/5") && txt("BtnHabilidades").includes(nHab + "/5"), "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", " + txt("BtnHabilidades").replace("\n", " "));
 
-console.log("Pantalla Habilidades (equipar a mano):");
+console.log("Pantalla Habilidades (como Legend of Mushroom):");
+const jh = gdjs.abeja.estado.juego;
+while (jh.habilidadesPorPoder().length < 7) { jh.guardado.tickets.habilidades += 15; jh.sortear("habilidades", 15); } // al menos 7 distintas
 tocar("BtnHabilidades"); frame();
-check(actual.nombre === "Habilidades" && txt("TxtTitulo").startsWith("HABILIDADES"), "se abre la pantalla de habilidades");
-check(!txt("BtnLugar", 0).includes("vacío"), "los lugares muestran lo equipado: " + txt("BtnLugar", 0).replace("\n", " "));
-tocar("BtnLugar", 0);
-check(txt("BtnLugar", 0).includes("vacío") && txt("TxtAyuda").startsWith("Sacaste"), "tocar un lugar lo saca");
-const filasVisibles = actual.objetos.BtnRareza.filter((b) => !b.oculto).length;
-check(filasVisibles > 0, "la lista muestra " + filasVisibles + " rarezas: " + txt("BtnRareza", 0));
-let equipoAlguna = false;
-for (let i = 0; i < filasVisibles && !equipoAlguna; i++) { tocar("BtnRareza", i); equipoAlguna = txt("TxtAyuda").startsWith("Equipaste"); }
-check(equipoAlguna && !txt("BtnLugar", 0).includes("vacío"), "tocar una rareza libre la equipa: " + txt("TxtAyuda"));
-tocar("BtnRareza", 0);
-check(/llenos|todos/.test(txt("TxtAyuda")), "con los 5 llenos avisa: " + txt("TxtAyuda"));
-tocar("BtnMejores");
-check(txt("TxtAyuda").startsWith("Equipaste los mejores"), "Equipar los mejores");
-tocar("BtnVolver"); frame();
-check(actual.nombre === "Juego", "volver al juego");
+check(actual.nombre === "Habilidades" && txt("TxtTitulo") === "Habilidad", "se abre la pantalla de habilidades");
+check(/^Vida, Ataque, Defensa \+\d/.test(txt("TxtPosesion")) && !txt("TxtPosesion").endsWith("+0%"), "posesión total: " + txt("TxtPosesion"));
+const visibles = () => actual.objetos.TxtHabCopias.filter((t) => !t.oculto);
+check(visibles().length >= 15 && visibles().length < 38, "la grilla muestra " + visibles().length + " (el resto con scroll)");
+check(actual.objetos.TxtLugarNivel.filter((t) => !t.oculto).length === 5, "los 5 lugares muestran lo equipado");
+const tocarEn = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
+const quitada = jh.guardado.equipados.habilidades[0];
+tocarEn(84, 260); // primer lugar
+check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Quitar", "tocar un lugar abre la ficha: " + txt("TxtDetalle").split("\n")[0]);
+tocar("BtnDetEquipar");
+check(oculto("TxtDetalle") && jh.equipados("habilidades").length === 4, "Quitar la saca: " + txt("TxtMensaje"));
+const animQuitada = "h" + String(quitada + 1).padStart(2, "0");
+const suNombre = actual.objetos.SprHabIcono // con íconos se busca el dibujo; sin íconos, el nombre
+  ? actual.objetos.SprHabIcono.find((o) => !o.oculto && o.anim === animQuitada)
+  : actual.objetos.TxtHabNombre.find((t) => !t.oculto && t.texto === gdjs.abeja.BALANCE.habilidades[quitada].corto);
+tocarEn(suNombre.x + 5, suNombre.y + 5); // la que sacamos, en la grilla
+check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Equipar", "tocar una de la grilla abre su ficha");
+tocar("BtnDetEquipar");
+check(jh.equipados("habilidades").length === 5 && txt("TxtMensaje").startsWith("Equipaste"), "Equipar la pone en uso");
+const bloqueada = jh.guardado.misHabilidades.findIndex((m) => m.nivel === 0);
+tocarEn(660, 40);
+check(!oculto("TxtDetalle") && txt("TxtDetalle").startsWith("CÓMO"), "(i) muestra la ayuda");
+tocarEn(10, 10);
+check(oculto("TxtDetalle"), "tocar afuera cierra la ventana");
+// Arrastrar la grilla
+presionado = true; cursor = [300, 900]; frame(); cursor = [300, 600]; frame(); presionado = false; soltado = true; frame();
+check(gdjs.abeja.estado.scrollHab > 0 && oculto("TxtDetalle"), "arrastrar mueve la grilla (y no abre fichas): " + Math.round(gdjs.abeja.estado.scrollHab));
+jh.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 6; });
+gdjs.abeja.estado.scrollHab = 0; frame();
+check((actual.objetos.SprHabFlecha || []).some((s) => !s.oculto), "aparece la flecha verde cuando se puede mejorar");
+tocarEn(528, 1150);
+check(/^¡Mejoraste \d+ nivel/.test(txt("TxtMensaje")), "Mejorar automático: " + txt("TxtMensaje"));
+jh.quitarGacha("habilidades", 2);
+tocarEn(192, 1150);
+check(jh.equipados("habilidades").length === 5, "Equipar automático llena los 5");
+check(bloqueada >= 0 && (actual.objetos.SprHabCandado || []).some((s) => !s.oculto), "las que no tenés muestran candado");
+tocarEn(90, 1247); frame();
+check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
 
 console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
