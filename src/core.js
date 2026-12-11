@@ -322,7 +322,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.mejoraColmenaPagada = function () { return !!g.colmenaPagada; };
   // Espera (en minutos) para subir la colmena AL nivel indicado
   j.minutosEsperaColmena = function (nivelDestino) {
-    return Math.round((P.colmenaEsperaBase || 0) * Math.pow(1 + (P.colmenaEsperaCrecimiento || 0), Math.max(0, nivelDestino - 2)));
+    return (B.esperaColmena && B.esperaColmena[nivelDestino - 1]) || 0; // tabla de la hoja Colmena (dato de Macarena)
   };
   j.esperaColmena = function () { return g.colmenaPagada ? Math.max(0, g.colmenaEspera || 0) : 0; }; // segundos que faltan
   j.mejoraColmenaLista = function () { return !!g.colmenaPagada && j.esperaColmena() <= 0; };
