@@ -23871,8 +23871,7 @@
             "        const a = tv.getAABB(); tv.setX(c.x2 - 22 - (a.max[0] - a.min[0])); tv.setY(my - 15);",
             "      }",
             "    });",
-            "    centrar(obj(\"TxtProbPie\"), \"El nivel de invocación sube tras cierto número de invocaciones.\\n\" +",
-            "      \"Mítico o mejor asegurado en \" + (P.garantiaCada - g.garantia[tipo]) + \" invocaciones.\", 363, 948);",
+            "    centrar(obj(\"TxtProbPie\"), \"El nivel de invocación sube tras cierto número de invocaciones.\", 363, 956);",
             "  }",
             "}"
           ],
