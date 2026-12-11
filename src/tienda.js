@@ -37,13 +37,22 @@ const MONEDAS = [{ x1: 40, y1: 176, x2: 240, y2: 214 }, { x1: 260, y1: 176, x2: 
 const BARRA = { x1: 186, y1: 860, x2: 487, y2: 890, placaX2: 252 };
 const INFO = { x1: 494, y1: 852, x2: 534, y2: 892 };
 const BTN = { quince: { x1: 71, y1: 903, x2: 333, y2: 1004 }, quinceD: { x1: 386, y1: 903, x2: 652, y2: 1004 }, treinta: { x1: 181, y1: 1033, x2: 543, y2: 1152 } };
-const PANEL = { x1: 70, y1: 340, x2: 650, y2: 840 }; // ventana de resultados y de probabilidades
+const PANEL = { x1: 70, y1: 340, x2: 650, y2: 840 }; // ventana de resultados
+// Ventana (i) "Información sobre probabilidades", como la de Legend of Mushroom: ‹ Nivel N › y 8 filas
+const PROB = { x1: 50, y1: 290, x2: 670, y2: 905 };
+const FLECHA = [{ x1: 160, y1: 352, x2: 240, y2: 418, paso: -1 }, { x1: 480, y1: 352, x2: 560, y2: 418, paso: 1 }];
+const FILA_PROB = function (i) { return { x1: 76, y1: 462 + i * 46, x2: 644, y2: 462 + i * 46 + 40 }; };
 const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
 
 // ---------- Toques ----------
 if (toque) {
-  if (estado.verProb) estado.verProb = false; // cualquier toque cierra las probabilidades
-  else if (dentro(INFO)) estado.verProb = true;
+  if (estado.verProb) {
+    // las flechas cambian el nivel que se mira; tocar en otro lado cierra la ventana
+    const total = A.BALANCE.nivelesTienda[estado.tienda].length;
+    const fl = FLECHA.filter(dentro)[0];
+    if (fl) estado.nivelProb = Math.max(1, Math.min(total, (estado.nivelProb || 1) + fl.paso));
+    else estado.verProb = false;
+  } else if (dentro(INFO)) { estado.verProb = true; estado.nivelProb = j.nivelTienda(estado.tienda).nivel; }
   else if (dentro(TAB[0]) || dentro(TAB[1])) {
     const t = dentro(TAB[0]) ? TAB[0].tipo : TAB[1].tipo;
     if (t !== estado.tienda) { estado.tienda = t; estado.verResultados = false; }
@@ -132,23 +141,12 @@ TAB.forEach(function (c, i) {
 }
 
 // =====================================================================
-// Ventana encima: resultados ("¡Enhorabuena!") o probabilidades (i)
+// Ventana encima: resultados ("¡Enhorabuena!")
 // =====================================================================
 {
   const det = obj("TxtTiendaDetalle"), aviso = obj("TxtAvisoTienda");
   let texto = "";
-  if (estado.verProb) {
-    const nivel = j.nivelTienda(tipo);
-    let mejor = 0;
-    nivel.prob.forEach(function (p, r) { if (p > 0) mejor = r; });
-    texto = "PROBABILIDADES (nivel " + nivel.nivel + ")\n\n";
-    RG.forEach(function (r, i) {
-      const p = nivel.prob[i];
-      texto += r.nombre + "  " + (p > 0 ? String(Math.round(p * 1000) / 10).replace(".", ",") + " %" : "— (con más nivel)") + "\n";
-    });
-    texto += "\n" + (mejor >= 3 ? "Mítico o mejor" : RG[mejor].nombre) + " asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " tiradas.\n" +
-      "Repetir " + P.tiradaGrande + " desde los resultados: " + P.tiradaGrandeRepetidaTickets + " tickets.";
-  } else if (estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
+  if (!estado.verProb && estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
     texto = "¡Enhorabuena por conseguir!\n\n";
     j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) texto += RG[r].nombre + "  ×" + n + "\n"; });
     if (j.ultimoSorteo.nuevas && j.ultimoSorteo.nuevas.length) {
@@ -168,5 +166,46 @@ TAB.forEach(function (c, i) {
     centrar(aviso, estado.avisoTienda, 360, 1160);
     estado.timerAvisoTienda = (estado.timerAvisoTienda || 0) + runtimeScene.getTimeManager().getElapsedTime() / 1000;
     if (estado.timerAvisoTienda > 2.5) { estado.avisoTienda = ""; estado.timerAvisoTienda = 0; }
+  }
+}
+
+// =====================================================================
+// Ventana (i): Información sobre probabilidades (‹ Nivel N ›, una fila por rareza)
+// =====================================================================
+{
+  const niveles = A.BALANCE.nivelesTienda[tipo];
+  const ver = !!estado.verProb;
+  const nombres = todos("TxtProbNombre"), valores = todos("TxtProbValor");
+  ["TxtProbTitulo", "TxtProbNivel", "TxtProbSub", "TxtProbPie"].forEach(function (n) { U.mostrar(obj(n), ver); });
+  todos("TxtProbFlecha").concat(nombres, valores).forEach(function (t) { U.mostrar(t, ver); });
+  if (ver) {
+    const n = Math.max(1, Math.min(niveles.length, estado.nivelProb || 1));
+    const nivel = niveles[n - 1];
+    RA(PROB.x1 - 6, PROB.y1 - 6, PROB.x2 + 6, PROB.y2 + 6, "110;70;35");
+    RA(PROB.x1, PROB.y1, PROB.x2, PROB.y2, "250;236;205");
+    centrar(obj("TxtProbTitulo"), "Información sobre probabilidades", 360, PROB.y1 + 16);
+    RA(255, 360, 465, 410, "120;110;100"); // cartelito gris de "Nivel N"
+    centrar(obj("TxtProbNivel"), "Nivel " + n, 360, 368);
+    todos("TxtProbFlecha").forEach(function (t, i) {
+      const c = FLECHA[i]; if (!c) return;
+      const hay = n + c.paso >= 1 && n + c.paso <= niveles.length;
+      centrar(t, c.paso < 0 ? "<" : ">", (c.x1 + c.x2) / 2, c.y1 + 4);
+      U.ponerColor(t, hay ? "255;200;40" : "190;170;140");
+    });
+    centrar(obj("TxtProbSub"), "Probabilidad de obtención en cada nivel", 360, 424);
+    RG.forEach(function (r, i) {
+      const c = FILA_PROB(i), color = U.COLORES_GACHA[i];
+      RA(c.x1, c.y1, c.x2, c.y2, "235;220;185");
+      RA(c.x1 + 14, c.y1 + 6, c.x1 + 42, c.y1 + 34, "60;40;25");
+      RA(c.x1 + 16, c.y1 + 8, c.x1 + 40, c.y1 + 32, color);
+      const tn = nombres[i], tv = valores[i];
+      if (tn) { U.texto(tn, r.nombre); U.ponerColor(tn, color); tn.setX(c.x1 + 62); tn.setY(c.y1 + 7); }
+      if (tv) {
+        U.texto(tv, String(Math.round(nivel.prob[i] * 10000) / 100).replace(".", ",") + "%");
+        const a = tv.getAABB(); tv.setX(c.x2 - 22 - (a.max[0] - a.min[0])); tv.setY(c.y1 + 7);
+      }
+    });
+    centrar(obj("TxtProbPie"), "El nivel de invocación sube tras cierto número de invocaciones.\n" +
+      "Mítico o mejor asegurado en " + (P.garantiaCada - g.garantia[tipo]) + " invocaciones.", 360, 840);
   }
 }
