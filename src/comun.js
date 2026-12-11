@@ -62,6 +62,14 @@ gdjs.abeja.ui = {
   },
   texto: function (o, s) { if (!o) return; if (o.setText) o.setText(s); else o.setString(s); },
   mostrar: function (o, si) { if (o) o.hide(!si); },
+  // Pone el texto y lo centra (horizontal y vertical) en el punto cx, cy usando su tamaño real.
+  // Los números no usan la parte de abajo de la letra (la "cola" de la g o la q), así que se sube un poquito.
+  centrarEn: function (o, s, cx, cy) {
+    if (!o) return;
+    if (s !== undefined) { if (o.setText) o.setText(s); else o.setString(s); }
+    const a = o.getAABB(), w = a.max[0] - a.min[0], h = a.max[1] - a.min[1];
+    o.setX(Math.round(cx - w / 2)); o.setY(Math.round(cy - h / 2 - h * 0.07));
+  },
   ponerColor: function (o, c) { if (o && o.__color !== c) { o.__color = c; o.setColor(c); } },
   caja: function (o, margen) {
     const a = o.getAABB();
