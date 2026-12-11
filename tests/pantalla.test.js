@@ -143,7 +143,10 @@ tocarEn(84, 260); // primer lugar
 check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Quitar", "tocar un lugar abre la ficha: " + txt("TxtDetalle").split("\n")[0]);
 tocar("BtnDetEquipar");
 check(oculto("TxtDetalle") && jh.equipados("habilidades").length === 4, "Quitar la saca: " + txt("TxtMensaje"));
-const suNombre = actual.objetos.TxtHabNombre.find((t) => !t.oculto && t.texto === gdjs.abeja.BALANCE.habilidades[quitada].corto);
+const animQuitada = "h" + String(quitada + 1).padStart(2, "0");
+const suNombre = actual.objetos.SprHabIcono // con íconos se busca el dibujo; sin íconos, el nombre
+  ? actual.objetos.SprHabIcono.find((o) => !o.oculto && o.anim === animQuitada)
+  : actual.objetos.TxtHabNombre.find((t) => !t.oculto && t.texto === gdjs.abeja.BALANCE.habilidades[quitada].corto);
 tocarEn(suNombre.x + 5, suNombre.y + 5); // la que sacamos, en la grilla
 check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Equipar", "tocar una de la grilla abre su ficha");
 tocar("BtnDetEquipar");

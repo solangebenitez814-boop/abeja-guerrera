@@ -256,7 +256,8 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
 // =====================================================================
 {
   const abierta = estado.detalle !== undefined, k = estado.detalle;
-  const txt = obj("TxtDetalle");
+  const txt = obj("TxtDetalle"), detIcono = obj("SprDetIcono");
+  U.mostrar(detIcono, false);
   [txt, btnEquipar, btnMejorar, btnCerrar].forEach(function (o) { U.mostrar(o, abierta); });
   if (abierta) {
     const d = DETALLE;
@@ -273,6 +274,11 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
     } else {
       const h = H[k], tiene = j.tieneHabilidad(k), n = j.nivelHabilidad(k), equipada = g.equipados.habilidades.indexOf(k) >= 0;
       RA(d.x2 - 144, d.y1 + 24, d.x2 - 24, d.y1 + 144, U.COLORES_GACHA[h.rareza]);
+      if (detIcono) {
+        const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
+        if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
+        ubicar(detIcono, d.x2 - 144, d.y1 + 24, 120 / 224);
+      }
       s = partir(h.nombre, 24) + "\n" + RG[h.rareza].nombre + (tiene ? "   Lv." + n : "   (no la tenés)") + "\n\n\n" +
         "Daño: " + Math.round(h.dano * 100 * (1 + A.BALANCE.parametros.habilidadDanoPorNivel * (Math.max(1, n) - 1))) + "% del ataque" +
         "  (" + f(j.danoHabilidad(k)) + ")\nEnfriamiento: " + h.enfriamiento + " s\n" +

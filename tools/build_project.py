@@ -337,6 +337,7 @@ def main():
                  ("SprLugarIcono", iconos_hab, *fuera, 5, 5),
                  ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
                  ("SprHabIcono", iconos_hab, *fuera, 5, N_HABILIDADES),
+                 ("SprDetIcono", iconos_hab, *fuera, 55),  # el de la ficha, encima de la ventana
                  ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, N_HABILIDADES),
                  ("SprHabMas", [("mas", "mas.png")], *fuera, 6, N_HABILIDADES),
                  ("SprHabFlecha", [("flecha", "flecha_mejora.png")], *fuera, 6, N_HABILIDADES),
