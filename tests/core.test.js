@@ -17,7 +17,7 @@ check(w101.hp === 320 && w101.mapa === "Medio" && w101.oro === 70 && w101.taps =
 check(Math.abs(w1000.hp / 4453760337308.42 - 1) < 1e-9 && w1000.oro === 55979550 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
-check(Math.abs(p1[0] - 0.714285714285714) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-9 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
+check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
 check(Math.abs(j.valorItem(0, 0, 5) - 7.57486176) < 1e-6, "Arma Normal colmena 1 = 7,57");
 check(j.costoMejora() === 500, "mejorar colmena 1→2 cuesta 500");
 
@@ -34,6 +34,16 @@ j.guardado.oro = 1e12;
 check(j.mejorarColmena() && j.guardado.colmena === 2, "el oro mejora la colmena");
 j.guardado.colmena = 30;
 check(!j.mejorarColmena(), "la colmena no pasa de 30");
+{ // espera de la mejora de colmena (dato de Macarena: sube con el nivel; tickets de tiempo -5 min; o diamantes)
+  const e = nuevo(21); e.guardado.oro = 1e9;
+  check(e.minutosEsperaColmena(2) === 1 && e.minutosEsperaColmena(9) === 60 && e.minutosEsperaColmena(30) === 55 * 60 && e.minutosEsperaColmena(30) > e.minutosEsperaColmena(10), "la espera sube con el nivel: nivel 2 = " + e.minutosEsperaColmena(2) + " min, 10 = " + e.minutosEsperaColmena(10) + ", 30 = " + e.minutosEsperaColmena(30));
+  e.guardado.colmena = 10; e.pagarMejoraColmena();
+  check(!e.terminarMejoraColmena() && e.guardado.colmena === 10, "pagada pero esperando: no sube");
+  const antes = e.esperaColmena(); e.guardado.ticketsTiempo = 1; e.usarTicketTiempo();
+  check(antes - e.esperaColmena() === 300, "un ticket de tiempo baja 5 min");
+  e.avanzar(1e6);
+  check(e.terminarMejoraColmena() && e.guardado.colmena === 11, "pasado el tiempo, Mejorar la sube");
+}
 check(!j.elegirClase(1), "no se elige clase antes del nivel 15");
 // Nivel de la abeja: sube solo con la colmena
 const PA = B.parametros;

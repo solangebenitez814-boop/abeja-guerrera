@@ -64,6 +64,10 @@ PARAMS = [
     ("Bonus de HP, ATK y DEF por nivel de abeja", "nivelBonus", "0.01 = +1 % por nivel"),
     ("Nivel máximo de abeja", "nivelMaximo", "Tope de nivel de la abeja"),
     ("Tickets de regalo al empezar (cada tienda)", "ticketsIniciales", ""),
+    ("Minutos que descuenta un ticket de tiempo", "minutosPorTicketTiempo", ""),
+    ("Diamantes por minuto de espera", "diamantesPorMinuto", "para terminar la espera ya"),
+    ("Tickets de tiempo por vencer un jefe", "ticketsTiempoJefe", ""),
+    ("Tickets de tiempo al empezar", "ticketsTiempoIniciales", ""),
 ]
 
 
@@ -89,6 +93,19 @@ def main(xlsx_path):
         lines.append(f"    {key}: {json.dumps(num(raw[label]))},{comment}")
     lines.append("    colmenaNivelMaximo: %d," % sum(1 for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)))
     lines.append("  },")
+    # Probabilidad de cada rareza por nivel de colmena, tal cual la hoja Colmena (columnas G a R)
+    prob_colmena = [[num(round(x or 0, 6)) for x in r[6:18]] for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    for i, fila in enumerate(prob_colmena):
+        if abs(sum(fila) - 1) > 1e-4:
+            sys.exit(f"Colmena: el nivel {i + 1} no suma 100 %")
+    lines.append("  // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----")
+    espera = [num(r[21] or 0) for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    lines.append("  // Minutos de espera para llegar a cada nivel de colmena (hoja Colmena, columna V; dato de Macarena)")
+    lines.append("  esperaColmena: " + json.dumps(espera) + ",")
+    lines.append("  probColmena: [")
+    for fila in prob_colmena:
+        lines.append("    " + json.dumps(fila) + ",")
+    lines.append("  ],")
 
     def table(key, title, sheet, header, rows):
         lines.append(f"  // ---- {title} (hoja {sheet}) ----")

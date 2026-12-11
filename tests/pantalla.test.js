@@ -94,6 +94,38 @@ check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
+// Ventana "Mejora de Colmena"
+{
+  const xy = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
+  const jj = gdjs.abeja.estado.juego, nivel0 = jj.guardado.colmena;
+  xy(440, 1095);
+  check(!oculto("TxtMejTitulo") && actual.objetos.TxtMejNombre.length === 12 && txt("TxtMejNivel").includes("Nivel actual: " + nivel0),
+    "el cartelito del nivel abre Mejora de Colmena (12 rarezas): " + txt("TxtMejNivel"));
+  jj.guardado.oro = 1e9;
+  xy(513, 830);
+  check(txt("TxtMejBarra").startsWith("Espera") && jj.guardado.colmena === nivel0 && txt("TxtMejComprar").startsWith("Terminar ya"), "Comprar paga y empieza la espera: " + txt("TxtMejBarra"));
+  xy(362, 959);
+  check(jj.guardado.colmena === nivel0, "Mejorar no sube mientras hay espera");
+  const tk = jj.guardado.ticketsTiempo;
+  xy(353, 185);
+  check(jj.guardado.ticketsTiempo === tk - 1 && txt("TxtMejBarra") === "¡Listo para mejorar!", "un ticket de tiempo baja 5 min (alcanza para nivel " + (nivel0 + 1) + ")");
+  xy(362, 959);
+  check(jj.guardado.colmena === nivel0 + 1 && txt("TxtMejNivel").includes("Nivel actual: " + (nivel0 + 1)), "Mejorar sube la colmena a " + jj.guardado.colmena);
+  jj.guardado.colmena = 10; jj.guardado.diamantes = 1000; frame();
+  xy(513, 830);
+  const d = jj.diamantesParaTerminar();
+  check(txt("TxtMejBarra").startsWith("Espera") && d === Math.ceil(jj.esperaColmena() / 60), "nivel 10→11: espera " + txt("TxtMejBarra").replace("Espera ", "") + ", terminar ya cuesta " + d + " diamantes");
+  xy(513, 830);
+  check(jj.guardado.diamantes === 1000 - d && txt("TxtMejBarra") === "¡Listo para mejorar!", "Terminar ya con diamantes");
+  xy(362, 959);
+  check(jj.guardado.colmena === 11, "y Mejorar la sube a 11");
+  jj.guardado.colmena = 29; frame(); xy(513, 830);
+  check(/^Espera \d{3,}:\d\d$/.test(txt("TxtMejBarra")), "la espera larga se muestra en minutos: " + txt("TxtMejBarra"));
+  jj.guardado.colmenaPagada = false;
+  jj.guardado.diamantes = 0; jj.guardado.colmena = nivel0 + 1;
+  xy(362, 1138);
+  check(oculto("TxtMejTitulo"), "la X cierra la ventana");
+}
 tocar("BtnAuto");
 check(txt("BtnAuto").endsWith("OFF"), "AUTO de habilidades se apaga");
 tocar("BtnAuto");
