@@ -34,7 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
-             "TxtDetTitulo", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
+             "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
 
@@ -326,7 +326,7 @@ def main():
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         # Ficha de una habilidad (ventana encima de todo)
         ("TxtDetTitulo", "Detalles de Habilidad", 30, W, True, "left", [fuera]),
-        ("TxtDetRareza", "Normal", 24, "90;60;30", True, "left", [fuera]),
+        ("TxtDetRareza", "Normal", 26, "190;190;190", True, "left", [fuera]),
         ("TxtDetNombre", "", 24, W, True, "left", [fuera]),
         ("TxtDetNivel", "Lv.1", 24, "90;60;30", True, "left", [fuera]),
         ("TxtDetCopias", "0/1", 20, W, True, "left", [fuera]),

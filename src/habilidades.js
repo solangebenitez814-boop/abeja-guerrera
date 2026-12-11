@@ -307,7 +307,7 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
       const P = A.BALANCE.parametros, nv = Math.max(1, n);
       centrar(t.Titulo, "Detalles de Habilidad", FP(491, 0).x, FP(0, 34).y);
       derecha(t.Rareza, RG[h.rareza].nombre, FP(925, 0).x, FP(0, 165).y);
-      U.ponerColor(t.Rareza, U.COLORES_GACHA[h.rareza] === "190;190;190" ? "90;80;70" : "90;60;30");
+      U.ponerColor(t.Rareza, U.COLORES_GACHA[h.rareza]); // del color de su rareza (con borde negro para que se lea)
       if (detIcono) {
         const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
         if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
