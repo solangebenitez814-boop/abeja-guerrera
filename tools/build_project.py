@@ -34,6 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
+             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
@@ -363,17 +364,28 @@ def main():
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
 
     tienda = scene("Tienda", [
-        ("TabCompaneros", "Compañeros", 26, "0;0;0", True, "center", [(70, 30)]),
-        ("TabHabilidades", "Habilidades", 26, "0;0;0", True, "center", [(420, 30)]),
-        ("TxtTienda", "TIENDA", 28, W, True, "left", [(40, 140)]),
-        ("TxtNivelTienda", "NIVEL 1", 24, W, True, "left", [(55, 273)]),
-        ("TxtTiendaDetalle", "", 26, W, False, "left", [(40, 330)]),
-        ("BtnSortear15", "Sortear 15", 26, "0;0;0", True, "center", [(60, 900)]),
-        ("BtnSortear35", "Sortear 35", 26, "0;0;0", True, "center", [(390, 900)]),
-        ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),
-    ], set(), "tienda.js",
-        "PANTALLA TIENDA: los sorteos de compañeros y de habilidades.\n"
-        "Arriba se elige la tienda. Sortear 15 o 35: con tickets o, si no alcanzan, con diamantes.")
+        ("TxtMonedaNombre", "", 14, W, True, "left", [fuera] * 3),
+        ("TxtMoneda", "0", 22, W, True, "left", [fuera] * 3),
+        ("TxtTab", "Habilidad", 28, W, True, "left", [fuera] * 2),
+        ("TxtNivelLv", "Lv.1", 18, "70;40;10", True, "left", [fuera]),
+        ("TxtNivelTienda", "0/15", 18, W, True, "left", [fuera]),
+        ("BtnSortear15", "Invocar 15 veces", 24, W, True, "center", [fuera]),
+        ("BtnSortear15D", "Invocar 15 veces", 24, W, True, "center", [fuera]),
+        ("BtnSortear35", "Invocar 35 veces", 26, W, True, "center", [fuera]),
+        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
+        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+        ("TxtTiendaDetalle", "", 24, "70;50;30", True, "left", [fuera]),
+        ("TxtAvisoTienda", "", 22, "255;240;200", True, "left", [fuera]),
+    ], {"TxtTiendaDetalle", "TxtAvisoTienda"}, "tienda.js",
+        "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
+        "esferas con las habilidades, barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
+        sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
+                 ("SprEsfera", iconos_hab, *fuera, 5, 12),
+                 ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
+                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
+                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
 
     layouts = [juego, equipar_scene("Companeros"), habilidades, tienda]
 

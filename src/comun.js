@@ -21,7 +21,7 @@ gdjs.abeja.ui = {
       try { guardado = JSON.parse(window.localStorage.getItem(U.CLAVE_GUARDADO) || "null"); } catch (e) { guardado = null; }
       A.estado = {
         juego: A.crearJuego(A.BALANCE, guardado), velocidad: 0, timerGuardar: 0,
-        tienda: "companeros", verResultados: false, mensaje: "",
+        tienda: "habilidades", verResultados: false, mensaje: "",
       };
       if (!U._escuchando) {
         U._escuchando = true;
