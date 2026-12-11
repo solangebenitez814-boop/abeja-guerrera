@@ -46,7 +46,14 @@ const LUGAR = function (i) { const cx = COL(i); return { x1: cx - 58, y1: 206, x
 const GRILLA = { y1: 432, y2: 1060, fila: 150 };
 const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
 const BTN_AUTO = [{ x1: 56, y1: 1098, x2: 328, y2: 1207 }, { x1: 392, y1: 1098, x2: 664, y2: 1207 }];
-const DETALLE = { x1: 50, y1: 360, x2: 670, y2: 980 };
+// Ficha (dibujo ficha_habilidad.png de 983x977, a escala 0,68). FP(x, y) pasa un punto del dibujo a la pantalla.
+const FICHA = { x: 26, y: 300, esc: 0.68 };
+const FP = function (x, y) { return { x: FICHA.x + x * FICHA.esc, y: FICHA.y + y * FICHA.esc }; };
+const FZ = function (x1, y1, x2, y2) { const a = FP(x1, y1), b = FP(x2, y2); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; };
+const DETALLE = FZ(0, 0, 983, 977);
+const F_ICONO = FZ(75, 162, 223, 310), F_BARRA = FZ(398, 254, 925, 290), F_CAJA = FZ(78, 349, 918, 732);
+const F_POSESION = FZ(109, 634, 881, 692), F_POSESION_OSCURO = 323;
+const F_AZUL = FZ(86, 782, 433, 887), F_VERDE = FZ(555, 780, 903, 884);
 const INFO = { x1: 640, y1: 8, x2: 704, y2: 72 };
 
 // Orden de la grilla: primero las que tenés (de mejor a peor rareza), después las que no (de menor a mayor)
@@ -85,19 +92,25 @@ let toque = null;
 const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2; };
 const avisar = function (s) { estado.mensaje = s; estado.timerMensaje = 3; };
 
-const btnEquipar = obj("BtnDetEquipar"), btnMejorar = obj("BtnDetMejorar"), btnCerrar = obj("BtnDetCerrar");
+const btnEquipar = obj("BtnDetEquipar"), btnMejorar = obj("BtnDetMejorar");
 // estado.detalle: n° de habilidad con la ficha abierta, -1 = ventana de ayuda (i), undefined = cerrada
 if (toque && estado.detalle !== undefined) {
   const k = estado.detalle;
-  if (U.tocado(toque, btnCerrar) || !dentro(DETALLE)) estado.detalle = undefined;
-  else if (k >= 0 && U.tocado(toque, btnEquipar)) {
-    const lugar = g.equipados.habilidades.indexOf(k);
-    if (lugar >= 0) { j.quitarGacha("habilidades", lugar); avisar("Sacaste " + H[k].nombre + "."); estado.detalle = undefined; }
-    else if (!j.tieneHabilidad(k)) avisar("Todavía no la tenés: conseguila en la Tienda.");
-    else if (j.equiparGacha("habilidades", k)) { avisar("Equipaste " + H[k].nombre + "."); estado.detalle = undefined; }
-    else avisar("Los 5 lugares están llenos: sacá una primero.");
-  } else if (k >= 0 && U.tocado(toque, btnMejorar)) {
-    if (j.subirHabilidad(k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelHabilidad(k) + "!");
+  const irTienda = function () { estado.detalle = undefined; estado.tienda = "habilidades"; estado.verResultados = false; return true; };
+  if (!dentro(DETALLE)) estado.detalle = undefined;
+  else if (dentro(F_AZUL)) {
+    if (k < 0) estado.detalle = undefined;
+    else if (!j.tieneHabilidad(k)) { if (irTienda()) return U.irA(runtimeScene, "Tienda"); }
+    else {
+      const lugar = g.equipados.habilidades.indexOf(k);
+      if (lugar >= 0) { j.quitarGacha("habilidades", lugar); avisar("Sacaste " + H[k].nombre + "."); estado.detalle = undefined; }
+      else if (j.equiparGacha("habilidades", k)) { avisar("Equipaste " + H[k].nombre + "."); estado.detalle = undefined; }
+      else avisar("Los 5 lugares están llenos: sacá una primero.");
+    }
+  } else if (dentro(F_VERDE)) {
+    if (k < 0) { if (irTienda()) return U.irA(runtimeScene, "Tienda"); }
+    else if (!j.tieneHabilidad(k)) avisar("Primero conseguila en la Tienda.");
+    else if (j.subirHabilidad(k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelHabilidad(k) + "!");
     else avisar(j.habilidadAlMaximo(k) ? "Ya está en su nivel máximo." : "Faltan copias para mejorarla.");
   }
   toque = null;
@@ -253,51 +266,73 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
 }
 
 // =====================================================================
-// Ventana encima de todo: ficha de una habilidad o ayuda (i)
+// Ventana encima de todo: ficha de una habilidad (como la de Legend of Mushroom) o ayuda (i)
 // =====================================================================
 {
   const abierta = estado.detalle !== undefined, k = estado.detalle;
-  const txt = obj("TxtDetalle"), detIcono = obj("SprDetIcono");
-  U.mostrar(detIcono, false);
-  [txt, btnEquipar, btnMejorar, btnCerrar].forEach(function (o) { U.mostrar(o, abierta); });
+  const sprFicha = obj("SprFicha"), detIcono = obj("SprDetIcono");
+  const t = {};
+  ["Titulo", "Rareza", "Nombre", "Nivel", "Copias", "alle", "Enfriamiento", "PosesionTitulo", "Posesion", "Aviso"].forEach(function (n) { t[n] = obj(n === "alle" ? "TxtDetalle" : "TxtDet" + n); });
+  t.Descripcion = t.alle;
+  Object.keys(t).forEach(function (n) { U.mostrar(t[n], abierta); });
+  U.mostrar(btnEquipar, abierta); U.mostrar(btnMejorar, abierta);
+  U.mostrar(sprFicha, false); U.mostrar(detIcono, false);
+  const poner = function (o, s, x, y) { if (!o) return; U.texto(o, s); o.setX(x); o.setY(y); };
+  const derecha = function (o, s, x2, y) { if (!o) return; U.texto(o, s); const a = o.getAABB(); o.setX(x2 - (a.max[0] - a.min[0])); o.setY(y); };
   if (abierta) {
-    const d = DETALLE;
     RA(0, 0, 720, 1280, "0;0;0", 170);
-    RA(d.x1, d.y1, d.x2, d.y2, "110;70;35");
-    RA(d.x1 + 8, d.y1 + 8, d.x2 - 8, d.y2 - 8, "250;236;205");
-    let s;
+    if (sprFicha) ubicar(sprFicha, FICHA.x, FICHA.y, FICHA.esc);
+    else { // sin el dibujo: rectángulos con la misma distribución
+      const d = DETALLE;
+      RA(d.x1, d.y1 + 40, d.x2, d.y2, "110;70;35"); RA(d.x1 + 8, d.y1 + 48, d.x2 - 8, d.y2 - 8, "235;225;200");
+      RA(FZ(149, 0, 868, 122).x1, d.y1, FZ(149, 0, 868, 122).x2, FZ(149, 0, 868, 122).y2, "80;50;30");
+      RA(F_ICONO.x1, F_ICONO.y1, F_ICONO.x2, F_ICONO.y2, "200;190;180"); RA(F_CAJA.x1, F_CAJA.y1, F_CAJA.x2, F_CAJA.y2, "245;238;210");
+      RA(F_POSESION.x1, F_POSESION.y1, F_POSESION.x2, F_POSESION.y2, "245;210;170");
+      RA(F_AZUL.x1, F_AZUL.y1, F_AZUL.x2, F_AZUL.y2, "60;110;200"); RA(F_VERDE.x1, F_VERDE.y1, F_VERDE.x2, F_VERDE.y2, "90;170;60");
+    }
+    if (!sprFicha) RA(F_BARRA.x1, F_BARRA.y1, F_BARRA.x2, F_BARRA.y2, "90;200;120");
+    const caja = FP(110, 375);
     if (k < 0) {
-      s = "CÓMO FUNCIONAN LAS HABILIDADES\n\n" +
-        partir("Se consiguen en la Tienda de habilidades. La primera copia la desbloquea y las repetidas sirven para subirla de nivel.", 40) + "\n\n" +
-        partir("Posesión: cada habilidad que tenés suma Vida, Ataque y Defensa, aunque no esté equipada. Cuanto más nivel, más suma.", 40) + "\n\n" +
-        partir("Equipá hasta 5: con AUTO se usan solas en la pelea.", 40);
-      U.mostrar(btnEquipar, false); U.mostrar(btnMejorar, false);
+      centrar(t.Titulo, "Cómo funcionan", FP(491, 0).x, FP(0, 34).y);
+      poner(t.Descripcion, partir("La primera copia desbloquea la habilidad y las repetidas la suben de nivel.", 50) + "\n" +
+        partir("Posesión: cada habilidad que tenés suma Vida, Ataque y Defensa, aunque no esté equipada. Cuanto más nivel, más suma.", 50) + "\n" +
+        "Equipá hasta 5: con AUTO se usan solas.", caja.x, caja.y);
+      poner(t.PosesionTitulo, "Tienda", FP(125, 0).x, F_POSESION.cy - 12);
+      poner(t.Posesion, "Se consiguen en la Tienda de habilidades", FP(F_POSESION_OSCURO + 18, 0).x, F_POSESION.cy - 11);
+      ["Rareza", "Nombre", "Nivel", "Copias", "Enfriamiento"].forEach(function (n) { U.mostrar(t[n], false); });
+      centrar(btnEquipar, "Entendido", F_AZUL.cx, F_AZUL.cy - 16);
+      centrar(btnMejorar, "Ir a la Tienda", F_VERDE.cx, F_VERDE.cy - 16);
     } else {
       const h = H[k], tiene = j.tieneHabilidad(k), n = j.nivelHabilidad(k), equipada = g.equipados.habilidades.indexOf(k) >= 0;
-      if (!detIcono) RA(d.x2 - 144, d.y1 + 24, d.x2 - 24, d.y1 + 144, U.COLORES_GACHA[h.rareza]);
+      const P = A.BALANCE.parametros, nv = Math.max(1, n);
+      centrar(t.Titulo, "Detalles de Habilidad", FP(491, 0).x, FP(0, 34).y);
+      derecha(t.Rareza, RG[h.rareza].nombre, FP(925, 0).x, FP(0, 165).y);
+      U.ponerColor(t.Rareza, U.COLORES_GACHA[h.rareza] === "190;190;190" ? "90;80;70" : "90;60;30");
       if (detIcono) {
         const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
         if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
-        ubicar(detIcono, d.x2 - 144, d.y1 + 24, 120 / 224);
-      }
-      s = partir(h.nombre, 24) + "\n" + RG[h.rareza].nombre + (tiene ? "   Lv." + n : "   (no la tenés)") + "\n\n\n" +
-        "Daño: " + Math.round(h.dano * 100 * (1 + A.BALANCE.parametros.habilidadDanoPorNivel * (Math.max(1, n) - 1))) + "% del ataque" +
-        "  (" + f(j.danoHabilidad(k)) + ")\nEnfriamiento: " + h.enfriamiento + " s\n" +
-        (h.efecto ? partir("Efecto: " + h.efecto + " (próximamente)", 40) + "\n" : "") +
-        "\nPosesión: Vida, Ataque y Defensa +" + pct(h.posesion * Math.max(1, n)) + (tiene ? "" : " al tenerla") +
-        "\nCopias: " + (tiene ? j.miHabilidad(k).copias : 0) + " / " + j.copiasParaSubir(k) +
-        "\nNivel máximo: " + h.nivelMaximo + (j.habilidadAlMaximo(k) ? "  (¡llegaste!)" : "");
-      U.texto(btnEquipar, equipada ? "Quitar" : "Equipar");
-      U.texto(btnMejorar, "Mejorar");
-      U.mostrar(btnEquipar, tiene); U.mostrar(btnMejorar, tiene);
-      if (tiene) {
-        U.fondoBoton(arriba, btnEquipar, true, equipada ? "230;140;120" : "120;170;255");
-        U.fondoBoton(arriba, btnMejorar, j.puedeSubirHabilidad(k), "120;220;100");
-      }
+        ubicar(detIcono, F_ICONO.x1, F_ICONO.y1, (F_ICONO.x2 - F_ICONO.x1) / 224);
+        U.ponerColor(detIcono, tiene ? "255;255;255" : "110;110;110");
+      } else RA(F_ICONO.x1 + 6, F_ICONO.y1 + 6, F_ICONO.x2 - 6, F_ICONO.y2 - 6, U.COLORES_GACHA[h.rareza]);
+      poner(t.Nombre, "⚡ " + h.nombre, FP(250, 0).x, FP(0, 178).y);
+      poner(t.Nivel, "Lv." + n, FP(250, 0).x, FP(0, 252).y);
+      // Barra de copias: se llena con las copias juntadas
+      const tengo = tiene ? j.miHabilidad(k).copias : 0, pide = j.copiasParaSubir(k), alMax = j.habilidadAlMaximo(k);
+      const lleno = alMax ? 1 : Math.min(1, tengo / pide);
+      if (lleno < 1) RA(F_BARRA.x1 + 4 + (F_BARRA.x2 - F_BARRA.x1 - 8) * lleno, F_BARRA.y1 + 3, F_BARRA.x2 - 4, F_BARRA.y2 - 3, "70;80;70", 200);
+      centrar(t.Copias, alMax ? "MÁX" : tengo + "/" + pide, F_BARRA.cx, F_BARRA.y1 - 3);
+      // Descripción, enfriamiento y posesión
+      const pctDano = Math.round(h.dano * 100 * (1 + P.habilidadDanoPorNivel * (nv - 1)) * 10) / 10;
+      poner(t.Descripcion, partir("Causa un " + String(pctDano).replace(".", ",") + "% del ataque como daño (" + f(j.danoHabilidad(k)) + ")." +
+        (h.efecto ? " " + h.efecto + " (efecto próximamente)." : ""), 50) +
+        "\nNivel máximo: " + h.nivelMaximo, caja.x, caja.y);
+      poner(t.Enfriamiento, "⌛ " + h.enfriamiento + " s", caja.x, FP(0, 580).y);
+      poner(t.PosesionTitulo, "Posesión", FP(125, 0).x, F_POSESION.cy - 12);
+      poner(t.Posesion, "Vida, Ataque, Defensa +" + pct(h.posesion * nv) + (tiene ? "" : " (al tenerla)"), FP(F_POSESION_OSCURO + 18, 0).x, F_POSESION.cy - 11);
+      centrar(btnEquipar, !tiene ? "Ir a la Tienda" : equipada ? "Quitar" : "Equipar", F_AZUL.cx, F_AZUL.cy - 16);
+      centrar(btnMejorar, "Mejorar", F_VERDE.cx, F_VERDE.cy - 16);
+      U.ponerColor(btnMejorar, j.puedeSubirHabilidad(k) ? "255;255;255" : "190;200;180");
     }
-    U.texto(txt, s);
-    if (txt) { txt.setX(d.x1 + 30); txt.setY(d.y1 + 30); }
-    U.texto(btnCerrar, "Cerrar");
-    U.fondoBoton(arriba, btnCerrar, true, "220;220;220");
+    centrar(t.Aviso, estado.mensaje || "Tocá afuera para cerrar", 360, DETALLE.y2 + 14);
   }
 }

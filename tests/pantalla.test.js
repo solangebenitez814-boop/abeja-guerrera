@@ -140,7 +140,7 @@ check(actual.objetos.TxtLugarNivel.filter((t) => !t.oculto).length === 5, "los 5
 const tocarEn = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 const quitada = jh.guardado.equipados.habilidades[0];
 tocarEn(84, 260); // primer lugar
-check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Quitar", "tocar un lugar abre la ficha: " + txt("TxtDetalle").split("\n")[0]);
+check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Quitar", "tocar un lugar abre la ficha: " + txt("TxtDetNombre") + " · " + txt("TxtDetTitulo"));
 tocar("BtnDetEquipar");
 check(oculto("TxtDetalle") && jh.equipados("habilidades").length === 4, "Quitar la saca: " + txt("TxtMensaje"));
 const animQuitada = "h" + String(quitada + 1).padStart(2, "0");
@@ -153,7 +153,7 @@ tocar("BtnDetEquipar");
 check(jh.equipados("habilidades").length === 5 && txt("TxtMensaje").startsWith("Equipaste"), "Equipar la pone en uso");
 const bloqueada = jh.guardado.misHabilidades.findIndex((m) => m.nivel === 0);
 tocarEn(660, 40);
-check(!oculto("TxtDetalle") && txt("TxtDetalle").startsWith("CÓMO"), "(i) muestra la ayuda");
+check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Cómo funcionan", "(i) muestra la ayuda");
 tocarEn(10, 10);
 check(oculto("TxtDetalle"), "tocar afuera cierra la ventana");
 // Arrastrar la grilla

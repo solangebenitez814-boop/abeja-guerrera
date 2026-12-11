@@ -33,7 +33,8 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
-             "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto"}
+             "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
+             "TxtDetTitulo", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
 
@@ -324,11 +325,20 @@ def main():
         ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         # Ficha de una habilidad (ventana encima de todo)
-        ("TxtDetalle", "", 24, "60;40;20", False, "left", [(80, 390)]),
-        ("BtnDetEquipar", "Equipar", 26, "0;0;0", True, "center", [(100, 900)]),
-        ("BtnDetMejorar", "Mejorar", 26, "0;0;0", True, "center", [(290, 900)]),
-        ("BtnDetCerrar", "Cerrar", 26, "0;0;0", True, "center", [(490, 900)]),
-    ], {"TxtDetalle", "BtnDetEquipar", "BtnDetMejorar", "BtnDetCerrar"}, "habilidades.js",
+        ("TxtDetTitulo", "Detalles de Habilidad", 30, W, True, "left", [fuera]),
+        ("TxtDetRareza", "Normal", 24, "90;60;30", True, "left", [fuera]),
+        ("TxtDetNombre", "", 24, W, True, "left", [fuera]),
+        ("TxtDetNivel", "Lv.1", 24, "90;60;30", True, "left", [fuera]),
+        ("TxtDetCopias", "0/1", 20, W, True, "left", [fuera]),
+        ("TxtDetalle", "", 20, "70;50;30", False, "left", [fuera]),
+        ("TxtDetEnfriamiento", "", 20, "70;50;30", True, "left", [fuera]),
+        ("TxtDetPosesionTitulo", "Posesión", 19, "110;60;20", True, "left", [fuera]),
+        ("TxtDetPosesion", "", 17, "90;60;30", False, "left", [fuera]),
+        ("TxtDetAviso", "", 22, "255;240;200", True, "left", [fuera]),
+        ("BtnDetEquipar", "Equipar", 26, W, True, "center", [fuera]),
+        ("BtnDetMejorar", "Mejorar", 26, W, True, "center", [fuera]),
+    ], {"TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetNivel", "TxtDetCopias", "TxtDetalle", "TxtDetEnfriamiento",
+        "TxtDetPosesionTitulo", "TxtDetPosesion", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}, "habilidades.js",
         "PANTALLA HABILIDADES (como Legend of Mushroom): cinta con título, las 5 en uso, posesión total,\n"
         "grilla de 5 columnas con todas las habilidades (se arrastra), Equipar automático y Mejorar automático.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -337,6 +347,7 @@ def main():
                  ("SprLugarIcono", iconos_hab, *fuera, 5, 5),
                  ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
                  ("SprHabIcono", iconos_hab, *fuera, 5, N_HABILIDADES),
+                 ("SprFicha", [("ficha", "ficha_habilidad.png")], *fuera, 52),  # ventana de la ficha
                  ("SprDetIcono", iconos_hab, *fuera, 55),  # el de la ficha, encima de la ventana
                  ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, N_HABILIDADES),
                  ("SprHabMas", [("mas", "mas.png")], *fuera, 6, N_HABILIDADES),
