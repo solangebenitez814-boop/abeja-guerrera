@@ -152,6 +152,11 @@ check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Equipar", "tocar una de
 tocar("BtnDetEquipar");
 check(jh.equipados("habilidades").length === 5 && txt("TxtMensaje").startsWith("Equipaste"), "Equipar la pone en uso");
 const bloqueada = jh.guardado.misHabilidades.findIndex((m) => m.nivel === 0);
+gdjs.abeja.estado.detalle = bloqueada; frame();
+check(txt("BtnDetMejorar") === "Ir a Tienda" && oculto("BtnDetEquipar") && txt("TxtDetNivel") === "Bloqueado", "bloqueada: un solo botón Ir a Tienda");
+tocar("BtnDetMejorar");
+check(actual.nombre === "Tienda", "Ir a Tienda lleva a la Tienda");
+tocar("BtnVolver"); frame(); tocarEn(450, 1247); frame();
 tocarEn(660, 40);
 check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Cómo funcionan", "(i) muestra la ayuda");
 tocarEn(10, 10);

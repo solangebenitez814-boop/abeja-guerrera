@@ -54,6 +54,7 @@ const DETALLE = FZ(0, 0, 983, 977);
 const F_ICONO = FZ(75, 162, 223, 310), F_BARRA = FZ(398, 254, 925, 290), F_CAJA = FZ(78, 349, 918, 732);
 const F_POSESION = FZ(109, 634, 881, 692), F_POSESION_OSCURO = 323;
 const F_AZUL = FZ(86, 782, 433, 887), F_VERDE = FZ(555, 780, 903, 884);
+const F_UNICO = FZ(317, 781, 665, 886); // botón verde solo, al medio (habilidad bloqueada)
 const INFO = { x1: 640, y1: 8, x2: 704, y2: 72 };
 
 // Orden de la grilla: primero las que tenés (de mejor a peor rareza), después las que no (de menor a mayor)
@@ -98,6 +99,7 @@ if (toque && estado.detalle !== undefined) {
   const k = estado.detalle;
   const irTienda = function () { estado.detalle = undefined; estado.tienda = "habilidades"; estado.verResultados = false; return true; };
   if (!dentro(DETALLE)) estado.detalle = undefined;
+  else if (k >= 0 && !j.tieneHabilidad(k)) { if (dentro(F_UNICO) && irTienda()) return U.irA(runtimeScene, "Tienda"); }
   else if (dentro(F_AZUL)) {
     if (k < 0) estado.detalle = undefined;
     else if (!j.tieneHabilidad(k)) { if (irTienda()) return U.irA(runtimeScene, "Tienda"); }
@@ -270,7 +272,9 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
 // =====================================================================
 {
   const abierta = estado.detalle !== undefined, k = estado.detalle;
-  const sprFicha = obj("SprFicha"), detIcono = obj("SprDetIcono");
+  const sprFicha = obj("SprFicha"), detIcono = obj("SprDetIcono"), sprBotonFicha = obj("SprBotonFicha");
+  U.mostrar(sprBotonFicha, false);
+  const bloqueada = abierta && k >= 0 && !j.tieneHabilidad(k);
   const t = {};
   ["Titulo", "Rareza", "Nombre", "Nivel", "Copias", "alle", "Enfriamiento", "PosesionTitulo", "Posesion", "Aviso"].forEach(function (n) { t[n] = obj(n === "alle" ? "TxtDetalle" : "TxtDet" + n); });
   t.Descripcion = t.alle;
@@ -281,14 +285,19 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
   const derecha = function (o, s, x2, y) { if (!o) return; U.texto(o, s); const a = o.getAABB(); o.setX(x2 - (a.max[0] - a.min[0])); o.setY(y); };
   if (abierta) {
     RA(0, 0, 720, 1280, "0;0;0", 170);
-    if (sprFicha) ubicar(sprFicha, FICHA.x, FICHA.y, FICHA.esc);
+    if (sprFicha) {
+      const anim = bloqueada ? "bloqueada" : "ficha"; // la bloqueada no trae los dos botones dibujados
+      if (sprFicha.__anim !== anim) { sprFicha.__anim = anim; sprFicha.setAnimationName(anim); }
+      ubicar(sprFicha, FICHA.x, FICHA.y, FICHA.esc);
+    }
     else { // sin el dibujo: rectángulos con la misma distribución
       const d = DETALLE;
       RA(d.x1, d.y1 + 40, d.x2, d.y2, "110;70;35"); RA(d.x1 + 8, d.y1 + 48, d.x2 - 8, d.y2 - 8, "235;225;200");
       RA(FZ(149, 0, 868, 122).x1, d.y1, FZ(149, 0, 868, 122).x2, FZ(149, 0, 868, 122).y2, "80;50;30");
       RA(F_ICONO.x1, F_ICONO.y1, F_ICONO.x2, F_ICONO.y2, "200;190;180"); RA(F_CAJA.x1, F_CAJA.y1, F_CAJA.x2, F_CAJA.y2, "245;238;210");
       RA(F_POSESION.x1, F_POSESION.y1, F_POSESION.x2, F_POSESION.y2, "245;210;170");
-      RA(F_AZUL.x1, F_AZUL.y1, F_AZUL.x2, F_AZUL.y2, "60;110;200"); RA(F_VERDE.x1, F_VERDE.y1, F_VERDE.x2, F_VERDE.y2, "90;170;60");
+      if (bloqueada) RA(F_UNICO.x1, F_UNICO.y1, F_UNICO.x2, F_UNICO.y2, "90;170;60");
+      else { RA(F_AZUL.x1, F_AZUL.y1, F_AZUL.x2, F_AZUL.y2, "60;110;200"); RA(F_VERDE.x1, F_VERDE.y1, F_VERDE.x2, F_VERDE.y2, "90;170;60"); }
     }
     if (!sprFicha) RA(F_BARRA.x1, F_BARRA.y1, F_BARRA.x2, F_BARRA.y2, "90;200;120");
     const caja = FP(110, 375);
@@ -312,14 +321,15 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
         const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
         if (detIcono.__anim !== anim) { detIcono.__anim = anim; detIcono.setAnimationName(anim); }
         ubicar(detIcono, F_ICONO.x1, F_ICONO.y1, (F_ICONO.x2 - F_ICONO.x1) / 224);
-        U.ponerColor(detIcono, tiene ? "255;255;255" : "110;110;110");
+        U.ponerColor(detIcono, "255;255;255"); // en la ficha siempre a todo color, aunque esté bloqueada
       } else RA(F_ICONO.x1 + 6, F_ICONO.y1 + 6, F_ICONO.x2 - 6, F_ICONO.y2 - 6, U.COLORES_GACHA[h.rareza]);
       poner(t.Nombre, "⚡ " + h.nombre, FP(250, 0).x, FP(0, 178).y);
-      poner(t.Nivel, "Lv." + n, FP(250, 0).x, FP(0, 252).y);
+      if (t.Nivel && t.Nivel.setCharacterSize) t.Nivel.setCharacterSize(tiene ? 24 : 19);
+      poner(t.Nivel, tiene ? "Lv." + n : "Bloqueado", tiene ? FP(250, 0).x : F_ICONO.x2 + 6, FP(0, tiene ? 252 : 256).y);
       // Barra de copias: se llena con las copias juntadas
       const tengo = tiene ? j.miHabilidad(k).copias : 0, pide = j.copiasParaSubir(k), alMax = j.habilidadAlMaximo(k);
       const lleno = alMax ? 1 : Math.min(1, tengo / pide);
-      if (lleno < 1) RA(F_BARRA.x1 + 4 + (F_BARRA.x2 - F_BARRA.x1 - 8) * lleno, F_BARRA.y1 + 3, F_BARRA.x2 - 4, F_BARRA.y2 - 3, "70;80;70", 200);
+      if (lleno < 1) U.rect(obj("DibujoFicha") || arriba, F_BARRA.x1 + 4 + (F_BARRA.x2 - F_BARRA.x1 - 8) * lleno, F_BARRA.y1 + 3, F_BARRA.x2 - 4, F_BARRA.y2 - 3, "85;75;65", 235);
       centrar(t.Copias, alMax ? "MÁX" : tengo + "/" + pide, F_BARRA.cx, F_BARRA.y1 - 3);
       // Descripción, enfriamiento y posesión
       const pctDano = Math.round(h.dano * 100 * (1 + P.habilidadDanoPorNivel * (nv - 1)) * 10) / 10;
@@ -328,9 +338,17 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
       poner(t.Enfriamiento, "⌛ " + h.enfriamiento + " s        Nivel máximo: " + h.nivelMaximo, caja.x, FP(0, 578).y);
       poner(t.PosesionTitulo, "Posesión", FP(125, 0).x, F_POSESION.cy - 12);
       poner(t.Posesion, "Vida, Ataque, Defensa +" + pct(h.posesion * nv) + (tiene ? "" : " (al tenerla)"), FP(F_POSESION_OSCURO + 18, 0).x, F_POSESION.cy - 11);
-      centrar(btnEquipar, !tiene ? "Ir a la Tienda" : equipada ? "Quitar" : "Equipar", F_AZUL.cx, F_AZUL.cy - 16);
-      centrar(btnMejorar, "Mejorar", F_VERDE.cx, F_VERDE.cy - 16);
-      U.ponerColor(btnMejorar, j.puedeSubirHabilidad(k) ? "255;255;255" : "190;200;180");
+      if (bloqueada) {
+        // Bloqueada: un solo botón verde al medio que lleva a la Tienda
+        U.mostrar(btnEquipar, false);
+        if (sprBotonFicha) ubicar(sprBotonFicha, F_UNICO.x1 - 2, F_UNICO.y1 - 12, (F_UNICO.x2 - F_UNICO.x1 + 4) / 320);
+        centrar(btnMejorar, "Ir a Tienda", F_UNICO.cx, F_UNICO.cy - 16);
+        U.ponerColor(btnMejorar, "255;255;255");
+      } else {
+        centrar(btnEquipar, equipada ? "Quitar" : "Equipar", F_AZUL.cx, F_AZUL.cy - 16);
+        centrar(btnMejorar, "Mejorar", F_VERDE.cx, F_VERDE.cy - 16);
+        U.ponerColor(btnMejorar, j.puedeSubirHabilidad(k) ? "255;255;255" : "190;200;180");
+      }
     }
     centrar(t.Aviso, estado.mensaje || "Tocá afuera para cerrar", 360, DETALLE.y2 + 14);
   }

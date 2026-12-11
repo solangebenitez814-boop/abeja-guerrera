@@ -176,6 +176,9 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
+    if name == "Habilidades":  # para dibujar encima de la ventana de la ficha (barra de copias)
+        objects.append(painter("DibujoFicha"))
+        instances.append(instance("DibujoFicha", 0, 0, 54))
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -347,7 +350,8 @@ def main():
                  ("SprLugarIcono", iconos_hab, *fuera, 5, 5),
                  ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
                  ("SprHabIcono", iconos_hab, *fuera, 5, N_HABILIDADES),
-                 ("SprFicha", [("ficha", "ficha_habilidad.png")], *fuera, 52),  # ventana de la ficha
+                 ("SprFicha", [("ficha", "ficha_habilidad.png"), ("bloqueada", "ficha_habilidad_bloqueada.png")], *fuera, 52),  # ventana de la ficha
+                 ("SprBotonFicha", [("verde", "boton_verde.png")], *fuera, 53),  # "Ir a Tienda" (bloqueada)
                  ("SprDetIcono", iconos_hab, *fuera, 55),  # el de la ficha, encima de la ventana
                  ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, N_HABILIDADES),
                  ("SprHabMas", [("mas", "mas.png")], *fuera, 6, N_HABILIDADES),
