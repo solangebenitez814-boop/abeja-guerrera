@@ -485,8 +485,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
 
   // Hace una tirada de 15 o 35. Devuelve los resultados o null si no alcanza.
-  j.sortear = function (tipo, cantidad, repetida) {
-    const pago = j.comoPagar(tipo, cantidad, repetida);
+  // moneda (opcional): "tickets" o "diamantes" para pagar sí o sí con esa (botones separados de la Tienda)
+  j.sortear = function (tipo, cantidad, repetida, moneda) {
+    let pago = j.comoPagar(tipo, cantidad, repetida);
+    if (moneda) {
+      const precio = j.precioSorteo(cantidad, repetida)[moneda];
+      pago = (moneda === "tickets" ? g.tickets[tipo] : g.diamantes) >= precio ? { moneda: moneda, precio: precio } : null;
+    }
     if (!pago) return null;
     if (pago.moneda === "tickets") g.tickets[tipo] -= pago.precio;
     else g.diamantes -= pago.precio;
