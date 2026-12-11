@@ -34,7 +34,7 @@ gdjs.abeja.BALANCE = {
     companeroDano: 0.2,  // Daño por golpe de un compañero Normal, × ATK de la abeja
     companeroGolpesPorSeg: 1,
     habilidadesEquipadas: 5,
-    habilidadDanoPorNivel: 0.1,  // 0.1 = +10 % de daño por nivel de la habilidad
+    habilidadDanoPorNivel: 0.025,  // 0.025 = +2,5 % del daño base por nivel (dato de LoM)
     habilidadCopiasBase: 2,  // Nivel N pide esto + (N − 1) copias
     tiradaChica: 15,
     tiradaGrande: 35,

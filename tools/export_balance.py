@@ -47,7 +47,7 @@ PARAMS = [
     ("Daño de compañero Normal (× ATK abeja)", "companeroDano", "Daño por golpe de un compañero Normal, × ATK de la abeja"),
     ("Golpes por segundo de un compañero", "companeroGolpesPorSeg", ""),
     ("Habilidades equipadas a la vez", "habilidadesEquipadas", ""),
-    ("Mejora de daño de habilidad por nivel", "habilidadDanoPorNivel", "0.1 = +10 % de daño por nivel de la habilidad"),
+    ("Mejora de daño de habilidad por nivel", "habilidadDanoPorNivel", "0.025 = +2,5 % del daño base por nivel (dato de LoM)"),
     ("Copias para subir de nivel 1→2 (habilidad)", "habilidadCopiasBase", "Nivel N pide esto + (N − 1) copias"),
     ("Gacha: tirada chica (cantidad)", "tiradaChica", ""),
     ("Gacha: tirada grande (cantidad)", "tiradaGrande", ""),

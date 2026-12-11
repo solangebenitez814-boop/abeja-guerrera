@@ -115,7 +115,7 @@ check(Math.abs(hb.posesionTotal() - tengo.reduce((a, x) => a + BH[x].posesion, 0
 check(hb.equipados("habilidades").length === Math.min(5, tengo.length) && hb.equipados("habilidades")[0] === tengo[0], "se equipan solas las más fuertes");
 const hk = tengo[0]; hb.guardado.misHabilidades[hk].copias = 5;
 check(hb.copiasParaSubir(hk) === 2 && hb.subirHabilidad(hk) && hb.nivelHabilidad(hk) === 2 && hb.guardado.misHabilidades[hk].copias === 3, "nivel 1 → 2 gasta 2 copias");
-check(hb.copiasParaSubir(hk) === 3 && hb.subirHabilidad(hk) && hb.nivelHabilidad(hk) === 3 && !hb.subirHabilidad(hk), "nivel 2 → 3 gasta 3 (como LoM: Lv.2 pide 3)");
+check(hb.copiasParaSubir(hk) === 3 && hb.subirHabilidad(hk) && hb.nivelHabilidad(hk) === 3 && !hb.subirHabilidad(hk), "nivel 2 → 3 gasta 3 (como LoM)");
 check(Math.abs(hb.danoHabilidad(hk) / (BH[hk].dano * hb.stats.atk) - (1 + 2 * P.habilidadDanoPorNivel)) < 1e-9, "el daño sube con el nivel");
 const sinTener = BH.findIndex((x, i) => !hb.tieneHabilidad(i));
 check(!hb.equiparGacha("habilidades", sinTener) && !hb.subirHabilidad(sinTener), "no se puede equipar ni mejorar una que no tenés");
