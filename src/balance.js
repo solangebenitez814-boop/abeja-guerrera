@@ -26,7 +26,7 @@ gdjs.abeja.BALANCE = {
     taps: 2,
     tapsPorNivel: 0.02,
     jefeTaps: 5,
-    colmenaCosto: 500,  // Oro para pasar la colmena de nivel 1 a 2
+    colmenaCosto: 4666.67,  // Oro para pasar la colmena de nivel 1 a 2
     colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,
@@ -60,6 +60,8 @@ gdjs.abeja.BALANCE = {
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
   // Minutos de espera para llegar a cada nivel de colmena (hoja Colmena, columna V; dato de Macarena)
   esperaColmena: [0, 1, 5, 10, 20, 30, 40, 50, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 1200, 1380, 1560, 1740, 1920, 2100, 2280, 2460, 2640, 2820, 3000, 3300],
+  // Cuántas veces hay que pagar para subir de cada nivel de colmena al siguiente (hoja Colmena, columna X)
+  pagosColmena: [1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
   probColmena: [
     [0.8, 0.15, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0.735, 0.17, 0.08, 0.015, 0, 0, 0, 0, 0, 0, 0, 0],

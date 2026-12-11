@@ -509,10 +509,14 @@ if (eligiendo) {
     const mmss = function (t) { t = Math.ceil(t); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
     let lleno, textoBarra;
     if (maximo) { lleno = 1; textoBarra = "Máximo"; }
-    else if (!pagada) { lleno = Math.min(1, costo > 0 ? g.oro / costo : 1); textoBarra = f(Math.min(g.oro, costo)) + " / " + f(costo) + "  (espera " + mmss(total) + ")"; }
+    else if (!pagada) { lleno = j.pagosHechosColmena() / j.pagosColmena(); textoBarra = "Pagos " + j.pagosHechosColmena() + "/" + j.pagosColmena() + "  (espera " + Math.round(total / 60) + " min)"; }
     else if (!lista) { lleno = 1 - espera / total; textoBarra = "Espera " + mmss(espera); }
     else { lleno = 1; textoBarra = "¡Listo para mejorar!"; }
     U.rect(encima, barra.x1 + 2, barra.y1 + 2, barra.x1 + 2 + (barra.x2 - barra.x1 - 4) * Math.max(0, lleno), barra.y2 - 2, pagada || maximo ? "140;210;60" : "230;180;60");
+    if (!pagada && !maximo) for (let k = 1; k < j.pagosColmena(); k++) { // separadores: una parte por cada pago
+      const xs = barra.x1 + (barra.x2 - barra.x1) * k / j.pagosColmena();
+      U.rect(encima, xs - 1.5, barra.y1, xs + 1.5, barra.y2, "60;35;20");
+    }
     U.centrarEn(obj("TxtMejBarra"), textoBarra, (barra.x1 + barra.x2) / 2, (barra.y1 + barra.y2) / 2);
     // botón verde: Comprar (paga el oro); mientras esperás: Terminar ya (con diamantes)
     const comprar = obj("TxtMejComprar"), m1 = monedas[1], dia = obj("SprMejDiamante"), pc = MEJ_COMPRAR;

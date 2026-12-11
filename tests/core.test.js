@@ -19,7 +19,7 @@ check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "desp
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
 check(Math.abs(j.valorItem(0, 0, 5) - 7.57486176) < 1e-6, "Arma Normal colmena 1 = 7,57");
-check(j.costoMejora() === 500, "mejorar colmena 1→2 cuesta 500");
+check(j.costoMejora() === 4667, "mejorar colmena 1→2 cuesta 4667");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
 j.guardado.taps = 3;
@@ -37,7 +37,13 @@ check(!j.mejorarColmena(), "la colmena no pasa de 30");
 { // espera de la mejora de colmena (dato de Macarena: sube con el nivel; tickets de tiempo -5 min; o diamantes)
   const e = nuevo(21); e.guardado.oro = 1e9;
   check(e.minutosEsperaColmena(2) === 1 && e.minutosEsperaColmena(9) === 60 && e.minutosEsperaColmena(30) === 55 * 60 && e.minutosEsperaColmena(30) > e.minutosEsperaColmena(10), "la espera sube con el nivel: nivel 2 = " + e.minutosEsperaColmena(2) + " min, 10 = " + e.minutosEsperaColmena(10) + ", 30 = " + e.minutosEsperaColmena(30));
-  e.guardado.colmena = 10; e.pagarMejoraColmena();
+  e.guardado.colmena = 10;
+  check(e.pagosColmena() === 4 && e.pagarMejoraColmena() && !e.mejoraColmenaPagada() && e.pagosHechosColmena() === 1, "nivel 10→11 se paga en 4 cuotas");
+  e.pagarMejoraColmena(); e.pagarMejoraColmena(); e.pagarMejoraColmena();
+  const e2 = nuevo(22); e2.guardado.colmena = 2;
+  check(e2.costoMejora() === 7000 && e2.pagosColmena() === 2, "de 2 a 3: 2 pagos de 7000 (como LoM)");
+  e2.guardado.colmena = 20;
+  check(e2.pagosColmena() === 5, "máximo 5 pagos");
   check(!e.terminarMejoraColmena() && e.guardado.colmena === 10, "pagada pero esperando: no sube");
   const antes = e.esperaColmena(); e.guardado.ticketsTiempo = 1; e.usarTicketTiempo();
   check(antes - e.esperaColmena() === 300, "un ticket de tiempo baja 5 min");
