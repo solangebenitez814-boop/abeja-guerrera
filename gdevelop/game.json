@@ -217,6 +217,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/diamante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/diamante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/ficha_habilidad.png",
         "kind": "image",
         "metadata": "",
@@ -737,6 +745,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/moneda_oro.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/moneda_oro.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/monstruo.png",
         "kind": "image",
         "metadata": "",
@@ -757,6 +773,54 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/nav_tienda.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_barra_exp.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_barra_exp.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_barra_moneda.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_barra_moneda.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_barra_nombre.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_barra_nombre.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_icono_poder.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_icono_poder.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_marco_avatar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_marco_avatar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/perfil_relleno_exp.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/perfil_relleno_exp.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -914,10 +978,160 @@
           "height": 0,
           "layer": "",
           "name": "SprAvatar",
-          "persistentUuid": "d45883c3-55b5-5876-a9d6-1d3669ce8a73",
+          "persistentUuid": "4e374603-6371-5b4a-81ae-3cf488e878d2",
+          "width": 0,
+          "x": 22,
+          "y": 18,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMarcoAvatar",
+          "persistentUuid": "5f592657-151c-5f5f-a93b-a713b6bebb3e",
+          "width": 0,
+          "x": 6,
+          "y": 4,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprBarraNombre",
+          "persistentUuid": "65be6c90-ea0e-512f-9ded-6443d0698448",
+          "width": 0,
+          "x": 118,
+          "y": 4,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprIconoPoder",
+          "persistentUuid": "e9a46a73-5b2b-5758-908c-f06bb24ed76e",
+          "width": 0,
+          "x": 332,
+          "y": 8,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprBarraExp",
+          "persistentUuid": "105b2cd9-0ab1-5f39-97ae-b42b75bc99b5",
+          "width": 0,
+          "x": 112,
+          "y": 60,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprRellenoExp",
+          "persistentUuid": "58c5cde7-6f51-5739-b39b-b9fb54e50242",
+          "width": 0,
+          "x": 201,
+          "y": 78,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprBarraMoneda",
+          "persistentUuid": "5006ce97-1478-533c-9247-804967907a5f",
+          "width": 0,
+          "x": 50,
+          "y": 130,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprBarraMoneda",
+          "persistentUuid": "9f311af7-9916-5074-bbd4-020d0c7b6fa3",
+          "width": 0,
+          "x": 51,
+          "y": 130,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprBarraMoneda",
+          "persistentUuid": "298cf63e-518a-59c0-8288-f12b34b0cd41",
+          "width": 0,
+          "x": 52,
+          "y": 130,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMonedaOro",
+          "persistentUuid": "65d52940-7728-59d1-b0c0-5428fd0f1286",
           "width": 0,
           "x": 14,
-          "y": 12,
+          "y": 124,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprDiamante",
+          "persistentUuid": "b03314f0-48dc-5758-b6f4-d3933a756d16",
+          "width": 0,
+          "x": 254,
+          "y": 126,
           "zOrder": 5,
           "numberProperties": [],
           "stringProperties": [],
@@ -1619,10 +1833,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtAvatarNivel",
-          "persistentUuid": "cf8d5bab-f004-573c-a7ad-adc05b126127",
+          "persistentUuid": "8c49f238-9abf-545e-95c6-bcfbec0740d6",
           "width": 0,
-          "x": 30,
-          "y": 80,
+          "x": 14,
+          "y": 90,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -1754,10 +1968,10 @@
           "height": 0,
           "layer": "",
           "name": "TxtEtapa",
-          "persistentUuid": "9b9778be-5fd8-5239-9f0b-2631ea29f28f",
+          "persistentUuid": "396baea4-5a0c-5c94-8a19-29829cbe26bb",
           "width": 0,
           "x": 170,
-          "y": 131,
+          "y": 180,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -2873,6 +3087,350 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprMarcoAvatar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "marco",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_marco_avatar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprBarraNombre",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "barra",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_barra_nombre.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprIconoPoder",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "poder",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_icono_poder.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprBarraExp",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "barra",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_barra_exp.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprRellenoExp",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "relleno",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_relleno_exp.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprBarraMoneda",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "barra",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/perfil_barra_moneda.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMonedaOro",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "oro",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/moneda_oro.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprDiamante",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "diamante",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/diamante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprMonstruo",
           "tags": "",
           "type": "Sprite",
@@ -3911,10 +4469,10 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Nv 1",
+          "string": "Lv 1",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 20,
+          "characterSize": 15,
           "color": {
             "b": 255,
             "g": 255,
@@ -3934,11 +4492,11 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Nv 1",
+            "text": "Lv 1",
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 20,
+            "characterSize": 15,
             "lineHeight": 0,
             "color": "255;255;255"
           }
@@ -4301,7 +4859,7 @@
           "string": "Etapa 1 · Normal 1",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 26,
+          "characterSize": 24,
           "color": {
             "b": 255,
             "g": 255,
@@ -4325,7 +4883,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 26,
+            "characterSize": 24,
             "lineHeight": 0,
             "color": "255;255;255"
           }
@@ -5380,6 +5938,30 @@
           },
           {
             "objectName": "SprAvatar"
+          },
+          {
+            "objectName": "SprMarcoAvatar"
+          },
+          {
+            "objectName": "SprBarraNombre"
+          },
+          {
+            "objectName": "SprIconoPoder"
+          },
+          {
+            "objectName": "SprBarraExp"
+          },
+          {
+            "objectName": "SprRellenoExp"
+          },
+          {
+            "objectName": "SprBarraMoneda"
+          },
+          {
+            "objectName": "SprMonedaOro"
+          },
+          {
+            "objectName": "SprDiamante"
           },
           {
             "objectName": "SprMonstruo"
@@ -6532,6 +7114,7 @@
             "const estado = U.estado();",
             "const j = estado.juego, g = j.guardado, f = j.formato, P = A.BALANCE.parametros;",
             "const obj = function (n) { return U.obj(runtimeScene, n); };",
+            "const todos = function (n) { return runtimeScene.getObjects(n) || []; };",
             "const toque = U.toque(runtimeScene);",
             "const tocado = function (o) { return U.tocado(toque, o); };",
             "const dentro = function (x1, y1, x2, y2) { return !!toque && toque.x >= x1 && toque.x <= x2 && toque.y >= y1 && toque.y <= y2; };",
@@ -6602,37 +7185,67 @@
             "// =====================================================================",
             "// (el fondo de pradera cubre desde arriba de todo hasta la fila de habilidades)",
             "if (!obj(\"SprFondo\")) R(0, 0, 720, 172, \"60;44;30\");",
-            "// Avatar con el nivel (si no está el dibujo, un cuadrado provisorio)",
+            "// Barra de perfil estilo Legend of Mushroom (dibujos del hilo de arte; si falta alguno, queda el provisorio)",
             "const sprAvatar = obj(\"SprAvatar\"), sprAbeja = obj(\"SprAbeja\");",
-            "if (sprAvatar) {",
-            "  R(10, 8, 110, 108, \"255;209;26\");",
-            "  sprAvatar.setScale(92 / 180); sprAvatar.setX(14); sprAvatar.setY(12);",
-            "} else {",
-            "  R(14, 12, 106, 104, \"255;209;26\");",
-            "  R(38, 12, 52, 104, \"0;0;0\"); R(68, 12, 82, 104, \"0;0;0\");",
+            "const marco = obj(\"SprMarcoAvatar\");",
+            "const escalaXY = function (spr, ex, ey) { if (spr.setScaleX) { spr.setScaleX(ex); spr.setScaleY(ey); } else spr.setScale(ex); };",
+            "if (marco) { marco.setScale(0.42); marco.setX(6); marco.setY(4); } else R(6, 4, 115, 114, \"120;80;40\");",
+            "if (sprAvatar) { sprAvatar.setScale(78 / 180); sprAvatar.setX(22); sprAvatar.setY(18); }",
+            "else { R(22, 18, 100, 96, \"255;209;26\"); R(42, 18, 54, 96, \"0;0;0\"); R(68, 18, 80, 96, \"0;0;0\"); }",
+            "if (!marco) R(8, 86, 48, 110, \"0;0;0\", 170);",
+            "{ // \"Lv N\" en la plaquita de abajo a la izquierda del marco",
+            "  const t = obj(\"TxtAvatarNivel\");",
+            "  if (t) { U.texto(t, \"Lv \" + g.nivel); const a = t.getAABB(); t.setX(28 - (a.max[0] - a.min[0]) / 2); t.setY(89); }",
             "}",
-            "R(14, 78, 106, 104, \"0;0;0\", 170);",
-            "U.texto(obj(\"TxtAvatarNivel\"), \"Nv \" + g.nivel);",
-            "U.texto(obj(\"TxtNombre\"), j.clase().nombre);",
-            "U.texto(obj(\"TxtPoder\"), \"Poder \" + f(j.dpsTotal()));",
+            "// Nombre (en su cartel de madera) y poder (espadas + número)",
+            "{",
+            "  const barra = obj(\"SprBarraNombre\"), t = obj(\"TxtNombre\");",
+            "  if (barra) { barra.setScale(0.42); barra.setX(118); barra.setY(4); } else R(118, 4, 331, 61, \"0;0;0\", 150);",
+            "  if (t) { U.texto(t, j.clase().nombre); const a = t.getAABB(); t.setX(224 - (a.max[0] - a.min[0]) / 2); t.setY(18); }",
+            "  const icono = obj(\"SprIconoPoder\");",
+            "  if (icono) { icono.setScale(0.25); icono.setX(334); icono.setY(10); }",
+            "  const tp = obj(\"TxtPoder\");",
+            "  if (tp) { U.texto(tp, icono ? f(j.dpsTotal()) : \"Poder \" + f(j.dpsTotal())); tp.setX(icono ? 384 : 340); tp.setY(18); }",
+            "}",
             "// Barra de experiencia: se llena tocando la colmena; al llegar al final, sube de nivel",
             "{",
             "  const xpMax = j.experienciaParaSubir(), lleno = xpMax > 0 ? Math.min(1, g.experiencia / xpMax) : 1;",
-            "  R(120, 46, 580, 74, \"0;0;0\", 190);",
-            "  R(120, 46, 120 + 460 * lleno, 74, \"80;170;255\");",
-            "  U.texto(obj(\"TxtExp\"), xpMax > 0 ? f(g.experiencia) + \" / \" + f(xpMax) + \" exp\" : \"NIVEL MÁXIMO\");",
+            "  const barra = obj(\"SprBarraExp\"), relleno = obj(\"SprRellenoExp\");",
+            "  const RIEL = { x1: 201, y1: 79, x2: 546, y2: 110 }; // parte marrón de la barra (a escala 0,58)",
+            "  if (barra) { barra.setScale(0.58); barra.setX(112); barra.setY(60); } else R(RIEL.x1, RIEL.y1, RIEL.x2, RIEL.y2, \"0;0;0\", 190);",
+            "  if (relleno) {",
+            "    U.mostrar(relleno, lleno > 0.005);",
+            "    escalaXY(relleno, Math.max(0.01, (RIEL.x2 - RIEL.x1) * lleno / 364), (RIEL.y2 - RIEL.y1) / 59);",
+            "    relleno.setX(RIEL.x1); relleno.setY(RIEL.y1);",
+            "  } else R(RIEL.x1, RIEL.y1, RIEL.x1 + (RIEL.x2 - RIEL.x1) * lleno, RIEL.y2, \"110;200;60\");",
+            "  const t = obj(\"TxtExp\");",
+            "  if (t) {",
+            "    U.texto(t, xpMax > 0 ? f(g.experiencia) + \"/\" + f(xpMax) : \"NIVEL MÁXIMO\");",
+            "    const a = t.getAABB(); t.setX((RIEL.x1 + RIEL.x2) / 2 - (a.max[0] - a.min[0]) / 2); t.setY(RIEL.y1 + 5);",
+            "  }",
             "}",
-            "// Monedas (cada una con su \"ícono\" provisorio)",
-            "R(120, 84, 290, 114, \"0;0;0\", 120); R(124, 88, 146, 110, \"255;196;0\");",
-            "R(300, 84, 450, 114, \"0;0;0\", 120); R(304, 88, 326, 110, \"120;230;255\");",
-            "R(460, 84, 610, 114, \"0;0;0\", 120); R(464, 88, 486, 110, \"255;120;190\");",
-            "U.texto(obj(\"TxtOro\"), f(g.oro));",
-            "U.texto(obj(\"TxtDiamantes\"), f(g.diamantes));",
-            "U.texto(obj(\"TxtTickets\"), f(g.tickets.companeros + g.tickets.habilidades) + \" tickets\");",
-            "// Etapa",
-            "R(150, 126, 570, 166, \"0;0;0\", 150);",
+            "// Monedas: contador de madera con \"+\" y el ícono pegado a la izquierda (oro, diamantes, tickets)",
+            "{",
+            "  const barras = todos(\"SprBarraMoneda\");",
+            "  const iconos = [obj(\"SprMonedaOro\"), obj(\"SprDiamante\"), null];",
+            "  const textos = [[obj(\"TxtOro\"), f(g.oro)], [obj(\"TxtDiamantes\"), f(g.diamantes)], [obj(\"TxtTickets\"), f(g.tickets.companeros + g.tickets.habilidades)]];",
+            "  [50, 290, 530].forEach(function (x, i) {",
+            "    const y = 130, b = barras[i];",
+            "    if (b) { b.setScale(0.42); b.setX(x); b.setY(y); } else R(x, y, x + 124, y + 39, \"0;0;0\", 120);",
+            "    const ic = iconos[i];",
+            "    // el ícono tapa casi todo el \"+\" (queda asomando abajo a la derecha, como en la captura)",
+            "    if (ic) { ic.setScale(i === 0 ? 0.27 : 0.26); ic.setX(x - 20); ic.setY(y - 8); }",
+            "    else if (i === 2) { R(x - 26, y - 2, x + 16, y + 26, \"120;60;20\"); R(x - 23, y + 1, x + 13, y + 23, \"255;200;60\"); } // ticket provisorio",
+            "    else R(x - 26, y - 4, x + 16, y + 30, i === 0 ? \"255;196;0\" : \"255;120;190\");",
+            "    const t = textos[i][0];",
+            "    if (t) { U.texto(t, textos[i][1]); const a = t.getAABB(); t.setX(x + 77 - (a.max[0] - a.min[0]) / 2); t.setY(y + 9); }",
+            "  });",
+            "}",
+            "// Etapa (arriba de la pelea)",
+            "R(150, 176, 570, 210, \"0;0;0\", 150);",
             "U.texto(obj(\"TxtEtapa\"), \"Etapa \" + o.etapa + \" · \" + o.mapa + \" \" + o.nivel + (o.jefe ? \"  ¡JEFE!\" : \"\"));",
             "U.ponerColor(obj(\"TxtEtapa\"), o.jefe ? \"255;120;120\" : \"255;255;255\");",
+            "{ const t = obj(\"TxtEtapa\"); if (t) { const a = t.getAABB(); t.setX(360 - (a.max[0] - a.min[0]) / 2); t.setY(181); } }",
             "U.texto(btnVelocidad, \"x\" + U.VELOCIDADES[estado.velocidad]);",
             "U.fondoBoton(pintor, btnVelocidad, true, \"255;209;26\");",
             "U.fondoBoton(pintor, btnReiniciar, true, \"200;200;200\");",
@@ -20800,6 +21413,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprDiamante",
+          "persistentUuid": "2d58443f-d1ef-5e1e-a922-c7f7cda0c7f1",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprVentanaProb",
           "persistentUuid": "5a6f3c07-e87a-5b41-a578-958cb40e8624",
           "width": 0,
@@ -21562,6 +22190,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/boton_info.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprDiamante",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "diamante",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/diamante.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -22589,6 +23260,9 @@
           },
           {
             "objectName": "SprInfoTienda"
+          },
+          {
+            "objectName": "SprDiamante"
           },
           {
             "objectName": "SprVentanaProb"
@@ -23745,7 +24419,9 @@
             "todos(\"TxtMoneda\").forEach(function (t, i) {",
             "  const c = MONEDAS[i]; if (!c) return;",
             "  R(c.x1, c.y1, c.x2, c.y2, \"60;40;25\", 210);",
-            "  R(c.x1 + 6, c.y1 + 7, c.x1 + 30, c.y2 - 7, monedas[i][2]); // ícono provisorio",
+            "  const dia = i === 0 && obj(\"SprDiamante\");",
+            "  if (dia) { dia.setScale(0.22); dia.setX(c.x1 - 4); dia.setY(c.y1 + 2); } // diamante del hilo de arte",
+            "  else R(c.x1 + 6, c.y1 + 7, c.x1 + 30, c.y2 - 7, monedas[i][2]); // ícono provisorio (tickets)",
             "  U.texto(t, f(monedas[i][1])); t.setX(c.x1 + 40); t.setY(c.y1 + 6);",
             "});",
             "todos(\"TxtMonedaNombre\").forEach(function (t, i) { const c = MONEDAS[i]; if (c) centrar(t, monedas[i][0], (c.x1 + c.x2) / 2, c.y1 - 24); });",

@@ -82,7 +82,7 @@ check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("Tx
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/[1-9]\d* taps/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
 check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
-check(/exp/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Nv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
+check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 tocar("BtnColmena");
 check(!oculto("BtnEquipar") && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
 tocar("BtnEquipar");
