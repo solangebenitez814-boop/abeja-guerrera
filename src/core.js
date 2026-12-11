@@ -26,6 +26,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       {
         etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
+        ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena
+        colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada
         tickets: { companeros: P.ticketsIniciales, habilidades: P.ticketsIniciales },
         coleccion: { companeros: B.rarezasGacha.map(function () { return 0; }), habilidades: B.rarezasGacha.map(function () { return 0; }) },
         garantia: { companeros: 0, habilidades: 0 }, // tiradas desde el último Mítico o mejor
@@ -125,6 +127,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
     if (j.necesitaElegirClase()) return; // pausa hasta elegir clase
+    if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena: abre un ítem cada 0,3 s, equipa si es mejor y si no lo descarta
     if (g.autoColmena) {
       j._timerAutoColmena += dt;
@@ -216,6 +219,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.tickets.companeros += P.ticketsCompaneroJefe;
       g.tickets.habilidades += P.ticketsHabilidadJefe;
       g.diamantes += P.diamantesJefe;
+      g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
     }
     if (g.etapa > g.etapaMaxima) g.etapaMaxima = g.etapa;
     anotar("¡Etapa " + g.etapa + " vencida! +" + j.formato(j.oleada.oro) + " oro, +" + j.oleada.taps + " taps");
@@ -316,14 +320,37 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Ventana "Mejora de Colmena" (como la lámpara de LoM): primero se paga con "Comprar"
   // (la barra se llena) y después el botón "Mejorar" sube el nivel.
   j.mejoraColmenaPagada = function () { return !!g.colmenaPagada; };
+  // Espera (en minutos) para subir la colmena AL nivel indicado
+  j.minutosEsperaColmena = function (nivelDestino) {
+    return Math.round((P.colmenaEsperaBase || 0) * Math.pow(Math.max(0, nivelDestino - 1), P.colmenaEsperaExponente || 1));
+  };
+  j.esperaColmena = function () { return g.colmenaPagada ? Math.max(0, g.colmenaEspera || 0) : 0; }; // segundos que faltan
+  j.mejoraColmenaLista = function () { return !!g.colmenaPagada && j.esperaColmena() <= 0; };
   j.pagarMejoraColmena = function () {
     if (g.colmenaPagada || !j.puedeMejorar()) return false;
     g.oro -= j.costoMejora();
     g.colmenaPagada = true;
+    g.colmenaEspera = j.minutosEsperaColmena(g.colmena + 1) * 60;
+    return true;
+  };
+  // Ticket de tiempo: baja la espera (5 min cada uno)
+  j.usarTicketTiempo = function () {
+    if (!g.colmenaPagada || j.esperaColmena() <= 0 || !(g.ticketsTiempo > 0)) return false;
+    g.ticketsTiempo--;
+    g.colmenaEspera = Math.max(0, g.colmenaEspera - (P.minutosPorTicketTiempo || 5) * 60);
+    return true;
+  };
+  // Terminar la espera ya, pagando diamantes por cada minuto que falta
+  j.diamantesParaTerminar = function () { return Math.ceil(j.esperaColmena() / 60) * (P.diamantesPorMinuto || 1); };
+  j.terminarEsperaConDiamantes = function () {
+    const costo = j.diamantesParaTerminar();
+    if (j.esperaColmena() <= 0 || g.diamantes < costo) return false;
+    g.diamantes -= costo;
+    g.colmenaEspera = 0;
     return true;
   };
   j.terminarMejoraColmena = function () {
-    if (!g.colmenaPagada) return false;
+    if (!j.mejoraColmenaLista()) return false;
     g.colmenaPagada = false;
     g.colmena++;
     anotar("¡Colmena mejorada a nivel " + g.colmena + "!");

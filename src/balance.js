@@ -51,6 +51,12 @@ gdjs.abeja.BALANCE = {
     nivelBonus: 0.01,  // 0.01 = +1 % por nivel
     nivelMaximo: 100,  // Tope de nivel de la abeja
     ticketsIniciales: 15,
+    colmenaEsperaBase: 1,  // minutos = base × (nivel al que sube − 1) ^ exponente
+    colmenaEsperaExponente: 1.6,
+    minutosPorTicketTiempo: 5,
+    diamantesPorMinuto: 1,  // para terminar la espera ya
+    ticketsTiempoJefe: 1,
+    ticketsTiempoIniciales: 3,
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----

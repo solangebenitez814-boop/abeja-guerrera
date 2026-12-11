@@ -34,7 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
-             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
+             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
@@ -269,7 +269,8 @@ def main():
         # Ventana "Mejora de Colmena" (se abre tocando el cartelito del nivel o "Mejorar colmena")
         ("TxtMejTitulo", "Mejora de Colmena", 30, W, True, "left", [(-500, -500)]),
         ("TxtMejOro", "0", 20, W, True, "left", [(-500, -500)]),
-        ("TxtMejItems", "Ítems nv 1", 17, W, True, "left", [(-500, -500)]),
+        ("TxtMejItems", "0", 20, W, True, "left", [(-500, -500)]),
+        ("TxtMejTicketIcono", "5m", 15, W, True, "left", [(-500, -500)]),
         ("TxtMejNivel", "Nivel actual: 1", 21, "110;70;30", True, "left", [(-500, -500)]),
         ("TxtMejNombre", "Normal", 18, W, True, "left", [(-500, -500)] * 12),
         ("TxtMejAhora", "0%", 18, W, True, "left", [(-500, -500)] * 12),
@@ -290,7 +291,7 @@ def main():
         ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
         ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
     ], {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
-        "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
+        "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
@@ -311,7 +312,8 @@ def main():
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
                  ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
-                 ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),  # oro de la ventana (contador y botón)
+                 ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),
+                 ("SprMejDiamante", [("diamante", "diamante.png")], -500, -500, 56),  # oro de la ventana (contador y botón)
                  ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),  # cartelito colgante con el nivel
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),

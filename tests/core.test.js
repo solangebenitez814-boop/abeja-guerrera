@@ -34,6 +34,16 @@ j.guardado.oro = 1e12;
 check(j.mejorarColmena() && j.guardado.colmena === 2, "el oro mejora la colmena");
 j.guardado.colmena = 30;
 check(!j.mejorarColmena(), "la colmena no pasa de 30");
+{ // espera de la mejora de colmena (dato de Macarena: sube con el nivel; tickets de tiempo -5 min; o diamantes)
+  const e = nuevo(21); e.guardado.oro = 1e9;
+  check(e.minutosEsperaColmena(2) === 1 && e.minutosEsperaColmena(30) > e.minutosEsperaColmena(10), "la espera sube con el nivel: nivel 2 = " + e.minutosEsperaColmena(2) + " min, 10 = " + e.minutosEsperaColmena(10) + ", 30 = " + e.minutosEsperaColmena(30));
+  e.guardado.colmena = 10; e.pagarMejoraColmena();
+  check(!e.terminarMejoraColmena() && e.guardado.colmena === 10, "pagada pero esperando: no sube");
+  const antes = e.esperaColmena(); e.guardado.ticketsTiempo = 1; e.usarTicketTiempo();
+  check(antes - e.esperaColmena() === 300, "un ticket de tiempo baja 5 min");
+  e.avanzar(1e6);
+  check(e.terminarMejoraColmena() && e.guardado.colmena === 11, "pasado el tiempo, Mejorar la sube");
+}
 check(!j.elegirClase(1), "no se elige clase antes del nivel 15");
 // Nivel de la abeja: sube solo con la colmena
 const PA = B.parametros;

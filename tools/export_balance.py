@@ -64,6 +64,12 @@ PARAMS = [
     ("Bonus de HP, ATK y DEF por nivel de abeja", "nivelBonus", "0.01 = +1 % por nivel"),
     ("Nivel máximo de abeja", "nivelMaximo", "Tope de nivel de la abeja"),
     ("Tickets de regalo al empezar (cada tienda)", "ticketsIniciales", ""),
+    ("Espera de mejora de colmena: minutos base", "colmenaEsperaBase", "minutos = base × (nivel al que sube − 1) ^ exponente"),
+    ("Espera de mejora de colmena: exponente", "colmenaEsperaExponente", ""),
+    ("Minutos que descuenta un ticket de tiempo", "minutosPorTicketTiempo", ""),
+    ("Diamantes por minuto de espera", "diamantesPorMinuto", "para terminar la espera ya"),
+    ("Tickets de tiempo por vencer un jefe", "ticketsTiempoJefe", ""),
+    ("Tickets de tiempo al empezar", "ticketsTiempoIniciales", ""),
 ]
 
 

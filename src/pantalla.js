@@ -47,7 +47,7 @@ const CARTEL_ZONA = { x1: 414, y1: 1046, x2: 486, y2: 1136 }; // cartelito viole
 const VC = { x: 27, y: 20, esc: 0.88 };
 const vc = function (x, y) { return [VC.x + x * VC.esc, VC.y + y * VC.esc]; };
 const zona = function (x1, y1, x2, y2) { const a = vc(x1, y1), b = vc(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
-const MEJ_VENTANA = zona(30, 50, 726, 1250), MEJ_COMPRAR = zona(437, 875, 667, 965), MEJ_BOTON = zona(257, 1030, 505, 1105), MEJ_CERRAR = zona(325, 1220, 430, 1320);
+const MEJ_VENTANA = zona(30, 50, 726, 1250), MEJ_COMPRAR = zona(437, 875, 667, 965), MEJ_BOTON = zona(257, 1030, 505, 1105), MEJ_CERRAR = zona(325, 1220, 430, 1320), MEJ_TICKET = zona(285, 160, 460, 215);
 const dentroZ = function (z) { return dentro(z.x1, z.y1, z.x2, z.y2); };
 
 // ---------- Botones ----------
@@ -62,7 +62,11 @@ if (j.necesitaElegirClase()) {
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
 } else if (toque && estado.verMejora) {
   // Ventana "Mejora de Colmena": Comprar paga, Mejorar sube el nivel; la X o tocar afuera la cierra
-  if (dentroZ(MEJ_COMPRAR)) { if (!j.pagarMejoraColmena() && !j.mejoraColmenaPagada()) estado.mensaje = j.colmenaAlMaximo() ? "La colmena ya está al máximo." : "Te falta oro para mejorar la colmena."; }
+  if (dentroZ(MEJ_COMPRAR)) {
+    if (!j.mejoraColmenaPagada()) { if (!j.pagarMejoraColmena()) estado.mensaje = j.colmenaAlMaximo() ? "La colmena ya está al máximo." : "Te falta oro para mejorar la colmena."; }
+    else if (j.esperaColmena() > 0 && !j.terminarEsperaConDiamantes()) estado.mensaje = "Te faltan diamantes para terminar la espera.";
+  }
+  else if (dentroZ(MEJ_TICKET)) { if (j.esperaColmena() > 0 && !j.usarTicketTiempo()) estado.mensaje = "No tenés tickets de tiempo."; }
   else if (dentroZ(MEJ_BOTON)) j.terminarMejoraColmena();
   else if (dentroZ(MEJ_CERRAR) || !dentroZ(MEJ_VENTANA)) estado.verMejora = false;
 } else if (toque) {
@@ -455,7 +459,7 @@ if (eligiendo) {
   const ventana = obj("SprVentanaColmena"), encima = obj("DibujoFicha") || pintorArriba;
   const nombres = U.todos(runtimeScene, "TxtMejNombre"), ahora = U.todos(runtimeScene, "TxtMejAhora"), sig = U.todos(runtimeScene, "TxtMejSig");
   const monedas = runtimeScene.getObjects("SprMejMoneda") || [];
-  ["TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejNivel", "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton"]
+  ["TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton"]
     .forEach(function (n) { U.mostrar(obj(n), ver); });
   nombres.concat(ahora, sig, monedas).forEach(function (o) { U.mostrar(o, ver); });
   U.mostrar(ventana, ver);
@@ -468,11 +472,15 @@ if (eligiendo) {
     else U.rect(pintorArriba, MEJ_VENTANA.x1, MEJ_VENTANA.y1, MEJ_VENTANA.x2, MEJ_VENTANA.y2, "245;232;200");
     // título en la cinta oscura
     U.centrarEn(obj("TxtMejTitulo"), "Mejora de Colmena", P2(378, 0)[0], P2(0, 103)[1]);
-    // contadores: oro (con la moneda) e ítems
+    // contadores: oro (con la moneda) y tickets de tiempo (tocalo para usar uno mientras esperás)
     const m0 = monedas[0], b1 = zona(110, 170, 266, 207), b2 = zona(293, 170, 453, 207);
     if (m0) { m0.setScale(0.2); m0.setX(b1.x1 - 12); m0.setY(b1.y1 - 2); }
     U.centrarEn(obj("TxtMejOro"), f(g.oro), (b1.x1 + 22 + b1.x2) / 2, (b1.y1 + b1.y2) / 2);
-    U.centrarEn(obj("TxtMejItems"), "Ítems nv " + j.nivelItem(), (b2.x1 + b2.x2) / 2, (b2.y1 + b2.y2) / 2);
+    // ícono provisorio del ticket de tiempo (hasta que haya dibujo): cartoncito naranja con "5m"
+    U.rect(encima, b2.x1 - 12, b2.y1 - 3, b2.x1 + 28, b2.y2 + 3, "120;50;20");
+    U.rect(encima, b2.x1 - 10, b2.y1 - 1, b2.x1 + 26, b2.y2 + 1, "255;120;60");
+    U.centrarEn(obj("TxtMejTicketIcono"), (P.minutosPorTicketTiempo || 5) + "m", b2.x1 + 8, (b2.y1 + b2.y2) / 2);
+    U.centrarEn(obj("TxtMejItems"), f(g.ticketsTiempo || 0), (b2.x1 + 28 + b2.x2) / 2, (b2.y1 + b2.y2) / 2);
     // franja clara: Nivel actual >> Siguiente nivel
     const tira = zona(93, 233, 675, 283);
     U.centrarEn(obj("TxtMejNivel"), "Nivel actual: " + g.colmena + "   »   " + (maximo ? "Nivel máximo" : "Siguiente nivel: " + (g.colmena + 1)), (tira.x1 + tira.x2) / 2, (tira.y1 + tira.y2) / 2);
@@ -495,16 +503,30 @@ if (eligiendo) {
     U.centrarEn(obj("TxtMejCinta"), "Mejora de Colmena", P2(378, 0)[0], P2(0, 822)[1]);
     const desc = obj("TxtMejDesc"), zd = zona(100, 872, 425, 940);
     if (desc) { U.texto(desc, "Mejorar te da más probabilidades\nde conseguir equipamiento\navanzado"); desc.setX(zd.x1 + 2); desc.setY(zd.y1); }
-    const barra = zona(103, 950, 418, 978), costo = j.costoMejora();
-    const lleno = maximo || pagada ? 1 : Math.min(1, costo > 0 ? g.oro / costo : 1);
-    U.rect(encima, barra.x1 + 2, barra.y1 + 2, barra.x1 + 2 + (barra.x2 - barra.x1 - 4) * lleno, barra.y2 - 2, pagada || maximo ? "140;210;60" : "230;180;60");
-    U.centrarEn(obj("TxtMejBarra"), maximo ? "Máximo" : pagada ? "¡Listo para mejorar!" : f(Math.min(g.oro, costo)) + " / " + f(costo), (barra.x1 + barra.x2) / 2, (barra.y1 + barra.y2) / 2);
-    // botón verde: Comprar (paga el oro). Ya pagado o al máximo, queda gris.
-    const comprar = obj("TxtMejComprar"), m1 = monedas[1], pc = MEJ_COMPRAR;
-    if (pagada || maximo) {
+    const barra = zona(103, 950, 418, 978), costo = j.costoMejora(), espera = j.esperaColmena(), lista = j.mejoraColmenaLista();
+    const total = Math.max(1, j.minutosEsperaColmena(g.colmena + 1) * 60);
+    const mmss = function (t) { t = Math.ceil(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sg = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(sg).padStart(2, "0"); };
+    let lleno, textoBarra;
+    if (maximo) { lleno = 1; textoBarra = "Máximo"; }
+    else if (!pagada) { lleno = Math.min(1, costo > 0 ? g.oro / costo : 1); textoBarra = f(Math.min(g.oro, costo)) + " / " + f(costo) + "  (espera " + mmss(total) + ")"; }
+    else if (!lista) { lleno = 1 - espera / total; textoBarra = "Espera " + mmss(espera); }
+    else { lleno = 1; textoBarra = "¡Listo para mejorar!"; }
+    U.rect(encima, barra.x1 + 2, barra.y1 + 2, barra.x1 + 2 + (barra.x2 - barra.x1 - 4) * Math.max(0, lleno), barra.y2 - 2, pagada || maximo ? "140;210;60" : "230;180;60");
+    U.centrarEn(obj("TxtMejBarra"), textoBarra, (barra.x1 + barra.x2) / 2, (barra.y1 + barra.y2) / 2);
+    // botón verde: Comprar (paga el oro); mientras esperás: Terminar ya (con diamantes)
+    const comprar = obj("TxtMejComprar"), m1 = monedas[1], dia = obj("SprMejDiamante"), pc = MEJ_COMPRAR;
+    U.mostrar(dia, false);
+    if (maximo || lista) {
       U.rect(encima, pc.x1 + 4, pc.y1 + 4, pc.x2 - 4, pc.y2 - 6, "120;120;120", 235);
       U.centrarEn(comprar, maximo ? "Máximo" : "Pagado", (pc.x1 + pc.x2) / 2, (pc.y1 + pc.y2) / 2 - 2);
-      if (m1) U.mostrar(m1, false);
+      if (comprar) U.ponerColor(comprar, "255;255;255");
+      U.mostrar(m1, false);
+    } else if (pagada) {
+      const d = j.diamantesParaTerminar();
+      U.centrarEn(comprar, "Terminar ya\n     " + f(d), (pc.x1 + pc.x2) / 2, (pc.y1 + pc.y2) / 2 - 2);
+      if (comprar) U.ponerColor(comprar, g.diamantes >= d ? "255;255;255" : "255;150;150");
+      U.mostrar(m1, false);
+      if (dia && comprar) { U.mostrar(dia, true); const a = comprar.getAABB(); dia.setScale(0.16); dia.setX((pc.x1 + pc.x2) / 2 - 40); dia.setY(a.max[1] - 28); }
     } else {
       U.centrarEn(comprar, "Comprar\n     " + f(costo), (pc.x1 + pc.x2) / 2, (pc.y1 + pc.y2) / 2 - 2);
       if (comprar) U.ponerColor(comprar, j.puedeMejorar() ? "255;255;255" : "255;150;150");
@@ -512,7 +534,7 @@ if (eligiendo) {
     }
     // botón gris "Mejorar": se pone verde cuando ya pagaste
     const pb = MEJ_BOTON;
-    if (pagada) U.rect(encima, pb.x1 + 6, pb.y1 + 6, pb.x2 - 6, pb.y2 - 10, "100;180;50", 245);
+    if (lista) U.rect(encima, pb.x1 + 6, pb.y1 + 6, pb.x2 - 6, pb.y2 - 10, "100;180;50", 245);
     U.centrarEn(obj("TxtMejBoton"), "Mejorar", (pb.x1 + pb.x2) / 2, (pb.y1 + pb.y2) / 2 - 3);
   }
 }
