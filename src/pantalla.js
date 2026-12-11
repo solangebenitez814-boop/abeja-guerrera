@@ -12,6 +12,7 @@ const A = gdjs.abeja, U = A.ui;
 const estado = U.estado();
 const j = estado.juego, g = j.guardado, f = j.formato, P = A.BALANCE.parametros;
 const obj = function (n) { return U.obj(runtimeScene, n); };
+const todos = function (n) { return runtimeScene.getObjects(n) || []; };
 const toque = U.toque(runtimeScene);
 const tocado = function (o) { return U.tocado(toque, o); };
 const dentro = function (x1, y1, x2, y2) { return !!toque && toque.x >= x1 && toque.x <= x2 && toque.y >= y1 && toque.y <= y2; };
@@ -82,37 +83,67 @@ const s = j.stats, o = j.oleada;
 // =====================================================================
 // (el fondo de pradera cubre desde arriba de todo hasta la fila de habilidades)
 if (!obj("SprFondo")) R(0, 0, 720, 172, "60;44;30");
-// Avatar con el nivel (si no está el dibujo, un cuadrado provisorio)
+// Barra de perfil estilo Legend of Mushroom (dibujos del hilo de arte; si falta alguno, queda el provisorio)
 const sprAvatar = obj("SprAvatar"), sprAbeja = obj("SprAbeja");
-if (sprAvatar) {
-  R(10, 8, 110, 108, "255;209;26");
-  sprAvatar.setScale(92 / 180); sprAvatar.setX(14); sprAvatar.setY(12);
-} else {
-  R(14, 12, 106, 104, "255;209;26");
-  R(38, 12, 52, 104, "0;0;0"); R(68, 12, 82, 104, "0;0;0");
+const marco = obj("SprMarcoAvatar");
+const escalaXY = function (spr, ex, ey) { if (spr.setScaleX) { spr.setScaleX(ex); spr.setScaleY(ey); } else spr.setScale(ex); };
+if (marco) { marco.setScale(0.42); marco.setX(6); marco.setY(4); } else R(6, 4, 115, 114, "120;80;40");
+if (sprAvatar) { sprAvatar.setScale(78 / 180); sprAvatar.setX(22); sprAvatar.setY(18); }
+else { R(22, 18, 100, 96, "255;209;26"); R(42, 18, 54, 96, "0;0;0"); R(68, 18, 80, 96, "0;0;0"); }
+if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
+{ // "Lv N" en la plaquita de abajo a la izquierda del marco
+  const t = obj("TxtAvatarNivel");
+  if (t) { U.texto(t, "Lv " + g.nivel); const a = t.getAABB(); t.setX(28 - (a.max[0] - a.min[0]) / 2); t.setY(89); }
 }
-R(14, 78, 106, 104, "0;0;0", 170);
-U.texto(obj("TxtAvatarNivel"), "Nv " + g.nivel);
-U.texto(obj("TxtNombre"), j.clase().nombre);
-U.texto(obj("TxtPoder"), "Poder " + f(j.dpsTotal()));
+// Nombre (en su cartel de madera) y poder (espadas + número)
+{
+  const barra = obj("SprBarraNombre"), t = obj("TxtNombre");
+  if (barra) { barra.setScale(0.42); barra.setX(118); barra.setY(4); } else R(118, 4, 331, 61, "0;0;0", 150);
+  if (t) { U.texto(t, j.clase().nombre); const a = t.getAABB(); t.setX(224 - (a.max[0] - a.min[0]) / 2); t.setY(18); }
+  const icono = obj("SprIconoPoder");
+  if (icono) { icono.setScale(0.25); icono.setX(334); icono.setY(10); }
+  const tp = obj("TxtPoder");
+  if (tp) { U.texto(tp, icono ? f(j.dpsTotal()) : "Poder " + f(j.dpsTotal())); tp.setX(icono ? 384 : 340); tp.setY(18); }
+}
 // Barra de experiencia: se llena tocando la colmena; al llegar al final, sube de nivel
 {
   const xpMax = j.experienciaParaSubir(), lleno = xpMax > 0 ? Math.min(1, g.experiencia / xpMax) : 1;
-  R(120, 46, 580, 74, "0;0;0", 190);
-  R(120, 46, 120 + 460 * lleno, 74, "80;170;255");
-  U.texto(obj("TxtExp"), xpMax > 0 ? f(g.experiencia) + " / " + f(xpMax) + " exp" : "NIVEL MÁXIMO");
+  const barra = obj("SprBarraExp"), relleno = obj("SprRellenoExp");
+  const RIEL = { x1: 201, y1: 79, x2: 546, y2: 110 }; // parte marrón de la barra (a escala 0,58)
+  if (barra) { barra.setScale(0.58); barra.setX(112); barra.setY(60); } else R(RIEL.x1, RIEL.y1, RIEL.x2, RIEL.y2, "0;0;0", 190);
+  if (relleno) {
+    U.mostrar(relleno, lleno > 0.005);
+    escalaXY(relleno, Math.max(0.01, (RIEL.x2 - RIEL.x1) * lleno / 364), (RIEL.y2 - RIEL.y1) / 59);
+    relleno.setX(RIEL.x1); relleno.setY(RIEL.y1);
+  } else R(RIEL.x1, RIEL.y1, RIEL.x1 + (RIEL.x2 - RIEL.x1) * lleno, RIEL.y2, "110;200;60");
+  const t = obj("TxtExp");
+  if (t) {
+    U.texto(t, xpMax > 0 ? f(g.experiencia) + "/" + f(xpMax) : "NIVEL MÁXIMO");
+    const a = t.getAABB(); t.setX((RIEL.x1 + RIEL.x2) / 2 - (a.max[0] - a.min[0]) / 2); t.setY(RIEL.y1 + 5);
+  }
 }
-// Monedas (cada una con su "ícono" provisorio)
-R(120, 84, 290, 114, "0;0;0", 120); R(124, 88, 146, 110, "255;196;0");
-R(300, 84, 450, 114, "0;0;0", 120); R(304, 88, 326, 110, "120;230;255");
-R(460, 84, 610, 114, "0;0;0", 120); R(464, 88, 486, 110, "255;120;190");
-U.texto(obj("TxtOro"), f(g.oro));
-U.texto(obj("TxtDiamantes"), f(g.diamantes));
-U.texto(obj("TxtTickets"), f(g.tickets.companeros + g.tickets.habilidades) + " tickets");
-// Etapa
-R(150, 126, 570, 166, "0;0;0", 150);
+// Monedas: contador de madera con "+" y el ícono pegado a la izquierda (oro, diamantes, tickets)
+{
+  const barras = todos("SprBarraMoneda");
+  const iconos = [obj("SprMonedaOro"), obj("SprDiamante"), null];
+  const textos = [[obj("TxtOro"), f(g.oro)], [obj("TxtDiamantes"), f(g.diamantes)], [obj("TxtTickets"), f(g.tickets.companeros + g.tickets.habilidades)]];
+  [50, 290, 530].forEach(function (x, i) {
+    const y = 130, b = barras[i];
+    if (b) { b.setScale(0.42); b.setX(x); b.setY(y); } else R(x, y, x + 124, y + 39, "0;0;0", 120);
+    const ic = iconos[i];
+    // el ícono tapa casi todo el "+" (queda asomando abajo a la derecha, como en la captura)
+    if (ic) { ic.setScale(i === 0 ? 0.27 : 0.26); ic.setX(x - 20); ic.setY(y - 8); }
+    else if (i === 2) { R(x - 26, y - 2, x + 16, y + 26, "120;60;20"); R(x - 23, y + 1, x + 13, y + 23, "255;200;60"); } // ticket provisorio
+    else R(x - 26, y - 4, x + 16, y + 30, i === 0 ? "255;196;0" : "255;120;190");
+    const t = textos[i][0];
+    if (t) { U.texto(t, textos[i][1]); const a = t.getAABB(); t.setX(x + 77 - (a.max[0] - a.min[0]) / 2); t.setY(y + 9); }
+  });
+}
+// Etapa (arriba de la pelea)
+R(150, 176, 570, 210, "0;0;0", 150);
 U.texto(obj("TxtEtapa"), "Etapa " + o.etapa + " · " + o.mapa + " " + o.nivel + (o.jefe ? "  ¡JEFE!" : ""));
 U.ponerColor(obj("TxtEtapa"), o.jefe ? "255;120;120" : "255;255;255");
+{ const t = obj("TxtEtapa"); if (t) { const a = t.getAABB(); t.setX(360 - (a.max[0] - a.min[0]) / 2); t.setY(181); } }
 U.texto(btnVelocidad, "x" + U.VELOCIDADES[estado.velocidad]);
 U.fondoBoton(pintor, btnVelocidad, true, "255;209;26");
 U.fondoBoton(pintor, btnReiniciar, true, "200;200;200");

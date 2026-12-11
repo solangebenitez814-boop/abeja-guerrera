@@ -236,7 +236,7 @@ def main():
     W = "255;255;255"
     juego = scene("Juego", [
         # Arriba: perfil, monedas y etapa
-        ("TxtAvatarNivel", "Nv 1", 20, W, True, "left", [(30, 80)]),
+        ("TxtAvatarNivel", "Lv 1", 15, W, True, "left", [(14, 90)]),
         ("TxtNombre", "Abeja base", 24, W, True, "left", [(122, 12)]),
         ("TxtPoder", "Poder 10", 24, "255;220;120", True, "left", [(340, 12)]),
         ("TxtExp", "0 / 5 exp", 18, W, True, "left", [(132, 49)]),
@@ -245,7 +245,7 @@ def main():
         ("TxtTickets", "30 tickets", 20, W, True, "left", [(494, 87)]),
         ("BtnVelocidad", "x1", 24, "0;0;0", True, "center", [(634, 18)]),
         ("BtnReiniciar", "Reset", 18, "0;0;0", True, "center", [(624, 82)]),
-        ("TxtEtapa", "Etapa 1 · Normal 1", 26, W, True, "left", [(170, 131)]),
+        ("TxtEtapa", "Etapa 1 · Normal 1", 24, W, True, "left", [(170, 180)]),
         # Centro: la pelea
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
@@ -282,7 +282,16 @@ def main():
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 0, 0),  # debajo de todo
-                 ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 14, 12),
+                 ("SprAbeja", skins_abeja(), 110, 330), ("SprAvatar", [("avatar", "avatar.png")], 22, 18),
+                 # barra de perfil de arriba (arte estilo LoM, hilo de arte)
+                 ("SprMarcoAvatar", [("marco", "perfil_marco_avatar.png")], 6, 4, 3),
+                 ("SprBarraNombre", [("barra", "perfil_barra_nombre.png")], 118, 4, 3),
+                 ("SprIconoPoder", [("poder", "perfil_icono_poder.png")], 332, 8, 5),
+                 ("SprBarraExp", [("barra", "perfil_barra_exp.png")], 112, 60, 3),
+                 ("SprRellenoExp", [("relleno", "perfil_relleno_exp.png")], 201, 78, 4),
+                 ("SprBarraMoneda", [("barra", "perfil_barra_moneda.png")], 50, 130, 3, 3),
+                 ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
+                 ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
@@ -390,6 +399,7 @@ def main():
         "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
+                 ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
                  ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
