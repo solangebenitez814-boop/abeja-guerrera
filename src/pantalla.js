@@ -351,21 +351,30 @@ U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítem
 // Colmena grande (el dibujo, o un rectángulo provisorio si falta)
 {
   const activa = j.puedeTocarColmena(), sprColmena = obj("SprColmena");
+  const base = obj("SprColmenaBase"), cartel = obj("SprColmenaCartel");
+  // Pedestal con almohadón (581x274 a escala 0,26); la placa oscura lleva SOLO el número de taps
+  const BASE = { x: 284, y: 1109, esc: 0.26 };
+  if (base) { base.setScale(BASE.esc); base.setX(BASE.x); base.setY(BASE.y); }
   if (sprColmena) {
-    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.33 * latido;
-    sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(1176 - 360 * esc);
+    // la colmena apoyada sobre el almohadón (late un poco cuando se puede tocar)
+    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.24 * latido;
+    const apoyo = base ? BASE.y + 26 : 1176;
+    sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(apoyo - 360 * esc);
     U.ponerColor(sprColmena, activa ? "255;255;255" : "150;150;150");
-    R(300, 1140, 420, 1174, "0;0;0", 170);
-    U.texto(btnColmena, g.taps + " taps");
-    btnColmena.setX(360 - (String(g.taps).length + 5) * 7.5);
-    U.ponerColor(btnColmena, "255;255;255");
-  } else {
-    R(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2, activa ? "255;176;0" : "150;120;70");
-    U.texto(btnColmena, g.taps + " taps");
-    U.ponerColor(btnColmena, activa ? "0;0;0" : "60;50;40");
+  } else R(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2, activa ? "255;176;0" : "150;120;70");
+  if (!base) R(310, 1144, 410, 1174, "0;0;0", 170);
+  U.texto(btnColmena, String(g.taps));
+  U.ponerColor(btnColmena, "255;255;255");
+  { const a = btnColmena.getAABB(); btnColmena.setX(BASE.x + 290 * BASE.esc - (a.max[0] - a.min[0]) / 2); btnColmena.setY(BASE.y + 190 * BASE.esc - 12); }
+  // Cartelito colgante con el nivel de la colmena (299x441 a escala 0,2; centro del violeta en 150,273)
+  const CARTEL = { x: 420, y: 1046, esc: 0.2 };
+  if (cartel) { cartel.setScale(CARTEL.esc); cartel.setX(CARTEL.x); cartel.setY(CARTEL.y); }
+  else R(430, 1080, 472, 1118, "150;80;220");
+  const tn = obj("TxtColmenaNivel");
+  if (tn) {
+    U.texto(tn, String(g.colmena));
+    const a = tn.getAABB(); tn.setX(CARTEL.x + 150 * CARTEL.esc - (a.max[0] - a.min[0]) / 2); tn.setY(CARTEL.y + 273 * CARTEL.esc - (a.max[1] - a.min[1]) / 2);
   }
-  R(470, 1060, 522, 1102, "150;80;220");
-  U.texto(obj("TxtColmenaNivel"), String(g.colmena));
 }
 U.texto(btnAutoColmena, "Auto\n" + (g.autoColmena ? "ON" : "OFF"));
 U.fondoBoton(pintor, btnAutoColmena, true, g.autoColmena ? "255;209;26" : "200;200;200");
