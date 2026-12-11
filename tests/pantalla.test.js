@@ -125,7 +125,7 @@ console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));
 enXY(360, 600);
 check(oculto("TxtTiendaDetalle"), "tocar cierra los resultados");
 enXY(265, 273); // pestaña Habilidad de la tabla
-check(gdjs.abeja.estado.tienda === "habilidades" && actual.objetos.SprEsfera.some((e) => !e.oculto), "pestaña Habilidad: las esferas muestran habilidades");
+check(gdjs.abeja.estado.tienda === "habilidades" && txt("TxtTab", 0) === "Habilidad", "pestaña Habilidad");
 tocar("BtnSortear15");
 check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades");
 enXY(90, 1247); frame();

@@ -2,7 +2,7 @@
 // PANTALLA "Tienda": la máquina de sorteos (gacha), como en Legend of Mushroom.
 //   arriba:  diamantes, tickets de habilidad y tickets de compañero
 //   tabla de madera: pestañas "Habilidad" / "Compañero"
-//   esferas: adentro se ven las habilidades que pueden salir
+//   esferas: las habilidades ya vienen dibujadas en el fondo (dibujo de Macarena)
 //   barra:   nivel de la tienda (Lv.N, tiradas x/y) y (i) con las probabilidades
 //   botones: Invocar 15 (tickets), Invocar 15 (diamantes), Invocar 35
 //   abajo:   pestañas
@@ -34,10 +34,6 @@ const TABLA = { x1: 171, y1: 233, x2: 533, y2: 314 };
 const TAB = [{ x1: 178, y1: 240, x2: 352, y2: 307, tipo: "habilidades", nombre: "Habilidad" },
   { x1: 352, y1: 240, x2: 526, y2: 307, tipo: "companeros", nombre: "Compañero" }];
 const MONEDAS = [{ x1: 40, y1: 176, x2: 240, y2: 214 }, { x1: 260, y1: 176, x2: 460, y2: 214 }, { x1: 480, y1: 176, x2: 680, y2: 214 }];
-// Esferas de vidrio vacías del dibujo (centro y radio): 2 estantes y las 3 grandes de adelante
-const ESFERAS = [[281, 481, 34], [357, 481, 34], [435, 481, 34], [511, 481, 34],
-  [205, 584, 34], [281, 584, 34], [357, 584, 34], [435, 584, 34], [511, 584, 34],
-  [220, 765, 58], [358, 760, 66], [497, 760, 56]];
 const BARRA = { x1: 186, y1: 860, x2: 487, y2: 890, placaX2: 252 };
 const INFO = { x1: 494, y1: 852, x2: 534, y2: 892 };
 const BTN = { quince: { x1: 71, y1: 903, x2: 333, y2: 1004 }, quinceD: { x1: 386, y1: 903, x2: 652, y2: 1004 }, treinta: { x1: 181, y1: 1033, x2: 543, y2: 1152 } };
@@ -81,32 +77,6 @@ TAB.forEach(function (c, i) {
   centrar(t, c.nombre, (c.x1 + c.x2) / 2, c.y1 + 18);
   if (t) U.ponerColor(t, activa ? "255;255;255" : "230;210;170");
 });
-
-// =====================================================================
-// Esferas: las habilidades que pueden salir en este nivel de tienda
-// (en Compañeros quedan vacías hasta que haya dibujos de compañeros)
-// =====================================================================
-{
-  const nivel = j.nivelTienda(tipo);
-  let mejor = 0;
-  nivel.prob.forEach(function (p, r) { if (p > 0) mejor = r; });
-  // De la mejor rareza que puede salir para abajo, una de cada una y después se repite
-  const muestra = [];
-  for (let r = mejor; r >= 0; r--) H.forEach(function (h, k) { if (h.rareza === r) muestra.push(k); });
-  const esferas = todos("SprEsfera");
-  ESFERAS.forEach(function (e, n) {
-    const s = esferas[n];
-    if (!s) return;
-    if (tipo !== "habilidades" || !muestra.length) { U.mostrar(s, false); return; }
-    // las 3 grandes de adelante muestran las mejores; los estantes, el resto
-    const k = n >= 9 ? muestra[(n - 9) % muestra.length] : muestra[(3 + n) % muestra.length];
-    const anim = "h" + (k < 9 ? "0" : "") + (k + 1);
-    if (s.__anim !== anim) { s.__anim = anim; s.setAnimationName(anim); }
-    const lado = e[2] * 1.75;
-    ubicar(s, e[0] - lado / 2, e[1] - lado / 2, lado / 224);
-    if (s.setOpacity) s.setOpacity(215); // un poco transparente: se ve "adentro" del vidrio
-  });
-}
 
 // =====================================================================
 // Barra de nivel de la tienda

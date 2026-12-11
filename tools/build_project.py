@@ -380,9 +380,8 @@ def main():
         ("TxtAvisoTienda", "", 22, "255;240;200", True, "left", [fuera]),
     ], {"TxtTiendaDetalle", "TxtAvisoTienda"}, "tienda.js",
         "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
-        "esferas con las habilidades, barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
+        "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
-                 ("SprEsfera", iconos_hab, *fuera, 5, 12),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
