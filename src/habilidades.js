@@ -256,10 +256,11 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.habilidadesPorPoder().length ? "
 {
   const pestanas = [[obj("BtnNavJuego"), "Pelea", "255;209;26"], [obj("BtnCompaneros"), "Compañeros", "255;170;220"],
     [obj("BtnHabilidades"), "Habilidades", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
-  const sprNavTienda = obj("SprNavTienda");
+  const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades");
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 3 && sprNavTienda) { U.texto(p[0], ""); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
+    if (i === 2 && sprNavHab) { U.texto(p[0], ""); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     R(c.x1, c.y1, c.x2, c.y2, "90;70;50");
     R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 2 ? 255 : 170);
     centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);
