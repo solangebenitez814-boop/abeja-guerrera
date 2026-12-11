@@ -34,7 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
-             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtProbFlecha", "TxtProbNivel",
+             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
@@ -177,7 +177,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
-    if name == "Habilidades":  # para dibujar encima de la ventana de la ficha (barra de copias)
+    if name in ("Habilidades", "Tienda"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     for spr in sprites:
@@ -378,19 +378,19 @@ def main():
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         ("TxtTiendaDetalle", "", 24, "70;50;30", True, "left", [fuera]),
         ("TxtAvisoTienda", "", 22, "255;240;200", True, "left", [fuera]),
-        ("TxtProbTitulo", "Información sobre probabilidades", 30, "90;55;25", True, "left", [fuera]),
+        ("TxtProbTitulo", "Probabilidades", 30, W, True, "left", [fuera]),
         ("TxtProbNivel", "Nivel 1", 26, W, True, "left", [fuera]),
-        ("TxtProbFlecha", "<", 46, "255;200;40", True, "left", [fuera] * 2),
-        ("TxtProbSub", "Probabilidad de obtención en cada nivel", 22, "90;55;25", True, "left", [fuera]),
-        ("TxtProbNombre", "Normal", 24, W, True, "left", [fuera] * 8),
-        ("TxtProbValor", "0%", 24, "90;55;25", True, "left", [fuera] * 8),
+        ("TxtProbSub", "Probabilidad de obtención en cada nivel", 20, "90;55;25", True, "left", [fuera]),
+        ("TxtProbNombre", "Normal", 26, W, True, "left", [fuera] * 8),
+        ("TxtProbValor", "0%", 26, "90;55;25", True, "left", [fuera] * 8),
         ("TxtProbPie", "", 17, "120;90;60", True, "center", [fuera]),
-    ], {"TxtTiendaDetalle", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbFlecha", "TxtProbSub",
+    ], {"TxtTiendaDetalle", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbSub",
         "TxtProbNombre", "TxtProbValor", "TxtProbPie"}, "tienda.js",
         "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
         "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
+                 ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
 

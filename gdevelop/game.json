@@ -799,6 +799,14 @@
         "name": "arte/poder_mago.png",
         "smoothed": true,
         "userAdded": true
+      },
+      {
+        "file": "arte/ventana_probabilidades.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/ventana_probabilidades.png",
+        "smoothed": true,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -20747,6 +20755,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "DibujoFicha",
+          "persistentUuid": "c16d1701-f928-53ff-a9eb-21fa9380cdd2",
+          "width": 0,
+          "x": 0,
+          "y": 0,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprFondoTienda",
           "persistentUuid": "f531d68d-5592-57d8-8864-f9430f619aa7",
           "width": 0,
@@ -20768,6 +20791,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprVentanaProb",
+          "persistentUuid": "5a6f3c07-e87a-5b41-a578-958cb40e8624",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 52,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -21122,36 +21160,6 @@
           "customSize": false,
           "height": 0,
           "layer": "",
-          "name": "TxtProbFlecha",
-          "persistentUuid": "49cfe886-ad9b-5ced-895e-29f63a429287",
-          "width": 0,
-          "x": -500,
-          "y": -500,
-          "zOrder": 60,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "layer": "",
-          "name": "TxtProbFlecha",
-          "persistentUuid": "49cfe886-ad9b-5ced-895e-29f63a429287",
-          "width": 0,
-          "x": -500,
-          "y": -500,
-          "zOrder": 60,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "layer": "",
           "name": "TxtProbSub",
           "persistentUuid": "7e20d585-e40f-5bc6-805c-f9d25e78de2c",
           "width": 0,
@@ -21466,6 +21474,29 @@
           "clearBetweenFrames": true
         },
         {
+          "name": "DibujoFicha",
+          "tags": "",
+          "type": "PrimitiveDrawing::Drawer",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "fillOpacity": 255,
+          "outlineSize": 0,
+          "outlineOpacity": 255,
+          "fillColor": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "outlineColor": {
+            "b": 0,
+            "g": 0,
+            "r": 0
+          },
+          "absoluteCoordinates": true,
+          "clearBetweenFrames": true
+        },
+        {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
           "name": "SprFondoTienda",
@@ -21531,6 +21562,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/boton_info.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprVentanaProb",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "ventana",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/ventana_probabilidades.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -22250,22 +22324,22 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Información sobre probabilidades",
+          "string": "Probabilidades",
           "font": "",
           "textAlignment": "left",
           "characterSize": 30,
           "color": {
-            "b": 25,
-            "g": 55,
-            "r": 90
+            "b": 255,
+            "g": 255,
+            "r": 255
           },
           "content": {
             "bold": true,
-            "isOutlineEnabled": false,
+            "isOutlineEnabled": true,
             "isShadowEnabled": false,
             "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -22273,13 +22347,13 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Información sobre probabilidades",
+            "text": "Probabilidades",
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
             "characterSize": 30,
             "lineHeight": 0,
-            "color": "90;55;25"
+            "color": "255;255;255"
           }
         },
         {
@@ -22329,49 +22403,6 @@
           "assetStoreId": "",
           "bold": true,
           "italic": false,
-          "name": "TxtProbFlecha",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [],
-          "string": "<",
-          "font": "",
-          "textAlignment": "left",
-          "characterSize": 46,
-          "color": {
-            "b": 40,
-            "g": 200,
-            "r": 255
-          },
-          "content": {
-            "bold": true,
-            "isOutlineEnabled": true,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "0;0;0",
-            "outlineThickness": 4,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "<",
-            "font": "",
-            "textAlignment": "left",
-            "verticalTextAlignment": "top",
-            "characterSize": 46,
-            "lineHeight": 0,
-            "color": "255;200;40"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": true,
-          "italic": false,
           "name": "TxtProbSub",
           "smoothed": true,
           "type": "TextObject::Text",
@@ -22382,7 +22413,7 @@
           "string": "Probabilidad de obtención en cada nivel",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 22,
+          "characterSize": 20,
           "color": {
             "b": 25,
             "g": 55,
@@ -22406,7 +22437,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 22,
+            "characterSize": 20,
             "lineHeight": 0,
             "color": "90;55;25"
           }
@@ -22425,7 +22456,7 @@
           "string": "Normal",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 24,
+          "characterSize": 26,
           "color": {
             "b": 255,
             "g": 255,
@@ -22449,7 +22480,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 24,
+            "characterSize": 26,
             "lineHeight": 0,
             "color": "255;255;255"
           }
@@ -22468,7 +22499,7 @@
           "string": "0%",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 24,
+          "characterSize": 26,
           "color": {
             "b": 25,
             "g": 55,
@@ -22492,7 +22523,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 24,
+            "characterSize": 26,
             "lineHeight": 0,
             "color": "90;55;25"
           }
@@ -22551,10 +22582,16 @@
             "objectName": "DibujoArriba"
           },
           {
+            "objectName": "DibujoFicha"
+          },
+          {
             "objectName": "SprFondoTienda"
           },
           {
             "objectName": "SprInfoTienda"
+          },
+          {
+            "objectName": "SprVentanaProb"
           },
           {
             "objectName": "SprNavTienda"
@@ -22609,9 +22646,6 @@
           },
           {
             "objectName": "TxtProbNivel"
-          },
-          {
-            "objectName": "TxtProbFlecha"
           },
           {
             "objectName": "TxtProbSub"
@@ -23670,10 +23704,14 @@
             "const INFO = { x1: 494, y1: 852, x2: 534, y2: 892 };",
             "const BTN = { quince: { x1: 71, y1: 903, x2: 333, y2: 1004 }, quinceD: { x1: 386, y1: 903, x2: 652, y2: 1004 }, treinta: { x1: 181, y1: 1033, x2: 543, y2: 1152 } };",
             "const PANEL = { x1: 70, y1: 340, x2: 650, y2: 840 }; // ventana de resultados",
-            "// Ventana (i) \"Información sobre probabilidades\", como la de Legend of Mushroom: ‹ Nivel N › y 8 filas",
-            "const PROB = { x1: 50, y1: 290, x2: 670, y2: 905 };",
-            "const FLECHA = [{ x1: 160, y1: 352, x2: 240, y2: 418, paso: -1 }, { x1: 480, y1: 352, x2: 560, y2: 418, paso: 1 }];",
-            "const FILA_PROB = function (i) { return { x1: 76, y1: 462 + i * 46, x2: 644, y2: 462 + i * 46 + 40 }; };",
+            "// Ventana (i) de probabilidades: plantilla de Macarena (ventana_probabilidades.png, 756x1344) a escala 0,82",
+            "// con cinta de título, < Nivel N >, 8 filas (una por rareza) y botón X para cerrar",
+            "const VP = { x: 50, y: 80, esc: 0.82 };",
+            "const vp = function (x, y) { return [VP.x + x * VP.esc, VP.y + y * VP.esc]; };",
+            "const PROB = { x1: VP.x, y1: VP.y, x2: VP.x + 756 * VP.esc, y2: VP.y + 1344 * VP.esc };",
+            "const FLECHA = [{ x1: 195, y1: 220, x2: 285, y2: 290, paso: -1 }, { x1: 445, y1: 220, x2: 535, y2: 290, paso: 1 }];",
+            "const CERRAR_PROB = { x1: 312, y1: 1043, x2: 412, y2: 1143 };",
+            "const FILA_PROB = function (i) { const a = vp(72, 352 + 82 * i), b = vp(695, 416 + 82 * i); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };",
             "const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };",
             "",
             "// ---------- Toques ----------",
@@ -23683,7 +23721,7 @@
             "    const total = A.BALANCE.nivelesTienda[estado.tienda].length;",
             "    const fl = FLECHA.filter(dentro)[0];",
             "    if (fl) estado.nivelProb = Math.max(1, Math.min(total, (estado.nivelProb || 1) + fl.paso));",
-            "    else estado.verProb = false;",
+            "    else if (dentro(CERRAR_PROB) || !dentro(PROB)) estado.verProb = false; // la X o tocar afuera cierra",
             "  } else if (dentro(INFO)) { estado.verProb = true; estado.nivelProb = j.nivelTienda(estado.tienda).nivel; }",
             "  else if (dentro(TAB[0]) || dentro(TAB[1])) {",
             "    const t = dentro(TAB[0]) ? TAB[0].tipo : TAB[1].tipo;",
@@ -23751,6 +23789,7 @@
             "    if (!fondo) R(b[1].x1, b[1].y1, b[1].x2, b[1].y2, \"255;190;40\");",
             "    centrar(b[0], b[2], (b[1].x1 + b[1].x2) / 2, (b[1].y1 + b[1].y2) / 2 - 32);",
             "    if (b[0]) U.ponerColor(b[0], b[3] ? \"255;255;255\" : \"200;190;170\");",
+            "    U.mostrar(b[0], !estado.verProb); // con la ventana de probabilidades abierta no se ven",
             "  });",
             "}",
             "",
@@ -23809,36 +23848,31 @@
             "  const ver = !!estado.verProb;",
             "  const nombres = todos(\"TxtProbNombre\"), valores = todos(\"TxtProbValor\");",
             "  [\"TxtProbTitulo\", \"TxtProbNivel\", \"TxtProbSub\", \"TxtProbPie\"].forEach(function (n) { U.mostrar(obj(n), ver); });",
-            "  todos(\"TxtProbFlecha\").concat(nombres, valores).forEach(function (t) { U.mostrar(t, ver); });",
+            "  nombres.concat(valores).forEach(function (t) { U.mostrar(t, ver); });",
+            "  const ventana = obj(\"SprVentanaProb\"), encima = obj(\"DibujoFicha\") || arriba;",
+            "  U.mostrar(ventana, ver);",
             "  if (ver) {",
             "    const n = Math.max(1, Math.min(niveles.length, estado.nivelProb || 1));",
             "    const nivel = niveles[n - 1];",
-            "    RA(PROB.x1 - 6, PROB.y1 - 6, PROB.x2 + 6, PROB.y2 + 6, \"110;70;35\");",
-            "    RA(PROB.x1, PROB.y1, PROB.x2, PROB.y2, \"250;236;205\");",
-            "    centrar(obj(\"TxtProbTitulo\"), \"Información sobre probabilidades\", 360, PROB.y1 + 16);",
-            "    RA(255, 360, 465, 410, \"120;110;100\"); // cartelito gris de \"Nivel N\"",
-            "    centrar(obj(\"TxtProbNivel\"), \"Nivel \" + n, 360, 368);",
-            "    todos(\"TxtProbFlecha\").forEach(function (t, i) {",
-            "      const c = FLECHA[i]; if (!c) return;",
-            "      const hay = n + c.paso >= 1 && n + c.paso <= niveles.length;",
-            "      centrar(t, c.paso < 0 ? \"<\" : \">\", (c.x1 + c.x2) / 2, c.y1 + 4);",
-            "      U.ponerColor(t, hay ? \"255;200;40\" : \"190;170;140\");",
-            "    });",
-            "    centrar(obj(\"TxtProbSub\"), \"Probabilidad de obtención en cada nivel\", 360, 424);",
+            "    RA(0, 0, 720, 1280, \"0;0;0\", 140); // oscurece la máquina detrás",
+            "    if (ventana) ubicar(ventana, VP.x, VP.y, VP.esc);",
+            "    else { RA(PROB.x1, PROB.y1 + 40, PROB.x2, PROB.y2 - 60, \"250;236;205\"); RA(177, 133, 550, 207, \"80;50;30\"); RA(265, 232, 465, 277, \"120;115;100\"); }",
+            "    centrar(obj(\"TxtProbTitulo\"), \"Probabilidades\", 363, 152);",
+            "    centrar(obj(\"TxtProbNivel\"), \"Nivel \" + n, 365, 240);",
+            "    centrar(obj(\"TxtProbSub\"), \"Probabilidad de obtención en cada nivel\", 365, 292);",
             "    RG.forEach(function (r, i) {",
-            "      const c = FILA_PROB(i), color = U.COLORES_GACHA[i];",
-            "      RA(c.x1, c.y1, c.x2, c.y2, \"235;220;185\");",
-            "      RA(c.x1 + 14, c.y1 + 6, c.x1 + 42, c.y1 + 34, \"60;40;25\");",
-            "      RA(c.x1 + 16, c.y1 + 8, c.x1 + 40, c.y1 + 32, color);",
+            "      const c = FILA_PROB(i), color = U.COLORES_GACHA[i], my = (c.y1 + c.y2) / 2;",
+            "      U.rect(encima, c.x1 + 16, my - 15, c.x1 + 46, my + 15, \"70;45;25\");",
+            "      U.rect(encima, c.x1 + 19, my - 12, c.x1 + 43, my + 12, color);",
             "      const tn = nombres[i], tv = valores[i];",
-            "      if (tn) { U.texto(tn, r.nombre); U.ponerColor(tn, color); tn.setX(c.x1 + 62); tn.setY(c.y1 + 7); }",
+            "      if (tn) { U.texto(tn, r.nombre); U.ponerColor(tn, color); tn.setX(c.x1 + 62); tn.setY(my - 15); }",
             "      if (tv) {",
             "        U.texto(tv, String(Math.round(nivel.prob[i] * 10000) / 100).replace(\".\", \",\") + \"%\");",
-            "        const a = tv.getAABB(); tv.setX(c.x2 - 22 - (a.max[0] - a.min[0])); tv.setY(c.y1 + 7);",
+            "        const a = tv.getAABB(); tv.setX(c.x2 - 22 - (a.max[0] - a.min[0])); tv.setY(my - 15);",
             "      }",
             "    });",
             "    centrar(obj(\"TxtProbPie\"), \"El nivel de invocación sube tras cierto número de invocaciones.\\n\" +",
-            "      \"Mítico o mejor asegurado en \" + (P.garantiaCada - g.garantia[tipo]) + \" invocaciones.\", 360, 840);",
+            "      \"Mítico o mejor asegurado en \" + (P.garantiaCada - g.garantia[tipo]) + \" invocaciones.\", 363, 948);",
             "  }",
             "}"
           ],
