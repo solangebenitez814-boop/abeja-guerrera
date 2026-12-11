@@ -262,7 +262,7 @@ def main():
         # Abajo: colmena
         ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1072)]),
         ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1134)]),
-        ("BtnColmena", "0 taps", 24, W, True, "left", [(318, 1144)]),
+        ("BtnColmena", "0", 20, W, True, "left", [(318, 1144)]),
         ("TxtColmenaNivel", "1", 26, W, True, "left", [(482, 1066)]),
         ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1088)]),
         ("TxtRegistro", "", 18, "255;230;150", False, "left", [(16, 1185)]),
@@ -293,7 +293,9 @@ def main():
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
-                 ("SprColmena", [("colmena", "colmena.png")], 280, 1060),
+                 ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
+                 ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
+                 ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),  # cartelito colgante con el nivel
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
