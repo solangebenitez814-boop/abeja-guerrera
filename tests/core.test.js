@@ -36,7 +36,7 @@ j.guardado.colmena = 30;
 check(!j.mejorarColmena(), "la colmena no pasa de 30");
 { // espera de la mejora de colmena (dato de Macarena: sube con el nivel; tickets de tiempo -5 min; o diamantes)
   const e = nuevo(21); e.guardado.oro = 1e9;
-  check(e.minutosEsperaColmena(2) === 1 && e.minutosEsperaColmena(30) > e.minutosEsperaColmena(10), "la espera sube con el nivel: nivel 2 = " + e.minutosEsperaColmena(2) + " min, 10 = " + e.minutosEsperaColmena(10) + ", 30 = " + e.minutosEsperaColmena(30));
+  check(e.minutosEsperaColmena(2) === 5 && e.minutosEsperaColmena(30) > e.minutosEsperaColmena(10), "la espera sube con el nivel: nivel 2 = " + e.minutosEsperaColmena(2) + " min, 10 = " + e.minutosEsperaColmena(10) + ", 30 = " + e.minutosEsperaColmena(30));
   e.guardado.colmena = 10; e.pagarMejoraColmena();
   check(!e.terminarMejoraColmena() && e.guardado.colmena === 10, "pagada pero esperando: no sube");
   const antes = e.esperaColmena(); e.guardado.ticketsTiempo = 1; e.usarTicketTiempo();

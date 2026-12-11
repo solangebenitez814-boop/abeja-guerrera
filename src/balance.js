@@ -51,8 +51,8 @@ gdjs.abeja.BALANCE = {
     nivelBonus: 0.01,  // 0.01 = +1 % por nivel
     nivelMaximo: 100,  // Tope de nivel de la abeja
     ticketsIniciales: 15,
-    colmenaEsperaBase: 1,  // minutos = base × (nivel al que sube − 1) ^ exponente
-    colmenaEsperaExponente: 1.6,
+    colmenaEsperaBase: 5,  // minutos = base × (1 + crecimiento) ^ (nivel al que sube − 2)
+    colmenaEsperaCrecimiento: 0.25,  // 0.25 = cada nivel espera 25 % más
     minutosPorTicketTiempo: 5,
     diamantesPorMinuto: 1,  // para terminar la espera ya
     ticketsTiempoJefe: 1,
