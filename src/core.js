@@ -243,6 +243,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return j.colmenaAlMaximo() ? 0 : Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
   };
   j.puedeMejorar = function () { return !j.colmenaAlMaximo() && g.oro >= j.costoMejora(); };
+  // La mejora se paga en cuotas (como LoM: de 2 a 3 se paga 2 veces); máximo 5 (dato de Macarena)
+  j.pagosColmena = function () { return j.colmenaAlMaximo() ? 0 : Math.max(1, (B.pagosColmena && B.pagosColmena[g.colmena - 1]) || 1); };
+  j.pagosHechosColmena = function () { return g.colmenaPagada ? j.pagosColmena() : (g.colmenaPagos || 0); };
   j.puedeTocarColmena = function () { return g.taps > 0 && !g.itemNuevo; };
   j.nivelItem = function () { return g.colmena * P.nivelItemPorColmena; };
 
@@ -309,10 +312,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     g.itemNuevo = null;
   };
 
-  j.mejorarColmena = function () {
+  j.mejorarColmena = function () { // paga todas las cuotas que faltan y sube ya (lo usa la simulación)
     if (g.colmenaPagada) return j.terminarMejoraColmena();
-    if (!j.puedeMejorar()) return false;
-    g.oro -= j.costoMejora();
+    const faltan = j.pagosColmena() - (g.colmenaPagos || 0);
+    if (j.colmenaAlMaximo() || g.oro < j.costoMejora() * faltan) return false;
+    g.oro -= j.costoMejora() * faltan;
+    g.colmenaPagos = 0;
     g.colmena++;
     anotar("¡Colmena mejorada a nivel " + g.colmena + "!");
     return true;
@@ -328,9 +333,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.mejoraColmenaLista = function () { return !!g.colmenaPagada && j.esperaColmena() <= 0; };
   j.pagarMejoraColmena = function () {
     if (g.colmenaPagada || !j.puedeMejorar()) return false;
-    g.oro -= j.costoMejora();
-    g.colmenaPagada = true;
-    g.colmenaEspera = j.minutosEsperaColmena(g.colmena + 1) * 60;
+    g.oro -= j.costoMejora(); // una cuota
+    g.colmenaPagos = (g.colmenaPagos || 0) + 1;
+    if (g.colmenaPagos >= j.pagosColmena()) { // última cuota: empieza la espera
+      g.colmenaPagos = 0;
+      g.colmenaPagada = true;
+      g.colmenaEspera = j.minutosEsperaColmena(g.colmena + 1) * 60;
+    }
     return true;
   };
   // Ticket de tiempo: baja la espera (5 min cada uno)

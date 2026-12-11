@@ -102,6 +102,9 @@ def main(xlsx_path):
     espera = [num(r[21] or 0) for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
     lines.append("  // Minutos de espera para llegar a cada nivel de colmena (hoja Colmena, columna V; dato de Macarena)")
     lines.append("  esperaColmena: " + json.dumps(espera) + ",")
+    pagos = [num(r[23] or 0) for r in wb["Colmena"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
+    lines.append("  // Cuántas veces hay que pagar para subir de cada nivel de colmena al siguiente (hoja Colmena, columna X)")
+    lines.append("  pagosColmena: " + json.dumps(pagos) + ",")
     lines.append("  probColmena: [")
     for fila in prob_colmena:
         lines.append("    " + json.dumps(fila) + ",")
