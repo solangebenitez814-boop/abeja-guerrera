@@ -359,9 +359,17 @@ if (sprNavTienda && btnTienda) {
   sprNavTienda.setScale(0.5); sprNavTienda.setX((c.x1 + c.x2) / 2 - 32); sprNavTienda.setY(c.y1 + 1);
   btnTienda.setX((c.x1 + c.x2) / 2 - 10); btnTienda.setY(c.y1 + 20); // zona de toque
 }
+// Ícono de Habilidades (libro de hechizos), igual que la Tienda: solo el dibujo
+const sprNavHab = obj("SprNavHabilidades");
+if (sprNavHab && btnHabilidades) {
+  const c = NAV(2);
+  sprNavHab.setScale(0.5); sprNavHab.setX((c.x1 + c.x2) / 2 - 32); sprNavHab.setY(c.y1 + 1);
+  btnHabilidades.setX((c.x1 + c.x2) / 2 - 10); btnHabilidades.setY(c.y1 + 20); // zona de toque
+}
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
   if (i === 3 && sprNavTienda) { U.texto(p[0], ""); return; } // la Tienda es solo su ícono, sin fondo ni texto
+  if (i === 2 && sprNavHab) { U.texto(p[0], ""); return; } // Habilidades también
   if (!obj("SprPanel") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");
   R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 0 ? 255 : 200);
   U.texto(p[0], p[1]);

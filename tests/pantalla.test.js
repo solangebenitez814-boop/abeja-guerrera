@@ -126,7 +126,8 @@ check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades"
 tocar("BtnVolver"); tocar("BtnVolver"); frame();
 check(actual.nombre === "Juego", "Volver al juego");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
-check(txt("BtnCompaneros").includes("5/5") && txt("BtnHabilidades").includes(nHab + "/5"), "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", " + txt("BtnHabilidades").replace("\n", " "));
+check(txt("BtnCompaneros").includes("5/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
+check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
 const jh = gdjs.abeja.estado.juego;
