@@ -131,18 +131,18 @@ let kn = nuevo(9); kn.guardado.tickets.companeros = 100000;
 check(kn.nivelTienda("companeros").nivel === 1, "la tienda arranca en nivel 1");
 let altas = 0;
 for (let n = 0; n < 10; n++) { const r = kn.sortear("companeros", 1); altas += r.slice(3).reduce((a, b) => a + b, 0); if (kn.guardado.tiradas.companeros >= B.nivelesTienda.companeros[1].tiradas) break; }
-check(altas === 0, "en nivel 1 no sale nada mejor que Excelente");
+check(altas === 0, "en nivel 1 no sale nada mejor que Excelente (sale todo Normal)");
 const n2 = B.nivelesTienda.companeros[1].tiradas;
 kn.guardado.tiradas.companeros = n2 - 1;
 kn.sortear("companeros", 15);
 check(kn.nivelTienda("companeros").nivel === 2 && kn.ultimoSorteo.subioA === 2, "al llegar a " + n2 + " tiradas la tienda sube a nivel 2");
 check(kn.nivelTienda("habilidades").nivel === 1, "cada tienda tiene su propio nivel");
 kn.guardado.tiradas.companeros = 1e6;
-check(kn.nivelTienda("companeros").nivel === 10 && kn.siguienteNivelTienda("companeros") === null, "nivel máximo 10");
+check(kn.nivelTienda("companeros").nivel === 25 && kn.siguienteNivelTienda("companeros") === null, "nivel máximo 25");
 // Garantía en nivel 1: da la mejor rareza posible (Excelente), no Mítico
 let kg = nuevo(11); kg.guardado.tickets.companeros = 1000; kg.guardado.garantia.companeros = P.garantiaCada - 1;
 const rg = kg.sortear("companeros", 1);
-check(rg[2] === 1, "la garantía en nivel 1 da Excelente (la mejor de ese nivel)");
+check(rg[0] === 1, "la garantía en nivel 1 da Normal (la única de ese nivel)");
 const vieja2 = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [20, 10, 5, 0, 0, 0, 0, 0], habilidades: [0, 0, 0, 0, 0, 0, 0, 0] } });
 check(vieja2.guardado.tiradas.companeros === 35 && vieja2.nivelTienda("companeros").nivel === 3, "una partida vieja cuenta sus tiradas: nivel " + vieja2.nivelTienda("companeros").nivel);
 

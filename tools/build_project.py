@@ -34,7 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
-             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda",
+             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtProbFlecha", "TxtProbNivel",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
@@ -378,7 +378,15 @@ def main():
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         ("TxtTiendaDetalle", "", 24, "70;50;30", True, "left", [fuera]),
         ("TxtAvisoTienda", "", 22, "255;240;200", True, "left", [fuera]),
-    ], {"TxtTiendaDetalle", "TxtAvisoTienda"}, "tienda.js",
+        ("TxtProbTitulo", "Información sobre probabilidades", 30, "90;55;25", True, "left", [fuera]),
+        ("TxtProbNivel", "Nivel 1", 26, W, True, "left", [fuera]),
+        ("TxtProbFlecha", "<", 46, "255;200;40", True, "left", [fuera] * 2),
+        ("TxtProbSub", "Probabilidad de obtención en cada nivel", 22, "90;55;25", True, "left", [fuera]),
+        ("TxtProbNombre", "Normal", 24, W, True, "left", [fuera] * 8),
+        ("TxtProbValor", "0%", 24, "90;55;25", True, "left", [fuera] * 8),
+        ("TxtProbPie", "", 17, "120;90;60", True, "center", [fuera]),
+    ], {"TxtTiendaDetalle", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbFlecha", "TxtProbSub",
+        "TxtProbNombre", "TxtProbValor", "TxtProbPie"}, "tienda.js",
         "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
         "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),

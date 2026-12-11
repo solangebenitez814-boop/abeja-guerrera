@@ -115,8 +115,16 @@ check(actual.nombre === "Tienda" && gdjs.abeja.estado.tienda === "companeros" &&
 check(txt("TxtNivelLv") === "Lv.1" && txt("TxtNivelTienda") === "0/15", "barra de nivel de la tienda: " + txt("TxtNivelLv") + " " + txt("TxtNivelTienda"));
 check(txt("BtnSortear15").includes("15 tickets") && txt("BtnSortear15D").includes("300 diamantes") && txt("BtnSortear35").startsWith("Invocar 35 veces"), "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
 enXY(514, 872);
-check(!oculto("TxtTiendaDetalle") && txt("TxtTiendaDetalle").startsWith("PROBABILIDADES"), "(i) muestra las probabilidades");
+check(!oculto("TxtProbTitulo") && txt("TxtProbTitulo") === "Información sobre probabilidades" && txt("TxtProbNivel") === "Nivel 1", "(i) abre Información sobre probabilidades en el nivel de la tienda");
+check(txt("TxtProbNombre", 1) === "Bien" && txt("TxtProbValor", 0) === "100%" && txt("TxtProbValor", 1) === "0%", "nivel 1: Normal 100%, Bien 0%");
+enXY(520, 385); enXY(520, 385);
+check(txt("TxtProbNivel") === "Nivel 3" && txt("TxtProbValor", 2) === "10%", "flecha > pasa a Nivel 3: Excelente " + txt("TxtProbValor", 2));
+for (let k = 0; k < 30; k++) enXY(520, 385);
+check(txt("TxtProbNivel") === "Nivel 25" && txt("TxtProbValor", 2) === "23,62%" && txt("TxtProbValor", 7) === "0,08%", "nivel 25: Excelente 23,62%, Exótico 0,08%");
+enXY(200, 385);
+check(txt("TxtProbNivel") === "Nivel 24" && !oculto("TxtProbTitulo"), "flecha < vuelve a Nivel 24 sin cerrar");
 enXY(10, 10);
+check(oculto("TxtProbTitulo") && oculto("TxtProbNombre"), "tocar afuera cierra la ventana");
 tocar("BtnSortear15D");
 check(txt("TxtAvisoTienda").includes("diamantes"), "sin diamantes avisa: " + txt("TxtAvisoTienda"));
 tocar("BtnSortear15");
