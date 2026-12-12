@@ -79,9 +79,9 @@ const monedas = [["Diamantes", g.diamantes, "255;120;200"], ["Tickets habilidad"
 todos("TxtMoneda").forEach(function (t, i) {
   const c = MONEDAS[i]; if (!c) return;
   R(c.x1, c.y1, c.x2, c.y2, "60;40;25", 210);
-  const dia = i === 0 && obj("SprDiamante");
-  if (dia) { dia.setScale(0.22); dia.setX(c.x1 - 4); dia.setY(c.y1 + 2); } // diamante del hilo de arte
-  else R(c.x1 + 6, c.y1 + 7, c.x1 + 30, c.y2 - 7, monedas[i][2]); // ícono provisorio (tickets)
+  const ic = obj(["SprDiamante", "SprTicketHab", "SprTicketComp"][i]); // dibujos del hilo de arte
+  if (ic) { ic.setScale(i === 0 ? 0.22 : 0.19); ic.setX(c.x1 - (i === 0 ? 4 : 8)); ic.setY(c.y1 - (i === 0 ? -2 : 2)); }
+  else R(c.x1 + 6, c.y1 + 7, c.x1 + 30, c.y2 - 7, monedas[i][2]); // ícono provisorio
   U.texto(t, f(monedas[i][1])); t.setX(c.x1 + 40); t.setY(c.y1 + 6);
 });
 todos("TxtMonedaNombre").forEach(function (t, i) { const c = MONEDAS[i]; if (c) centrar(t, monedas[i][0], (c.x1 + c.x2) / 2, c.y1 - 24); });

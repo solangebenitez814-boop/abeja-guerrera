@@ -308,12 +308,14 @@ def main():
                  ("SprBarraMoneda", [("barra", "perfil_barra_moneda.png")], 50, 130, 3, 3),
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
+                 ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
                  ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
                  ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),
                  ("SprMejDiamante", [("diamante", "diamante.png")], -500, -500, 56),  # oro de la ventana (contador y botón)
+                 ("SprMejTicket", [("tiempo", "ticket_tiempo.png")], -500, -500, 56),  # ticket de tiempo de la ventana
                  ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),  # cartelito colgante con el nivel
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
@@ -415,6 +417,8 @@ def main():
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
+                 ("SprTicketHab", [("ticket", "ticket_habilidades.png")], *fuera, 5),
+                 ("SprTicketComp", [("ticket", "ticket_companeros.png")], *fuera, 5),
                  ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
