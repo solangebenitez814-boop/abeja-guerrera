@@ -6,8 +6,7 @@ Uso:  python tools/build_project.py
 - src/core.js      lógica del core loop
 - src/comun.js     ayudas compartidas por todas las pantallas
 - src/pantalla.js  pantalla "Juego"
-- src/equipar.js   pantalla "Companeros"
-- src/habilidades.js pantalla "Habilidades" (como Legend of Mushroom)
+- src/habilidades.js pantallas "Habilidades" y "Companeros" (como Legend of Mushroom)
 - src/tienda.js    pantalla "Tienda"
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
@@ -35,8 +34,9 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
-             "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
+             "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
+N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -177,7 +177,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
-    if name in ("Habilidades", "Tienda", "Juego"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
+    if name in ("Habilidades", "Companeros", "Tienda", "Juego"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     for spr in sprites:
@@ -324,75 +324,68 @@ def main():
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
 
-    def equipar_scene(name):
-        return scene(name, [
-            ("TxtTitulo", name.upper(), 32, W, True, "left", [(30, 25)]),
-            ("BtnLugar", "Lugar", 20, "0;0;0", True, "center", [(32 + 138 * i, 150) for i in range(5)]),
-            ("TxtAyuda", "", 22, "230;220;180", False, "left", [(30, 245)]),
-            ("BtnRareza", "—", 24, "0;0;0", True, "left", [(50, 330 + 72 * i) for i in range(8)]),
-            ("TxtVacio", "", 26, W, False, "left", [(50, 340)]),
-            ("BtnMejores", "Equipar los mejores", 26, "0;0;0", True, "center", [(40, 950)]),
-            ("BtnIrTienda", "Ir a la Tienda", 26, "0;0;0", True, "center", [(420, 950)]),
-            ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),
-        ], set(), "equipar.js",
-            f"PANTALLA {name.upper()}: elegir cuáles se usan (hasta 5).\n"
-            "BtnLugar = los 5 lugares (de izquierda a derecha). BtnRareza = la lista de los que tenés, de mejor a peor.",
-            sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0)])  # mismo fondo que Habilidades (pedido de Macarena)
-
     fuera = (-500, -500)
     iconos_hab = [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
-    habilidades = scene("Habilidades", [
-        ("TxtTitulo", "Habilidad", 44, "255;235;150", True, "left", [(250, 30)]),
-        ("BtnInfo", "i", 30, "0;0;0", True, "center", [(660, 20)]),
-        ("TxtPlan", "Plan 1", 26, W, True, "left", [(80, 148)]),
-        ("TxtEnUso", "En uso", 30, "110;80;50", True, "left", [(560, 146)]),
-        ("TxtLugarNombre", "+", 17, W, True, "left", [fuera] * 5),
-        ("TxtLugarNivel", "Lv.1", 18, W, True, "left", [fuera] * 5),
-        ("TxtPosesionTitulo", "Posesión total:", 23, W, True, "left", [(36, 386)]),
-        ("TxtPosesion", "Vida, Ataque, Defensa +0%", 23, "130;240;100", True, "left", [(222, 386)]),
-        ("TxtHabNombre", "—", 16, W, True, "left", [fuera] * N_HABILIDADES),
-        ("TxtHabNivel", "Lv.1", 18, W, True, "left", [fuera] * N_HABILIDADES),
-        ("TxtHabCopias", "0/1", 16, W, True, "left", [fuera] * N_HABILIDADES),
-        ("TxtMensaje", "", 20, "255;240;200", True, "left", [(60, 1066)]),
-        ("BtnEquiparAuto", "Equipar\nautomático", 24, W, True, "center", [(130, 1122)]),
-        ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
-        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
-        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
-        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
-        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-        # Ficha de una habilidad (ventana encima de todo)
-        ("TxtDetTitulo", "Detalles de Habilidad", 30, W, True, "left", [fuera]),
-        ("TxtDetRareza", "Normal", 26, "190;190;190", True, "left", [fuera]),
-        ("TxtDetNombre", "", 24, W, True, "left", [fuera]),
-        ("TxtDetNivel", "Lv.1", 24, "90;60;30", True, "left", [fuera]),
-        ("TxtDetCopias", "0/1", 20, W, True, "left", [fuera]),
-        ("TxtDetalle", "", 24, "70;50;30", True, "left", [fuera]),
-        ("TxtDetEnfriamiento", "", 22, "70;50;30", True, "left", [fuera]),
-        ("TxtDetPosesionTitulo", "Posesión", 20, "110;60;20", True, "left", [fuera]),
-        ("TxtDetPosesion", "", 18, "90;60;30", True, "left", [fuera]),
-        ("TxtDetAviso", "", 22, "255;240;200", True, "left", [fuera]),
-        ("BtnDetEquipar", "Equipar", 26, W, True, "center", [fuera]),
-        ("BtnDetMejorar", "Mejorar", 26, W, True, "center", [fuera]),
-    ], {"TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetNivel", "TxtDetCopias", "TxtDetalle", "TxtDetEnfriamiento",
-        "TxtDetPosesionTitulo", "TxtDetPosesion", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}, "habilidades.js",
-        "PANTALLA HABILIDADES (como Legend of Mushroom): cinta con título, las 5 en uso, posesión total,\n"
-        "grilla de 5 columnas con todas las habilidades (se arrastra), Equipar automático y Mejorar automático.",
-        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
-                 ("SprCinta", [("cinta", "cinta_titulo.png")], 41, 0, 5),
-                 ("SprInfo", [("info", "boton_info.png")], 640, 8, 5),
-                 ("SprLugarIcono", iconos_hab, *fuera, 5, 5),
-                 ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
-                 ("SprHabIcono", iconos_hab, *fuera, 5, N_HABILIDADES),
-                 ("SprFicha", [("ficha", "ficha_habilidad.png"), ("bloqueada", "ficha_habilidad_bloqueada.png")], *fuera, 52),  # ventana de la ficha
-                 ("SprBotonFicha", [("verde", "boton_verde.png")], *fuera, 53),  # "Ir a Tienda" (bloqueada)
-                 ("SprDetIcono", iconos_hab, *fuera, 55),  # el de la ficha, encima de la ventana
-                 ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, N_HABILIDADES),
-                 ("SprHabMas", [("mas", "mas.png")], *fuera, 6, N_HABILIDADES),
-                 ("SprHabFlecha", [("flecha", "flecha_mejora.png")], *fuera, 6, N_HABILIDADES),
-                 ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
-                 ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
-                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
+    def lista_scene(name, n, iconos):
+        titulo = "Compañero" if name == "Companeros" else "Habilidad"
+        return scene(name, [
+            ("TxtTitulo", titulo, 44, "255;235;150", True, "left", [(250, 30)]),
+            ("BtnInfo", "i", 30, "0;0;0", True, "center", [(660, 20)]),
+            ("TxtPlan", "Plan 1", 26, W, True, "left", [(80, 148)]),
+            ("TxtEnUso", "En uso", 30, "110;80;50", True, "left", [(560, 146)]),
+            ("TxtLugarNombre", "+", 17, W, True, "left", [fuera] * 5),
+            ("TxtLugarNivel", "Lv.1", 18, W, True, "left", [fuera] * 5),
+            ("TxtPosesionTitulo", "Posesión total:", 23, W, True, "left", [(36, 386)]),
+            ("TxtPosesion", "Vida, Ataque, Defensa +0%", 23, "130;240;100", True, "left", [(222, 386)]),
+            ("TxtHabNombre", "—", 16, W, True, "left", [fuera] * n),
+            ("TxtHabNivel", "Lv.1", 18, W, True, "left", [fuera] * n),
+            ("TxtHabCopias", "0/1", 16, W, True, "left", [fuera] * n),
+            ("TxtMensaje", "", 20, "255;240;200", True, "left", [(60, 1066)]),
+            ("BtnEquiparAuto", "Equipar\nautomático", 24, W, True, "center", [(130, 1122)]),
+            ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
+            ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+            ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
+            ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+            ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+            # Ficha de una habilidad (ventana encima de todo)
+            ("TxtDetTitulo", "Detalles de " + titulo, 30, W, True, "left", [fuera]),
+            ("TxtDetCorto", "", 20, W, True, "left", [fuera]),
+            ("TxtDetRareza", "Normal", 26, "190;190;190", True, "left", [fuera]),
+            ("TxtDetNombre", "", 24, W, True, "left", [fuera]),
+            ("TxtDetNivel", "Lv.1", 24, "90;60;30", True, "left", [fuera]),
+            ("TxtDetCopias", "0/1", 20, W, True, "left", [fuera]),
+            ("TxtDetalle", "", 24, "70;50;30", True, "left", [fuera]),
+            ("TxtDetEnfriamiento", "", 22, "70;50;30", True, "left", [fuera]),
+            ("TxtDetPosesionTitulo", "Posesión", 20, "110;60;20", True, "left", [fuera]),
+            ("TxtDetPosesion", "", 18, "90;60;30", True, "left", [fuera]),
+            ("TxtDetAviso", "", 22, "255;240;200", True, "left", [fuera]),
+            ("BtnDetEquipar", "Equipar", 26, W, True, "center", [fuera]),
+            ("BtnDetMejorar", "Mejorar", 26, W, True, "center", [fuera]),
+        ], {"TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetNivel", "TxtDetCopias", "TxtDetalle", "TxtDetEnfriamiento",
+            "TxtDetPosesionTitulo", "TxtDetPosesion", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}, "habilidades.js",
+            f"PANTALLA {name.upper()} (como Legend of Mushroom): cinta con título, las 5 en uso, posesión total,\n"
+            "grilla de 5 columnas con todos (se arrastra), Equipar automático y Mejorar automático.\n"
+            "Habilidades y Compañeros usan el mismo código (habilidades.js): mira el nombre de la escena.",
+            sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                     ("SprCinta", [("cinta", "cinta_titulo.png")], 41, 0, 5),
+                     ("SprInfo", [("info", "boton_info.png")], 640, 8, 5),
+                     ("SprLugarIcono", iconos, *fuera, 5, 5),
+                     ("SprLugarMas", [("mas", "mas.png")], *fuera, 6, 5),
+                     ("SprHabIcono", iconos, *fuera, 5, n),
+                     ("SprFicha", [("ficha", "ficha_habilidad.png"), ("bloqueada", "ficha_habilidad_bloqueada.png")], *fuera, 52),  # ventana de la ficha
+                     ("SprBotonFicha", [("verde", "boton_verde.png")], *fuera, 53),  # "Ir a Tienda" (bloqueada)
+                     ("SprDetIcono", iconos, *fuera, 55),  # el de la ficha, encima de la ventana
+                     ("SprHabCandado", [("candado", "candado.png")], *fuera, 6, n),
+                     ("SprHabMas", [("mas", "mas.png")], *fuera, 6, n),
+                     ("SprHabFlecha", [("flecha", "flecha_mejora.png")], *fuera, 6, n),
+                     ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
+                     ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
+                     ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
+                     ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
+
+    habilidades = lista_scene("Habilidades", N_HABILIDADES, iconos_hab)
+    iconos_comp = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)]  # todavía no hay dibujos
+    companeros = lista_scene("Companeros", N_COMPANEROS, iconos_comp)
 
     tienda = scene("Tienda", [
         ("TxtMonedaNombre", "", 14, W, True, "left", [fuera] * 3),
@@ -426,7 +419,7 @@ def main():
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
 
-    layouts = [juego, equipar_scene("Companeros"), habilidades, tienda]
+    layouts = [juego, companeros, habilidades, tienda]
 
     project = {
         "firstLayout": "Juego",

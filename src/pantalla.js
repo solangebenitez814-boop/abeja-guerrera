@@ -172,9 +172,9 @@ if (!obj("SprFondo")) {
   R(0, 430, 720, 600, "89;150;77");
 }
 // Compañeros detrás de la abeja
-j.equipados("companeros").forEach(function (r, i) {
+j.equipados("companeros").forEach(function (k, i) {
   const x = 22 + (i % 2) * 50, y = 300 + Math.floor(i / 2) * 50;
-  R(x, y, x + 44, y + 44, U.COLORES_GACHA[r]);
+  R(x, y, x + 44, y + 44, U.COLORES_GACHA[A.BALANCE.companeros[k].rareza]);
 });
 // Abeja: el dibujo según nivel y clase, "respirando" (pies fijos en el piso)
 estado.tiempo = (estado.tiempo || 0) + Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);

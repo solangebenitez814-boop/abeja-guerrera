@@ -141,11 +141,19 @@ check(txt("BtnCompaneros").includes("0/5"), "botón Compañeros muestra 0/5 al e
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
-check(!oculto("TxtVacio") && oculto("BtnRareza"), "sin compañeros avisa que se consiguen en la Tienda");
+check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
+check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 4, "4 lugares cerrados que se abren con la etapa");
+check(actual.objetos.TxtHabCopias.filter((t) => !t.oculto).length >= 15, "grilla con los 61 compañeros (con scroll)");
+const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
+enXY(222, 260); // un lugar cerrado (el 2°)
+check(txt("TxtMensaje").includes("etapa " + gdjs.abeja.BALANCE.parametros.lugarCompanero2), "tocar un lugar cerrado dice cuándo se abre: " + txt("TxtMensaje"));
+enXY(84, 500); // primer compañero de la grilla (bloqueado)
+check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Detalles del Compañero" && txt("TxtDetalle").includes("Despliegue:"), "la ficha muestra factor, velocidad y efecto: " + txt("TxtDetNombre"));
+console.log("        " + txt("TxtDetalle").replace(/\n+/g, " | "));
+check(txt("BtnDetMejorar") === "Ir a Tienda", "bloqueado: botón Ir a Tienda");
 
 console.log("Pantalla Tienda:");
-const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
-tocar("BtnIrTienda"); frame();
+tocar("BtnDetMejorar"); frame();
 check(actual.nombre === "Tienda" && gdjs.abeja.estado.tienda === "companeros" && txt("TxtTab", 1) === "Compañero", "Ir a la Tienda abre la máquina en Compañero");
 check(txt("TxtNivelLv") === "Lv.1" && txt("TxtNivelTienda") === "0/15", "barra de nivel de la tienda: " + txt("TxtNivelLv") + " " + txt("TxtNivelTienda"));
 check(txt("BtnSortear15").includes("15 tickets") && txt("BtnSortear15D").includes("300 diamantes") && txt("BtnSortear35").startsWith("Invocar 35 veces"), "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
@@ -178,7 +186,7 @@ check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades"
 enXY(90, 1247); frame();
 check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
-check(txt("BtnCompaneros").includes("5/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
+check(txt("BtnCompaneros").includes("1/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
@@ -217,12 +225,12 @@ tocarEn(10, 10);
 check(oculto("TxtDetalle"), "tocar afuera cierra la ventana");
 // Arrastrar la grilla
 presionado = true; cursor = [300, 900]; frame(); cursor = [300, 600]; frame(); presionado = false; soltado = true; frame();
-check(gdjs.abeja.estado.scrollHab > 0 && oculto("TxtDetalle"), "arrastrar mueve la grilla (y no abre fichas): " + Math.round(gdjs.abeja.estado.scrollHab));
+check(gdjs.abeja.estado.scroll_habilidades > 0 && oculto("TxtDetalle"), "arrastrar mueve la grilla (y no abre fichas): " + Math.round(gdjs.abeja.estado.scroll_habilidades));
 jh.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 6; });
-gdjs.abeja.estado.scrollHab = 0; frame();
+gdjs.abeja.estado.scroll_habilidades = 0; frame();
 check((actual.objetos.SprHabFlecha || []).some((s) => !s.oculto), "aparece la flecha verde cuando se puede mejorar");
 tocarEn(528, 1150);
-check(/^¡Mejoraste \d+ nivel/.test(txt("TxtMensaje")), "Mejorar automático: " + txt("TxtMensaje"));
+check(/^¡Mejoraste \d+ ve/.test(txt("TxtMensaje")), "Mejorar automático: " + txt("TxtMensaje"));
 jh.quitarGacha("habilidades", 2);
 tocarEn(192, 1150);
 check(jh.equipados("habilidades").length === 5, "Equipar automático llena los 5");

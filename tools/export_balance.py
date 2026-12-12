@@ -68,6 +68,13 @@ PARAMS = [
     ("Diamantes por minuto de espera", "diamantesPorMinuto", "para terminar la espera ya"),
     ("Tickets de tiempo por vencer un jefe", "ticketsTiempoJefe", ""),
     ("Tickets de tiempo al empezar", "ticketsTiempoIniciales", ""),
+    ("Mejora del factor de daño de compañero por nivel", "companeroDanoPorNivel", "0.024 = +2,4 % del factor base por nivel (dato de LoM)"),
+    ("Copias para subir de nivel 1→2 (compañero)", "companeroCopiasBase", "Nivel N pide esto + (N − 1) fragmentos"),
+    ("Fragmentos para una síntesis de compañero", "sintesisFragmentos", "3 iguales → 1 de mayor calidad"),
+    ("Etapa vencida para abrir el lugar 2 de compañero", "lugarCompanero2", ""),
+    ("Etapa vencida para abrir el lugar 3 de compañero", "lugarCompanero3", ""),
+    ("Etapa vencida para abrir el lugar 4 de compañero", "lugarCompanero4", ""),
+    ("Etapa vencida para abrir el lugar 5 de compañero", "lugarCompanero5", ""),
 ]
 
 
@@ -160,6 +167,28 @@ def main(xlsx_path):
                      "dano": num(round(r[5] / 100, 4)), "posesion": num(round(r[6], 4)), "efecto": r[8] or "", "nivelMaximo": r[10]})
     table("habilidades", "Habilidades (38, como Legend of Mushroom)", "Habilidades",
           "nombre, nombre corto, rareza (0 = Normal ... 7 = Exótico), enfriamiento en seg, daño × ATK, posesión por nivel, efecto extra (todavía no se usa), nivel máximo", habs)
+    razas = []
+    for r in wb["Razas de compañeros"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        razas.append({"nombre": r[1], "efecto": r[3], "texto": r[4], "activo": str(r[5]).startswith("Sí")})
+    table("razasCompaneros", "Razas de compañeros (efecto de despliegue)", "Razas de compañeros",
+          "nombre, código del efecto, texto ({x} = valor, {y} = valor 2), si ya funciona en la pelea", razas)
+    nombres_raza = [x["nombre"] for x in razas]
+    comps = []
+    for r in wb["Compañeros"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        if r[4] not in nombres_gacha:
+            sys.exit(f"Compañeros: la rareza '{r[4]}' de '{r[1]}' no existe")
+        if r[3] not in nombres_raza:
+            sys.exit(f"Compañeros: la raza '{r[3]}' de '{r[1]}' no está en la hoja Razas de compañeros")
+        comps.append({"nombre": r[1], "corto": r[2], "raza": nombres_raza.index(r[3]), "rareza": nombres_gacha.index(r[4]),
+                      "factor": num(r[5]), "velocidad": num(r[6]), "valor": num(round((r[7] or 0) / 100, 4)),
+                      "valor2": num(round((r[8] or 0) / 100, 4)), "posesion": num(round(r[9], 4)),
+                      "evento": str(r[10]).startswith("S"), "nivelMaximo": r[11]})
+    table("companeros", "Compañeros (61, como Legend of Mushroom)", "Compañeros",
+          "nombre, corto, raza (n° en razasCompaneros), rareza, factor de daño × ATK, golpes por seg, valor y valor 2 del efecto (0.15 = 15 %), posesión por nivel, evento, nivel máximo", comps)
     nt = wb["Niveles de tienda"]
     niveles, actual = {}, None
     for r in nt.iter_rows(min_row=1, values_only=True):

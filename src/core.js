@@ -10,6 +10,9 @@
 //    (compañeros y habilidades). Se equipan a mano hasta 5 de cada tipo.
 // 8. Habilidades como Legend of Mushroom: 38 habilidades con nombre. Cada una sube de
 //    nivel juntando copias y, solo por tenerla, suma posesión a Vida, Ataque y Defensa.
+// 9. Compañeros como Legend of Mushroom: 61 compañeros con nombre, raza y efecto de despliegue.
+//    Fragmentos: el 1° desbloquea, los demás suben de nivel; al máximo, 3 iguales → síntesis.
+//    5 lugares que se abren con la fase. Efectos de la misma raza no se suman (vale el de mayor rareza).
 // Todas las fórmulas son las mismas de la planilla de balance.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
@@ -33,6 +36,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         garantia: { companeros: 0, habilidades: 0 }, // tiradas desde el último Mítico o mejor
         equipados: null, // { companeros: [rareza o -1 por lugar], habilidades: [n° de habilidad o -1 por lugar] }
         misHabilidades: null, // [{ nivel (0 = no la tenés), copias }] una por habilidad de B.habilidades
+        misCompaneros: null,  // [{ nivel (0 = no lo tenés), copias }] uno por compañero de B.companeros (copias = fragmentos)
         tiradas: null,   // { companeros, habilidades }: tiradas hechas en cada tienda (suben su nivel)
       },
       guardado || {}
@@ -47,13 +51,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     descansando: 0,
     _timerAbeja: 0,
     _timerMonstruo: 0,
-    _timerCompaneros: 0,
+    _timerCompaneros: [],
+    _basicos: 0,          // ataques básicos seguidos (para el efecto "cada 3 ataques")
+    _escudoUsado: false,  // el escudo de Bicho Bolita sale 1 vez por oleada
     _timerHabilidades: [],
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
   };
   const g = j.guardado;
   const H = B.habilidades;
+  const CP = B.companeros || [], RZ = B.razasCompaneros || [];
+  const LISTA = { habilidades: H, companeros: CP };
   while (g.equipo.length < B.equipo.length) g.equipo.push(null);
 
   // ------------------------------------------------------------ Oleadas
@@ -88,6 +96,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.abejaHp = j.stats.hp;
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
+    j._escudoUsado = false;
   }
 
   j.empezarOleada = empezarOleada; // vuelve a empezar la oleada de la etapa actual
@@ -145,15 +154,22 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
       j._timerAbeja -= intervaloAbeja;
       const critico = azar() < j.stats.critico;
-      golpear(j.stats.atk * (critico ? j.stats.danoCritico : 1), critico ? "critico" : "abeja");
+      golpear(j.stats.atk * j.stats.basico * (critico ? j.stats.danoCritico : 1), critico ? "critico" : "abeja");
+      // Cactus: cada 3 ataques básicos, daño extra a distancia
+      if (j.stats.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; golpear(j.stats.atk * j.stats.cadaTres, "companero"); }
     }
 
-    // Los compañeros pegan todos juntos, varias veces por segundo
-    j._timerCompaneros += dt;
-    const intervaloComp = 1 / Math.max(0.01, P.companeroGolpesPorSeg);
-    while (j._timerCompaneros >= intervaloComp && j.monstruosRestantes > 0) {
-      j._timerCompaneros -= intervaloComp;
-      golpear(j.danoCompaneros(), "companero");
+    // Cada compañero pega solo, con su velocidad de ataque
+    const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos("companeros");
+    for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {
+      const k = comp[i];
+      if (k === undefined || k < 0) continue;
+      j._timerCompaneros[i] = (j._timerCompaneros[i] || 0) + dt;
+      const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad);
+      while (j._timerCompaneros[i] >= intervaloComp && j.monstruosRestantes > 0) {
+        j._timerCompaneros[i] -= intervaloComp;
+        golpear(j.danoCompanero(k), "companero");
+      }
     }
 
     // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
@@ -162,7 +178,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       if (habilidades[i] < 0) continue;
       const enfr = H[habilidades[i]].enfriamiento;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * enfr) / habilidades.length;
-      j._timerHabilidades[i] += dt;
+      j._timerHabilidades[i] += dt * j.stats.energia; // Rocío: las habilidades se recargan más rápido
       if (j._timerHabilidades[i] >= enfr) {
         if (g.autoHabilidades) usarHabilidad(i);
         else j._timerHabilidades[i] = enfr;
@@ -172,10 +188,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
     // Solo el monstruo de adelante le pega a la abeja
     j._timerMonstruo += dt;
-    const intervaloMonstruo = 1 / ATAQUES_MONSTRUO_POR_SEG;
+    const intervaloMonstruo = 1 / (ATAQUES_MONSTRUO_POR_SEG * Math.max(0.05, 1 - j.stats.lentitud)); // Escarcha: el monstruo pega más lento
     while (j._timerMonstruo >= intervaloMonstruo) {
       j._timerMonstruo -= intervaloMonstruo;
-      j.abejaHp -= j.danoRecibido(j.oleada.atk);
+      j.abejaHp -= j.danoRecibido(j.oleada.atk) * Math.max(0, 1 - j.stats.reduccion); // Ciervo Volante: reducción de daño
+      // Bicho Bolita: escudo cuando la vida baja del límite (1 vez por oleada)
+      if (j.stats.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < j.stats.hp * j.stats.escudo.limite) {
+        j._escudoUsado = true;
+        j.abejaHp += j.stats.hp * j.stats.escudo.valor;
+      }
       if (j.abejaHp <= 0) return perderOleada();
     }
   };
@@ -184,6 +205,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const k = g.equipados.habilidades[i];
     j._timerHabilidades[i] -= H[k].enfriamiento;
     golpear(j.danoHabilidad(k), "habilidad");
+    if (j.stats.explosion > 0) golpear(j.stats.atk * j.stats.explosion, "companero"); // Luciérnaga: explota el enemigo
   }
   // Carga de la habilidad del lugar i: 0 = recién usada, 1 = lista
   j.cargaHabilidad = function (i) {
@@ -221,7 +243,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.diamantes += P.diamantesJefe;
       g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
     }
-    if (g.etapa > g.etapaMaxima) g.etapaMaxima = g.etapa;
+    if (g.etapa > g.etapaMaxima) {
+      const antes = j.lugaresAbiertos("companeros");
+      g.etapaMaxima = g.etapa;
+      if (j.lugaresAbiertos("companeros") > antes) {
+        anotar("¡Se abrió el lugar " + j.lugaresAbiertos("companeros") + " de compañero!");
+        j.rellenarVacios("companeros");
+      }
+    }
     anotar("¡Etapa " + g.etapa + " vencida! +" + j.formato(j.oleada.oro) + " oro, +" + j.oleada.taps + " taps");
     g.etapa++;
     j.descansando = PAUSA_ENTRE_OLEADAS;
@@ -367,29 +396,39 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
 
   // ------------------------------------------------------------ Compañeros y habilidades
-  // tipo = "companeros" o "habilidades"
+  // tipo = "companeros" o "habilidades". Las dos funcionan igual que en Legend of Mushroom:
+  // cada una tiene nombre, sube de nivel juntando copias (fragmentos) y suma posesión.
 
   j.lugares = function (tipo) { return tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas; };
+  // Lugares que ya se pueden usar. Los de compañero se abren al vencer ciertas etapas (Parametros).
+  j.lugaresAbiertos = function (tipo) {
+    if (tipo !== "companeros") return j.lugares(tipo);
+    let n = 1;
+    for (let i = 2; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
+    return n;
+  };
+  // Etapa que hay que vencer para abrir el lugar i (0 = primero)
+  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" && i > 0 ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
 
-  // Rarezas equipadas (sin los lugares vacíos)
+  // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {
-    return g.equipados[tipo].filter(function (r) { return r >= 0; });
+    const abiertos = j.lugaresAbiertos(tipo);
+    return g.equipados[tipo].filter(function (k, i) { return k >= 0 && i < abiertos; });
   };
 
-  // Cuántos de una rareza tenés sin equipar.
-  // En habilidades, "rareza" es el n° de habilidad: 1 si la tenés y no está equipada.
-  j.libres = function (tipo, rareza) {
-    if (tipo === "habilidades") return j.tieneHabilidad(rareza) && g.equipados.habilidades.indexOf(rareza) < 0 ? 1 : 0;
-    const usados = g.equipados[tipo].filter(function (r) { return r === rareza; }).length;
-    return g.coleccion[tipo][rareza] - usados;
+  // 1 si lo tenés y no está equipado
+  j.libres = function (tipo, k) {
+    return j.tiene(tipo, k) && g.equipados[tipo].indexOf(k) < 0 ? 1 : 0;
   };
 
-  // Equipa uno de esa rareza en el primer lugar vacío. false si no hay lugar o no te quedan libres.
-  j.equiparGacha = function (tipo, rareza) {
-    const lugar = g.equipados[tipo].indexOf(-1);
-    if (lugar < 0 || j.libres(tipo, rareza) <= 0) return false;
-    g.equipados[tipo][lugar] = rareza;
-    if (tipo === "habilidades") j._timerHabilidades[lugar] = 0;
+  // Equipa ese en el primer lugar abierto vacío. false si no hay lugar o no lo tenés libre.
+  j.equiparGacha = function (tipo, k) {
+    const lugares = g.equipados[tipo];
+    let lugar = -1;
+    for (let i = 0; i < j.lugaresAbiertos(tipo); i++) if (lugares[i] < 0) { lugar = i; break; }
+    if (lugar < 0 || j.libres(tipo, k) <= 0) return false;
+    lugares[lugar] = k;
+    if (tipo === "habilidades") j._timerHabilidades[lugar] = 0; else { j._timerCompaneros[lugar] = 0; j.calcularStats(); }
     return true;
   };
 
@@ -397,93 +436,161 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.quitarGacha = function (tipo, lugar) {
     if (g.equipados[tipo][lugar] === undefined || g.equipados[tipo][lugar] < 0) return false;
     g.equipados[tipo][lugar] = -1;
+    if (tipo === "companeros") j.calcularStats();
     return true;
   };
 
   // Llena los lugares vacíos con los mejores que tengas libres
   j.rellenarVacios = function (tipo) {
-    if (tipo === "habilidades") {
-      j.habilidadesPorPoder().forEach(function (k) { j.equiparGacha(tipo, k); });
-      return;
-    }
-    for (let r = B.rarezasGacha.length - 1; r >= 0; r--) {
-      while (j.libres(tipo, r) > 0 && j.equiparGacha(tipo, r)) {}
-    }
+    j.porPoder(tipo).forEach(function (k) { j.equiparGacha(tipo, k); });
   };
 
   // Saca todo y equipa los mejores
   j.equiparMejores = function (tipo) {
     g.equipados[tipo] = g.equipados[tipo].map(function () { return -1; });
     j.rellenarVacios(tipo);
+    j.calcularStats();
   };
 
-  // Daño de un golpe de todos los compañeros juntos
-  j.danoCompaneros = function () {
-    return j.equipados("companeros").reduce(function (suma, r) {
-      return suma + P.companeroDano * B.rarezasGacha[r].mult * j.stats.atk;
-    }, 0);
+  // ---- Colección (habilidades y compañeros) ----
+  const mios = function (tipo) { return (tipo === "companeros" ? g.misCompaneros : g.misHabilidades) || []; };
+  j.mia = function (tipo, k) { return mios(tipo)[k]; };
+  j.tiene = function (tipo, k) { const m = mios(tipo)[k]; return !!m && m.nivel > 0; };
+  j.nivelDe = function (tipo, k) { const m = mios(tipo)[k]; return m ? m.nivel : 0; };
+  // Copias que pide para subir al siguiente nivel (nivel 0 = no lo tenés: pide 1)
+  j.copiasPara = function (tipo, k) {
+    const n = j.nivelDe(tipo, k);
+    return n === 0 ? 1 : (tipo === "companeros" ? P.companeroCopiasBase : P.habilidadCopiasBase) + (n - 1);
   };
-
-  j.dpsCompaneros = function () { return j.danoCompaneros() * P.companeroGolpesPorSeg; };
-  j.dpsHabilidades = function () {
-    return j.equipados("habilidades").reduce(function (suma, k) { return suma + j.dpsHabilidad(k); }, 0);
-  };
-
-  // ---- Habilidades (como Legend of Mushroom) ----
-  j.miHabilidad = function (k) { return g.misHabilidades[k]; };
-  j.tieneHabilidad = function (k) { return !!g.misHabilidades[k] && g.misHabilidades[k].nivel > 0; };
-  j.nivelHabilidad = function (k) { return g.misHabilidades[k] ? g.misHabilidades[k].nivel : 0; };
-  // Copias que pide para subir al siguiente nivel (nivel 0 = no la tenés: pide 1)
-  j.copiasParaSubir = function (k) {
-    const n = j.nivelHabilidad(k);
-    return n === 0 ? 1 : P.habilidadCopiasBase + (n - 1);
-  };
-  j.habilidadAlMaximo = function (k) { return j.nivelHabilidad(k) >= H[k].nivelMaximo; };
-  j.puedeSubirHabilidad = function (k) { return j.tieneHabilidad(k) && !j.habilidadAlMaximo(k) && g.misHabilidades[k].copias >= j.copiasParaSubir(k); };
-  // Daño de un uso (× ATK actual). Si no la tenés, como si fuera nivel 1.
-  j.danoHabilidad = function (k, nivel) {
-    const n = nivel || Math.max(1, j.nivelHabilidad(k));
-    return H[k].dano * (1 + P.habilidadDanoPorNivel * (n - 1)) * j.stats.atk;
-  };
-  j.dpsHabilidad = function (k) { return j.danoHabilidad(k) / H[k].enfriamiento; };
-  // Posesión total: suma de (posesión × nivel) de todas las que tenés. 0.08 = +8 %
-  j.posesionTotal = function () {
-    let total = 0;
-    for (let k = 0; k < H.length; k++) total += H[k].posesion * j.nivelHabilidad(k);
-    return total;
-  };
-  // Las que tenés, de más fuerte a más débil (daño por segundo)
-  j.habilidadesPorPoder = function () {
-    const tengo = [];
-    for (let k = 0; k < H.length; k++) if (j.tieneHabilidad(k)) tengo.push(k);
-    return tengo.sort(function (a, b) { return j.dpsHabilidad(b) - j.dpsHabilidad(a) || b - a; });
-  };
-  // Recibir una copia: la primera la desbloquea (nivel 1); las demás se juntan para subir
-  function recibirHabilidad(k) {
-    const m = g.misHabilidades[k];
-    if (m.nivel === 0) m.nivel = 1; else m.copias++;
-  }
+  j.alMaximo = function (tipo, k) { return j.nivelDe(tipo, k) >= LISTA[tipo][k].nivelMaximo; };
+  j.puedeSubir = function (tipo, k) { return j.tiene(tipo, k) && !j.alMaximo(tipo, k) && mios(tipo)[k].copias >= j.copiasPara(tipo, k); };
   // Sube un nivel gastando copias
-  j.subirHabilidad = function (k) {
-    if (!j.puedeSubirHabilidad(k)) return false;
-    const m = g.misHabilidades[k];
-    m.copias -= j.copiasParaSubir(k);
+  j.subir = function (tipo, k) {
+    if (!j.puedeSubir(tipo, k)) return false;
+    const m = mios(tipo)[k];
+    m.copias -= j.copiasPara(tipo, k);
     m.nivel++;
     j.calcularStats();
     return true;
   };
-  // "Mejora automática": sube todo lo que se pueda. Devuelve cuántos niveles subió.
-  j.subirTodas = function () {
+  // "Mejorar automático": sube todo lo que se pueda (y en compañeros hace las síntesis). Devuelve cuántas mejoras hizo.
+  j.subirTodo = function (tipo) {
     let subidas = 0;
-    for (let k = 0; k < H.length; k++) while (j.subirHabilidad(k)) subidas++;
+    for (let k = 0; k < LISTA[tipo].length; k++) while (j.subir(tipo, k)) subidas++;
+    if (tipo === "companeros") for (let k = CP.length - 1; k >= 0; k--) while (j.sintetizar(k) >= 0) subidas++;
     return subidas;
   };
-  // Una habilidad al azar de esa rareza
-  function habilidadDeRareza(r) {
+  // Daño por segundo de uno (si no lo tenés, como si fuera nivel 1)
+  j.dpsDe = function (tipo, k) { return tipo === "companeros" ? j.danoCompanero(k) * CP[k].velocidad : j.dpsHabilidad(k); };
+  // Los que tenés, de más fuerte a más débil
+  j.porPoder = function (tipo) {
+    const tengo = [];
+    for (let k = 0; k < LISTA[tipo].length; k++) if (j.tiene(tipo, k)) tengo.push(k);
+    return tengo.sort(function (a, b) { return j.dpsDe(tipo, b) - j.dpsDe(tipo, a) || b - a; });
+  };
+  // Recibir una copia: la primera lo desbloquea (nivel 1); las demás se juntan para subir
+  function recibir(tipo, k) {
+    const m = mios(tipo)[k];
+    if (m.nivel === 0) m.nivel = 1; else m.copias++;
+  }
+  // Uno al azar de esa rareza (los de evento no salen en la tienda)
+  function deRareza(tipo, r) {
     const lista = [];
-    for (let k = 0; k < H.length; k++) if (H[k].rareza === r) lista.push(k);
+    for (let k = 0; k < LISTA[tipo].length; k++) if (LISTA[tipo][k].rareza === r && !LISTA[tipo][k].evento) lista.push(k);
     return lista.length ? lista[Math.floor(azar() * lista.length) % lista.length] : -1;
   }
+  // Posesión total: suma de (posesión × nivel) de todas las habilidades y compañeros que tenés. 0.08 = +8 %
+  j.posesionDe = function (tipo) {
+    let total = 0;
+    for (let k = 0; k < LISTA[tipo].length; k++) total += LISTA[tipo][k].posesion * j.nivelDe(tipo, k);
+    return total;
+  };
+  j.posesionTotal = function () { return j.posesionDe("habilidades") + j.posesionDe("companeros"); };
+
+  // ---- Compañeros ----
+  // Daño de un golpe: ATK × factor × mejora por nivel × atributo de daño de compañeros (Camaleón)
+  j.danoCompanero = function (k, nivel) {
+    const n = nivel || Math.max(1, j.nivelDe("companeros", k));
+    return j.stats.atk * CP[k].factor * (1 + P.companeroDanoPorNivel * (n - 1)) * (j.stats.atributo || 1);
+  };
+  j.danoCompaneros = function () { // un golpe de cada uno, sumados
+    return j.equipados("companeros").reduce(function (suma, k) { return suma + j.danoCompanero(k); }, 0);
+  };
+  j.dpsCompaneros = function () {
+    return j.equipados("companeros").reduce(function (suma, k) { return suma + j.dpsDe("companeros", k); }, 0);
+  };
+  // Efectos de despliegue activos: por raza vale solo el de mayor rareza (Consejo de LoM).
+  // Devuelve { código: { valor, valor2, companeros: [n°] } }
+  j.efectosDespliegue = function () {
+    const ef = {};
+    if (!g.equipados || !g.misCompaneros) return ef;
+    const mejor = {};
+    j.equipados("companeros").forEach(function (k) {
+      const r = CP[k].raza, m = mejor[r];
+      if (m === undefined || CP[k].rareza > CP[m].rareza || (CP[k].rareza === CP[m].rareza && CP[k].valor > CP[m].valor)) mejor[r] = k;
+    });
+    Object.keys(mejor).forEach(function (r) {
+      const k = mejor[r], c = RZ[r].efecto;
+      if (!ef[c]) ef[c] = { valor: 0, valor2: 0, companeros: [] };
+      ef[c].valor += CP[k].valor; ef[c].valor2 += CP[k].valor2; ef[c].companeros.push(k);
+    });
+    return ef;
+  };
+  // ¿El efecto de este compañero está activo? (equipado y es el mejor de su raza)
+  j.efectoActivo = function (k) {
+    const e = j.efectosDespliegue()[RZ[CP[k].raza].efecto];
+    return !!e && e.companeros.indexOf(k) >= 0;
+  };
+  // Texto del efecto con sus números
+  j.textoEfecto = function (k) {
+    const c = CP[k], pc = function (x) { return String(Math.round(x * 1000) / 10).replace(".", ","); };
+    return RZ[c.raza].texto.replace("{x}", pc(c.valor)).replace("{y}", pc(c.valor2));
+  };
+  // Síntesis: al nivel máximo, 3 fragmentos iguales → 1 fragmento de un compañero ya desbloqueado
+  // de la rareza siguiente (si no tenés ninguno de esa, de una más alta). Exótico no se sintetiza.
+  j.destinosSintesis = function (k) {
+    const r = CP[k].rareza;
+    for (let rr = r + 1; rr < B.rarezasGacha.length; rr++) {
+      const lista = [];
+      for (let d = 0; d < CP.length; d++) if (CP[d].rareza === rr && j.tiene("companeros", d)) lista.push(d);
+      if (lista.length) return lista;
+    }
+    return [];
+  };
+  j.puedeSintetizar = function (k) {
+    return j.tiene("companeros", k) && j.alMaximo("companeros", k) && CP[k].rareza < B.rarezasGacha.length - 1 &&
+      g.misCompaneros[k].copias >= P.sintesisFragmentos && j.destinosSintesis(k).length > 0;
+  };
+  // Hace una síntesis. Devuelve el n° del compañero que recibió el fragmento (o -1).
+  j.sintetizar = function (k) {
+    if (!j.puedeSintetizar(k)) return -1;
+    const lista = j.destinosSintesis(k), d = lista[Math.floor(azar() * lista.length) % lista.length];
+    g.misCompaneros[k].copias -= P.sintesisFragmentos;
+    recibir("companeros", d);
+    return d;
+  };
+
+  j.dpsHabilidades = function () {
+    return j.equipados("habilidades").reduce(function (suma, k) { return suma + j.dpsHabilidad(k); }, 0);
+  };
+
+  // ---- Habilidades (nombres de antes, siguen sirviendo) ----
+  j.miHabilidad = function (k) { return g.misHabilidades[k]; };
+  j.tieneHabilidad = function (k) { return j.tiene("habilidades", k); };
+  j.nivelHabilidad = function (k) { return j.nivelDe("habilidades", k); };
+  j.copiasParaSubir = function (k) { return j.copiasPara("habilidades", k); };
+  j.habilidadAlMaximo = function (k) { return j.alMaximo("habilidades", k); };
+  j.puedeSubirHabilidad = function (k) { return j.puedeSubir("habilidades", k); };
+  j.subirHabilidad = function (k) { return j.subir("habilidades", k); };
+  j.subirTodas = function () { return j.subirTodo("habilidades"); };
+  j.habilidadesPorPoder = function () { return j.porPoder("habilidades"); };
+  // Daño de un uso (× ATK actual). Si no la tenés, como si fuera nivel 1. Hada: + daño de habilidades.
+  j.danoHabilidad = function (k, nivel) {
+    const n = nivel || Math.max(1, j.nivelHabilidad(k));
+    return H[k].dano * (1 + P.habilidadDanoPorNivel * (n - 1)) * j.stats.atk * (j.stats.danoHab || 1);
+  };
+  j.dpsHabilidad = function (k) { return j.danoHabilidad(k) / H[k].enfriamiento * (j.stats.energia || 1); };
+  function recibirHabilidad(k) { recibir("habilidades", k); }
   j.dpsTotal = function () { return j.stats.dps + j.dpsCompaneros() + j.dpsHabilidades(); };
 
   // Precio de una tirada. repetida = tirada grande repetida desde la pantalla de resultados.
@@ -557,15 +664,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const r = sortearUna(tipo);
       resultados[r]++;
       g.coleccion[tipo][r]++;
-      if (tipo === "habilidades") {
-        const h = habilidadDeRareza(r);
-        if (h >= 0) { if (!j.tieneHabilidad(h)) nuevas.push(h); recibirHabilidad(h); }
-      }
+      const h = deRareza(tipo, r);
+      if (h >= 0) { if (!j.tiene(tipo, h)) nuevas.push(h); recibir(tipo, h); }
     }
     const nivelDespues = j.nivelTienda(tipo).nivel;
     j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados, subioA: nivelDespues > nivelAntes ? nivelDespues : 0, nuevas: nuevas };
     j.rellenarVacios(tipo); // si tenías lugares vacíos, se llenan solos con lo mejor que salió
-    if (tipo === "habilidades") j.calcularStats(); // la posesión suma Vida, Ataque y Defensa
+    j.calcularStats(); // la posesión suma Vida, Ataque y Defensa
     return resultados;
   };
 
@@ -602,16 +707,29 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       else if (stat === "DEF") def += it.valor;
     }
     // Posesión de habilidades: suma % a Vida, Ataque y Defensa (como el nivel)
+    // Posesión de habilidades y compañeros: suma % a Vida, Ataque y Defensa (como el nivel)
     const c = j.clase(), n = (1 + (g.nivel - 1) * P.nivelBonus) * (1 + j.posesionTotal());
+    // Efectos de despliegue de los compañeros (por raza, vale el de mayor rareza)
+    const E = j.efectosDespliegue ? j.efectosDespliegue() : {};
+    const v = function (cod) { return E[cod] ? E[cod].valor : 0; };
     j.stats = {
       hp: hp * c.hp * n,
       atk: atk * c.atk * n,
       def: def * c.def * n,
-      velocidad: P.abejaVelocidad * c.velocidad,
-      critico: P.abejaCritico + c.critico,
-      danoCritico: P.abejaDanoCritico + c.danoCritico,
+      velocidad: P.abejaVelocidad * c.velocidad * (1 + v("velAtaque")),   // Colibrí
+      critico: P.abejaCritico + c.critico + v("critico"),               // Rábano
+      danoCritico: P.abejaDanoCritico + c.danoCritico + v("danoCritico"), // Escarabajo
+      basico: 1 + v("ataqueBasico") + v("ataqueBasico2"),              // Mariquita y Libélula: ataque básico
+      cadaTres: v("cadaTres"),                                          // Cactus
+      danoHab: 1 + v("danoHabilidades"),                                // Hada
+      energia: 1 + v("energia"),                                        // Rocío
+      explosion: v("explosion"),                                        // Luciérnaga
+      lentitud: v("lentitud"),                                          // Escarcha
+      reduccion: Math.min(0.9, v("reduccionDano")),                     // Ciervo Volante
+      atributo: 1 + v("atributo"),                                      // Camaleón
+      escudo: E.escudo ? { valor: E.escudo.valor, limite: E.escudo.valor2 } : null, // Bicho Bolita
     };
-    j.stats.dps = j.stats.atk * j.stats.velocidad * (1 + j.stats.critico * (j.stats.danoCritico - 1));
+    j.stats.dps = j.stats.atk * j.stats.velocidad * (j.stats.basico * (1 + j.stats.critico * (j.stats.danoCritico - 1)) + j.stats.cadaTres / 3);
   };
 
   // ------------------------------------------------------------ Utilidades
@@ -649,6 +767,20 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (g.equipados) { g.equipados.habilidades = g.equipados.habilidades.map(function () { return -1; }); j.rellenarVacios("habilidades"); }
   }
   while (g.misHabilidades.length < H.length) g.misHabilidades.push({ nivel: 0, copias: 0 });
+
+  // Compañeros con nombre. Partidas guardadas antes: los de cada rareza se reparten
+  // entre los compañeros de esa rareza (uno por vez, en orden) y se equipan los mejores.
+  if (!g.misCompaneros) {
+    g.misCompaneros = CP.map(function () { return { nivel: 0, copias: 0 }; });
+    const viejos = (g.coleccion && g.coleccion.companeros) || [];
+    for (let r = 0; r < viejos.length; r++) {
+      const lista = [];
+      for (let k = 0; k < CP.length; k++) if (CP[k].rareza === r && !CP[k].evento) lista.push(k);
+      for (let c = 0; c < viejos[r] && lista.length; c++) recibir("companeros", lista[c % lista.length]);
+    }
+    if (g.equipados) g.equipados.companeros = g.equipados.companeros.map(function () { return -1; });
+  }
+  while (g.misCompaneros.length < CP.length) g.misCompaneros.push({ nivel: 0, copias: 0 });
   j.calcularStats();
 
   // Partidas guardadas antes de poder equipar a mano: se equipan los mejores
@@ -660,6 +792,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.equiparMejores("companeros");
     j.equiparMejores("habilidades");
   }
+  if (g.equipados.companeros.every(function (k) { return k < 0; })) j.rellenarVacios("companeros"); // partidas migradas
 
   j.calcularStats();
   empezarOleada();

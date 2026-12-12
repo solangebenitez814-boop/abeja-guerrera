@@ -24,8 +24,11 @@ function simular(horas, clase, cambios, semillaInicial) {
     while (j.puedeTocarColmena()) { j.tocarColmena(); j.itemNuevoEsMejor() ? j.equipar() : j.descartar(); }
     while (j.mejorarColmena()) { hitosColmena[j.guardado.colmena] = t; }
     if (!(cambios && cambios.sinGacha)) {
-      for (const tipo of ["companeros", "habilidades"]) while (j.sortear(tipo, 35) || j.sortear(tipo, 15)) {}
-      if (j.subirTodas()) j.equiparMejores("habilidades"); // Mejorar automático + Equipar automático
+      for (const tipo of ["companeros", "habilidades"]) {
+        let cambio = false;
+        while (j.sortear(tipo, 35) || j.sortear(tipo, 15)) cambio = true;
+        if (j.subirTodo(tipo) || cambio || j.equipados(tipo).length < j.lugaresAbiertos(tipo)) j.equiparMejores(tipo); // Mejorar automático + Equipar automático
+      }
     }
     for (const n of [15, 25, 50, 75, 100]) if (hitosNivel[n] === undefined && j.guardado.nivel >= n) hitosNivel[n] = t;
     for (const e of etapas) if (hitosEtapa[e] === undefined && j.guardado.etapaMaxima >= e) hitosEtapa[e] = t;

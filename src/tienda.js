@@ -157,7 +157,8 @@ TAB.forEach(function (c, i) {
     texto = "¡Enhorabuena por conseguir!\n\n";
     j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) texto += RG[r].nombre + "  ×" + n + "\n"; });
     if (j.ultimoSorteo.nuevas && j.ultimoSorteo.nuevas.length) {
-      texto += "\n¡Nuevas!  " + j.ultimoSorteo.nuevas.map(function (k) { return H[k].nombre; }).join(", ").replace(/(([^,]*,){2})/g, "$1\n") + "\n";
+      const LS = tipo === "companeros" ? A.BALANCE.companeros : H;
+      texto += (tipo === "companeros" ? "\n¡Nuevos!  " : "\n¡Nuevas!  ") + j.ultimoSorteo.nuevas.map(function (k) { return LS[k].nombre; }).join(", ").replace(/(([^,]*,){2})/g, "$1\n") + "\n";
     }
     if (j.ultimoSorteo.subioA) texto += "\n¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!\nAhora salen mejores rarezas.";
   }
