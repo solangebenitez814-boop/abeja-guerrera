@@ -107,6 +107,31 @@ const abiertos = j.lugaresAbiertos(tipo);
 
 const btnEquipar = obj("BtnDetEquipar"), btnMejorar = obj("BtnDetMejorar");
 // estado.detalle: n° de habilidad con la ficha abierta, -1 = ventana de ayuda (i), undefined = cerrada
+// ---------- Ficha grande del compañero (como "Detalles del Compañero" de LoM, con nuestro arte) ----------
+const CD = { x1: 20, y1: 70, x2: 700, y2: 1240 };
+const CD_X = { x1: 650, y1: 66, x2: 704, y2: 118 };
+const CD_IZQ = { x1: 36, y1: 290, x2: 130, y2: 440 }, CD_DER = { x1: 590, y1: 290, x2: 684, y2: 440 };
+const CD_AZUL = { x1: 70, y1: 1134, x2: 330, y2: 1230 }, CD_VERDE = { x1: 390, y1: 1134, x2: 650, y2: 1230 }, CD_UNICO = { x1: 230, y1: 1134, x2: 490, y2: 1230 };
+const esFichaComp = function () { return esComp && estado.detalle !== undefined && estado.detalle >= 0; };
+if (toque && esFichaComp()) {
+  const k = estado.detalle, tiene = j.tiene(tipo, k);
+  const mover = function (d) { const n = orden.indexOf(k); estado.detalle = orden[(n + d + orden.length) % orden.length]; };
+  if (dentro(CD_X) || !dentro(CD)) estado.detalle = undefined;
+  else if (dentro(CD_IZQ)) mover(-1);
+  else if (dentro(CD_DER)) mover(1);
+  else if (!tiene) { if (dentro(CD_UNICO)) { estado.detalle = undefined; estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); } }
+  else if (dentro(CD_AZUL)) {
+    const lugar = g.equipados[tipo].indexOf(k);
+    if (lugar >= 0) { j.quitarGacha(tipo, lugar); avisar("Sacaste " + H[k].nombre + "."); }
+    else if (j.equiparGacha(tipo, k)) avisar("Equipaste " + H[k].nombre + ".");
+    else avisar(j.lugaresAbiertos(tipo) === 0 ? "El primer lugar se abre al vencer la etapa " + j.etapaParaLugar(tipo, 0) + "." : W.llenos);
+  } else if (dentro(CD_VERDE)) {
+    if (j.puedeSintetizar(k)) { const d = j.sintetizar(k); avisar("Síntesis: +1 fragmento de " + H[d].nombre + "."); }
+    else if (j.subir(tipo, k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelDe(tipo, k) + "!");
+    else avisar(j.alMaximo(tipo, k) ? "Nivel máximo: juntá " + A.BALANCE.parametros.sintesisFragmentos + " fragmentos y uno de más rareza para la síntesis." : W.faltan);
+  }
+  toque = null;
+}
 if (toque && estado.detalle !== undefined) {
   const k = estado.detalle;
   const irTienda = function () { estado.detalle = undefined; estado.tienda = tipo; estado.verResultados = false; return true; };
@@ -291,7 +316,7 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
 // Ventana encima de todo: ficha de una habilidad (como la de Legend of Mushroom) o ayuda (i)
 // =====================================================================
 {
-  const abierta = estado.detalle !== undefined, k = estado.detalle;
+  const abierta = estado.detalle !== undefined && !esFichaComp(), k = estado.detalle; // la ficha del compañero va aparte (abajo)
   const sprFicha = obj("SprFicha"), detIcono = obj("SprDetIcono"), sprBotonFicha = obj("SprBotonFicha");
   U.mostrar(sprBotonFicha, false);
   const bloqueada = abierta && k >= 0 && !j.tiene(tipo, k);
@@ -393,5 +418,115 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
       }
     }
     centrar(t.Aviso, estado.mensaje || "Tocá afuera para cerrar", 360, DETALLE.y2 + 14);
+  }
+}
+
+// =====================================================================
+// Ficha grande del compañero (distribución de "Detalles del Compañero" de LoM, con nuestro arte):
+// cinta con el título, retrato grande sobre el color de su rareza (‹ › pasan al anterior/siguiente),
+// tarjeta con ícono, raza, rareza y fragmentos, filas de stats, efecto de despliegue, posesión y botones.
+// =====================================================================
+{
+  const fichaComp = esFichaComp();
+  const cd = function (n) { return obj("TxtCD" + n); };
+  const nombresCD = ["Titulo", "Nombre", "Nombre2", "Raza", "Rareza", "Nivel", "Copias", "Efecto", "PosTitulo", "Posesion", "BotonA", "BotonB", "X", "Izq", "Der", "Aviso"];
+  const stats = todos("TxtCDStat");
+  const sprs = ["SprCDCinta", "SprCDRetrato", "SprCDIcono", "SprCDAzul", "SprCDVerde"].map(obj);
+  nombresCD.forEach(function (n) { U.mostrar(cd(n), fichaComp); });
+  stats.forEach(function (t) { U.mostrar(t, fichaComp); });
+  sprs.forEach(function (s) { U.mostrar(s, false); });
+  if (fichaComp) {
+    const k = estado.detalle, h = H[k], P = A.BALANCE.parametros;
+    const tiene = j.tiene(tipo, k), n = j.nivelDe(tipo, k), nv = Math.max(1, n), equipado = g.equipados[tipo].indexOf(k) >= 0;
+    const D = obj("DibujoFicha") || arriba;
+    const F = function (x1, y1, x2, y2, c, op) { U.rect(D, x1, y1, x2, y2, c, op); };
+    const colorR = U.COLORES_GACHA[h.rareza];
+    RA(0, 0, 720, 1280, "0;0;0", 170);
+    // marco de madera y papel
+    F(CD.x1, CD.y1, CD.x2, CD.y2, "95;60;30"); F(CD.x1 + 8, CD.y1 + 8, CD.x2 - 8, CD.y2 - 8, "140;95;50");
+    F(CD.x1 + 14, CD.y1 + 14, CD.x2 - 14, CD.y2 - 14, "250;240;215");
+    // retrato: fondo del color de la rareza con un brillo y el "piso"
+    const RT = { x1: CD.x1 + 14, y1: 140, x2: CD.x2 - 14, y2: 560 };
+    F(RT.x1, RT.y1, RT.x2, RT.y2, colorR);
+    F(RT.x1, RT.y1, RT.x2, RT.y1 + 140, "255;255;255", 60);
+    F(RT.x1 + 120, RT.y1 + 60, RT.x2 - 120, RT.y2 - 80, "255;255;230", 45);
+    F(RT.x1, RT.y2 - 90, RT.x2, RT.y2, "255;240;180", 110);
+    F(RT.x1, RT.y2 - 4, RT.x2, RT.y2, "120;80;40");
+    const anim = "c" + (k < 9 ? "0" : "") + (k + 1);
+    const retrato = sprs[1], icono = sprs[2];
+    if (retrato) {
+      if (retrato.__anim !== anim) { retrato.__anim = anim; retrato.setAnimationName(anim); }
+      ubicar(retrato, 360 - 150, 224, 300 / 224); U.ponerColor(retrato, "255;255;255");
+    } else F(260, 230, 460, 470, "255;255;255", 120);
+    // cartel con el nombre (arriba a la izquierda)
+    F(44, 158, 384, 214, "70;40;20"); F(48, 162, 380, 210, "110;70;35");
+    centrar(cd("Nombre"), h.nombre, 214, 168);
+    // flechas para pasar de compañero
+    centrar(cd("Izq"), "‹", (CD_IZQ.x1 + CD_IZQ.x2) / 2, 300);
+    centrar(cd("Der"), "›", (CD_DER.x1 + CD_DER.x2) / 2, 300);
+    // cinta del título (encima de todo) y la X para cerrar
+    const cinta = sprs[0];
+    if (cinta) ubicar(cinta, 41, 12, 0.55); else F(60, 20, 660, 110, "200;50;50");
+    centrar(cd("Titulo"), "Detalles del Compañero", 360, 40);
+    F(CD_X.x1, CD_X.y1, CD_X.x2, CD_X.y2, "120;40;20"); F(CD_X.x1 + 4, CD_X.y1 + 4, CD_X.x2 - 4, CD_X.y2 - 4, "220;80;50");
+    centrar(cd("X"), "X", (CD_X.x1 + CD_X.x2) / 2, CD_X.y1 + 8);
+    // tarjeta: ícono, nombre, raza, rareza y fragmentos
+    F(48, 580, 672, 752, "200;180;145"); F(52, 584, 668, 748, "240;228;200");
+    F(64, 596, 196, 728, "120;80;40");
+    if (icono) {
+      if (icono.__anim !== anim) { icono.__anim = anim; icono.setAnimationName(anim); }
+      ubicar(icono, 66, 598, 128 / 224); U.ponerColor(icono, tiene ? "255;255;255" : "150;150;150");
+    } else F(68, 600, 192, 724, colorR);
+    const tn = cd("Nombre2");
+    if (tn.setCharacterSize) tn.setCharacterSize(h.nombre.length > 17 ? 21 : 26);
+    U.texto(tn, h.nombre); tn.setX(212); tn.setY(638);
+    const an = tn.getAABB(), xr = an.max[0] + 12, tr = cd("Raza");
+    U.texto(tr, RZ[h.raza].nombre);
+    const ar = tr.getAABB(), wr = ar.max[0] - ar.min[0];
+    F(xr, 634, xr + wr + 24, 672, "40;70;160"); F(xr + 2, 636, xr + wr + 22, 670, "70;110;210");
+    tr.setX(xr + 12); tr.setY(640);
+    const rz = cd("Rareza"); U.texto(rz, RG[h.rareza].nombre); { const a = rz.getAABB(); rz.setX(654 - (a.max[0] - a.min[0])); rz.setY(588); }
+    U.ponerColor(rz, colorR);
+    const tl = cd("Nivel"); U.texto(tl, tiene ? "Lv." + n : "Bloqueado"); tl.setX(212); tl.setY(698);
+    const BR = { x1: 340, y1: 694, x2: 654, y2: 728 };
+    const tengo = tiene ? j.mia(tipo, k).copias : 0, pide = j.copiasPara(tipo, k), alMax = j.alMaximo(tipo, k);
+    F(BR.x1, BR.y1, BR.x2, BR.y2, "70;55;40");
+    const lleno = alMax ? 1 : Math.min(1, tengo / pide);
+    if (lleno > 0) F(BR.x1 + 3, BR.y1 + 3, BR.x1 + 3 + (BR.x2 - BR.x1 - 6) * lleno, BR.y2 - 3, j.puedeSubir(tipo, k) || j.puedeSintetizar(k) ? "90;210;70" : "120;200;255");
+    centrar(cd("Copias"), alMax ? "MÁX " + tengo : tengo + "/" + pide, (BR.x1 + BR.x2) / 2, BR.y1 + 4);
+    // filas de stats (CRÍT, combo e ignorar evasión: 0 en todos los compañeros de las capturas)
+    const factor = Math.round(h.factor * (1 + P.companeroDanoPorNivel * (nv - 1)) * 1000) / 1000;
+    const coma = function (x) { return String(x).replace(".", ","); };
+    const filas = [["Factor de Daño: " + coma(factor), "Velocidad de Ataque: " + coma(h.velocidad)], ["CRÍT: 0%", "Daño CRÍT: 200%"],
+      ["Combo: 0%", "Coeficiente de combo: 100%"], ["Ignorar evasión: 0%", "Daño por golpe: " + f(j.danoCompanero(k))]];
+    filas.forEach(function (fila, i) {
+      const y = 764 + i * 54;
+      F(48, y, 672, y + 46, "225;210;180");
+      fila.forEach(function (s, c) { const t = stats[i * 2 + c]; if (!t) return; U.texto(t, s); t.setX(c === 0 ? 68 : 372); t.setY(y + 10); });
+    });
+    // línea, efecto de despliegue y posesión
+    F(52, 984, 668, 987, "170;140;100");
+    const funciona = RZ[h.raza].activo, activo = j.efectoActivo(k);
+    U.texto(cd("Efecto"), partir("Efectos del despliegue: " + j.textoEfecto(k) + (funciona ? (activo ? " (activo)" : "") : " (próximamente)"), 50));
+    cd("Efecto").setX(68); cd("Efecto").setY(996);
+    F(48, 1080, 672, 1126, "245;215;180"); F(48, 1080, 200, 1126, "235;185;130");
+    centrar(cd("PosTitulo"), "Posesión", 124, 1090);
+    U.texto(cd("Posesion"), "Ataque, defensa y vida +" + pct(h.posesion * nv) + (tiene ? "" : " (al tenerlo)")); cd("Posesion").setX(214); cd("Posesion").setY(1090);
+    // botones
+    const azul = sprs[3], verde = sprs[4];
+    const boton = function (spr, z, color, txt, texto, apagado) {
+      if (spr) { ubicar(spr, z.x1, z.y1, (z.x2 - z.x1) / 320); U.ponerColor(spr, apagado ? "150;150;150" : "255;255;255"); }
+      else F(z.x1 + 6, z.y1 + 14, z.x2 - 6, z.y2 - 14, apagado ? "140;140;140" : color);
+      U.mostrar(txt, true); centrar(txt, texto, (z.x1 + z.x2) / 2, (z.y1 + z.y2) / 2 - 18);
+    };
+    if (!tiene) {
+      boton(verde, CD_UNICO, "90;170;60", cd("BotonB"), "Ir a Conseguir", false);
+      U.mostrar(cd("BotonA"), false);
+    } else {
+      const sintesis = j.puedeSintetizar(k);
+      boton(azul, CD_AZUL, "60;110;200", cd("BotonA"), equipado ? "Quitar" : "Conjunto", false);
+      boton(verde, CD_VERDE, "90;170;60", cd("BotonB"), sintesis ? "Síntesis" : "Mejorar", !(sintesis || j.puedeSubir(tipo, k)));
+    }
+    centrar(cd("Aviso"), estado.mensaje || "Tocá afuera o la X para cerrar", 360, 1246);
   }
 }

@@ -141,14 +141,14 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
 // Monedas: contador de madera con "+" y el ícono pegado a la izquierda (oro, diamantes, tickets)
 {
   const barras = todos("SprBarraMoneda");
-  const iconos = [obj("SprMonedaOro"), obj("SprDiamante"), null];
+  const iconos = [obj("SprMonedaOro"), obj("SprDiamante"), obj("SprTicketPerfil")];
   const textos = [[obj("TxtOro"), f(g.oro)], [obj("TxtDiamantes"), f(g.diamantes)], [obj("TxtTickets"), f(g.tickets.companeros + g.tickets.habilidades)]];
   [50, 290, 530].forEach(function (x, i) {
     const y = 130, b = barras[i];
     if (b) { b.setScale(0.42); b.setX(x); b.setY(y); } else R(x, y, x + 124, y + 39, "0;0;0", 120);
     const ic = iconos[i];
     // el ícono tapa casi todo el "+" (queda asomando abajo a la derecha, como en la captura)
-    if (ic) { ic.setScale(i === 0 ? 0.27 : 0.26); ic.setX(x - 20); ic.setY(y - 8); }
+    if (ic) { ic.setScale(i === 0 ? 0.27 : i === 1 ? 0.26 : 0.22); ic.setX(x - (i === 2 ? 24 : 20)); ic.setY(y - (i === 2 ? 5 : 8)); }
     else if (i === 2) { R(x - 26, y - 2, x + 16, y + 26, "120;60;20"); R(x - 23, y + 1, x + 13, y + 23, "255;200;60"); } // ticket provisorio
     else R(x - 26, y - 4, x + 16, y + 30, i === 0 ? "255;196;0" : "255;120;190");
     const t = textos[i][0];
@@ -462,7 +462,7 @@ if (eligiendo) {
   ["TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton"]
     .forEach(function (n) { U.mostrar(obj(n), ver); });
   nombres.concat(ahora, sig, monedas).forEach(function (o) { U.mostrar(o, ver); });
-  U.mostrar(ventana, ver);
+  U.mostrar(ventana, ver); U.mostrar(obj("SprMejTicket"), ver);
   if (ver) {
     const P2 = function (x, y) { return vc(x, y); };
     const maximo = j.colmenaAlMaximo(), pagada = j.mejoraColmenaPagada();
@@ -476,10 +476,14 @@ if (eligiendo) {
     const m0 = monedas[0], b1 = zona(110, 170, 266, 207), b2 = zona(293, 170, 453, 207);
     if (m0) { m0.setScale(0.2); m0.setX(b1.x1 - 12); m0.setY(b1.y1 - 2); }
     U.centrarEn(obj("TxtMejOro"), f(g.oro), (b1.x1 + 22 + b1.x2) / 2, (b1.y1 + b1.y2) / 2);
-    // ícono provisorio del ticket de tiempo (hasta que haya dibujo): cartoncito naranja con "5m"
-    U.rect(encima, b2.x1 - 12, b2.y1 - 3, b2.x1 + 28, b2.y2 + 3, "120;50;20");
-    U.rect(encima, b2.x1 - 10, b2.y1 - 1, b2.x1 + 26, b2.y2 + 1, "255;120;60");
-    U.centrarEn(obj("TxtMejTicketIcono"), (P.minutosPorTicketTiempo || 5) + "m", b2.x1 + 8, (b2.y1 + b2.y2) / 2);
+    // ticket de tiempo (dibujo del hilo de arte); si falta, cartoncito naranja con "5m"
+    const tk = obj("SprMejTicket");
+    if (tk) { U.mostrar(tk, true); tk.setScale(0.18); tk.setX(b2.x1 - 14); tk.setY(b2.y1 - 4); U.mostrar(obj("TxtMejTicketIcono"), false); }
+    else {
+      U.rect(encima, b2.x1 - 12, b2.y1 - 3, b2.x1 + 28, b2.y2 + 3, "120;50;20");
+      U.rect(encima, b2.x1 - 10, b2.y1 - 1, b2.x1 + 26, b2.y2 + 1, "255;120;60");
+      U.centrarEn(obj("TxtMejTicketIcono"), (P.minutosPorTicketTiempo || 5) + "m", b2.x1 + 8, (b2.y1 + b2.y2) / 2);
+    }
     U.centrarEn(obj("TxtMejItems"), f(g.ticketsTiempo || 0), (b2.x1 + 28 + b2.x2) / 2, (b2.y1 + b2.y2) / 2);
     // franja clara: Nivel actual >> Siguiente nivel
     const tira = zona(93, 233, 675, 283);

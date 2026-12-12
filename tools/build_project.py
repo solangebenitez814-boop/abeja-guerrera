@@ -35,6 +35,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
+CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
 
@@ -308,12 +309,14 @@ def main():
                  ("SprBarraMoneda", [("barra", "perfil_barra_moneda.png")], 50, 130, 3, 3),
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
+                 ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
                  ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
                  ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),
                  ("SprMejDiamante", [("diamante", "diamante.png")], -500, -500, 56),  # oro de la ventana (contador y botón)
+                 ("SprMejTicket", [("tiempo", "ticket_tiempo.png")], -500, -500, 56),  # ticket de tiempo de la ventana
                  ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),  # cartelito colgante con el nivel
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
@@ -326,6 +329,27 @@ def main():
 
     fuera = (-500, -500)
     iconos_hab = [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    # Textos de la ficha grande del compañero (estilo "Detalles del Compañero" de LoM)
+    CD_TEXTOS = [
+        ("TxtCDTitulo", "Detalles del Compañero", 34, "255;235;150", True, "left", [fuera]),
+        ("TxtCDNombre", "", 28, W, True, "left", [fuera]),
+        ("TxtCDNombre2", "", 26, "120;70;35", True, "left", [fuera]),
+        ("TxtCDRaza", "", 22, W, True, "left", [fuera]),
+        ("TxtCDRareza", "", 30, W, True, "left", [fuera]),
+        ("TxtCDNivel", "", 22, "100;70;45", True, "left", [fuera]),
+        ("TxtCDCopias", "0/1", 22, W, True, "left", [fuera]),
+        ("TxtCDStat", "", 21, "100;65;35", True, "left", [fuera] * 8),
+        ("TxtCDEfecto", "", 22, "90;60;30", True, "left", [fuera]),
+        ("TxtCDPosTitulo", "Posesión", 24, "110;60;20", True, "left", [fuera]),
+        ("TxtCDPosesion", "", 22, "90;60;30", True, "left", [fuera]),
+        ("TxtCDBotonA", "", 28, W, True, "center", [fuera]),
+        ("TxtCDBotonB", "", 28, W, True, "center", [fuera]),
+        ("TxtCDX", "X", 26, W, True, "left", [fuera]),
+        ("TxtCDIzq", "‹", 90, "255;230;150", True, "left", [fuera]),
+        ("TxtCDDer", "›", 90, "255;230;150", True, "left", [fuera]),
+        ("TxtCDAviso", "", 20, "255;240;200", True, "left", [fuera]),
+    ]
+
     def lista_scene(name, n, iconos):
         titulo = "Compañero" if name == "Companeros" else "Habilidad"
         return scene(name, [
@@ -361,8 +385,8 @@ def main():
             ("TxtDetAviso", "", 22, "255;240;200", True, "left", [fuera]),
             ("BtnDetEquipar", "Equipar", 26, W, True, "center", [fuera]),
             ("BtnDetMejorar", "Mejorar", 26, W, True, "center", [fuera]),
-        ], {"TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetNivel", "TxtDetCopias", "TxtDetalle", "TxtDetEnfriamiento",
-            "TxtDetPosesionTitulo", "TxtDetPosesion", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}, "habilidades.js",
+        ] + (CD_TEXTOS if name == "Companeros" else []), {"TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetNivel", "TxtDetCopias", "TxtDetalle", "TxtDetEnfriamiento",
+            "TxtDetPosesionTitulo", "TxtDetPosesion", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"} | {t[0] for t in CD_TEXTOS}, "habilidades.js",
             f"PANTALLA {name.upper()} (como Legend of Mushroom): cinta con título, las 5 en uso, posesión total,\n"
             "grilla de 5 columnas con todos (se arrastra), Equipar automático y Mejorar automático.\n"
             "Habilidades y Compañeros usan el mismo código (habilidades.js): mira el nombre de la escena.",
@@ -381,7 +405,12 @@ def main():
                      ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
                      ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
                      ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                     ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])
+                     ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)]
+            + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
+                ("SprCDRetrato", iconos, *fuera, 56),
+                ("SprCDIcono", iconos, *fuera, 56),
+                ("SprCDAzul", [("azul", "boton_azul.png")], *fuera, 56),
+                ("SprCDVerde", [("verde", "boton_verde.png")], *fuera, 56)] if name == "Companeros" else []))
 
     habilidades = lista_scene("Habilidades", N_HABILIDADES, iconos_hab)
     iconos_comp = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)]  # todavía no hay dibujos
@@ -415,6 +444,10 @@ def main():
         sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
+                 ("SprTicketHab", [("ticket", "ticket_habilidades.png")], *fuera, 5),
+                 ("SprTicketComp", [("ticket", "ticket_companeros.png")], *fuera, 5),
+                 ("SprBtnTicket", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png")], *fuera, 6, 2),  # en los botones Invocar
+                 ("SprBtnDiamante", [("diamante", "diamante.png")], *fuera, 6, 2),
                  ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])

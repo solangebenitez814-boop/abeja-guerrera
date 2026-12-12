@@ -148,15 +148,21 @@ const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 enXY(222, 260); // un lugar cerrado (el 2°)
 check(txt("TxtMensaje").includes("etapa " + gdjs.abeja.BALANCE.parametros.lugarCompanero2), "tocar un lugar cerrado dice cuándo se abre: " + txt("TxtMensaje"));
 enXY(84, 500); // primer compañero de la grilla (bloqueado)
-check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Detalles del Compañero" && txt("TxtDetalle").includes("Despliegue:"), "la ficha muestra factor, velocidad y efecto: " + txt("TxtDetNombre"));
-console.log("        " + txt("TxtDetalle").replace(/\n+/g, " | "));
-check(txt("BtnDetMejorar") === "Ir a Tienda", "bloqueado: botón Ir a Tienda");
+check(!oculto("TxtCDTitulo") && txt("TxtCDTitulo") === "Detalles del Compañero" && txt("TxtCDEfecto").startsWith("Efectos del despliegue") && oculto("TxtDetalle"), "se abre la ficha grande estilo LoM: " + txt("TxtCDNombre") + " · " + txt("TxtCDRaza") + " · " + txt("TxtCDRareza"));
+console.log("        " + actual.objetos.TxtCDStat.map((t) => t.texto).join(" | "));
+check(txt("TxtCDNivel") === "Bloqueado" && txt("TxtCDBotonB") === "Ir a Conseguir" && oculto("TxtCDBotonA"), "bloqueado: un solo botón Ir a Conseguir");
+const antes = txt("TxtCDNombre");
+enXY(640, 360); // flecha ›
+check(txt("TxtCDNombre") !== antes && !oculto("TxtCDTitulo"), "la flecha › pasa al siguiente: " + txt("TxtCDNombre"));
+enXY(240, 360); // flecha ‹ (dentro del retrato, no es flecha) → no cierra
+enXY(80, 360); // flecha ‹
+check(txt("TxtCDNombre") === antes, "la flecha ‹ vuelve");
 
 console.log("Pantalla Tienda:");
-tocar("BtnDetMejorar"); frame();
+enXY(360, 1182); frame(); // Ir a Conseguir
 check(actual.nombre === "Tienda" && gdjs.abeja.estado.tienda === "companeros" && txt("TxtTab", 1) === "Compañero", "Ir a la Tienda abre la máquina en Compañero");
 check(txt("TxtNivelLv") === "Lv.1" && txt("TxtNivelTienda") === "0/15", "barra de nivel de la tienda: " + txt("TxtNivelLv") + " " + txt("TxtNivelTienda"));
-check(txt("BtnSortear15").includes("15 tickets") && txt("BtnSortear15D").includes("300 diamantes") && txt("BtnSortear35").startsWith("Invocar 35 veces"), "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
+check(txt("BtnSortear15").endsWith(" 15") && txt("BtnSortear15D").endsWith(" 300") && txt("BtnSortear35").startsWith("Invocar 35 veces") && actual.objetos.SprBtnTicket.filter((o) => !o.oculto).length === 2 && actual.objetos.SprBtnDiamante.filter((o) => !o.oculto).length === 1, "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
 enXY(514, 872);
 check(!oculto("TxtProbTitulo") && txt("TxtProbTitulo") === "Probabilidades" && txt("TxtProbNivel") === "Nivel 1", "(i) abre la ventana de Probabilidades en el nivel de la tienda");
 check(txt("TxtProbNombre", 1) === "Bien" && txt("TxtProbValor", 0) === "100%" && txt("TxtProbValor", 1) === "0%", "nivel 1: Normal 100%, Bien 0%");
