@@ -403,12 +403,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Lugares que ya se pueden usar. Los de compañero se abren al vencer ciertas etapas (Parametros).
   j.lugaresAbiertos = function (tipo) {
     if (tipo !== "companeros") return j.lugares(tipo);
-    let n = 1;
-    for (let i = 2; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
+    let n = 0;
+    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
     return n;
   };
-  // Etapa que hay que vencer para abrir el lugar i (0 = primero)
-  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" && i > 0 ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
+  // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.
+  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
 
   // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {

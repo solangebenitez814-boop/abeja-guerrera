@@ -142,7 +142,7 @@ console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
 check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
-check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 4, "4 lugares cerrados que se abren con la etapa");
+check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 5, "5 lugares cerrados que se abren con la etapa");
 check(actual.objetos.TxtHabCopias.filter((t) => !t.oculto).length >= 15, "grilla con los 61 compañeros (con scroll)");
 const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 enXY(222, 260); // un lugar cerrado (el 2°)
@@ -186,7 +186,7 @@ check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades"
 enXY(90, 1247); frame();
 check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
-check(txt("BtnCompaneros").includes("1/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
+check(txt("BtnCompaneros").includes("0/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");

@@ -71,6 +71,7 @@ PARAMS = [
     ("Mejora del factor de daño de compañero por nivel", "companeroDanoPorNivel", "0.024 = +2,4 % del factor base por nivel (dato de LoM)"),
     ("Copias para subir de nivel 1→2 (compañero)", "companeroCopiasBase", "Nivel N pide esto + (N − 1) fragmentos"),
     ("Fragmentos para una síntesis de compañero", "sintesisFragmentos", "3 iguales → 1 de mayor calidad"),
+    ("Etapa vencida para abrir el lugar 1 de compañero", "lugarCompanero1", "Dato de Macarena: Normal 1-10"),
     ("Etapa vencida para abrir el lugar 2 de compañero", "lugarCompanero2", ""),
     ("Etapa vencida para abrir el lugar 3 de compañero", "lugarCompanero3", ""),
     ("Etapa vencida para abrir el lugar 4 de compañero", "lugarCompanero4", ""),

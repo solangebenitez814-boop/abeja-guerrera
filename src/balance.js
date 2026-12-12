@@ -58,10 +58,11 @@ gdjs.abeja.BALANCE = {
     companeroDanoPorNivel: 0.024,  // 0.024 = +2,4 % del factor base por nivel (dato de LoM)
     companeroCopiasBase: 2,  // Nivel N pide esto + (N − 1) fragmentos
     sintesisFragmentos: 3,  // 3 iguales → 1 de mayor calidad
-    lugarCompanero2: 10,
+    lugarCompanero1: 10,  // Dato de Macarena: Normal 1-10
+    lugarCompanero2: 20,
     lugarCompanero3: 30,
-    lugarCompanero4: 60,
-    lugarCompanero5: 100,
+    lugarCompanero4: 50,
+    lugarCompanero5: 90,
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
