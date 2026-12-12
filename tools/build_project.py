@@ -34,7 +34,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
-             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
+             "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar"}
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 
@@ -336,7 +336,8 @@ def main():
             ("BtnVolver", "Volver al juego", 28, "0;0;0", True, "center", [(230, 1120)]),
         ], set(), "equipar.js",
             f"PANTALLA {name.upper()}: elegir cuáles se usan (hasta 5).\n"
-            "BtnLugar = los 5 lugares (de izquierda a derecha). BtnRareza = la lista de los que tenés, de mejor a peor.")
+            "BtnLugar = los 5 lugares (de izquierda a derecha). BtnRareza = la lista de los que tenés, de mejor a peor.",
+            sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0)])  # mismo fondo que Habilidades (pedido de Macarena)
 
     fuera = (-500, -500)
     iconos_hab = [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
