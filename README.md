@@ -39,7 +39,7 @@ Los dibujos son provisorios (rectángulos de colores): primero el loop, después
 | `src/core.js` | La lógica del core loop (pelea, colmena, ítems, clases). |
 | `src/comun.js` | Ayudas compartidas por todas las pantallas (partida, guardado, toques, dibujos). |
 | `src/pantalla.js` | Pantalla **Juego**. |
-| `src/equipar.js` | Pantallas **Companeros** y **Habilidades**. |
+| `src/habilidades.js` | Pantallas **Habilidades** y **Companeros** (como Legend of Mushroom, mismo código). |
 | `src/tienda.js` | Pantalla **Tienda**. |
 | `tools/export_balance.py` | Planilla `.xlsx` → `src/balance.js`. |
 | `tools/build_project.py` | `src/*.js` → `gdevelop/game.json`. |
