@@ -419,6 +419,8 @@ def main():
                  ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
                  ("SprTicketHab", [("ticket", "ticket_habilidades.png")], *fuera, 5),
                  ("SprTicketComp", [("ticket", "ticket_companeros.png")], *fuera, 5),
+                 ("SprBtnTicket", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png")], *fuera, 6, 2),  # en los botones Invocar
+                 ("SprBtnDiamante", [("diamante", "diamante.png")], *fuera, 6, 2),
                  ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5)])

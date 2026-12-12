@@ -156,7 +156,7 @@ console.log("Pantalla Tienda:");
 tocar("BtnDetMejorar"); frame();
 check(actual.nombre === "Tienda" && gdjs.abeja.estado.tienda === "companeros" && txt("TxtTab", 1) === "Compañero", "Ir a la Tienda abre la máquina en Compañero");
 check(txt("TxtNivelLv") === "Lv.1" && txt("TxtNivelTienda") === "0/15", "barra de nivel de la tienda: " + txt("TxtNivelLv") + " " + txt("TxtNivelTienda"));
-check(txt("BtnSortear15").includes("15 tickets") && txt("BtnSortear15D").includes("300 diamantes") && txt("BtnSortear35").startsWith("Invocar 35 veces"), "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
+check(txt("BtnSortear15").endsWith(" 15") && txt("BtnSortear15D").endsWith(" 300") && txt("BtnSortear35").startsWith("Invocar 35 veces") && actual.objetos.SprBtnTicket.filter((o) => !o.oculto).length === 2 && actual.objetos.SprBtnDiamante.filter((o) => !o.oculto).length === 1, "3 botones: " + [txt("BtnSortear15"), txt("BtnSortear15D"), txt("BtnSortear35")].map((t) => t.replace("\n", " ")).join(" / "));
 enXY(514, 872);
 check(!oculto("TxtProbTitulo") && txt("TxtProbTitulo") === "Probabilidades" && txt("TxtProbNivel") === "Nivel 1", "(i) abre la ventana de Probabilidades en el nivel de la tienda");
 check(txt("TxtProbNombre", 1) === "Bien" && txt("TxtProbValor", 0) === "100%" && txt("TxtProbValor", 1) === "0%", "nivel 1: Normal 100%, Bien 0%");

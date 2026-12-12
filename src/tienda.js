@@ -115,18 +115,36 @@ TAB.forEach(function (c, i) {
 {
   const p15 = j.precioSorteo(P.tiradaChica, false), p35 = j.precioSorteo(P.tiradaGrande, estado.verResultados);
   const pago35 = j.comoPagar(tipo, P.tiradaGrande, estado.verResultados);
+  const pago35Moneda = pago35 ? pago35.moneda : "tickets", precio35 = pago35 ? pago35.precio : p35.tickets;
+  // [texto, zona, precio, moneda, alcanza]: arriba "Invocar N veces" y abajo el dibujo del ticket o diamante con el precio
   const botones = [
-    [obj("BtnSortear15"), BTN.quince, "Invocar " + P.tiradaChica + " veces\n" + p15.tickets + " tickets", g.tickets[tipo] >= p15.tickets],
-    [obj("BtnSortear15D"), BTN.quinceD, "Invocar " + P.tiradaChica + " veces\n" + p15.diamantes + " diamantes", g.diamantes >= p15.diamantes],
-    [obj("BtnSortear35"), BTN.treinta, "Invocar " + P.tiradaGrande + " veces\n" +
-      (pago35 ? pago35.precio + " " + pago35.moneda : p35.tickets + " tickets o " + p35.diamantes + " diamantes"), !!pago35],
+    [obj("BtnSortear15"), BTN.quince, P.tiradaChica, p15.tickets, "tickets", g.tickets[tipo] >= p15.tickets],
+    [obj("BtnSortear15D"), BTN.quinceD, P.tiradaChica, p15.diamantes, "diamantes", g.diamantes >= p15.diamantes],
+    [obj("BtnSortear35"), BTN.treinta, P.tiradaGrande, precio35, pago35Moneda, !!pago35],
   ];
+  const tickets = todos("SprBtnTicket"), diamantes = todos("SprBtnDiamante");
+  let nt = 0, nd = 0;
+  const animTicket = tipo === "companeros" ? "comp" : "hab";
   botones.forEach(function (b) {
     if (!fondo) R(b[1].x1, b[1].y1, b[1].x2, b[1].y2, "255;190;40");
-    centrar(b[0], b[2], (b[1].x1 + b[1].x2) / 2, (b[1].y1 + b[1].y2) / 2 - 32);
-    if (b[0]) U.ponerColor(b[0], b[3] ? "255;255;255" : "200;190;170");
-    U.mostrar(b[0], !estado.verProb); // con la ventana de probabilidades abierta no se ven
+    const cx = (b[1].x1 + b[1].x2) / 2, y = (b[1].y1 + b[1].y2) / 2 - 32;
+    const ic = b[4] === "tickets" ? tickets[nt++] : diamantes[nd++];
+    const ver = !estado.verProb; // con la ventana de probabilidades abierta no se ven
+    const espacios = ic ? "    " : "", precio = String(b[3]);
+    centrar(b[0], "Invocar " + b[2] + " veces\n" + espacios + precio + (ic ? "" : " " + b[4]), cx, y);
+    if (b[0]) U.ponerColor(b[0], b[5] ? "255;255;255" : "200;190;170");
+    U.mostrar(b[0], ver);
+    if (ic) {
+      // el dibujo va justo antes del número (4 espacios ≈ 27 px, cada número ≈ 13 px)
+      const ancho = 27 + 13.3 * precio.length, x = cx - ancho / 2 + 27 - 40;
+      if (b[4] === "tickets" && ic.__anim !== animTicket) { ic.__anim = animTicket; ic.setAnimationName(animTicket); }
+      ubicar(ic, x, y + 26, b[4] === "tickets" ? 0.17 : 0.2);
+      U.mostrar(ic, ver);
+      if (U.ponerColor) U.ponerColor(ic, b[5] ? "255;255;255" : "170;170;170");
+    }
   });
+  for (; nt < tickets.length; nt++) U.mostrar(tickets[nt], false);
+  for (; nd < diamantes.length; nd++) U.mostrar(diamantes[nd], false);
 }
 
 // =====================================================================
