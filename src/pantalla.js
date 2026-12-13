@@ -177,7 +177,9 @@ if (!obj("SprFondo")) {
 // Para ajustar a gusto, cambiá estos números (segundos y píxeles):
 // ---------------------------------------------------------------------
 const MOV = {
-  embestidaDur: 0.22, embestidaDist: 46, embestidaGiro: 8,     // abeja: va hacia el monstruo al pegar (y se inclina)
+  disparoDur: 0.16, retroceso: 8, disparoGiro: -4,             // abeja: al disparar retrocede un poquito (todos sus golpes son a distancia)
+  manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
+  tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
   respiraVel: 3, respiraTam: 0.025, flotaAlto: 4, flotaVel: 2.2, // abeja: respira y flota un poquito
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
   parpadeo: 110,                                                // monstruo y abeja: transparencia del parpadeo al recibir (255 = no parpadea)
@@ -185,26 +187,37 @@ const MOV = {
   ataqueDur: 0.25, ataqueDist: 30,                             // monstruo: embiste a la abeja cuando le pega
   saltoMonstruo: 6, saltoVel: 4,                                // monstruo: saltito mientras espera
   compFlota: 6, compVel: 2.6, compSalto: 12, compSaltoDur: 0.18, // compañeros: flotan y dan un saltito al disparar
-  balaDur: 0.28, balaTam: 9, balaColor: "255;205;60", balasMax: 14, // compañeros: bolita de miel que vuela al monstruo
+  balaDur: 0.28, balaTam: 9, balaColor: "255;205;60", balasMax: 16, // compañeros: bolita de miel que vuela al monstruo
   numVel: 230, numGravedad: 420, numDur: 0.9, numPop: 0.7,      // números de daño: saltan, caen y empiezan grandes
 };
 const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 estado.tiempo = (estado.tiempo || 0) + dt;
-const an = estado.anim = estado.anim || { embestida: 9, golpe: 9, muerte: 9, ataque: 9, balas: [], chispas: [], saltos: [0, 0, 0, 0, 0], ataques: 0 };
-for (const c of ["embestida", "golpe", "muerte", "ataque"]) an[c] += dt;
+const an = estado.anim = estado.anim || { disparo: 9, golpe: 9, muerte: 9, ataque: 9, balas: [], chispas: [], saltos: [0, 0, 0, 0, 0], ataques: 0 };
+if (an.disparo === undefined) an.disparo = 9; // partidas abiertas antes de este cambio
+for (const c of ["disparo", "golpe", "muerte", "ataque"]) an[c] += dt;
 an.saltos = an.saltos.map(function (v) { return v + dt; });
-const golpesNuevos = j.golpes.splice(0);
-golpesNuevos.forEach(function (gp) {
+// Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
+const llegadas = []; // golpes que llegan al monstruo en este cuadro
+const pegar = function (gp) {
+  llegadas.push(gp);
+  an.golpe = 0;
+};
+j.golpes.splice(0).forEach(function (gp) {
+  const lleno = an.balas.length >= MOV.balasMax;
   if (gp.tipo === "companero" && gp.lugar >= 0) {
     an.saltos[gp.lugar] = 0;
-    if (an.balas.length < MOV.balasMax) an.balas.push({ lugar: gp.lugar, edad: 0 });
-  } else if (gp.tipo === "abeja" || gp.tipo === "critico") an.embestida = 0;
-  an.golpe = 0;
+    if (lleno) pegar(gp); else an.balas.push({ lugar: gp.lugar, edad: 0, dur: MOV.balaDur, gp: gp });
+  } else if (gp.tipo === "abeja" || gp.tipo === "critico") {
+    an.disparo = 0;
+    if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: 0, dur: MOV.tiroDur, gp: gp });
+  } else pegar(gp); // habilidades: pegan enseguida
   if (gp.mata) {
     an.muerte = 0;
     for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: 540, y: 384, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
 });
+an.balas.forEach(function (b) { b.edad += dt; if (b.edad >= b.dur && !b.llego) { b.llego = true; pegar(b.gp); } });
+an.balas = an.balas.filter(function (b) { return !b.llego; });
 if ((j.ataquesMonstruo || 0) !== an.ataques) { an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
 // círculo con el pintor (si no hay círculos, un cuadradito)
 const C = function (x, y, r, color, op) {
@@ -248,11 +261,12 @@ if (sprAbeja) {
     }
   }
   const respira = Math.sin(estado.tiempo * MOV.respiraVel), sy = 0.5 * (1 + MOV.respiraTam * respira), sx = 0.5 * (1 - MOV.respiraTam / 2 * respira);
-  const emb = curva(an.embestida, MOV.embestidaDur), empujon = curva(an.ataque, MOV.ataqueDur);
+  const tiro = curva(an.disparo, MOV.disparoDur), empujon = curva(an.ataque, MOV.ataqueDur);
   const flota = (Math.sin(estado.tiempo * MOV.flotaVel) + 1) / 2 * MOV.flotaAlto;
   sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy);
-  sprAbeja.setX(190 - 320 * sx / 2 + emb * MOV.embestidaDist - empujon * 10); sprAbeja.setY(454 - 320 * sy - flota);
-  if (sprAbeja.setAngle) sprAbeja.setAngle(emb * MOV.embestidaGiro - empujon * 5);
+  sprAbeja.setX(190 - 320 * sx / 2 - tiro * MOV.retroceso - empujon * 10); sprAbeja.setY(454 - 320 * sy - flota);
+  if (sprAbeja.setAngle) sprAbeja.setAngle(tiro * MOV.disparoGiro - empujon * 5);
+  an.mano = [190 - 320 * sx / 2 - tiro * MOV.retroceso + MOV.manoX * sx, 454 - 320 * sy - flota + MOV.manoY * sy]; // de acá sale el disparo
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(empujon > 0.4 ? MOV.parpadeo : 255); // parpadea cuando la golpean
 } else {
   R(110, 290, 270, 450, "255;209;26");
@@ -288,17 +302,32 @@ if (enPelea || muriendo) {
     R(450, 266, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 282, "230;51;51");
   }
 }
-// Bolitas de miel de los compañeros y chispas de la muerte del monstruo
-an.balas.forEach(function (b) { b.edad += dt; });
-an.balas = an.balas.filter(function (b) { return b.edad < MOV.balaDur; });
+// Disparos: los de la abeja (bola de energía con estela, recta) y bolitas de miel de los compañeros (en arco)
 an.balas.forEach(function (b) {
-  const c = LUGAR[b.lugar % LUGAR.length], p = b.edad / MOV.balaDur;
+  const p = Math.min(1, b.edad / b.dur);
+  if (b.lugar < 0) {
+    const m = an.mano || [232, 389], x1 = 515, y1 = 385, critico = b.gp.tipo === "critico";
+    const color = critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);
+    for (let k = 3; k >= 0; k--) { // estela: círculos más chicos y transparentes atrás
+      const q = Math.max(0, p - k * 0.07), x = m[0] + (x1 - m[0]) * q, y = m[1] + (y1 - m[1]) * q;
+      C(x, y, r * (1 - k * 0.2), color, k === 0 ? 255 : 120 - k * 25);
+    }
+    const x = m[0] + (x1 - m[0]) * p, y = m[1] + (y1 - m[1]) * p;
+    C(x, y, r + 3, "255;150;30", 110); // halo
+    C(x, y, r, color);
+    C(x, y, r * 0.45, "255;255;235"); // centro brillante
+    return;
+  }
+  const c = LUGAR[b.lugar % LUGAR.length];
   const x0 = c[0] + 30, y0 = c[1] - 50, x1 = 520, y1 = 390;
   const x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p - Math.sin(Math.PI * p) * 40, r = MOV.balaTam;
   C(x, y, r, "120;70;20");
   C(x, y, r - 2, MOV.balaColor);
   C(x - r / 3, y - r / 3, r / 3, "255;250;220"); // brillito
 });
+// Fogonazo en la mano de la abeja al disparar
+if (an.disparo < 0.08 && an.mano) C(an.mano[0], an.mano[1], 14 * (1 - an.disparo / 0.08) + 4, "255;245;180", 200);
+// Chispas de la muerte del monstruo
 an.chispas.forEach(function (c) { c.edad += dt; c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 600 * dt; });
 an.chispas = an.chispas.filter(function (c) { return c.edad < 0.5; });
 an.chispas.forEach(function (c) { const r = 7 * (1 - c.edad / 0.5) + 2; C(c.x, c.y, r, o.jefe ? "255;120;90" : "150;235;110", 255 * (1 - c.edad / 0.5)); });
@@ -306,7 +335,7 @@ U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : 
 // Números de daño: saltan del monstruo, empiezan grandes y caen
 {
   estado.numeros = estado.numeros || [];
-  golpesNuevos.forEach(function (gp) {
+  llegadas.forEach(function (gp) {
     estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 480 + Math.random() * 90, y: 340 + Math.random() * 50, vx: (Math.random() - 0.3) * 120, vy: -MOV.numVel });
   });
   estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });
