@@ -208,6 +208,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   check(eqc.length > 0 && compPelea().length === eqc.length && compPelea().every((o, i) => o.anim === "c" + String(eqc[i] + 1).padStart(2, "0")), "los compañeros equipados (" + eqc.length + ") aparecen con su dibujo al lado de la abeja");
   jc.guardado.equipados.companeros = []; frame();
 }
+if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
@@ -264,6 +265,7 @@ gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(!oculto("BtnMago"), "aparece la elección de clase");
 tocar("BtnArquero");
 check(actual.objetos.SprAbeja[0].anim === "arquero_15", "elegir Arquero cambia el dibujo a arquero_15");
+if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "con clase la abeja es un dibujo entero (sin piezas)");
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
 check(actual.objetos.SprAbeja[0].anim === "arquero_30", "a nivel 30 evoluciona: arquero_30");
 gdjs.abeja.estado.juego.guardado.nivel = 70; frame();
