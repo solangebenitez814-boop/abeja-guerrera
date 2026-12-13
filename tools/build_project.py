@@ -444,7 +444,7 @@ def main():
         "TxtProbNombre", "TxtProbValor", "TxtProbPie"}, "tienda.js",
         "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
         "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
-        sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png")], 0, 0, 0),
+        sprites=[("SprFondoTienda", [("maquina", "fondo_tienda_habilidades.png"), ("companeros", "fondo_tienda_companeros.png")], 0, 0, 0),
                  ("SprInfoTienda", [("info", "boton_info.png")], *fuera, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
                  ("SprTicketHab", [("ticket", "ticket_habilidades.png")], *fuera, 5),
