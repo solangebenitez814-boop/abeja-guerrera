@@ -1265,6 +1265,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/nav_companeros.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/nav_companeros.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/nav_habilidades.png",
         "kind": "image",
         "metadata": "",
@@ -1967,6 +1975,21 @@
           "persistentUuid": "147ca5a9-34b7-5d71-b55f-fd4c714b6ee1",
           "width": 0,
           "x": 370,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCompaneros",
+          "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
+          "width": 0,
+          "x": 190,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -5537,6 +5560,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavCompaneros",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "companeros",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_companeros.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprPanel",
           "tags": "",
           "type": "Sprite",
@@ -8253,6 +8319,9 @@
             "objectName": "SprNavHabilidades"
           },
           {
+            "objectName": "SprNavCompaneros"
+          },
+          {
             "objectName": "SprPanel"
           },
           {
@@ -10164,8 +10233,15 @@
             "  sprNavHab.setScale(0.5); sprNavHab.setX((c.x1 + c.x2) / 2 - 32); sprNavHab.setY(c.y1 + 1);",
             "  btnHabilidades.setX((c.x1 + c.x2) / 2 - 10); btnHabilidades.setY(c.y1 + 20); // zona de toque",
             "}",
+            "// Ícono de Compañeros (caracol, mariquita y gotita), igual que las otras: solo el dibujo",
+            "const sprNavComp = obj(\"SprNavCompaneros\");",
+            "if (sprNavComp && btnCompaneros) {",
+            "  const c = NAV(1);",
+            "  sprNavComp.setScale(0.5); sprNavComp.setX((c.x1 + c.x2) / 2 - 32); sprNavComp.setY(c.y1 + 1);",
+            "}",
             "pestanas.forEach(function (p, i) {",
             "  const c = NAV(i);",
+            "  if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); return; } // Compañeros: solo su ícono",
             "  if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); return; } // la Tienda es solo su ícono, sin fondo ni texto",
             "  if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); return; } // Habilidades también",
             "  if (!obj(\"SprPanel\") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : \"90;70;50\");",
@@ -14358,6 +14434,21 @@
           "persistentUuid": "147ca5a9-34b7-5d71-b55f-fd4c714b6ee1",
           "width": 0,
           "x": 370,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCompaneros",
+          "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
+          "width": 0,
+          "x": 190,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -24276,6 +24367,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavCompaneros",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "companeros",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_companeros.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprCDCinta",
           "tags": "",
           "type": "Sprite",
@@ -30214,6 +30348,9 @@
             "objectName": "SprNavHabilidades"
           },
           {
+            "objectName": "SprNavCompaneros"
+          },
+          {
             "objectName": "SprCDCinta"
           },
           {
@@ -32013,11 +32150,12 @@
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
             "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
-            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\");",
+            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
             "    if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
+            "    if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    R(c.x1, c.y1, c.x2, c.y2, \"90;70;50\");",
             "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === (esComp ? 1 : 2) ? 255 : 170);",
             "    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);",
@@ -34931,6 +35069,21 @@
           "persistentUuid": "147ca5a9-34b7-5d71-b55f-fd4c714b6ee1",
           "width": 0,
           "x": 370,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCompaneros",
+          "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
+          "width": 0,
+          "x": 190,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -41307,6 +41460,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCompaneros",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "companeros",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_companeros.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -42699,6 +42895,9 @@
           },
           {
             "objectName": "SprNavHabilidades"
+          },
+          {
+            "objectName": "SprNavCompaneros"
           },
           {
             "objectName": "TxtTitulo"
@@ -44434,11 +44633,12 @@
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
             "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
-            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\");",
+            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
             "    if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
+            "    if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    R(c.x1, c.y1, c.x2, c.y2, \"90;70;50\");",
             "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === (esComp ? 1 : 2) ? 255 : 170);",
             "    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);",
@@ -44952,6 +45152,21 @@
           "persistentUuid": "147ca5a9-34b7-5d71-b55f-fd4c714b6ee1",
           "width": 0,
           "x": 370,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCompaneros",
+          "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
+          "width": 0,
+          "x": 190,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -46075,6 +46290,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCompaneros",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "companeros",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_companeros.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -46976,6 +47234,9 @@
           },
           {
             "objectName": "SprNavHabilidades"
+          },
+          {
+            "objectName": "SprNavCompaneros"
           },
           {
             "objectName": "TxtMonedaNombre"
@@ -48531,11 +48792,12 @@
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
             "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
-            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\");",
+            "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
             "    if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
+            "    if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    R(c.x1, c.y1, c.x2, c.y2, \"90;70;50\");",
             "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 3 ? 255 : 170);",
             "    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);",

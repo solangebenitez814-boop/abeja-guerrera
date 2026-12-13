@@ -421,8 +421,15 @@ if (sprNavHab && btnHabilidades) {
   sprNavHab.setScale(0.5); sprNavHab.setX((c.x1 + c.x2) / 2 - 32); sprNavHab.setY(c.y1 + 1);
   btnHabilidades.setX((c.x1 + c.x2) / 2 - 10); btnHabilidades.setY(c.y1 + 20); // zona de toque
 }
+// Ícono de Compañeros (caracol, mariquita y gotita), igual que las otras: solo el dibujo
+const sprNavComp = obj("SprNavCompaneros");
+if (sprNavComp && btnCompaneros) {
+  const c = NAV(1);
+  sprNavComp.setScale(0.5); sprNavComp.setX((c.x1 + c.x2) / 2 - 32); sprNavComp.setY(c.y1 + 1);
+}
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
+  if (i === 1 && sprNavComp) { U.texto(p[0], ""); return; } // Compañeros: solo su ícono
   if (i === 3 && sprNavTienda) { U.texto(p[0], ""); return; } // la Tienda es solo su ícono, sin fondo ni texto
   if (i === 2 && sprNavHab) { U.texto(p[0], ""); return; } // Habilidades también
   if (!obj("SprPanel") || i === 0) R(c.x1, c.y1, c.x2, c.y2, i === 0 ? p[2] : "90;70;50");

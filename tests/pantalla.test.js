@@ -136,7 +136,7 @@ tocar("BtnVelocidad");
 check(txt("BtnVelocidad") === "x2", "botón de velocidad cambia a x2");
 for (let i = 0; i < 60 * 4; i++) frame();
 check(Object.keys(almacen).length === 1, "la partida se guarda sola");
-check(txt("BtnCompaneros").includes("0/5"), "botón Compañeros muestra 0/5 al empezar");
+check(txt("BtnCompaneros") === "" && !actual.objetos.SprNavCompaneros[0].oculto, "la pestaña Compañeros es solo su ícono");
 
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
@@ -192,7 +192,7 @@ check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades"
 enXY(90, 1247); frame();
 check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
-check(txt("BtnCompaneros").includes("0/5") && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares: " + txt("BtnCompaneros").replace("\n", " ") + ", habilidades " + nHab);
+check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
