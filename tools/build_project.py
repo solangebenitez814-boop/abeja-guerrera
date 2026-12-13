@@ -301,9 +301,9 @@ def main():
         "Otras pantallas: Companeros, Habilidades y Tienda.",
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 0, 0),  # debajo de todo
                  ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []), 110, 330),
-                 # abeja base en piezas (alas atrás, cuerpo = SprAbeja, brazo adelante) para aletear y mover el brazo al disparar
-                 ("SprAbejaAlas", [("alas", "abeja_alas.png")], -500, -500, 4),
-                 ("SprAbejaBrazo", [("brazo", "abeja_brazo.png")], -500, -500, 6), ("SprAvatar", [("avatar", "avatar.png")], 22, 18),
+                 # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
+                 ("SprAbejaAlas", [("alas", "abeja_alas.png")], -500, -500, 3),
+                 ("SprAbejaBrazo", [("brazo", "abeja_brazo.png")], -500, -500, 4), ("SprAvatar", [("avatar", "avatar.png")], 22, 18),  # brazo detrás del torso (pedido de Macarena)
                  # barra de perfil de arriba (arte estilo LoM, hilo de arte)
                  ("SprMarcoAvatar", [("marco", "perfil_marco_avatar.png")], 6, 4, 3),
                  ("SprBarraNombre", [("barra", "perfil_barra_nombre.png")], 118, 4, 3),
