@@ -179,8 +179,8 @@ if (!obj("SprFondo")) {
 const MOV = {
   disparoDur: 0.16, retroceso: 8, disparoGiro: -4,             // abeja: al disparar retrocede un poquito (todos sus golpes son a distancia)
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
-  brazoGiro: -28, hombroX: 200, hombroY: 184, manoPiezaX: 266, manoPiezaY: 188, // abeja en piezas: el brazo sube al disparar (giro en el hombro)
-  aleteoVel: 22, aleteoGiro: 9, alaX: 120, alaY: 175,            // abeja en piezas: aleteo de las alas (giro en la unión con el cuerpo)
+  brazoGiro: -42, brazoDur: 0.38, hombroX: 200, hombroY: 184, manoPiezaX: 266, manoPiezaY: 188, // abeja en piezas: el brazo sube al disparar (giro en el hombro)
+  aleteoVel: 26, aleteoGiro: 18, alaX: 120, alaY: 175,            // abeja en piezas: aleteo de las alas (giro en la unión con el cuerpo)
   tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
   respiraVel: 3, respiraTam: 0.025, flotaAlto: 4, flotaVel: 2.2, // abeja: respira y flota un poquito
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -283,7 +283,7 @@ if (sprAbeja) {
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
   if (enPiezas) {
-    const brazo = curva(an.disparo, MOV.disparoDur * 1.6) * MOV.brazoGiro;
+    const brazo = curva(an.disparo, MOV.brazoDur) * MOV.brazoGiro;
     ponerPieza(sprAlas, x, y, sx, sy, Math.sin(estado.tiempo * MOV.aleteoVel) * MOV.aleteoGiro, MOV.alaX, MOV.alaY);
     ponerPieza(sprBrazo, x, y, sx, sy, brazo, MOV.hombroX, MOV.hombroY);
     [sprAlas, sprBrazo].forEach(function (p) { if (p.setOpacity) p.setOpacity(op); });
