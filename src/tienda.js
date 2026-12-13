@@ -75,7 +75,12 @@ const tipo = estado.tienda;
 // Fondo, monedas y pestañas
 // =====================================================================
 const fondo = obj("SprFondoTienda");
-if (fondo) ubicar(fondo, 0, 0, 1); else R(0, 0, 720, 1280, "200;150;60");
+if (fondo) {
+  // cada tienda con su máquina: habilidades o compañeros (pedido de Macarena)
+  const anim = tipo === "companeros" ? "companeros" : "maquina";
+  if (fondo.__anim !== anim) { fondo.__anim = anim; fondo.setAnimationName(anim); }
+  ubicar(fondo, 0, 0, 1);
+} else R(0, 0, 720, 1280, "200;150;60");
 const monedas = [["Diamantes", g.diamantes, "255;120;200"], ["Tickets habilidad", g.tickets.habilidades, "255;210;60"], ["Tickets compañero", g.tickets.companeros, "190;130;255"]];
 todos("TxtMoneda").forEach(function (t, i) {
   const c = MONEDAS[i]; if (!c) return;
