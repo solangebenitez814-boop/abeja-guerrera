@@ -13829,7 +13829,7 @@
             "  disparoDur: 0.16, retroceso: 8, disparoGiro: -4,             // abeja: al disparar retrocede un poquito (todos sus golpes son a distancia)",
             "  manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)",
             "  brazoGiro: -30, brazoDur: 0.22, brazoPausa: 0.15, hombroX: 196, hombroY: 198, manoPiezaX: 261, manoPiezaY: 211, // abeja en piezas: el brazo sube al disparar y vuelve a su lugar (descansa brazoPausa antes de volver a subir)",
-            "  aleteoVel: 24, aleteoGiro: 12, alaX: 130, alaY: 163,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)",
+            "  aleteoVel: 24, aleteoGiro: 12, alaX: 139, alaY: 186,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)",
             "  tiroDur: 0.22, tiroTam: 13, tiroColor: \"255;225;70\", tiroCritico: \"255;100;50\", // disparo de la abeja: duración del viaje, tamaño y colores",
             "  respiraVel: 3, respiraTam: 0.025, flotaAlto: 4, flotaVel: 2.2, // abeja: respira y flota un poquito",
             "  golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir",
