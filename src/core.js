@@ -168,7 +168,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad);
       while (j._timerCompaneros[i] >= intervaloComp && j.monstruosRestantes > 0) {
         j._timerCompaneros[i] -= intervaloComp;
-        golpear(j.danoCompanero(k), "companero");
+        golpear(j.danoCompanero(k), "companero", i); // i = lugar del compañero (para la animación)
       }
     }
 
@@ -191,6 +191,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const intervaloMonstruo = 1 / (ATAQUES_MONSTRUO_POR_SEG * Math.max(0.05, 1 - j.stats.lentitud)); // Escarcha: el monstruo pega más lento
     while (j._timerMonstruo >= intervaloMonstruo) {
       j._timerMonstruo -= intervaloMonstruo;
+      j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
       j.abejaHp -= j.danoRecibido(j.oleada.atk) * Math.max(0, 1 - j.stats.reduccion); // Ciervo Volante: reducción de daño
       // Bicho Bolita: escudo cuando la vida baja del límite (1 vez por oleada)
       if (j.stats.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < j.stats.hp * j.stats.escudo.limite) {
@@ -221,13 +222,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
 
   // Daño al monstruo de adelante (si muere, pasa el siguiente; el daño de más se pierde)
-  function golpear(dano, tipo) {
+  function golpear(dano, tipo, lugar) {
     if (j.monstruosRestantes <= 0) return;
     if (dano <= 0) return;
-    j.golpes.push({ dano: dano, tipo: tipo || "abeja" });
+    const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false };
+    j.golpes.push(golpe);
     if (j.golpes.length > 30) j.golpes.shift();
     j.monstruoHp -= dano;
     if (j.monstruoHp <= 0) {
+      golpe.mata = true; // para la animación de muerte del monstruo
       j.monstruosRestantes--;
       j.monstruoHp = j.oleada.hp;
       j._timerMonstruo = 0;
