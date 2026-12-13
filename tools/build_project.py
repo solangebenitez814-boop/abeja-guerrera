@@ -291,7 +291,7 @@ def main():
         ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
         ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
         ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
-    ], {"TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
+    ], {"TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
@@ -321,6 +321,7 @@ def main():
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
+                 ("SprHabFila", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 6, 5),  # íconos de las equipadas
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
