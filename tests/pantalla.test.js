@@ -200,6 +200,14 @@ enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
 check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
+{
+  const compPelea = () => (actual.objetos.SprCompPelea || []).filter((o) => !o.oculto);
+  check(compPelea().length === 0, "sin compañeros equipados no vuela ninguno al lado de la abeja");
+  const jc = gdjs.abeja.estado.juego; jc.guardado.etapaMaxima = Math.max(jc.guardado.etapaMaxima, 30); jc.rellenarVacios("companeros"); frame();
+  const eqc = jc.equipados("companeros");
+  check(eqc.length > 0 && compPelea().length === eqc.length && compPelea().every((o, i) => o.anim === "c" + String(eqc[i] + 1).padStart(2, "0")), "los compañeros equipados (" + eqc.length + ") aparecen con su dibujo al lado de la abeja");
+  jc.guardado.equipados.companeros = []; frame();
+}
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");

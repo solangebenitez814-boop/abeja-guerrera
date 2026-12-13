@@ -4,7 +4,7 @@
 //   centro:  la pelea con los números de daño
 //   fila:    botón AUTO y las 5 habilidades
 //   panel:   inventario: 10 espacios de equipo (izquierda) y casilleros de
-//            sistemas futuros (derecha). Los compañeros se ven en su pantalla.
+//            sistemas futuros (derecha). Los compañeros equipados vuelan al lado de la abeja.
 //   abajo:   mejorar colmena, la colmena grande, Auto, noticias y pestañas
 // Los rectángulos de color son provisorios: ahí van los sprites del arte.
 // =====================================================================
@@ -172,11 +172,24 @@ if (!obj("SprFondo")) {
   R(0, 172, 720, 600, "120;190;110");    // cielo/pasto provisorio si falta el dibujo del fondo
   R(0, 430, 720, 600, "89;150;77");
 }
-// Compañeros detrás de la abeja
-j.equipados("companeros").forEach(function (k, i) {
-  const x = 22 + (i % 2) * 50, y = 300 + Math.floor(i / 2) * 50;
-  R(x, y, x + 44, y + 44, U.COLORES_GACHA[A.BALANCE.companeros[k].rareza]);
-});
+// Compañeros equipados: vuelan alrededor de la abeja con su dibujo (pedido de Macarena, como en Legend of Mushroom)
+{
+  const LUGAR = [[80, 452], [92, 362], [296, 456], [300, 366], [30, 408]]; // dónde apoya los pies cada lugar (1 a 5)
+  const sprs = U.todos(runtimeScene, "SprCompPelea");
+  const eq = j.equipados("companeros");
+  const t = (estado.tiempo || 0);
+  eq.forEach(function (k, i) {
+    const c = LUGAR[i % LUGAR.length], lado = 84, sube = Math.sin(t * 2.6 + i * 1.3) * 6; // flotan suave, cada uno a su ritmo
+    const spr = sprs[i];
+    if (spr) {
+      const nombre = "c" + String(k + 1).padStart(2, "0");
+      if (spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
+      U.mostrar(spr, true); spr.setScale(lado / 224);
+      spr.setX(c[0] - lado / 2); spr.setY(c[1] - lado + sube);
+    } else R(c[0] - 22, c[1] - 44 + sube, c[0] + 22, c[1] + sube, U.COLORES_GACHA[A.BALANCE.companeros[k].rareza]);
+  });
+  for (let i = eq.length; i < sprs.length; i++) U.mostrar(sprs[i], false);
+}
 // Abeja: el dibujo según nivel y clase, "respirando" (pies fijos en el piso)
 estado.tiempo = (estado.tiempo || 0) + Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 if (sprAbeja) {
