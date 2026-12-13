@@ -179,8 +179,8 @@ if (!obj("SprFondo")) {
 const MOV = {
   disparoDur: 0.16, retroceso: 8, disparoGiro: -4,             // abeja: al disparar retrocede un poquito (todos sus golpes son a distancia)
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
-  brazoGiro: -42, brazoDur: 0.38, hombroX: 200, hombroY: 184, manoPiezaX: 266, manoPiezaY: 188, // abeja en piezas: el brazo sube al disparar (giro en el hombro)
-  aleteoVel: 26, aleteoGiro: 18, alaX: 120, alaY: 175,            // abeja en piezas: aleteo de las alas (giro en la unión con el cuerpo)
+  brazoGiro: -30, brazoDur: 0.22, brazoPausa: 0.15, hombroX: 200, hombroY: 184, manoPiezaX: 266, manoPiezaY: 188, // abeja en piezas: el brazo sube al disparar y vuelve a su lugar (descansa brazoPausa antes de volver a subir)
+  aleteoVel: 24, aleteoGiro: 12, alaX: 120, alaY: 175,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)
   tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
   respiraVel: 3, respiraTam: 0.025, flotaAlto: 4, flotaVel: 2.2, // abeja: respira y flota un poquito
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -196,7 +196,8 @@ const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000)
 estado.tiempo = (estado.tiempo || 0) + dt;
 const an = estado.anim = estado.anim || { disparo: 9, golpe: 9, muerte: 9, ataque: 9, balas: [], chispas: [], saltos: [0, 0, 0, 0, 0], ataques: 0 };
 if (an.disparo === undefined) an.disparo = 9; // partidas abiertas antes de este cambio
-for (const c of ["disparo", "golpe", "muerte", "ataque"]) an[c] += dt;
+if (an.brazo === undefined) an.brazo = 9;
+for (const c of ["disparo", "brazo", "golpe", "muerte", "ataque"]) an[c] += dt;
 an.saltos = an.saltos.map(function (v) { return v + dt; });
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
 const llegadas = []; // golpes que llegan al monstruo en este cuadro
@@ -211,6 +212,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (lleno) pegar(gp); else an.balas.push({ lugar: gp.lugar, edad: 0, dur: MOV.balaDur, gp: gp });
   } else if (gp.tipo === "abeja" || gp.tipo === "critico") {
     an.disparo = 0;
+    if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0; // el brazo hace el movimiento completo y vuelve a su lugar
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: 0, dur: MOV.tiroDur, gp: gp });
   } else pegar(gp); // habilidades: pegan enseguida
   if (gp.mata) {
@@ -283,8 +285,9 @@ if (sprAbeja) {
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
   if (enPiezas) {
-    const brazo = curva(an.disparo, MOV.brazoDur) * MOV.brazoGiro;
-    ponerPieza(sprAlas, x, y, sx, sy, Math.sin(estado.tiempo * MOV.aleteoVel) * MOV.aleteoGiro, MOV.alaX, MOV.alaY);
+    const brazo = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original
+    const aleteo = (1 - Math.cos(estado.tiempo * MOV.aleteoVel)) / 2 * MOV.aleteoGiro; // de 0 (su lugar) hacia arriba y vuelve
+    ponerPieza(sprAlas, x, y, sx, sy, aleteo, MOV.alaX, MOV.alaY);
     ponerPieza(sprBrazo, x, y, sx, sy, brazo, MOV.hombroX, MOV.hombroY);
     [sprAlas, sprBrazo].forEach(function (p) { if (p.setOpacity) p.setOpacity(op); });
     // la mano gira con el brazo: de ahí sale el disparo
