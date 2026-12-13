@@ -659,16 +659,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     else g.diamantes -= pago.precio;
     const resultados = B.rarezasGacha.map(function () { return 0; });
     const nivelAntes = j.nivelTienda(tipo).nivel;
-    const nuevas = [];
+    const nuevas = [], items = []; // items: cada tirada en orden {k, rareza, nuevo} para la grilla de "Enhorabuena"
     for (let k = 0; k < cantidad; k++) {
       const r = sortearUna(tipo);
       resultados[r]++;
       g.coleccion[tipo][r]++;
       const h = deRareza(tipo, r);
-      if (h >= 0) { if (!j.tiene(tipo, h)) nuevas.push(h); recibir(tipo, h); }
+      const nuevo = h >= 0 && !j.tiene(tipo, h);
+      if (h >= 0) { if (nuevo) nuevas.push(h); recibir(tipo, h); }
+      items.push({ k: h, rareza: r, nuevo: nuevo });
     }
     const nivelDespues = j.nivelTienda(tipo).nivel;
-    j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados, subioA: nivelDespues > nivelAntes ? nivelDespues : 0, nuevas: nuevas };
+    j.ultimoSorteo = { tipo: tipo, cantidad: cantidad, resultados: resultados, subioA: nivelDespues > nivelAntes ? nivelDespues : 0, nuevas: nuevas, items: items };
     j.rellenarVacios(tipo); // si tenías lugares vacíos, se llenan solos con lo mejor que salió
     j.calcularStats(); // la posesión suma Vida, Ataque y Defensa
     return resultados;

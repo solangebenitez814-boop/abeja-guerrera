@@ -181,14 +181,21 @@ check(oculto("TxtProbTitulo"), "tocar afuera también la cierra");
 tocar("BtnSortear15D");
 check(txt("TxtAvisoTienda").includes("diamantes"), "sin diamantes avisa: " + txt("TxtAvisoTienda"));
 tocar("BtnSortear15");
-check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena por conseguir!"), "Invocar 15 con tickets muestra ¡Enhorabuena por conseguir!");
-console.log("        " + txt("TxtTiendaDetalle").replace(/\n+/g, " | "));
+const iconosRes = () => (actual.objetos.SprResIcono || []).filter((o) => !o.oculto);
+check(!oculto("TxtResTitulo") && txt("TxtResTitulo") === "Enhorabuena por conseguir", "Invocar 15 con tickets abre la ventana Enhorabuena por conseguir");
+check(iconosRes().length === 15 && iconosRes().every((o) => /^c\d\d$/.test(o.anim)), "la grilla muestra los 15 compañeros que tocaron (" + iconosRes().map((o) => o.anim).join(" ") + ")");
+check(oculto("BtnSortear15") && txt("TxtResBoton", 0) === "Invocar 15 veces" && txt("TxtResBoton", 1) === "Invocar 35 veces", "botones verdes Invocar 15 / 35 (los de la máquina se esconden)");
 enXY(360, 600);
-check(oculto("TxtTiendaDetalle"), "tocar cierra los resultados");
+check(!oculto("TxtResTitulo"), "tocar adentro de la ventana no la cierra");
+gdjs.abeja.estado.juego.guardado.tickets.companeros += 30;
+enXY(487, 975); // botón verde de 35
+check(iconosRes().length === 35, "el botón verde de 35 vuelve a invocar: 35 casilleros (repetir cuesta " + txt("TxtResPrecio", 1) + ")");
+enXY(360, 1088);
+check(oculto("TxtResTitulo") && iconosRes().length === 0, "la X cierra la ventana");
 enXY(265, 273); // pestaña Habilidad de la tabla
 check(gdjs.abeja.estado.tienda === "habilidades" && txt("TxtTab", 0) === "Habilidad", "pestaña Habilidad");
 tocar("BtnSortear15");
-check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades");
+check(!oculto("TxtResTitulo") && iconosRes().length === 15 && iconosRes().every((o) => /^h\d\d$/.test(o.anim)), "sortear habilidades: la misma ventana con íconos de habilidades");
 enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas

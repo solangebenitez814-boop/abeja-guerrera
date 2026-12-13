@@ -37,7 +37,16 @@ const MONEDAS = [{ x1: 40, y1: 176, x2: 240, y2: 214 }, { x1: 260, y1: 176, x2: 
 const BARRA = { x1: 186, y1: 860, x2: 487, y2: 890, placaX2: 252 };
 const INFO = { x1: 494, y1: 852, x2: 534, y2: 892 };
 const BTN = { quince: { x1: 71, y1: 903, x2: 333, y2: 1004 }, quinceD: { x1: 386, y1: 903, x2: 652, y2: 1004 }, treinta: { x1: 181, y1: 1033, x2: 543, y2: 1152 } };
-const PANEL = { x1: 70, y1: 340, x2: 650, y2: 840 }; // ventana de resultados
+// Ventana "Enhorabuena por conseguir": plantilla de Macarena (ventana_resultados.png, 662x994) a escala 1,06,
+// con cinta de título, grilla de 5 columnas con lo que tocó, 2 botones verdes (Invocar 15 / 35) y X para cerrar
+const VR = { x: 9, y: 100, esc: 1.06 };
+const vr = function (x, y) { return [VR.x + x * VR.esc, VR.y + y * VR.esc]; };
+const VENTANA_RES = { x1: VR.x, y1: VR.y, x2: VR.x + 662 * VR.esc, y2: VR.y + 994 * VR.esc };
+const zonaVR = function (x1, y1, x2, y2) { const a = vr(x1, y1), b = vr(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
+const BTN_RES = [zonaVR(90, 788, 315, 862), zonaVR(350, 788, 575, 862)]; // 15 y 35
+const CERRAR_RES = zonaVR(283, 885, 380, 980);
+// casillero n (0..34): 5 columnas x 7 filas, 70 px de lado en la plantilla
+const CASILLA_RES = function (n) { return zonaVR(96 + 100 * (n % 5), 186 + 78 * Math.floor(n / 5), 166 + 100 * (n % 5), 256 + 78 * Math.floor(n / 5)); };
 // Ventana (i) de probabilidades: plantilla de Macarena (ventana_probabilidades.png, 756x1344) a escala 0,82
 // con cinta de título, < Nivel N >, 8 filas (una por rareza) y botón X para cerrar
 const VP = { x: 50, y: 80, esc: 0.82 };
@@ -49,6 +58,16 @@ const FILA_PROB = function (i) { const a = vp(72, 352 + 82 * i), b = vp(695, 416
 // Barra de abajo: Compañeros (1), Habilidades (2) y Tienda (3). La pelea es la pantalla base: no tiene botón (pedido de Macarena).
 const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 
+// Invoca y deja abierta la ventana "Enhorabuena" (si subió el nivel de la tienda, lo avisa abajo)
+function sortearDeNuevo(t, cantidad, repetida, moneda) {
+  if (!j.sortear(t, cantidad, repetida, moneda)) {
+    estado.avisoTienda = moneda === "tickets" ? "No te alcanzan los tickets." : moneda === "diamantes" ? "No te alcanzan los diamantes." : "No te alcanzan tickets ni diamantes.";
+    return;
+  }
+  estado.verResultados = true;
+  if (j.ultimoSorteo.subioA) { estado.avisoTienda = "¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!"; estado.timerAvisoTienda = 0; }
+}
+
 // ---------- Toques ----------
 if (toque) {
   if (estado.verProb) {
@@ -57,17 +76,22 @@ if (toque) {
     const fl = FLECHA.filter(dentro)[0];
     if (fl) estado.nivelProb = Math.max(1, Math.min(total, (estado.nivelProb || 1) + fl.paso));
     else if (dentro(CERRAR_PROB) || !dentro(PROB)) estado.verProb = false; // la X o tocar afuera cierra
+  } else if (estado.verResultados && !dentro(NAV(1)) && !dentro(NAV(2)) && !dentro(NAV(3))) {
+    // ventana "Enhorabuena": los botones verdes vuelven a invocar; la X o tocar afuera cierra
+    const t = estado.tienda;
+    if (dentro(BTN_RES[0])) sortearDeNuevo(t, P.tiradaChica, false);
+    else if (dentro(BTN_RES[1])) sortearDeNuevo(t, P.tiradaGrande, true);
+    else if (dentro(CERRAR_RES) || !dentro(VENTANA_RES)) estado.verResultados = false;
   } else if (dentro(INFO)) { estado.verProb = true; estado.nivelProb = j.nivelTienda(estado.tienda).nivel; }
   else if (dentro(TAB[0]) || dentro(TAB[1])) {
     const t = dentro(TAB[0]) ? TAB[0].tipo : TAB[1].tipo;
     if (t !== estado.tienda) { estado.tienda = t; estado.verResultados = false; }
-  } else if (dentro(BTN.quince)) { if (j.sortear(estado.tienda, P.tiradaChica, false, "tickets")) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan los tickets."; }
-  else if (dentro(BTN.quinceD)) { if (j.sortear(estado.tienda, P.tiradaChica, false, "diamantes")) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan los diamantes."; }
-  else if (dentro(BTN.treinta)) { if (j.sortear(estado.tienda, P.tiradaGrande, estado.verResultados)) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan tickets ni diamantes."; }
+  } else if (dentro(BTN.quince)) sortearDeNuevo(estado.tienda, P.tiradaChica, false, "tickets");
+  else if (dentro(BTN.quinceD)) sortearDeNuevo(estado.tienda, P.tiradaChica, false, "diamantes");
+  else if (dentro(BTN.treinta)) sortearDeNuevo(estado.tienda, P.tiradaGrande, false);
   else if (dentro(NAV(3))) { estado.verResultados = false; estado.verProb = false; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo Tienda vuelve a la pelea
   else if (dentro(NAV(1))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
   else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); }
-  else if (estado.verResultados) estado.verResultados = false; // tocar en otro lado cierra los resultados
 }
 const tipo = estado.tienda;
 
@@ -119,8 +143,8 @@ TAB.forEach(function (c, i) {
 // Botones de invocar
 // =====================================================================
 {
-  const p15 = j.precioSorteo(P.tiradaChica, false), p35 = j.precioSorteo(P.tiradaGrande, estado.verResultados);
-  const pago35 = j.comoPagar(tipo, P.tiradaGrande, estado.verResultados);
+  const p15 = j.precioSorteo(P.tiradaChica, false), p35 = j.precioSorteo(P.tiradaGrande, false);
+  const pago35 = j.comoPagar(tipo, P.tiradaGrande, false);
   const pago35Moneda = pago35 ? pago35.moneda : "tickets", precio35 = pago35 ? pago35.precio : p35.tickets;
   // [texto, zona, precio, moneda, alcanza]: arriba "Invocar N veces" y abajo el dibujo del ticket o diamante con el precio
   const botones = [
@@ -135,7 +159,7 @@ TAB.forEach(function (c, i) {
     if (!fondo) R(b[1].x1, b[1].y1, b[1].x2, b[1].y2, "255;190;40");
     const cx = (b[1].x1 + b[1].x2) / 2, y = (b[1].y1 + b[1].y2) / 2 - 32;
     const ic = b[4] === "tickets" ? tickets[nt++] : diamantes[nd++];
-    const ver = !estado.verProb; // con la ventana de probabilidades abierta no se ven
+    const ver = !estado.verProb && !estado.verResultados; // con una ventana abierta no se ven
     const espacios = ic ? "    " : "", precio = String(b[3]);
     centrar(b[0], "Invocar " + b[2] + " veces\n" + espacios + precio + (ic ? "" : " " + b[4]), cx, y);
     if (b[0]) U.ponerColor(b[0], b[5] ? "255;255;255" : "200;190;170");
@@ -175,27 +199,63 @@ TAB.forEach(function (c, i) {
 }
 
 // =====================================================================
-// Ventana encima: resultados ("¡Enhorabuena!")
+// Ventana encima: "Enhorabuena por conseguir" (plantilla de Macarena, igual para las 2 tiendas)
 // =====================================================================
 {
-  const det = obj("TxtTiendaDetalle"), aviso = obj("TxtAvisoTienda");
-  let texto = "";
-  if (!estado.verProb && estado.verResultados && j.ultimoSorteo && j.ultimoSorteo.tipo === tipo) {
-    texto = "¡Enhorabuena por conseguir!\n\n";
-    j.ultimoSorteo.resultados.forEach(function (n, r) { if (n > 0) texto += RG[r].nombre + "  ×" + n + "\n"; });
-    if (j.ultimoSorteo.nuevas && j.ultimoSorteo.nuevas.length) {
-      const LS = tipo === "companeros" ? A.BALANCE.companeros : H;
-      texto += (tipo === "companeros" ? "\n¡Nuevos!  " : "\n¡Nuevas!  ") + j.ultimoSorteo.nuevas.map(function (k) { return LS[k].nombre; }).join(", ").replace(/(([^,]*,){2})/g, "$1\n") + "\n";
-    }
-    if (j.ultimoSorteo.subioA) texto += "\n¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!\nAhora salen mejores rarezas.";
-  }
-  U.mostrar(det, !!texto);
-  if (texto) {
-    RA(PANEL.x1 - 6, PANEL.y1 - 6, PANEL.x2 + 6, PANEL.y2 + 6, "110;70;35");
-    RA(PANEL.x1, PANEL.y1, PANEL.x2, PANEL.y2, "250;236;205");
-    U.texto(det, texto); det.setX(PANEL.x1 + 28); det.setY(PANEL.y1 + 24);
-  }
-  // Aviso corto (por ejemplo, si no alcanzan los tickets)
+  const aviso = obj("TxtAvisoTienda");
+  const res = j.ultimoSorteo;
+  const ver = !estado.verProb && !!estado.verResultados && !!res && res.tipo === tipo;
+  const ventana = obj("SprVentanaRes"), encima = obj("DibujoFicha") || arriba;
+  const iconos = todos("SprResIcono"), nuevos = todos("TxtResNuevo");
+  const textos = [obj("TxtResTitulo")].concat(todos("TxtResBoton"), todos("TxtResPrecio"));
+  textos.forEach(function (t) { U.mostrar(t, ver); });
+  U.mostrar(ventana, ver);
+  let usados = 0, nNuevo = 0;
+  if (ver) {
+    RA(0, 0, 720, 1280, "0;0;0", 140); // oscurece la máquina detrás
+    if (ventana) ubicar(ventana, VR.x, VR.y, VR.esc);
+    else { RA(VENTANA_RES.x1 + 30, VENTANA_RES.y1 + 150, VENTANA_RES.x2 - 30, VENTANA_RES.y2 - 80, "245;225;185"); BTN_RES.forEach(function (b) { RA(b.x1, b.y1, b.x2, b.y2, "110;190;60"); }); }
+    const t = vr(331, 82);
+    centrar(obj("TxtResTitulo"), "Enhorabuena por conseguir", t[0], t[1] - 20);
+    // grilla: un casillero por tirada, del color de su rareza, con el dibujo de lo que salió
+    const anim = tipo === "companeros" ? "c" : "h";
+    res.items.slice(0, 35).forEach(function (it, n) {
+      const c = CASILLA_RES(n), color = U.COLORES_GACHA[it.rareza] || "200;200;200";
+      U.rect(encima, c.x1 - 3, c.y1 - 3, c.x2 + 3, c.y2 + 3, "110;70;35");
+      U.rect(encima, c.x1, c.y1, c.x2, c.y2, color);
+      U.rect(encima, c.x1 + 4, c.y1 + 4, c.x2 - 4, c.y2 - 4, "250;240;215", 150);
+      const ic = iconos[usados];
+      if (ic && it.k >= 0) {
+        usados++;
+        const nombre = anim + String(it.k + 1).padStart(2, "0");
+        if (ic.__anim !== nombre) { ic.__anim = nombre; ic.setAnimationName(nombre); }
+        const lado = c.x2 - c.x1 - 6;
+        ubicar(ic, c.x1 + 3, c.y1 + 3, lado / 224);
+      }
+      if (it.nuevo && nuevos[nNuevo]) centrar(nuevos[nNuevo++], "¡Nuevo!", (c.x1 + c.x2) / 2, c.y2 - 14);
+    });
+    // botones verdes: invocar otra vez (precio arriba, con su ticket o diamante)
+    const botones = todos("TxtResBoton"), precios = todos("TxtResPrecio"), monedas = todos("SprResMoneda");
+    [[P.tiradaChica, false], [P.tiradaGrande, true]].forEach(function (b, i) {
+      const z = BTN_RES[i], cx = (z.x1 + z.x2) / 2;
+      const pago = j.comoPagar(tipo, b[0], b[1]) || { moneda: "tickets", precio: j.precioSorteo(b[0], b[1]).tickets };
+      centrar(botones[i], "Invocar " + b[0] + " veces", cx, (z.y1 + z.y2) / 2 - 16);
+      const precio = String(pago.precio), ancho = 44 + 15 * precio.length;
+      centrar(precios[i], precio, cx + 22, z.y1 - 40);
+      const m = monedas[i];
+      if (m) {
+        const nombre = pago.moneda === "diamantes" ? "diamante" : tipo === "companeros" ? "comp" : "hab";
+        if (m.__anim !== nombre) { m.__anim = nombre; m.setAnimationName(nombre); }
+        ubicar(m, cx - ancho / 2 + 10, z.y1 - 44, pago.moneda === "diamantes" ? 0.2 : 0.17);
+      }
+      const alcanza = !!j.comoPagar(tipo, b[0], b[1]);
+      if (botones[i]) U.ponerColor(botones[i], alcanza ? "255;255;255" : "200;190;170");
+    });
+    todos("SprResMoneda").forEach(function (m) { U.mostrar(m, true); });
+  } else todos("SprResMoneda").forEach(function (m) { U.mostrar(m, false); });
+  for (; usados < iconos.length; usados++) U.mostrar(iconos[usados], false);
+  for (; nNuevo < nuevos.length; nNuevo++) U.mostrar(nuevos[nNuevo], false);
+  // Aviso corto (por ejemplo, si no alcanzan los tickets o si subió el nivel de la tienda)
   U.mostrar(aviso, !!estado.avisoTienda);
   if (estado.avisoTienda) {
     centrar(aviso, estado.avisoTienda, 360, 1160);

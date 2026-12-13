@@ -36,6 +36,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
+CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
 
@@ -432,7 +433,10 @@ def main():
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
         ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-        ("TxtTiendaDetalle", "", 24, "70;50;30", True, "left", [fuera]),
+        ("TxtResTitulo", "Enhorabuena por conseguir", 30, "255;250;220", True, "left", [fuera]),
+        ("TxtResBoton", "Invocar 15 veces", 24, W, True, "left", [fuera] * 2),
+        ("TxtResPrecio", "15", 26, W, True, "left", [fuera] * 2),
+        ("TxtResNuevo", "¡Nuevo!", 14, "255;240;120", True, "left", [fuera] * 35),
         ("TxtAvisoTienda", "", 22, "255;240;200", True, "left", [fuera]),
         ("TxtProbTitulo", "Probabilidades", 30, W, True, "left", [fuera]),
         ("TxtProbNivel", "Nivel 1", 26, W, True, "left", [fuera]),
@@ -440,7 +444,7 @@ def main():
         ("TxtProbNombre", "Normal", 26, W, True, "left", [fuera] * 8),
         ("TxtProbValor", "0%", 26, "90;55;25", True, "left", [fuera] * 8),
         ("TxtProbPie", "", 17, "120;90;60", True, "center", [fuera]),
-    ], {"TxtTiendaDetalle", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbSub",
+    ], {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbSub",
         "TxtProbNombre", "TxtProbValor", "TxtProbPie"}, "tienda.js",
         "PANTALLA TIENDA (como Legend of Mushroom): máquina de sorteos con pestañas Habilidad / Compañero,\n"
         "esferas con habilidades (en el fondo), barra de nivel de la tienda y botones Invocar 15 (tickets), 15 (diamantes) y 35.",
@@ -452,6 +456,9 @@ def main():
                  ("SprBtnTicket", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png")], *fuera, 6, 2),  # en los botones Invocar
                  ("SprBtnDiamante", [("diamante", "diamante.png")], *fuera, 6, 2),
                  ("SprVentanaProb", [("ventana", "ventana_probabilidades.png")], *fuera, 52),  # plantilla de Macarena
+                 ("SprVentanaRes", [("ventana", "ventana_resultados.png")], *fuera, 52),  # "Enhorabuena por conseguir" (plantilla de Macarena)
+                 ("SprResIcono", iconos_hab + iconos_comp, *fuera, 55, 35),  # lo que tocó, uno por casillero
+                 ("SprResMoneda", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png"), ("diamante", "diamante.png")], *fuera, 55, 2),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)])
