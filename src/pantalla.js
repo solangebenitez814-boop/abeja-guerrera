@@ -179,6 +179,8 @@ if (!obj("SprFondo")) {
 const MOV = {
   disparoDur: 0.16, retroceso: 8, disparoGiro: -4,             // abeja: al disparar retrocede un poquito (todos sus golpes son a distancia)
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
+  brazoGiro: -28, hombroX: 200, hombroY: 184, manoPiezaX: 266, manoPiezaY: 188, // abeja en piezas: el brazo sube al disparar (giro en el hombro)
+  aleteoVel: 22, aleteoGiro: 9, alaX: 120, alaY: 175,            // abeja en piezas: aleteo de las alas (giro en la unión con el cuerpo)
   tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
   respiraVel: 3, respiraTam: 0.025, flotaAlto: 4, flotaVel: 2.2, // abeja: respira y flota un poquito
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -247,14 +249,25 @@ const LUGAR = [[80, 452], [92, 362], [296, 456], [300, 366], [30, 408]]; // dón
   });
   for (; n < sprs.length; n++) U.mostrar(sprs[n], false);
 }
-// Abeja: el dibujo según nivel y clase. Respira, flota un poquito y embiste al monstruo al pegar
+// Abeja: el dibujo según nivel y clase. Respira, flota un poquito y retrocede al disparar.
+// La abeja base viene en piezas (alas, cuerpo, brazo): aletea y levanta el brazo al disparar.
+const sprAlas = obj("SprAbejaAlas"), sprBrazo = obj("SprAbejaBrazo");
+// Pone una pieza (dibujo de 320x320) girada "ang" grados alrededor del punto (px, py) del dibujo
+const ponerPieza = function (spr, x, y, sx, sy, ang, px, py) {
+  const a = ang * Math.PI / 180, vx = (px - 160) * sx, vy = (py - 160) * sy;
+  const cx = x + px * sx - (vx * Math.cos(a) - vy * Math.sin(a)), cy = y + py * sy - (vx * Math.sin(a) + vy * Math.cos(a));
+  spr.setScaleX(sx); spr.setScaleY(sy); spr.setX(cx - 160 * sx); spr.setY(cy - 160 * sy);
+  if (spr.setAngle) spr.setAngle(ang);
+};
 if (sprAbeja) {
   const skin = j.skinAbeja();
-  if (sprAbeja.__skin !== skin) {
-    sprAbeja.__skin = skin;
+  const enPiezas = skin === "base" && !!sprAlas && !!sprBrazo;
+  const anim = enPiezas ? "cuerpo" : skin;
+  if (sprAbeja.__skin !== anim) {
+    sprAbeja.__skin = anim;
     // si todavía no está el dibujo de esa evolución, se usa la anterior que haya
     const clase = skin.split("_")[0];
-    const probar = [skin].concat([70, 30, 15].map(function (n) { return clase + "_" + n; }), ["base"]);
+    const probar = [anim].concat([70, 30, 15].map(function (n) { return clase + "_" + n; }), ["base"]);
     for (let k = 0; k < probar.length; k++) {
       sprAbeja.setAnimationName(probar[k]);
       if (sprAbeja.getAnimationName() === probar[k]) break;
@@ -263,11 +276,21 @@ if (sprAbeja) {
   const respira = Math.sin(estado.tiempo * MOV.respiraVel), sy = 0.5 * (1 + MOV.respiraTam * respira), sx = 0.5 * (1 - MOV.respiraTam / 2 * respira);
   const tiro = curva(an.disparo, MOV.disparoDur), empujon = curva(an.ataque, MOV.ataqueDur);
   const flota = (Math.sin(estado.tiempo * MOV.flotaVel) + 1) / 2 * MOV.flotaAlto;
-  sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy);
-  sprAbeja.setX(190 - 320 * sx / 2 - tiro * MOV.retroceso - empujon * 10); sprAbeja.setY(454 - 320 * sy - flota);
-  if (sprAbeja.setAngle) sprAbeja.setAngle(tiro * MOV.disparoGiro - empujon * 5);
-  an.mano = [190 - 320 * sx / 2 - tiro * MOV.retroceso + MOV.manoX * sx, 454 - 320 * sy - flota + MOV.manoY * sy]; // de acá sale el disparo
-  if (sprAbeja.setOpacity) sprAbeja.setOpacity(empujon > 0.4 ? MOV.parpadeo : 255); // parpadea cuando la golpean
+  const x = 190 - 320 * sx / 2 - tiro * MOV.retroceso - empujon * 10, y = 454 - 320 * sy - flota;
+  sprAbeja.setScaleX(sx); sprAbeja.setScaleY(sy); sprAbeja.setX(x); sprAbeja.setY(y);
+  if (sprAbeja.setAngle) sprAbeja.setAngle(enPiezas ? 0 : tiro * MOV.disparoGiro - empujon * 5);
+  const op = empujon > 0.4 ? MOV.parpadeo : 255; // parpadea cuando la golpean
+  if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
+  U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
+  if (enPiezas) {
+    const brazo = curva(an.disparo, MOV.disparoDur * 1.6) * MOV.brazoGiro;
+    ponerPieza(sprAlas, x, y, sx, sy, Math.sin(estado.tiempo * MOV.aleteoVel) * MOV.aleteoGiro, MOV.alaX, MOV.alaY);
+    ponerPieza(sprBrazo, x, y, sx, sy, brazo, MOV.hombroX, MOV.hombroY);
+    [sprAlas, sprBrazo].forEach(function (p) { if (p.setOpacity) p.setOpacity(op); });
+    // la mano gira con el brazo: de ahí sale el disparo
+    const a = brazo * Math.PI / 180, dx = (MOV.manoPiezaX - MOV.hombroX) * sx, dy = (MOV.manoPiezaY - MOV.hombroY) * sy;
+    an.mano = [x + MOV.hombroX * sx + dx * Math.cos(a) - dy * Math.sin(a), y + MOV.hombroY * sy + dx * Math.sin(a) + dy * Math.cos(a)];
+  } else an.mano = [x + MOV.manoX * sx, y + MOV.manoY * sy]; // de acá sale el disparo
 } else {
   R(110, 290, 270, 450, "255;209;26");
   R(150, 290, 175, 450, "0;0;0"); R(205, 290, 230, 450, "0;0;0");
