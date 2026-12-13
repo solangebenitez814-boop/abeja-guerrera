@@ -51,7 +51,8 @@ const COL = function (c) { return 84 + 138 * c; };           // centro de cada c
 const LADO = 112;                                            // lado de un casillero de la grilla
 const LUGAR = function (i) { const cx = COL(i); return { x1: cx - 58, y1: 206, x2: cx + 58, y2: 322, cx: cx }; };
 const GRILLA = { y1: 432, y2: 1060, fila: 150 };
-const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
+// Barra de abajo: Compañeros (1), Habilidades (2) y Tienda (3). La pelea es la pantalla base: no tiene botón (pedido de Macarena).
+const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 const BTN_AUTO = [{ x1: 56, y1: 1098, x2: 328, y2: 1207 }, { x1: 392, y1: 1098, x2: 664, y2: 1207 }];
 // Ficha (dibujo ficha_habilidad.png de 983x977, a escala 0,68). FP(x, y) pasa un punto del dibujo a la pantalla.
 const FICHA = { x: 26, y: 300, esc: 0.68 };
@@ -157,7 +158,7 @@ if (toque && estado.detalle !== undefined) {
 }
 if (toque) {
   if (dentro(INFO)) estado.detalle = -1;
-  else if (dentro(NAV(0))) return U.irA(runtimeScene, "Juego");
+  else if (dentro(NAV(esComp ? 1 : 2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo su botón cierra y vuelve a la pelea
   else if (dentro(NAV(esComp ? 2 : 1))) { estado.mensaje = ""; return U.irA(runtimeScene, otra); }
   else if (dentro(NAV(3))) { estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
   else if (dentro(BTN_AUTO[0])) {
@@ -303,6 +304,8 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
+    if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
+    if (i === (esComp ? 1 : 2)) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
     if (i === 3 && sprNavTienda) { U.texto(p[0], ""); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 2 && sprNavHab) { U.texto(p[0], ""); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 1 && sprNavComp) { U.texto(p[0], ""); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }

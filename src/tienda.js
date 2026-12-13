@@ -46,7 +46,8 @@ const PROB = { x1: VP.x, y1: VP.y, x2: VP.x + 756 * VP.esc, y2: VP.y + 1344 * VP
 const FLECHA = [{ x1: 195, y1: 220, x2: 285, y2: 290, paso: -1 }, { x1: 445, y1: 220, x2: 535, y2: 290, paso: 1 }];
 const CERRAR_PROB = { x1: 312, y1: 1043, x2: 412, y2: 1143 };
 const FILA_PROB = function (i) { const a = vp(72, 352 + 82 * i), b = vp(695, 416 + 82 * i); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
-const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
+// Barra de abajo: Compañeros (1), Habilidades (2) y Tienda (3). La pelea es la pantalla base: no tiene botón (pedido de Macarena).
+const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 
 // ---------- Toques ----------
 if (toque) {
@@ -63,7 +64,7 @@ if (toque) {
   } else if (dentro(BTN.quince)) { if (j.sortear(estado.tienda, P.tiradaChica, false, "tickets")) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan los tickets."; }
   else if (dentro(BTN.quinceD)) { if (j.sortear(estado.tienda, P.tiradaChica, false, "diamantes")) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan los diamantes."; }
   else if (dentro(BTN.treinta)) { if (j.sortear(estado.tienda, P.tiradaGrande, estado.verResultados)) estado.verResultados = true; else estado.avisoTienda = "No te alcanzan tickets ni diamantes."; }
-  else if (dentro(NAV(0))) { estado.verResultados = false; return U.irA(runtimeScene, "Juego"); }
+  else if (dentro(NAV(3))) { estado.verResultados = false; estado.verProb = false; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo Tienda vuelve a la pelea
   else if (dentro(NAV(1))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
   else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); }
   else if (estado.verResultados) estado.verResultados = false; // tocar en otro lado cierra los resultados
@@ -156,6 +157,8 @@ TAB.forEach(function (c, i) {
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
+    if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
+    if (i === 3) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
     if (i === 3 && sprNavTienda) { U.texto(p[0], ""); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 2 && sprNavHab) { U.texto(p[0], ""); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 1 && sprNavComp) { U.texto(p[0], ""); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }

@@ -41,7 +41,8 @@ const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.escX, y:
 const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla
 const sinTilde = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };
-const NAV = function (i) { return { x1: 180 * i, y1: 1214, x2: 180 * i + 178, y2: 1280 }; };
+// Barra de abajo: Compañeros (1), Habilidades (2) y Tienda (3). La pelea es la pantalla base: no tiene botón (pedido de Macarena).
+const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 const CARTEL_ZONA = { x1: 414, y1: 1046, x2: 486, y2: 1136 }; // cartelito violeta con el nivel de la colmena
 // Ventana "Mejora de Colmena": plantilla ventana_colmena.png (756x1344) a escala 0,88; vc() pasa medidas de la plantilla a la pantalla
 const VC = { x: 27, y: 20, esc: 0.88 };
@@ -429,6 +430,7 @@ if (sprNavComp && btnCompaneros) {
 }
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
+  if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
   if (i === 1 && sprNavComp) { U.texto(p[0], ""); return; } // Compañeros: solo su ícono
   if (i === 3 && sprNavTienda) { U.texto(p[0], ""); return; } // la Tienda es solo su ícono, sin fondo ni texto
   if (i === 2 && sprNavHab) { U.texto(p[0], ""); return; } // Habilidades también

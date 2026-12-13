@@ -189,8 +189,8 @@ enXY(265, 273); // pestaña Habilidad de la tabla
 check(gdjs.abeja.estado.tienda === "habilidades" && txt("TxtTab", 0) === "Habilidad", "pestaña Habilidad");
 tocar("BtnSortear15");
 check(txt("TxtTiendaDetalle").startsWith("¡Enhorabuena"), "sortear habilidades");
-enXY(90, 1247); frame();
-check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
+enXY(600, 1247); frame();
+check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
 const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
 check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
@@ -223,7 +223,7 @@ gdjs.abeja.estado.detalle = bloqueada; frame();
 check(txt("BtnDetMejorar") === "Ir a Tienda" && oculto("BtnDetEquipar") && txt("TxtDetNivel") === "Bloqueado", "bloqueada: un solo botón Ir a Tienda");
 tocar("BtnDetMejorar");
 check(actual.nombre === "Tienda", "Ir a Tienda lleva a la Tienda");
-tocarEn(450, 1247); frame();
+tocarEn(360, 1247); frame();
 check(actual.nombre === "Habilidades", "desde la Tienda, el libro vuelve a Habilidades");
 tocarEn(660, 40);
 check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Cómo funcionan", "(i) muestra la ayuda");
@@ -241,8 +241,8 @@ jh.quitarGacha("habilidades", 2);
 tocarEn(192, 1150);
 check(jh.equipados("habilidades").length === 5, "Equipar automático llena los 5");
 check(bloqueada >= 0 && (actual.objetos.SprHabCandado || []).some((s) => !s.oculto), "las que no tenés muestran candado");
-tocarEn(90, 1247); frame();
-check(actual.nombre === "Juego", "la pestaña Pelea vuelve al juego");
+tocarEn(360, 1247); frame();
+check(actual.nombre === "Juego", "tocar otra vez Habilidades vuelve a la pelea");
 
 console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
