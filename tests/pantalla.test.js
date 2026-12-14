@@ -81,6 +81,7 @@ frame();
 check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
+for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
 check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 tocar("BtnColmena");
@@ -138,6 +139,10 @@ for (let i = 0; i < 60 * 4; i++) frame();
 check(Object.keys(almacen).length === 1, "la partida se guarda sola");
 check(txt("BtnCompaneros") === "" && !actual.objetos.SprNavCompaneros[0].oculto, "la pestaña Compañeros es solo su ícono");
 
+{ // con oleadas de 3 se avanza rápido: para lo que sigue, la partida queda antes de la etapa 10 (sin lugares de compañeros abiertos)
+  const g0 = gdjs.abeja.estado.juego.guardado;
+  g0.etapaMaxima = Math.min(g0.etapaMaxima, 9); g0.etapa = Math.min(g0.etapa, 9); g0.equipados.companeros = g0.equipados.companeros.map(() => -1);
+}
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
@@ -212,12 +217,18 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   const jm = gdjs.abeja.estado.juego, sm = () => actual.objetos.SprMonstruo[0];
   sm().setAnimationName("m01");
   if (sm().anim === "m01") {
-    jm.descansando = 0; jm.oleada = jm.datosOleada(1); frame();
-    check(sm().anim === "m01", "mapa Normal: monstruo_01 (" + sm().anim + ")");
-    jm.oleada = jm.datosOleada(120); frame();
-    check(sm().anim === "j02", "jefe del mapa Medio: jefe_02 (" + sm().anim + ")");
-    jm.oleada = jm.datosOleada(951); frame();
-    check(sm().anim === "m10", "Infinito: monstruo_10 (" + sm().anim + ")");
+    const ver = (e) => { jm.descansando = 0; jm.oleada = jm.datosOleada(e); jm.monstruosRestantes = jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; gdjs.abeja.estado.anim.muerte = 9; frame(); };
+    ver(1);
+    const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.anim); // de la más cercana a la más lejana
+    check(jm.oleada.monstruos === 3 && sm().anim === "m01" && cola().join() === "m02,m03", "oleada de 3: adelante monstruo_01 y esperando " + cola().join(" "));
+    ver(2);
+    check(sm().anim === "m04", "la oleada siguiente sigue rotando: " + sm().anim);
+    ver(10); const j1 = sm().anim; ver(20); const j2 = sm().anim;
+    check(j1 === "j01" && j2 === "j02" && cola().length === 0, "cada 10 oleadas un jefe distinto: " + j1 + ", " + j2);
+    ver(120);
+    check(sm().anim === "j03", "en Medio los jefes siguen rotando: " + sm().anim);
+    ver(951);
+    check(sm().anim === "m10", "Infinito: " + sm().anim);
     jm.oleada = jm.datosOleada(jm.guardado.etapa); frame();
   }
 }

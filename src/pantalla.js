@@ -196,6 +196,7 @@ const MOV = {
   // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha
+  colaPaso: 52, colaAlto: 16, colaTam: 0.7,                      // oleadas de 3: los que esperan, atrás del primero (separación, altura y tamaño)
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
   impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -251,6 +252,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });
   } else pegar(gp); // habilidades: pegan enseguida
   if (gp.mata) {
+    an.muertoNombre = an.frenteNombre || an.muertoNombre; // el que murió (el de adelante en el cuadro anterior)
     // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
     const sale = function (tipo, i, n) {
       const ang = -Math.PI / 2 + (i / Math.max(1, n - 1) - 0.5) * 2.2 + (Math.random() - 0.5) * 0.4, v = 300 + Math.random() * 160;
@@ -425,14 +427,35 @@ R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, "51;217;51");
 U.centrarEn(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp), 190, 254);
 // Monstruo: entra caminando, salta mientras espera, se sacude y se va para atrás al recibir, muere con chispas y aparece el siguiente
 const sprMonstruo = obj("SprMonstruo");
+const nombreBicho = function (b) { return (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0"); };
+const frenteNombre = nombreBicho(j.bicho(j.frente()));
+an.frenteNombre = frenteNombre;
+// Los que esperan su turno (oleadas de 3, pedido de Macarena): atrás del primero, un poco más chicos, saltando
+{
+  const cola = U.todos(runtimeScene, "SprMonstruoCola");
+  const quedan = enPelea && !o.jefe ? Math.max(0, j.monstruosRestantes - 1) : 0;
+  const entraCola = 1 - suave(an.entrada / MOV.entradaDur);
+  cola.forEach(function (spr, i) {
+    const ver = i < quedan;
+    U.mostrar(spr, ver);
+    if (!ver) return;
+    const nombre = nombreBicho(j.bicho(j.frente() + 1 + i));
+    if (spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
+    const t = 140 * MOV.colaTam, cx = 540 + MOV.colaPaso * (i + 1) + entraCola * MOV.entradaDist;
+    const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (i + 1) * 1.7)) * MOV.saltoMonstruo;
+    spr.setScale(t / 280); spr.setX(cx - t / 2); spr.setY(454 - t - MOV.colaAlto * (i + 1) - salto);
+    if (spr.setOpacity) spr.setOpacity(230);
+  });
+}
 const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && an.muerte < MOV.muerteDur + MOV.apareceDur;
 U.mostrar(sprMonstruo, enPelea || muriendo);
 if (enPelea || muriendo) {
   const t = o.jefe ? 200 : 140, cx = 540;
-  // un bicho distinto por mapa: monstruo_01..10 (280 px) y jefe_01..10 (400 px); si falta, el slime de antes
+  // qué bicho se ve: los menores van rotando (monstruo_01..10, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
+  // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.
+  const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;
   let lienzo = 280;
   if (sprMonstruo) {
-    const nombre = (o.jefe ? "j" : "m") + String(o.mapaNumero || 1).padStart(2, "0");
     if (sprMonstruo.__anim !== nombre) {
       sprMonstruo.__anim = nombre;
       sprMonstruo.setAnimationName(nombre);

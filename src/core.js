@@ -90,6 +90,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     };
   };
 
+  // Qué bicho es el monstruo número k (0, 1, 2) de la oleada actual (pedido de Macarena):
+  // los menores van rotando entre los 10 dibujos y cada jefe (cada 10 oleadas) es distinto. Cada mapa arranca con el suyo.
+  const N_BICHOS = 10;
+  j.bicho = function (k) {
+    const o = j.oleada, inicio = (o.mapaNumero || 1) - 1;
+    if (o.jefe) return { jefe: true, numero: (inicio + o.nivel / P.jefeCada - 1) % N_BICHOS + 1 };
+    return { jefe: false, numero: (inicio + (o.nivel - 1) * o.monstruos + (k || 0)) % N_BICHOS + 1 };
+  };
+  // El monstruo que está peleando ahora (0 = el primero de la oleada)
+  j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };
+
   function empezarOleada() {
     j.oleada = j.datosOleada(g.etapa);
     j.monstruosRestantes = j.oleada.monstruos;
