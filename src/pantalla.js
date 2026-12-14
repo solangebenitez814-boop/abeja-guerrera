@@ -184,6 +184,7 @@ const MOV = {
   aplastaImpulso: 0.13, estiraSoltar: 0.11, rebote: 0.04,      // cuánto se aplasta / se estira (0,1 = 10 %)
   giroImpulso: -8, giroSoltar: 9, avanceSoltar: 12,             // se inclina atrás (-) y adelante (+) en grados; avanza en px al soltar
   caraEnojada: 0.32, caraDolor: 0.35,                           // segundos que dura cada cara (dibujos abeja_cara_*.png)
+  parpadeoCada: 3, parpadeoDur: 0.14,                           // parpadea sola cada ~3 s (un poco al azar), con los ojos cerrados parpadeoDur s
   // --- abeja al recibir un golpe: se aplasta, se echa atrás y pone cara de dolor
   recibeDur: 0.28, recibeAplasta: 0.14, recibeGiro: -10, recibeEmpuje: 14,
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
@@ -386,7 +387,10 @@ if (sprAbeja) {
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
   // Cara: enojada al disparar, dolor al recibir (solo la abeja base; si falta el dibujo, queda la de siempre)
-  const cara = an.cara.tipo && an.cara.edad < (an.cara.tipo === "dolor" ? MOV.caraDolor : MOV.caraEnojada) ? an.cara.tipo : "";
+  let cara = an.cara.tipo && an.cara.edad < (an.cara.tipo === "dolor" ? MOV.caraDolor : MOV.caraEnojada) ? an.cara.tipo : "";
+  // parpadeo: cuando no tiene otra cara, cada tanto cierra los ojos
+  an.parpadeo = (an.parpadeo === undefined ? MOV.parpadeoCada : an.parpadeo) - dt;
+  if (an.parpadeo < 0) { if (!cara) cara = "parpadeo"; if (an.parpadeo < -MOV.parpadeoDur) an.parpadeo = MOV.parpadeoCada * (0.6 + Math.random() * 0.8); }
   if (sprCara) {
     U.mostrar(sprCara, enPiezas && !!cara);
     if (enPiezas && cara) {
