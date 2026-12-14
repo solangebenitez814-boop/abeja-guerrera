@@ -2673,6 +2673,342 @@
         "userAdded": true
       },
       {
+        "file": "arte/reloj_barra_vacia.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_barra_vacia.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_01.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_03.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_04.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_05.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_06.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_07.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_08.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_09.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_10.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_11.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_11.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_12.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_12.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_13.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_13.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_14.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_14.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_15.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_15.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_16.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_16.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_17.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_17.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_18.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_18.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_19.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_19.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_celeste_20.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_celeste_20.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_jefe.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_jefe.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_01.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_03.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_04.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_05.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_06.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_07.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_08.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_09.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_10.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_11.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_11.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_12.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_12.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_13.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_13.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_14.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_14.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_15.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_15.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_16.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_16.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_17.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_17.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_18.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_18.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_19.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_19.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/reloj_rojo_20.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/reloj_rojo_20.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/ticket_companeros.png",
         "kind": "image",
         "metadata": "",
@@ -3232,6 +3568,51 @@
           "layer": "",
           "name": "SprDesafiar",
           "persistentUuid": "fe73e4ed-7276-5644-9c50-1cc06d31d714",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprRelojJefe",
+          "persistentUuid": "2ec69df7-6d15-5f14-96cf-da8e4ba75e4d",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprRelojBarra",
+          "persistentUuid": "964e1398-1377-545b-9c4a-8c0d20793c7b",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 8,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprRelojRelleno",
+          "persistentUuid": "756a3092-5ba3-5734-b7fa-fc0f1202bcf5",
           "width": 0,
           "x": -500,
           "y": -500,
@@ -9545,6 +9926,1305 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/boton_desafiar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprRelojJefe",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "reloj",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_jefe.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprRelojBarra",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "vacia",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_barra_vacia.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprRelojRelleno",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "c01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_20.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_20.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -18436,6 +20116,15 @@
             "objectName": "SprDesafiar"
           },
           {
+            "objectName": "SprRelojJefe"
+          },
+          {
+            "objectName": "SprRelojBarra"
+          },
+          {
+            "objectName": "SprRelojRelleno"
+          },
+          {
             "objectName": "SprVsFondo"
           },
           {
@@ -20652,14 +22341,27 @@
             "  // Contra el jefe: reloj y barra celeste de 40 s que se vacía",
             "  const txtReloj = obj(\"TxtRelojJefe\");",
             "  U.mostrar(txtReloj, !!o.jefe);",
+            "  const reloj = obj(\"SprRelojJefe\"), relojBarra = obj(\"SprRelojBarra\"), relleno = obj(\"SprRelojRelleno\");",
+            "  const conReloj = !!reloj && !!relojBarra && !!relleno;",
+            "  [reloj, relojBarra, relleno].forEach(function (x) { U.mostrar(x, conReloj && !!o.jefe); });",
             "  if (o.jefe) {",
             "    const total = j.tiempoJefeTotal || 40, queda = Math.max(0, j.tiempoJefe === undefined ? total : j.tiempoJefe);",
-            "    Ci(292, 238, 12, \"200;150;30\"); Ci(292, 238, 9, \"255;255;255\");",
-            "    R(291, 231, 293, 239, \"40;40;60\"); R(292, 237, 297, 239, \"40;40;60\");",
-            "    R(308, 231, 440, 245, \"25;25;25\");",
-            "    R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? \"255;110;90\" : \"80;200;240\");",
             "    const seg = Math.ceil(queda);",
-            "    U.centrarEn(txtReloj, \"00:\" + String(seg).padStart(2, \"0\"), 374, 238);",
+            "    if (conReloj) { // dibujos del hilo de arte: reloj de arena + barra de madera; el relleno se acorta en 20 pasos (rojo con menos de 10 s)",
+            "      reloj.setScale(0.25); reloj.setX(272); reloj.setY(228);",
+            "      relojBarra.setScale(0.5); relojBarra.setX(300); relojBarra.setY(238);",
+            "      const paso = Math.ceil(20 * queda / total), an3 = (queda < 10 ? \"r\" : \"c\") + String(Math.max(1, paso)).padStart(2, \"0\");",
+            "      U.mostrar(relleno, paso > 0);",
+            "      if (relleno.__anim !== an3) { relleno.__anim = an3; relleno.setAnimationName(an3); }",
+            "      relleno.setScale(0.5); relleno.setX(306.5); relleno.setY(243.5);",
+            "      U.centrarEn(txtReloj, \"00:\" + String(seg).padStart(2, \"0\"), 390, 251);",
+            "    } else {",
+            "      Ci(292, 238, 12, \"200;150;30\"); Ci(292, 238, 9, \"255;255;255\");",
+            "      R(291, 231, 293, 239, \"40;40;60\"); R(292, 237, 297, 239, \"40;40;60\");",
+            "      R(308, 231, 440, 245, \"25;25;25\");",
+            "      R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? \"255;110;90\" : \"80;200;240\");",
+            "      U.centrarEn(txtReloj, \"00:\" + String(seg).padStart(2, \"0\"), 374, 238);",
+            "    }",
             "  }",
             "}",
             "U.texto(btnVelocidad, \"x\" + U.VELOCIDADES[estado.velocidad]);",

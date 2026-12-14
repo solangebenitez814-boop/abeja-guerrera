@@ -229,14 +229,27 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
   // Contra el jefe: reloj y barra celeste de 40 s que se vacía
   const txtReloj = obj("TxtRelojJefe");
   U.mostrar(txtReloj, !!o.jefe);
+  const reloj = obj("SprRelojJefe"), relojBarra = obj("SprRelojBarra"), relleno = obj("SprRelojRelleno");
+  const conReloj = !!reloj && !!relojBarra && !!relleno;
+  [reloj, relojBarra, relleno].forEach(function (x) { U.mostrar(x, conReloj && !!o.jefe); });
   if (o.jefe) {
     const total = j.tiempoJefeTotal || 40, queda = Math.max(0, j.tiempoJefe === undefined ? total : j.tiempoJefe);
-    Ci(292, 238, 12, "200;150;30"); Ci(292, 238, 9, "255;255;255");
-    R(291, 231, 293, 239, "40;40;60"); R(292, 237, 297, 239, "40;40;60");
-    R(308, 231, 440, 245, "25;25;25");
-    R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? "255;110;90" : "80;200;240");
     const seg = Math.ceil(queda);
-    U.centrarEn(txtReloj, "00:" + String(seg).padStart(2, "0"), 374, 238);
+    if (conReloj) { // dibujos del hilo de arte: reloj de arena + barra de madera; el relleno se acorta en 20 pasos (rojo con menos de 10 s)
+      reloj.setScale(0.25); reloj.setX(272); reloj.setY(228);
+      relojBarra.setScale(0.5); relojBarra.setX(300); relojBarra.setY(238);
+      const paso = Math.ceil(20 * queda / total), an3 = (queda < 10 ? "r" : "c") + String(Math.max(1, paso)).padStart(2, "0");
+      U.mostrar(relleno, paso > 0);
+      if (relleno.__anim !== an3) { relleno.__anim = an3; relleno.setAnimationName(an3); }
+      relleno.setScale(0.5); relleno.setX(306.5); relleno.setY(243.5);
+      U.centrarEn(txtReloj, "00:" + String(seg).padStart(2, "0"), 390, 251);
+    } else {
+      Ci(292, 238, 12, "200;150;30"); Ci(292, 238, 9, "255;255;255");
+      R(291, 231, 293, 239, "40;40;60"); R(292, 237, 297, 239, "40;40;60");
+      R(308, 231, 440, 245, "25;25;25");
+      R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? "255;110;90" : "80;200;240");
+      U.centrarEn(txtReloj, "00:" + String(seg).padStart(2, "0"), 374, 238);
+    }
   }
 }
 U.texto(btnVelocidad, "x" + U.VELOCIDADES[estado.velocidad]);
