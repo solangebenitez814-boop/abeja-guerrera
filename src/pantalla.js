@@ -190,6 +190,7 @@ const MOV = {
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
   brazoGiro: -30, brazoDur: 0.22, brazoPausa: 0.15, hombroX: 196, hombroY: 198, manoPiezaX: 261, manoPiezaY: 211, // abeja en piezas: el brazo sube al disparar y vuelve a su lugar (descansa brazoPausa antes de volver a subir)
   aleteoVel: 24, aleteoGiro: 12, alaX: 139, alaY: 186,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)
+  piernaGiro: 24, caderaAtrasX: 123, caderaAdelanteX: 188, caderaY: 262, // abeja en piezas: al caminar cada pierna va y viene desde la cadera (una adelante, la otra atrás)
   tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
   respiraVel: 3, respiraTam: 0.035, flotaAlto: 4, flotaVel: 2.2, // abeja: respira (se estira y aplasta suave) y flota un poquito
   // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad
@@ -350,6 +351,7 @@ const LUGAR = [[80, 452], [92, 362], [296, 456], [300, 366], [30, 408]]; // dón
 // y camina entre oleadas. Todo gira alrededor de los pies (como un muñeco con resorte).
 // La abeja base viene en piezas (alas, cuerpo, brazo, caras): aletea, levanta el brazo y cambia la cara.
 const sprAlas = obj("SprAbejaAlas"), sprBrazo = obj("SprAbejaBrazo"), sprCara = obj("SprAbejaCara");
+const piernas = [obj("SprAbejaPiernaAtras"), obj("SprAbejaPiernaAdelante")];
 const PIES = [160, 318]; // punto de los pies en el dibujo de 320x320
 if (sprAbeja) {
   const skin = j.skinAbeja();
@@ -386,6 +388,7 @@ if (sprAbeja) {
   const op = an.ataque < MOV.recibeDur * 0.7 && an.ataque > 0.04 ? MOV.parpadeo : 255; // parpadea cuando la golpean
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
+  piernas.forEach(function (p) { U.mostrar(p, enPiezas); });
   // Cara: enojada al disparar, dolor al recibir (solo la abeja base; si falta el dibujo, queda la de siempre)
   let cara = an.cara.tipo && an.cara.edad < (an.cara.tipo === "dolor" ? MOV.caraDolor : MOV.caraEnojada) ? an.cara.tipo : "";
   // parpadeo: cuando no tiene otra cara, cada tanto cierra los ojos
@@ -403,8 +406,12 @@ if (sprAbeja) {
     const brazo = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original
     const aleteo = (1 - Math.cos(estado.tiempo * MOV.aleteoVel * (1 + w * 0.5))) / 2 * MOV.aleteoGiro; // de 0 (su lugar) hacia arriba y vuelve (más rápido al caminar)
     ponerPieza(sprAlas, aleteo, MOV.alaX, MOV.alaY);
+    // piernas: quietas peleando; al caminar, una va para adelante mientras la otra va para atrás
+    const zancada = Math.sin(paso) * MOV.piernaGiro * w;
+    if (piernas[0]) ponerPieza(piernas[0], -zancada, MOV.caderaAtrasX, MOV.caderaY);
+    if (piernas[1]) ponerPieza(piernas[1], zancada, MOV.caderaAdelanteX, MOV.caderaY);
     ponerPieza(sprBrazo, brazo, MOV.hombroX, MOV.hombroY);
-    [sprAlas, sprBrazo].forEach(function (p) { if (p.setOpacity) p.setOpacity(op); });
+    [sprAlas, sprBrazo].concat(piernas).forEach(function (p) { if (p && p.setOpacity) p.setOpacity(op); });
     // la mano gira con el brazo: de ahí sale el disparo
     const H = punto(MOV.hombroX, MOV.hombroY), v = rot((MOV.manoPiezaX - MOV.hombroX) * sx, (MOV.manoPiezaY - MOV.hombroY) * sy, g0 + brazo * Math.PI / 180);
     an.mano = [H[0] + v[0], H[1] + v[1]];
