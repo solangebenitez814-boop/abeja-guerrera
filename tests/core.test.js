@@ -211,8 +211,19 @@ k.guardado.etapa = 10; k.guardado.etapaMaxima = 9;
 const t0 = k.guardado.tickets.companeros, d0 = k.guardado.diamantes;
 k.calcularStats(); k.guardado.equipo = k.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 }));
 k.calcularStats(); k.empezarOleada();
-for (let n = 0; n < 200 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
-check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer un jefe da tickets y diamantes");
+for (let n = 0; n < 2000 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
+check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer el jefe de X-10 da tickets y diamantes");
+{ // etapas de 5 oleadas (pedido de Macarena): 4 de 5 bichos menores + 1 de jefe; cartel Normal X-Y
+  const e = nuevo(5), o1 = e.datosOla(1, 1), o5 = e.datosOla(1, 5), o10 = e.datosOla(10, 5), o4 = e.datosOla(10, 4);
+  check(o1.monstruos === 5 && !o1.jefe && o5.jefe && o5.monstruos === 1 && !o5.jefeGrande && o10.jefeGrande && !o4.jefe, "cada etapa: oleadas 1-4 de 5 menores y la 5.ª con jefe (el grande en X-10)");
+  check(e.nombreEtapa(e.datosOla(1, 1)) === "Normal 1-1" && e.nombreEtapa(e.datosOla(10, 1)) === "Normal 1-10" && e.nombreEtapa(e.datosOla(11, 1)) === "Normal 2-1" && e.nombreEtapa(e.datosOla(100, 1)) === "Normal 10-10" && e.nombreEtapa(e.datosOla(101, 1)) === "Medio 1-1", "cartel: Normal 1-1 … 1-10, 2-1 … 10-10 y después Medio 1-1");
+  check(e.datosOla(15, 2).grupo === 2 && e.datosOla(101, 1).grupo === 1 && e.datosOla(1000, 5).grupo === 10, "el grupo (fondo y jefe) es el primer número");
+  const oroEtapa = [1, 2, 3, 4, 5].reduce((a, k2) => a + e.datosOla(10, k2).oro, 0);
+  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 5).taps === e.datosOleada(10).taps, "el oro de la etapa se reparte entre las 5 oleadas y los taps llegan al vencer al jefe");
+  const t1 = e.guardado.tickets.companeros; e.guardado.equipo = e.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); e.calcularStats(); e.empezarOleada();
+  for (let n = 0; n < 3000 && e.guardado.etapa === 1; n++) e.avanzar(0.1);
+  check(e.guardado.etapa === 2 && e.guardado.ola === 1 && e.guardado.tickets.companeros === t1, "pasar Normal 1-1 lleva a 1-2 (oleada 1) y el jefe chico no da tickets");
+}
 
 const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);

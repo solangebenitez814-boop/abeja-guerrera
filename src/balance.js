@@ -16,7 +16,7 @@ gdjs.abeja.BALANCE = {
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
     monstruoAtk: 5,
     monstruoAtkCrecimiento: 0.035,
-    monstruosPorOleada: 3,
+    monstruosPorOleada: 5,
     jefeCada: 10,
     jefeHp: 8,
     jefeAtk: 2,

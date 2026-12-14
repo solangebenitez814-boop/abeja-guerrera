@@ -27,7 +27,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
+        etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
         ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena
         colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada
@@ -79,7 +79,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return {
       etapa: etapa,
       mapa: mapa.nombre,
-      mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)
+      mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito
       nivel: nivel,
       jefe: jefe,
       monstruos: jefe ? 1 : P.monstruosPorOleada,
@@ -90,19 +90,45 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     };
   };
 
-  // Qué bicho es el monstruo número k (0, 1, 2) de la oleada actual (pedido de Macarena):
-  // los menores van rotando entre los 10 dibujos y cada jefe (cada 10 oleadas) es distinto. Cada mapa arranca con el suyo.
+  // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)
+  // y la 5.ª con el jefe (pedido de Macarena, 14-dic). "Grupo" = primer número (1..10): elige fondo, bicho menor y jefe.
+  const OLAS_POR_ETAPA = 5;
+  // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;
+  // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).
+  const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;
+  j.olasPorEtapa = OLAS_POR_ETAPA;
+  j.datosOla = function (etapa, ola) {
+    const base = j.datosOleada(etapa); // datos de la etapa según la planilla (jefe = las X-10)
+    const grande = base.jefe; // jefe grande en X-10
+    const hpN = grande ? base.hp / P.jefeHp : base.hp, atkN = grande ? base.atk / P.jefeAtk : base.atk;
+    const oroN = grande ? base.oro / P.jefeOro : base.oro, tapsN = grande ? base.taps - P.jefeTaps : base.taps;
+    const o = Object.assign({}, base, {
+      ola: ola, olas: OLAS_POR_ETAPA,
+      grupo: Math.floor((base.nivel - 1) / 10) + 1, sub: (base.nivel - 1) % 10 + 1,
+      jefeGrande: false,
+      oro: Math.round(oroN / OLAS_POR_ETAPA), taps: 0, // el oro se reparte entre las 5 oleadas; los taps al terminar la etapa
+    });
+    if (ola < OLAS_POR_ETAPA) return Object.assign(o, { jefe: false, monstruos: P.monstruosPorOleada, hp: hpN * HP_MENOR, atk: atkN });
+    return Object.assign(o, {
+      jefe: true, jefeGrande: grande, monstruos: 1,
+      hp: grande ? base.hp : hpN * HP_JEFE_ETAPA, atk: grande ? base.atk : atkN * ATK_JEFE_ETAPA,
+      oro: grande ? base.oro - 4 * Math.round(oroN / OLAS_POR_ETAPA) : Math.round(oroN / OLAS_POR_ETAPA), taps: grande ? base.taps : tapsN,
+    });
+  };
+  j.nombreEtapa = function (o) { return o.mapa + " " + o.grupo + "-" + o.sub; };
+
+  // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)
   const N_BICHOS = 10;
-  j.bicho = function (k) {
-    const o = j.oleada, inicio = (o.mapaNumero || 1) - 1;
-    if (o.jefe) return { jefe: true, numero: (inicio + o.nivel / P.jefeCada - 1) % N_BICHOS + 1 };
-    return { jefe: false, numero: (inicio + (o.nivel - 1) * o.monstruos + (k || 0)) % N_BICHOS + 1 };
+  j.bicho = function () {
+    const o = j.oleada;
+    return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };
   };
   // El monstruo que está peleando ahora (0 = el primero de la oleada)
   j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };
 
   function empezarOleada() {
-    j.oleada = j.datosOleada(g.etapa);
+    g.ola = Math.max(1, Math.min(OLAS_POR_ETAPA, g.ola || 1));
+    j.oleada = j.datosOla(g.etapa, g.ola);
     j.monstruosRestantes = j.oleada.monstruos;
     j.monstruoHp = j.oleada.hp;
     j.abejaHp = j.stats.hp;
@@ -252,7 +278,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function ganarOleada() {
     g.oro += j.oleada.oro;
     g.taps += j.oleada.taps;
-    if (j.oleada.jefe) {
+    j.descansando = PAUSA_ENTRE_OLEADAS;
+    if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa
+    if (j.oleada.jefeGrande) {
       g.tickets.companeros += P.ticketsCompaneroJefe;
       g.tickets.habilidades += P.ticketsHabilidadJefe;
       g.diamantes += P.diamantesJefe;
@@ -266,17 +294,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         j.rellenarVacios("companeros");
       }
     }
-    anotar("¡Etapa " + g.etapa + " vencida! +" + j.formato(j.oleada.oro) + " oro, +" + j.oleada.taps + " taps");
+    anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + j.oleada.taps + " taps");
     g.etapa++;
-    j.descansando = PAUSA_ENTRE_OLEADAS;
+    g.ola = 1;
     empezarOleada();
   }
 
   function perderOleada() {
     const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;
-    anotar("La abeja cayó en la etapa " + g.etapa + ". " +
+    anotar("La abeja cayó en " + j.nombreEtapa(j.oleada) + ". " +
       (tieneTickets ? "¡Usá tus tickets en Compañeros o Habilidades!" : "¡Buscá mejor equipo en la colmena!"));
     if (g.etapa > 1) g.etapa--;
+    g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1
     j.descansando = PAUSA_ENTRE_OLEADAS;
     empezarOleada();
   }
