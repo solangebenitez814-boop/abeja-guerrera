@@ -189,19 +189,39 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Arquero", "hp": 0.9, "atk": 1.3, "def": 0.8, "velocidad": 1.4, "critico": 0.1, "danoCritico": 0.3, "rol": "Ataca rápido, mucho crítico."},
     {"nombre": "Espadachín", "hp": 1.5, "atk": 1.1, "def": 1.5, "velocidad": 1, "critico": 0.03, "danoCritico": 0.2, "rol": "Tanque, aguanta jefes."},
   ],
-  // ---- Espacios de equipo (hoja Equipamiento) ----
-  // nombre, stat principal, valor base
+  // ---- Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM) (hoja Equipamiento) ----
+  // nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal
   equipo: [
-    {"nombre": "Arma", "stat": "ATK", "base": 36},
-    {"nombre": "Antifaz", "stat": "ATK", "base": 12},
-    {"nombre": "Casco", "stat": "HP", "base": 324},
-    {"nombre": "Pechera", "stat": "DEF", "base": 16},
-    {"nombre": "Hombreras", "stat": "DEF", "base": 8},
-    {"nombre": "Cinturón", "stat": "HP", "base": 216},
-    {"nombre": "Guantes", "stat": "ATK", "base": 18},
-    {"nombre": "Brazalete", "stat": "ATK", "base": 12},
-    {"nombre": "Pantalones", "stat": "HP", "base": 270},
-    {"nombre": "Zapatos", "stat": "DEF", "base": 8},
+    {"nombre": "Arma", "hp": 76.13, "atk": 5.2, "def": 5.12, "extra": "velItem", "extraValor": 0.1},
+    {"nombre": "Antifaz", "hp": 95.62, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Casco", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Pechera", "hp": 75.2, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Hombreras", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Cinturón", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Guantes", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Brazalete", "hp": 77.05, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Pantalones", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Zapatos", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+  ],
+  // ---- Extras al azar del equipo (desde Calidad superior) (hoja Extras de equipo) ----
+  // código del atributo, nombre, valor en Calidad superior, multiplicador por cada rareza más
+  extrasEquipo: [
+    {"codigo": "recuperacion", "nombre": "Recuperación", "valor": 0.001, "mult": 1.3},
+    {"codigo": "critico", "nombre": "Crítico", "valor": 0.01, "mult": 1.3},
+    {"codigo": "danoCritico", "nombre": "Daño Crítico", "valor": 0.05, "mult": 1.3},
+    {"codigo": "combo", "nombre": "Combo", "valor": 0.01, "mult": 1.3},
+    {"codigo": "contraataque", "nombre": "Contraataque", "valor": 0.01, "mult": 1.3},
+    {"codigo": "evasion", "nombre": "Evasión", "valor": 0.01, "mult": 1.3},
+    {"codigo": "aturdimiento", "nombre": "Aturdimiento", "valor": 0.01, "mult": 1.3},
+    {"codigo": "derribo", "nombre": "Derribo", "valor": 0.01, "mult": 1.3},
+    {"codigo": "tasaCuracion", "nombre": "Tasa de Curación", "valor": 0.01, "mult": 1.3},
+    {"codigo": "danoHab", "nombre": "Daño de habilidad", "valor": 0.02, "mult": 1.3},
+    {"codigo": "atributo", "nombre": "Daño de compañero", "valor": 0.02, "mult": 1.3},
+    {"codigo": "danoJefe", "nombre": "Daño a Jefe", "valor": 0.02, "mult": 1.3},
+    {"codigo": "reduccion", "nombre": "Reduc. Daño", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusHp", "nombre": "Bonificación de vida", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusAtk", "nombre": "Bonificación de ataque", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusDef", "nombre": "Bonificación de defensa", "valor": 0.01, "mult": 1.3},
   ],
   // ---- Mapas de 100 niveles (hoja Mapas) ----
   // nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada

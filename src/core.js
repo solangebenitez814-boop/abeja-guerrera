@@ -398,9 +398,47 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return pesos.map(function (p) { return total > 0 ? p / total : 0; });
   };
 
-  j.valorItem = function (espacio, rareza, nivel) {
-    return B.equipo[espacio].base * B.rarezas[rareza].mult * Math.pow(1 + P.itemCrecimiento, nivel - 1);
+  // ---- Equipo como LoM: cada ítem da Vida + ATK + DEF, y desde Calidad superior trae extras al azar ----
+  const RAREZA_EXTRAS = 2; // Calidad superior (supuesto mío)
+  // Cuántos extras trae según la rareza: 1 (Calidad superior–Muy bien), 2 (Excelente–Mítico), 3 (Misterioso–Legendario), 4 (Exótico)
+  j.cantidadExtras = function (rareza) { return rareza < RAREZA_EXTRAS ? 0 : Math.min(4, 1 + Math.floor((rareza - RAREZA_EXTRAS) / 3)); };
+  // Vida, ATK y DEF del ítem
+  j.statsItem = function (espacio, rareza, nivel) {
+    const e = B.equipo[espacio], m = B.rarezas[rareza].mult * Math.pow(1 + P.itemCrecimiento, nivel - 1);
+    return { hp: e.hp * m, atk: e.atk * m, def: e.def * m };
   };
+  // "Poder" del ítem para comparar (como el poder de LoM): ATK + Vida/18 + DEF×3 (las proporciones de la abeja
+  // nivel 1: 60 ATK = 1080 Vida = 20 DEF), y cada extra suma un 5 % por cada "valor de Calidad superior".
+  j.poderItem = function (it) {
+    const base = it.atk + it.hp / 18 + it.def * 3;
+    const extras = (it.extras || []).reduce(function (a, x) {
+      const ref = (B.extrasEquipo || []).find(function (e) { return e.codigo === x.codigo; });
+      return a + (ref ? x.valor / ref.valor : 0);
+    }, 0);
+    return base * (1 + 0.05 * extras);
+  };
+  j.valorItem = function (espacio, rareza, nivel) { // poder de un ítem sin extras (para planilla y pruebas)
+    return j.poderItem(j.statsItem(espacio, rareza, nivel));
+  };
+  function crearItem(espacio, rareza, nivel) {
+    const it = Object.assign({ espacio: espacio, rareza: rareza, nivel: nivel, extras: [] }, j.statsItem(espacio, rareza, nivel));
+    const e = B.equipo[espacio];
+    if (e.extra) it.extras.push({ codigo: e.extra, valor: e.extraValor * (1 + 0.1 * rareza) }); // Arma: Vel. ATK (LoM: Normal 0,1, Superior 0,11)
+    const lista = (B.extrasEquipo || []).slice();
+    for (let k = 0; k < j.cantidadExtras(rareza) && lista.length > 0; k++) {
+      const x = lista.splice(Math.floor(azar() * lista.length), 1)[0];
+      it.extras.push({ codigo: x.codigo, valor: x.valor * Math.pow(x.mult, rareza - RAREZA_EXTRAS) });
+    }
+    it.valor = j.poderItem(it);
+    return it;
+  }
+  // Partidas viejas: ítems con un solo stat → se recalculan con Vida + ATK + DEF (sin extras)
+  function arreglarItem(it) {
+    if (!it || it.hp !== undefined) return it;
+    const nuevo = Object.assign({ espacio: it.espacio, rareza: it.rareza, nivel: it.nivel, extras: [] }, j.statsItem(it.espacio, it.rareza, it.nivel));
+    nuevo.valor = j.poderItem(nuevo);
+    return nuevo;
+  }
 
   j.tocarColmena = function () {
     if (!j.puedeTocarColmena()) return null;
@@ -416,7 +454,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     const espacio = Math.floor(azar() * B.equipo.length);
     const nivel = j.nivelItem();
-    g.itemNuevo = { espacio: espacio, rareza: rareza, nivel: nivel, valor: j.valorItem(espacio, rareza, nivel) };
+    g.itemNuevo = crearItem(espacio, rareza, nivel);
     return g.itemNuevo;
   };
 
@@ -808,14 +846,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
     let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
+    const X = {}; // extras del equipo, por código de atributo
     for (let i = 0; i < g.equipo.length; i++) {
-      const it = g.equipo[i];
+      const it = g.equipo[i] = arreglarItem(g.equipo[i]);
       if (!it) continue;
-      const stat = B.equipo[i].stat;
-      if (stat === "ATK") atk += it.valor;
-      else if (stat === "HP") hp += it.valor;
-      else if (stat === "DEF") def += it.valor;
+      hp += it.hp; atk += it.atk; def += it.def;
+      (it.extras || []).forEach(function (x) { X[x.codigo] = (X[x.codigo] || 0) + x.valor; });
     }
+    if (g.itemNuevo) g.itemNuevo = arreglarItem(g.itemNuevo);
+    const x = function (cod) { return X[cod] || 0; };
     // Posesión de habilidades: suma % a Vida, Ataque y Defensa (como el nivel)
     // Posesión de habilidades y compañeros: suma % a Vida, Ataque y Defensa (como el nivel)
     const c = j.clase(), n = (1 + (g.nivel - 1) * P.nivelBonus) * (1 + j.posesionTotal());
@@ -826,16 +865,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     // Ficha completa de atributos: arranca con los valores base de la hoja Atributos
     const st = {};
     ATR.forEach(function (a) { st[a.codigo] = a.abeja; });
-    const base0 = function (cod, def) { return st[cod] === undefined ? def : st[cod]; };
+    Object.keys(X).forEach(function (cod) { if (st[cod] !== undefined) st[cod] += X[cod]; }); // extras del equipo
+    const base0 = function (cod, def) { return st[cod] === undefined ? def + x(cod) : st[cod]; };
     const regen = 1 + v("regen"); // Oruga: más recuperación y curación
     // Bonificaciones % (Bonificación de vida, ataque, defensa y velocidad) van al final, sobre el total
     Object.assign(st, {
       hp: hp * c.hp * n * (1 + base0("bonusHp", 0)),
       atk: atk * c.atk * n * (1 + base0("bonusAtk", 0)),
       def: def * c.def * n * (1 + base0("bonusDef", 0)),
-      velocidad: P.abejaVelocidad * c.velocidad * (1 + v("velAtaque")) * (1 + base0("bonusVelocidad", 0)), // Colibrí
-      critico: P.abejaCritico + c.critico + v("critico"),                 // Rábano
-      danoCritico: P.abejaDanoCritico + c.danoCritico + v("danoCritico"), // Escarabajo
+      velocidad: (P.abejaVelocidad + 0.1 * x("velItem")) * c.velocidad * (1 + v("velAtaque")) * (1 + base0("bonusVelocidad", 0)), // Colibrí
+      critico: P.abejaCritico + c.critico + v("critico") + x("critico"),                 // Rábano
+      danoCritico: P.abejaDanoCritico + c.danoCritico + v("danoCritico") + x("danoCritico"), // Escarabajo
       basico: base0("basico", 1) + v("ataqueBasico") + v("ataqueBasico2"), // Mariquita y Libélula: ataque básico
       criticoHab: base0("criticoHab", 0) + v2("ataqueBasico2"),          // Libélula: crítico de habilidad
       danoHab: base0("danoHab", 1) + v("danoHabilidades"),                 // Hada

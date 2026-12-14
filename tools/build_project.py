@@ -257,8 +257,8 @@ def main():
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
         # Panel de equipo (la derecha queda libre)
         ("TxtEspacio", "", 15, W, True, "left", [(40 + 90 * i, 760) for i in range(10)]),
-        ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(44, 726)]),
-        ("TxtItemActual", "EQUIPADO", 22, W, True, "left", [(380, 726)]),
+        ("TxtItemNuevo", "NUEVO", 18, W, True, "left", [(44, 726)]),
+        ("TxtItemActual", "EQUIPADO", 18, W, True, "left", [(380, 726)]),
         ("BtnEquipar", "Equipar", 24, "0;0;0", True, "center", [(70, 950)]),
         ("BtnDescartar", "Descartar", 24, "0;0;0", True, "center", [(380, 950)]),
         # Abajo: colmena

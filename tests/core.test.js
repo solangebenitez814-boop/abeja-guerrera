@@ -18,7 +18,7 @@ check(Math.abs(w1000.hp / 26722562023850.5 - 1) < 1e-9 && w1000.oro === 11195910
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
-check(Math.abs(j.valorItem(0, 0, 5) - 45.44917056) < 1e-6, "Arma Normal colmena 1 = 45,4");
+check(Math.abs(j.statsItem(0, 0, 5).hp - 76.13 * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
 check(j.costoMejora() === 4667, "mejorar colmena 1→2 cuesta 4667");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
@@ -243,6 +243,26 @@ const jf0 = nuevo(3); jf0.guardado.etapa = 10; jf0.empezarOleada(); jf0.avanzar(
 check(Math.abs(jf.golpes[0].dano - 2 * jf0.golpes[0].dano) < 1e-9, "daño a jefe 100 %: pega el doble al jefe");
 const rp = conAtr({ resPenetracion: 2000 }), rp0 = nuevo(3);
 check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistencia a la penetración no cambia la defensa");
+
+// ---- Equipo como LoM ----
+const eq = nuevo(5);
+check([0, 1, 2, 4, 5, 8, 11].map(eq.cantidadExtras).join() === "0,0,1,1,2,3,4", "extras por rareza: 0 hasta Útil, 1 desde Calidad superior … 4 en Exótico");
+eq.guardado.taps = 200; let vistos = 0, okItems = true;
+for (let i = 0; i < 200; i++) {
+  const it = eq.tocarColmena(); if (!it) break; vistos++;
+  const fijos = B.equipo[it.espacio].extra ? 1 : 0;
+  if (!(it.hp > 0 && it.atk > 0 && it.def > 0) || it.extras.length !== fijos + eq.cantidadExtras(it.rareza)) okItems = false;
+  eq.descartar();
+}
+check(vistos === 200 && okItems, "cada ítem da Vida + ATK + DEF y la cantidad de extras que corresponde");
+const ev2 = nuevo(5); ev2.guardado.equipo[0] = { espacio: 0, rareza: 1, nivel: 1, hp: 0, atk: 0, def: 0, extras: [{ codigo: "velItem", valor: 0.11 }], valor: 0 };
+ev2.calcularStats();
+check(Math.abs(ev2.stats.velocidad - 1.011) < 1e-9, "Arma con Vel. ATK 0,11 → velocidad 1,01 (como la captura de LoM)");
+const ev3 = nuevo(5); ev3.guardado.equipo[2] = { espacio: 2, rareza: 5, nivel: 10, hp: 0, atk: 0, def: 0, extras: [{ codigo: "critico", valor: 0.05 }, { codigo: "recuperacion", valor: 0.001 }], valor: 0 };
+ev3.calcularStats();
+check(Math.abs(ev3.stats.critico - 0.05) < 1e-12 && Math.abs(ev3.stats.recuperacion - 0.001) < 1e-12, "los extras del equipo suman a la ficha (crítico, recuperación)");
+const vieja = nuevo(5); vieja.guardado.equipo[0] = { espacio: 0, rareza: 3, nivel: 10, valor: 50 }; vieja.calcularStats();
+check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vieja.stats.hp > 1080, "partida vieja: el ítem de un solo stat pasa a Vida + ATK + DEF");
 
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");

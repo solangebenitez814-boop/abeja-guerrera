@@ -720,7 +720,7 @@ if (sprPoder) {
       const t = textos[nTexto++];
       if (!t) return;
       const d = A.BALANCE.equipo[esp];
-      U.texto(t, it ? d.stat + " +" + f(it.valor) : (ico ? "" : d.nombre));
+      U.texto(t, it ? "Nv " + it.nivel : (ico ? "" : d.nombre)); // como LoM: el casillero muestra el nivel
       t.setX(x1 + 6); t.setY(y1 + LADO - 24);
       U.ponerColor(t, "255;255;255");
     }
@@ -735,11 +735,22 @@ if (item && !eligiendo) {
   const describir = function (titulo, it, espacio) {
     if (!it) return titulo + "\n" + A.BALANCE.equipo[espacio].nombre + "\n(vacío)";
     const e = A.BALANCE.equipo[it.espacio];
-    return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "\nNv " + it.nivel + "   " + e.stat + " +" + f(it.valor);
+    // Como LoM: Vida, ATK y Defensa, y abajo los extras
+    const nombreAtr = function (cod) {
+      if (cod === "velItem") return "Vel. ATK";
+      const at = (A.BALANCE.atributos || []).find(function (x) { return x.codigo === cod; });
+      return at ? at.nombre : cod;
+    };
+    const extras = (it.extras || []).map(function (x) {
+      return nombreAtr(x.codigo) + " +" + (x.codigo === "velItem" ? String(Math.round(x.valor * 100) / 100).replace(".", ",") : String(Math.round(x.valor * 1000) / 10).replace(".", ",") + "%");
+    });
+    return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "  Nv " + it.nivel +
+      "\nVida +" + f(it.hp || 0) + "  ATK +" + f(it.atk || 0) + "  DEF +" + f(it.def || 0) +
+      (extras.length ? "\n" + extras.join("\n") : "") + "\nPoder " + f(it.valor);
   };
   U.rect(pintorArriba, 0, 702, 720, 1057, "40;30;20");
-  U.rect(pintorArriba, 32, 714, 352, 900, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
-  U.rect(pintorArriba, 368, 714, 688, 900, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
+  U.rect(pintorArriba, 32, 714, 352, 930, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
+  U.rect(pintorArriba, 368, 714, 688, 930, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
   U.texto(obj("TxtItemNuevo"), describir("NUEVO", n));
   U.texto(obj("TxtItemActual"), describir("EQUIPADO", actual, n.espacio));
   U.texto(btnEquipar, j.itemNuevoEsMejor() ? "Equipar (¡mejor!)" : "Equipar");

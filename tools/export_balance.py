@@ -152,10 +152,21 @@ def main(xlsx_path):
 
     slots = []
     for r in wb["Equipamiento"].iter_rows(min_row=2, values_only=True):
-        if r[1] not in ("ATK", "HP", "DEF"):
+        if not isinstance(r[1], (int, float)):
             break
-        slots.append({"nombre": r[0], "stat": r[1], "base": num(r[2])})
-    table("equipo", "Espacios de equipo", "Equipamiento", "nombre, stat principal, valor base", slots)
+        slots.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "extra": r[4] or "", "extraValor": num(r[5] or 0)})
+    table("equipo", "Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM)", "Equipamiento",
+          "nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal", slots)
+    codigos = [a["codigo"] for a in atrs]
+    extras = []
+    for r in wb["Extras de equipo"].iter_rows(min_row=2, values_only=True):
+        if not r[0] or not isinstance(r[2], (int, float)):
+            break
+        if r[0] not in codigos:
+            sys.exit(f"Extras de equipo: el código '{r[0]}' no está en la hoja Atributos")
+        extras.append({"codigo": r[0], "nombre": r[1], "valor": num(r[2]), "mult": num(r[3])})
+    table("extrasEquipo", "Extras al azar del equipo (desde Calidad superior)", "Extras de equipo",
+          "código del atributo, nombre, valor en Calidad superior, multiplicador por cada rareza más", extras)
 
     maps = [{"nombre": r[1], "saltoHp": num(r[4]), "saltoAtk": num(r[5]), "saltoOro": num(r[6]), "tapsExtra": num(r[7])}
             for r in wb["Mapas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
