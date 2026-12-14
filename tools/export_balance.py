@@ -77,6 +77,10 @@ PARAMS = [
     ("Etapa vencida para abrir el lugar 4 de compañero", "lugarCompanero4", ""),
     ("Etapa vencida para abrir el lugar 5 de compañero", "lugarCompanero5", ""),
     ("Constante de defensa", "constanteDefensa", "daño recibido = ATK × esto / (esto + DEF)"),
+    ("Nivel de abeja en que se elige camino (luz u oscuridad)", "nivelElegirCamino", "Dato de Macarena: en 50 se elige luz u oscuridad"),
+    ("Nivel del despertar", "nivelDespertar", "Supuesto"),
+    ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
+    ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
 ]
 
 
@@ -141,6 +145,25 @@ def main(xlsx_path):
         atrs.append({"nombre": r[1], "codigo": r[2], "grupo": r[3], "abeja": num(round(r[4], 6)), "monstruo": num(round(mon, 6)), "tipo": r[6]})
     table("atributos", "Atributos (ficha Detalles de Atributo, como Legend of Mushroom)", "Atributos",
           "nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)", atrs)
+
+    nombres_clase = ["Abeja", "Mago", "Arquero", "Espadachín"]
+    caminos = {"—": 0, "Luz": 1, "Oscuridad": 2}
+    pjs = []
+    for r in wb["Personajes"].iter_rows(min_row=2, values_only=True):
+        if r[0] not in nombres_clase:
+            break
+        if r[1] not in caminos:
+            sys.exit(f"Personajes: camino '{r[1]}' de '{r[3]}' tiene que ser —, Luz u Oscuridad")
+        atr = {}
+        for k in (5, 7, 9, 11):
+            if r[k]:
+                if r[k] not in [a["codigo"] for a in atrs]:
+                    sys.exit(f"Personajes: el atributo '{r[k]}' de '{r[3]}' no está en la hoja Atributos")
+                atr[r[k]] = num(round(r[k + 1] or 0, 6))
+        pjs.append({"clase": nombres_clase.index(r[0]), "camino": caminos[r[1]], "nivel": num(r[2]), "nombre": r[3],
+                    "skin": str(r[4]).replace("abeja_", "", 1).replace(".png", ""), "atributos": atr, "pasiva": r[13] or ""})
+    table("personajes", "Árbol de personajes (dato de Macarena): fases por clase y camino", "Personajes",
+          "clase (0 abeja, 1 mago, 2 arquero, 3 espadachín), camino (0 ninguno, 1 luz, 2 oscuridad), desde nivel, nombre, dibujo, atributos que suma, pasiva (texto)", pjs)
 
     cls = []
     for r in wb["Clases"].iter_rows(min_row=2, values_only=True):

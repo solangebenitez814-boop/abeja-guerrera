@@ -11,7 +11,7 @@ gdjs.abeja.BALANCE = {
     abejaVelocidad: 1,  // Ataques por segundo
     abejaCritico: 0,  // 0.05 = 5 %
     abejaDanoCritico: 2,  // 1.5 = el crítico pega 50 % más
-    nivelElegirClase: 15,  // Al llegar a este nivel de abeja se elige clase
+    nivelElegirClase: 30,  // Al llegar a este nivel de abeja se elige clase
     monstruoHp: 240,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
     monstruoAtk: 54,
@@ -49,7 +49,7 @@ gdjs.abeja.BALANCE = {
     experienciaBase: 5,  // Experiencia del primer nivel
     experienciaCrecimiento: 0.15,  // Cada nivel pide este % más
     nivelBonus: 0.01,  // 0.01 = +1 % por nivel
-    nivelMaximo: 100,  // Tope de nivel de la abeja
+    nivelMaximo: 300,  // Tope de nivel de la abeja
     ticketsIniciales: 15,
     minutosPorTicketTiempo: 5,
     diamantesPorMinuto: 1,  // para terminar la espera ya
@@ -64,6 +64,10 @@ gdjs.abeja.BALANCE = {
     lugarCompanero4: 50,
     lugarCompanero5: 90,
     constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
+    nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad
+    nivelDespertar: 250,  // Supuesto
+    experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
+    experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -180,6 +184,51 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Bonificación de Velocidad de Ataque", "codigo": "bonusVelocidad", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
     {"nombre": "Aumento de daño final", "codigo": "danoFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
     {"nombre": "Reducción de daño final", "codigo": "reducFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+  ],
+  // ---- Árbol de personajes (dato de Macarena): fases por clase y camino (hoja Personajes) ----
+  // clase (0 abeja, 1 mago, 2 arquero, 3 espadachín), camino (0 ninguno, 1 luz, 2 oscuridad), desde nivel, nombre, dibujo, atributos que suma, pasiva (texto)
+  personajes: [
+    {"clase": 0, "camino": 0, "nivel": 1, "nombre": "Abeja", "skin": "base", "atributos": {}, "pasiva": "—"},
+    {"clase": 0, "camino": 0, "nivel": 15, "nombre": "Abeja Aventurera", "skin": "aventurera", "atributos": {"bonusHp": 0.03, "bonusAtk": 0.03}, "pasiva": "Alas de exploradora: +3 % de vida y ataque."},
+    {"clase": 1, "camino": 0, "nivel": 30, "nombre": "Mago", "skin": "mago", "atributos": {"criticoHab": 0.05, "danoHab": 0.05}, "pasiva": "Polen mareante: las habilidades ralentizan al enemigo 10 % por 3 s."},
+    {"clase": 1, "camino": 1, "nivel": 50, "nombre": "Mago Clérigo", "skin": "mago_luz_50", "atributos": {"criticoHab": 0.08, "danoHab": 0.1, "recuperacion": 0.002, "tasaCuracion": 0.03}, "pasiva": "Bendición de miel: cada habilidad cura 2 % de la vida máxima."},
+    {"clase": 1, "camino": 1, "nivel": 70, "nombre": "Mago Sacerdote", "skin": "mago_luz_70", "atributos": {"criticoHab": 0.1, "danoHab": 0.15, "recuperacion": 0.003, "tasaCuracion": 0.05}, "pasiva": "Néctar persistente: aturdir y ralentizar duran 30 % más."},
+    {"clase": 1, "camino": 1, "nivel": 100, "nombre": "Mago Sabio", "skin": "mago_luz_100", "atributos": {"criticoHab": 0.13, "danoHab": 0.2, "recuperacion": 0.004, "tasaCuracion": 0.07}, "pasiva": "Aura sagrada: +10 % de reducción de daño mientras haya una habilidad activa."},
+    {"clase": 1, "camino": 1, "nivel": 150, "nombre": "Obispo", "skin": "mago_luz_150", "atributos": {"criticoHab": 0.16, "danoHab": 0.25, "recuperacion": 0.005, "tasaCuracion": 0.09}, "pasiva": "Colmena sagrada: cada habilidad sube 10 % el daño de la siguiente (máx. 5)."},
+    {"clase": 1, "camino": 1, "nivel": 200, "nombre": "Soberano de la radiancia", "skin": "mago_luz_200", "atributos": {"criticoHab": 0.2, "danoHab": 0.3, "recuperacion": 0.006, "tasaCuracion": 0.12}, "pasiva": "Luz de la reina: al bajar del 30 % de vida, cura 20 % (1 vez por oleada)."},
+    {"clase": 1, "camino": 1, "nivel": 250, "nombre": "Azrael", "skin": "mago_luz_despertar", "atributos": {"criticoHab": 0.25, "danoHab": 0.4, "recuperacion": 0.008, "tasaCuracion": 0.15}, "pasiva": "Ala del juicio: las habilidades ignoran 30 % de la reducción de daño del enemigo."},
+    {"clase": 1, "camino": 2, "nivel": 50, "nombre": "Mago Arcano", "skin": "mago_oscuridad_50", "atributos": {"criticoHab": 0.08, "danoHab": 0.1, "danoCriticoHab": 0.1, "aturdimiento": 0.02}, "pasiva": "Polen arcano: las habilidades queman 3 % del daño por segundo durante 3 s."},
+    {"clase": 1, "camino": 2, "nivel": 70, "nombre": "Hechicero Arcano", "skin": "mago_oscuridad_70", "atributos": {"criticoHab": 0.1, "danoHab": 0.2, "danoCriticoHab": 0.2, "aturdimiento": 0.03}, "pasiva": "Tormenta de polen: +30 % de daño a enemigos con menos del 50 % de vida."},
+    {"clase": 1, "camino": 2, "nivel": 100, "nombre": "Archimago", "skin": "mago_oscuridad_100", "atributos": {"criticoHab": 0.13, "danoHab": 0.3, "danoCriticoHab": 0.3, "aturdimiento": 0.05}, "pasiva": "Eco arcano: después de cada habilidad, el próximo ataque básico hace 200 % de daño."},
+    {"clase": 1, "camino": 2, "nivel": 150, "nombre": "Vidente", "skin": "mago_oscuridad_150", "atributos": {"criticoHab": 0.16, "danoHab": 0.4, "danoCriticoHab": 0.4, "aturdimiento": 0.06}, "pasiva": "Visión del enjambre: +15 % de crítico de habilidad contra jefes."},
+    {"clase": 1, "camino": 2, "nivel": 200, "nombre": "Nigromante", "skin": "mago_oscuridad_200", "atributos": {"criticoHab": 0.2, "danoHab": 0.5, "danoCriticoHab": 0.5, "aturdimiento": 0.08}, "pasiva": "Enjambre de almas: al morir un monstruo, explota con 50 % del ATK."},
+    {"clase": 1, "camino": 2, "nivel": 250, "nombre": "Lucifer", "skin": "mago_oscuridad_despertar", "atributos": {"criticoHab": 0.25, "danoHab": 0.65, "danoCriticoHab": 0.7, "aturdimiento": 0.1}, "pasiva": "Caída del lucero: cada 6 habilidades, una lluvia de fuego de 1000 % del ATK."},
+    {"clase": 2, "camino": 0, "nivel": 30, "nombre": "Arquero", "skin": "arquero", "atributos": {"combo": 0.05, "critico": 0.03}, "pasiva": "Aguijón doble: cada combo dispara 2 aguijones (el 2.º hace 50 %)."},
+    {"clase": 2, "camino": 1, "nivel": 50, "nombre": "Arquero Iniciado", "skin": "arquero_luz_50", "atributos": {"combo": 0.08, "critico": 0.04, "bonusVelocidad": 0.03, "evasion": 0.02}, "pasiva": "Flecha de luz: los críticos curan 1 % de la vida máxima."},
+    {"clase": 2, "camino": 1, "nivel": 70, "nombre": "Arquero Consagrado", "skin": "arquero_luz_70", "atributos": {"combo": 0.1, "critico": 0.05, "bonusVelocidad": 0.05, "evasion": 0.03}, "pasiva": "Ojo de vigía: ignora 20 % de la evasión del enemigo."},
+    {"clase": 2, "camino": 1, "nivel": 100, "nombre": "Arquero Vigía", "skin": "arquero_luz_100", "atributos": {"combo": 0.13, "critico": 0.07, "bonusVelocidad": 0.08, "evasion": 0.05}, "pasiva": "Vuelo veloz: cada 10 s, +3,5 % de velocidad de ataque (hasta 10 veces)."},
+    {"clase": 2, "camino": 1, "nivel": 150, "nombre": "Arquero Serafín", "skin": "arquero_luz_150", "atributos": {"combo": 0.16, "critico": 0.09, "bonusVelocidad": 0.1, "evasion": 0.06}, "pasiva": "Plumas de serafín: +30 % de combo durante 5 s al empezar cada oleada."},
+    {"clase": 2, "camino": 1, "nivel": 200, "nombre": "Soberano del alba", "skin": "arquero_luz_200", "atributos": {"combo": 0.2, "critico": 0.1, "bonusVelocidad": 0.13, "evasion": 0.08}, "pasiva": "Amanecer: los combos disparan un aguijón extra."},
+    {"clase": 2, "camino": 1, "nivel": 250, "nombre": "Uriel", "skin": "arquero_luz_despertar", "atributos": {"combo": 0.25, "critico": 0.12, "bonusVelocidad": 0.15, "evasion": 0.1}, "pasiva": "Fuego del alba: después de un crítico, +15 % de ATK por 1 s."},
+    {"clase": 2, "camino": 2, "nivel": 50, "nombre": "Ballestero", "skin": "arquero_oscuridad_50", "atributos": {"combo": 0.08, "coefCombo": 0.1, "danoCritico": 0.1, "danoJefe": 0.05}, "pasiva": "Ojo compuesto: +1 % de daño por cada 10 % de vida que le quede al enemigo."},
+    {"clase": 2, "camino": 2, "nivel": 70, "nombre": "Ballestero Acechador", "skin": "arquero_oscuridad_70", "atributos": {"combo": 0.1, "coefCombo": 0.2, "danoCritico": 0.2, "danoJefe": 0.08}, "pasiva": "Acecho: el primer ataque de cada oleada siempre es crítico."},
+    {"clase": 2, "camino": 2, "nivel": 100, "nombre": "Ballestero Nocturno", "skin": "arquero_oscuridad_100", "atributos": {"combo": 0.13, "coefCombo": 0.3, "danoCritico": 0.3, "danoJefe": 0.1}, "pasiva": "Lluvia de aguijones: cada ataque básico dispara 2 aguijones (el 2.º hace 30 %)."},
+    {"clase": 2, "camino": 2, "nivel": 150, "nombre": "Ballestero del abismo", "skin": "arquero_oscuridad_150", "atributos": {"combo": 0.16, "coefCombo": 0.4, "danoCritico": 0.4, "danoJefe": 0.13}, "pasiva": "Aguijón del abismo: los críticos hacen 1 % de la vida actual del enemigo."},
+    {"clase": 2, "camino": 2, "nivel": 200, "nombre": "Cazador de Almas", "skin": "arquero_oscuridad_200", "atributos": {"combo": 0.2, "coefCombo": 0.5, "danoCritico": 0.5, "danoJefe": 0.16}, "pasiva": "Cazadora de almas: +5 % de ATK por cada monstruo vencido en la oleada (máx. 5)."},
+    {"clase": 2, "camino": 2, "nivel": 250, "nombre": "Belial", "skin": "arquero_oscuridad_despertar", "atributos": {"combo": 0.25, "coefCombo": 0.65, "danoCritico": 0.7, "danoJefe": 0.2}, "pasiva": "Marca de Belial: los combos bajan 10 % la defensa del enemigo por 3 s."},
+    {"clase": 3, "camino": 0, "nivel": 30, "nombre": "Espadachín", "skin": "espadachin", "atributos": {"contraataque": 0.05, "bonusHp": 0.03}, "pasiva": "Cera protectora: escudo del 10 % de la vida máxima cada 15 s."},
+    {"clase": 3, "camino": 1, "nivel": 50, "nombre": "Espadachín consagrado", "skin": "espadachin_luz_50", "atributos": {"contraataque": 0.08, "bonusHp": 0.05, "bonusDef": 0.05, "reduccion": 0.02}, "pasiva": "Escudo de panal: escudo del 15 % de la vida máxima cada 12 s."},
+    {"clase": 3, "camino": 1, "nivel": 70, "nombre": "Caballero del alba", "skin": "espadachin_luz_70", "atributos": {"contraataque": 0.1, "bonusHp": 0.08, "bonusDef": 0.08, "reduccion": 0.03}, "pasiva": "Guardiana: +0,2 % de reducción de daño por cada 1 % de vida perdida."},
+    {"clase": 3, "camino": 1, "nivel": 100, "nombre": "Paladín Radiante", "skin": "espadachin_luz_100", "atributos": {"contraataque": 0.13, "bonusHp": 0.1, "bonusDef": 0.1, "reduccion": 0.04}, "pasiva": "Juramento: los contraataques curan 2 % de la vida máxima."},
+    {"clase": 3, "camino": 1, "nivel": 150, "nombre": "Templario Serafín", "skin": "espadachin_luz_150", "atributos": {"contraataque": 0.16, "bonusHp": 0.13, "bonusDef": 0.13, "reduccion": 0.05}, "pasiva": "Alas de serafín: +30 % de contraataque y +20 % de su daño."},
+    {"clase": 3, "camino": 1, "nivel": 200, "nombre": "Soberano del Filo", "skin": "espadachin_luz_200", "atributos": {"contraataque": 0.2, "bonusHp": 0.16, "bonusDef": 0.16, "reduccion": 0.06}, "pasiva": "Filo soberano: +50 % de defensa durante 8 s al empezar cada oleada."},
+    {"clase": 3, "camino": 1, "nivel": 250, "nombre": "Miguel", "skin": "espadachin_luz_despertar", "atributos": {"contraataque": 0.25, "bonusHp": 0.2, "bonusDef": 0.2, "reduccion": 0.08}, "pasiva": "Espada de Miguel: al recibir un golpe mortal, queda con 1 de vida (1 vez por oleada)."},
+    {"clase": 3, "camino": 2, "nivel": 50, "nombre": "Berserker", "skin": "espadachin_oscuridad_50", "atributos": {"contraataque": 0.08, "coefContraataque": 0.1, "bonusAtk": 0.05, "danoFinal": 0.02}, "pasiva": "Espinas de abeja: devuelve el 20 % del daño recibido."},
+    {"clase": 3, "camino": 2, "nivel": 70, "nombre": "Bruto del abismo", "skin": "espadachin_oscuridad_70", "atributos": {"contraataque": 0.1, "coefContraataque": 0.2, "bonusAtk": 0.08, "danoFinal": 0.04}, "pasiva": "Furia: +0,3 % de ATK por cada 1 % de vida perdida."},
+    {"clase": 3, "camino": 2, "nivel": 100, "nombre": "Segador Nocturno", "skin": "espadachin_oscuridad_100", "atributos": {"contraataque": 0.13, "coefContraataque": 0.3, "bonusAtk": 0.1, "danoFinal": 0.06}, "pasiva": "Siega: los contraataques hacen 1 % de la vida actual del enemigo."},
+    {"clase": 3, "camino": 2, "nivel": 150, "nombre": "Verdugo de las Tinieblas", "skin": "espadachin_oscuridad_150", "atributos": {"contraataque": 0.16, "coefContraataque": 0.4, "bonusAtk": 0.13, "danoFinal": 0.08}, "pasiva": "Verdugo: +30 % de daño a enemigos con menos del 30 % de vida."},
+    {"clase": 3, "camino": 2, "nivel": 200, "nombre": "Devorador de Almas", "skin": "espadachin_oscuridad_200", "atributos": {"contraataque": 0.2, "coefContraataque": 0.5, "bonusAtk": 0.16, "danoFinal": 0.1}, "pasiva": "Devorar: cada monstruo vencido cura 3 % de la vida máxima."},
+    {"clase": 3, "camino": 2, "nivel": 250, "nombre": "Azazel", "skin": "espadachin_oscuridad_despertar", "atributos": {"contraataque": 0.25, "coefContraataque": 0.65, "bonusAtk": 0.2, "danoFinal": 0.13}, "pasiva": "Ira de Azazel: por debajo del 50 % de vida, +25 % de daño final."},
   ],
   // ---- Clases (hoja Clases) ----
   // multiplicadores de hp, atk, def y velocidad; critico y danoCritico se suman

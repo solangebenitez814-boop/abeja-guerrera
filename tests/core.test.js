@@ -50,7 +50,7 @@ check(!j.mejorarColmena(), "la colmena no pasa de 30");
   e.avanzar(1e6);
   check(e.terminarMejoraColmena() && e.guardado.colmena === 11, "pasado el tiempo, Mejorar la sube");
 }
-check(!j.elegirClase(1), "no se elige clase antes del nivel 15");
+check(!j.elegirClase(1), "no se elige clase antes del nivel 30");
 // Nivel de la abeja: sube solo con la colmena
 const PA = B.parametros;
 let a = nuevo(21);
@@ -66,13 +66,13 @@ check(a.stats.atk > atk1, "subir de nivel sube los stats");
 a.guardado.colmena = 10; const xpAntes = a.guardado.experiencia; a.tocarColmena(); a.descartar();
 check(a.guardado.experiencia - xpAntes === 10 * PA.experienciaPorTap || a.guardado.nivel > 2, "con colmena 10 cada tap da 10 veces más");
 while (a.guardado.nivel < PA.nivelElegirClase - 1) { a.tocarColmena(); a.descartar(); }
-check(!a.necesitaElegirClase(), "en nivel 14 todavía no se elige clase");
+check(!a.necesitaElegirClase(), "en nivel 29 todavía no se elige clase");
 while (a.guardado.nivel < PA.nivelElegirClase) { a.tocarColmena(); a.descartar(); }
-check(a.necesitaElegirClase() && a.elegirClase(3) && a.clase().nombre === "Espadachín", "a nivel 15 se elige clase");
+check(a.necesitaElegirClase() && a.elegirClase(3) && a.clase().nombre === "Espadachín", "a nivel 30 se elige clase");
 a.guardado.nivel = PA.nivelMaximo; a.tocarColmena(); a.descartar();
 check(a.guardado.nivel === PA.nivelMaximo && a.experienciaParaSubir() === 0, "nivel máximo " + PA.nivelMaximo);
 j.guardado.nivel = PA.nivelElegirClase;
-check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "con nivel 15 se elige Mago");
+check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "con nivel 30 se elige Mago");
 check(!j.elegirClase(2), "la clase se elige una sola vez");
 // Compañeros y habilidades
 const P = B.parametros;
@@ -137,13 +137,31 @@ k.guardado.diamantes = P.tiradaGrandeDiamantes;
 check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
 k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
 check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
-// Apariencia según nivel y clase
+// Curva de experiencia: hasta el 50 crece un %, después en línea recta (igual que la hoja Niveles de abeja)
+const cx = nuevo(2); let totalExp = 0;
+for (let n = 1; n < 100; n++) { cx.guardado.nivel = n; totalExp += cx.experienciaParaSubir(); }
+check(totalExp === 634479, "experiencia total hasta nivel 100 = 634.479 (hoja Niveles de abeja)");
+// Árbol de personajes (dato de Macarena): Abeja → Aventurera (15) → clase (30) → luz u oscuridad (50) → … → despertar
 let sk = nuevo(41);
-check(sk.skinAbeja() === "base", "empieza con el dibujo base");
-sk.guardado.nivel = 15; sk.elegirClase(1);
-check(sk.skinAbeja() === "mago_15", "a nivel 15 con Mago: mago_15");
-sk.guardado.nivel = 30; check(sk.skinAbeja() === "mago_30", "a nivel 30 evoluciona");
-sk.guardado.nivel = 70; check(sk.skinAbeja() === "mago_70", "a nivel 70 es abeja reina");
+check(sk.skinAbeja() === "base" && sk.nombrePersonaje() === "Abeja", "empieza como Abeja con el dibujo base");
+sk.guardado.nivel = 15; sk.calcularStats();
+check(sk.nombrePersonaje() === "Abeja Aventurera" && sk.skinAbeja() === "aventurera" && !sk.necesitaElegirClase(), "nivel 15: Abeja Aventurera (todavía sin clase)");
+check(Math.abs(sk.stats.bonusHp - 0.03) < 1e-12, "la Aventurera suma +3 % de vida");
+sk.guardado.nivel = 30; sk.elegirClase(1);
+check(sk.nombrePersonaje() === "Mago" && sk.skinAbeja() === "mago" && sk.skinsAlternativas().indexOf("mago_30") > 0, "nivel 30: Mago (si falta el dibujo nuevo usa mago_30)");
+sk.guardado.nivel = 49; check(!sk.necesitaElegirCamino(), "en 49 todavía no se elige camino");
+sk.guardado.nivel = 50; check(sk.necesitaElegirCamino() && sk.eligiendo(), "en 50 se elige luz u oscuridad (la pelea se pausa)");
+check(sk.caminos()[0].primera.nombre === "Mago Clérigo" && sk.caminos()[1].despertar.nombre === "Lucifer", "caminos del Mago: Clérigo (luz) … Lucifer (oscuridad)");
+check(sk.elegirCamino(2) && sk.nombrePersonaje() === "Mago Arcano" && sk.skinAbeja() === "mago_oscuridad_50", "elegir oscuridad: Mago Arcano");
+check(!sk.elegirCamino(1), "el camino se elige una sola vez");
+sk.guardado.nivel = 100; sk.calcularStats();
+check(sk.nombrePersonaje() === "Archimago" && sk.skinsAlternativas()[1] === "mago_oscuridad_70", "nivel 100: Archimago (si falta, usa el dibujo de 70)");
+sk.guardado.nivel = B.parametros.nivelDespertar; sk.calcularStats();
+check(sk.nombrePersonaje() === "Lucifer" && sk.skinAbeja() === "mago_oscuridad_despertar", "despertar: Lucifer");
+const ce = nuevo(9); ce.guardado.clase = 3; ce.guardado.camino = 1; ce.guardado.nivel = 70; ce.calcularStats();
+check(ce.nombrePersonaje() === "Caballero del alba" && ce.stats.contraataque > 0 && ce.stats.bonusDef > 0, "Espadachín luz 70: Caballero del alba, con contraataque y defensa");
+const pvClase = nuevo(9); pvClase.guardado.clase = 2; pvClase.guardado.nivel = 20; pvClase.calcularStats();
+check(pvClase.nombrePersonaje() === "Arquero" && pvClase.skinsAlternativas().indexOf("arquero_15") >= 0, "partida vieja con clase en nivel 20: sigue siendo Arquero");
 
 // AUTO de habilidades apagado: esperan un toque
 let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
@@ -197,8 +215,8 @@ check(kn.nivelTienda("companeros").nivel === 25 && kn.siguienteNivelTienda("comp
 let kg = nuevo(11); kg.guardado.tickets.companeros = 1000; kg.guardado.garantia.companeros = P.garantiaCada - 1;
 const rg = kg.sortear("companeros", 1);
 check(rg[0] === 1, "la garantía en nivel 1 da Normal (la única de ese nivel)");
-const vieja2 = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [20, 10, 5, 0, 0, 0, 0, 0], habilidades: [0, 0, 0, 0, 0, 0, 0, 0] } });
-check(vieja2.guardado.tiradas.companeros === 35 && vieja2.nivelTienda("companeros").nivel === 3, "una partida vieja cuenta sus tiradas: nivel " + vieja2.nivelTienda("companeros").nivel);
+const viejaClase = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [20, 10, 5, 0, 0, 0, 0, 0], habilidades: [0, 0, 0, 0, 0, 0, 0, 0] } });
+check(viejaClase.guardado.tiradas.companeros === 35 && viejaClase.nivelTienda("companeros").nivel === 3, "una partida vieja cuenta sus tiradas: nivel " + viejaClase.nivelTienda("companeros").nivel);
 
 let k2 = nuevo(5); k2.guardado.tickets.companeros = 100000;
 let maxSinMitico = 0;
