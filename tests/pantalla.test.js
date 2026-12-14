@@ -311,7 +311,19 @@ check(txt("TxtNombre").includes("Ballestero Nocturno"), "nivel 100: " + txt("Txt
 console.log("Pantalla Progreso de Evolución:");
 check(actual.nombre === "Juego", "estamos en la pelea");
 tocarEn(50, 50); frame();
-check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolución");
+check(actual.nombre === "Clase", "tocar el retrato abre la pantalla Clase");
+console.log("Pantalla Clase:");
+check(txt("TxtClaseNivel") === "100" && txt("TxtClaseValor", 0).replace("\n", " ") === "Ballestero Nocturno" && txt("TxtClaseValor", 1) === "Proyectil" && txt("TxtClaseValor", 2) === "Oscuridad", "nivel y filas Clase / Armamento / Loc.: " + [0, 1, 2].map((i) => txt("TxtClaseValor", i).replace("\n", " ")).join(" · "));
+check(actual.objetos.SprClaseSkin[0].anim === "arquero_oscuridad_100" && actual.objetos.SprClasePoder[0].anim === "arquero" && txt("TxtClaseActNombre") === "Flecha de Hoja", "retrato con la skin actual y la habilidad activa de la clase");
+check(/^\d.*\/\d/.test(txt("TxtClaseExp")) && txt("TxtClaseAviso") === "Alcanza Nv.150 de abeja para evolucionar (100/150)", "experiencia " + txt("TxtClaseExp") + " · " + txt("TxtClaseAviso"));
+const pasivasVis = actual.objetos.SprClasePasiva.filter((o) => !o.oculto).map((o) => o.anim);
+check(pasivasVis.join() === "arquero,arquero_oscuridad_50,arquero_oscuridad_70,arquero_oscuridad_100" && txt("TxtClasePasivaNivel", 4) === "Nv.150", "pasivas: las 4 ya ganadas con su dibujo y la de Nv.150 todavía con \"?\": " + pasivasVis.join(" "));
+tocarEn(592, 1004);
+check(!oculto("TxtClasePasivaInfo") && txt("TxtClasePasivaInfo").includes("Bloqueada"), "tocar una pasiva muestra qué hace: " + txt("TxtClasePasivaInfo").split("\n")[0]);
+tocarEn(360, 600);
+check(oculto("TxtClasePasivaInfo"), "otro toque cierra el cartelito");
+tocarEn(528, 121); frame();
+check(actual.nombre === "Evolucion", "el botón Progreso de Evolución abre el árbol");
 {
   const ev = gdjs.abeja.estado, sk = actual.objetos.SprEvoSkin;
   const vis = (n) => actual.objetos[n].filter((o) => !o.oculto);
@@ -326,7 +338,11 @@ check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolu
   cursor = [600, 600]; presionado = true; frame(); cursor = [2600, 600]; frame(); presionado = false; soltado = true; frame();
   check(ev.evoScroll === 0 && !sk[0].oculto && sk[0].anim === "base" && txt("TxtEvoNombre", 0) === "Abeja" && vis("TxtEvoNivel").length >= 3, "al principio se ven la Abeja, la Aventurera y las etiquetas de nivel");
   tocar("BtnVolver"); frame();
-  check(actual.nombre === "Juego", "Volver lleva a la pelea");
+  check(actual.nombre === "Clase", "la X vuelve a la pantalla Clase");
+  tocarEn(362, 1196); frame();
+  check(actual.nombre === "Evolucion", "Ir a Evolución también abre el árbol");
+  tocar("BtnVolver"); frame(); tocar("BtnCerrarClase"); frame();
+  check(actual.nombre === "Juego", "la X de Clase vuelve a la pelea");
 }
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");

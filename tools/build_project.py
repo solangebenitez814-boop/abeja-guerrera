@@ -36,7 +36,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
-CON_BORDE |= {"TxtEvoNombre"}  # nombres en los cartelitos del árbol de evolución
+CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -499,7 +499,35 @@ def main():
                  ("SprEvoCartel", [("cartel", "evo_cartel_nombre.png")], *fuera, 5, N_PJ),
                  ("SprEvoCandado", [("candado", "evo_candado.png")], *fuera, 6, N_PJ)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion]
+    # Pantalla Clase (ficha como la de LoM, sobre el fondo de Macarena); se abre tocando el retrato
+    marron = "90;55;30"
+    clase = scene("Clase", [
+        ("TxtClaseNivel", "1", 26, W, True, "left", [fuera]),
+        ("TxtClaseExp", "0/5", 18, W, True, "left", [fuera]),
+        ("TxtClaseProgreso", "Progreso de\nEvolución", 18, W, True, "center", [fuera]),
+        ("TxtClaseEtiqueta", "Clase", 12, W, True, "left", [fuera] * 3),
+        ("TxtClaseValor", "Abeja", 19, marron, True, "left", [fuera] * 3),
+        ("TxtClaseIntro", "Introducción", 18, "120;90;60", True, "left", [fuera]),
+        ("TxtClaseCintaActiva", "Habilidad Activa", 24, marron, True, "left", [fuera]),
+        ("TxtClaseActNombre", "", 24, "130;80;30", True, "left", [fuera]),
+        ("TxtClaseActTexto", "", 19, "60;130;40", True, "left", [fuera]),
+        ("TxtClaseCintaPasiva", "Habilidad Pasiva", 24, marron, True, "left", [fuera]),
+        ("TxtClasePasivaNivel", "Nv.15", 14, marron, True, "left", [fuera] * 5),
+        ("TxtClasePasivaInfo", "", 19, marron, True, "center", [fuera]),
+        ("TxtClaseAviso", "", 20, "255;245;220", True, "left", [fuera]),
+        ("TxtClaseIr", "Ir a Evolución", 30, W, True, "left", [fuera]),
+        ("TxtClaseTab", "Clase", 22, W, True, "left", [fuera]),
+        ("TxtClaseTabHab", "Habilidad", 20, "230;215;190", True, "left", [fuera]),
+        ("BtnCerrarClase", "X", 34, "0;0;0", True, "center", [(670, 18)]),
+    ], {"TxtClasePasivaInfo"}, "clase.js",
+        "PANTALLA CLASE (como la ficha de clase de Legend of Mushroom): skin, nivel, experiencia, clase,\n"
+        "habilidad activa y 5 pasivas. Los botones naranja y azul abren el Progreso de Evolución.",
+        sprites=[("SprClaseFondo", [("fondo", "fondo_pantalla_clase.jpg")], 0, 0, 0),
+                 ("SprClaseSkin", skins_abeja(), *fuera, 4),
+                 ("SprClasePoder", [(k, f"poder_{k}.png") for k in ("abeja", "mago", "arquero", "espadachin")], *fuera, 4),
+                 ("SprClasePasiva", skins_abeja(), *fuera, 4, 5)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase]
 
     project = {
         "firstLayout": "Juego",
