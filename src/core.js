@@ -19,7 +19,7 @@ gdjs.abeja = gdjs.abeja || {};
 gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   const P = B.parametros;
   const azar = aleatorio || Math.random;
-  const PAUSA_ENTRE_OLEADAS = 0.6; // segundos de "caminar" entre oleadas
+  const PAUSA_ENTRE_OLEADAS = 1.5; // segundos de "caminar" entre oleadas (el fondo se mueve y la abeja da pasitos)
   const ATAQUES_MONSTRUO_POR_SEG = 1;
   const CONSTANTE_DEFENSA = 100; // daño recibido = ATK × 100 / (100 + DEF)
 
