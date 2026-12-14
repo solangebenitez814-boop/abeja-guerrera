@@ -319,7 +319,7 @@ def main():
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
-                 ("SprMonstruo", [("monstruo", "monstruo.png")], 470, 350),
+                 ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))], 470, 350),  # un bicho y un jefe por mapa
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
                  ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
