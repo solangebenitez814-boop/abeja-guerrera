@@ -331,8 +331,16 @@ def main():
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))], 470, 350),
-                 ("SprVsAbeja", skins_abeja(), -500, -500, 55),  # presentación "VS" del jefe
-                 ("SprVsJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], -500, -500, 55),
+                 # indicador de oleada y botón Desafiar (arte del hilo de arte)
+                 ("SprOlaBarra", [("vacia", "oleada_barra_vacia.png")], -500, -500, 7),
+                 ("SprOlaLlena", [(f"p{k}", f"oleada_barra_llena_{k}.png") for k in range(1, 6)], -500, -500, 8),
+                 ("SprOlaCelda", [("apagada", "oleada_celda_apagada.png"), ("encendida", "oleada_celda_encendida.png"), ("actual", "oleada_celda_actual.png")], -500, -500, 9, 4),
+                 ("SprOlaJefe", [("rojo", "oleada_jefe.png"), ("gris", "oleada_jefe_apagado.png")], -500, -500, 9),
+                 ("SprDesafiar", [("desafiar", "boton_desafiar.png")], -500, -500, 9),
+                 ("SprVsFondo", [("fondo", "fondo_vs.jpg")], -500, -500, 70),  # presentación "VS" del jefe (pantalla entera, encima de todo)
+                 ("SprVsAbeja", skins_abeja(), -500, -500, 71),
+                 ("SprVsLetras", [("vs", "letras_vs.png")], -500, -500, 73),
+                 ("SprVsJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], -500, -500, 72),
                  ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)], -500, -500, 4, 2),  # oleadas de 3: los que esperan
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
