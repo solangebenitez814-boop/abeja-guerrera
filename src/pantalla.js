@@ -80,11 +80,10 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
-  else if (dentro(6, 4, 112, 112)) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); } // el retrato abre la pantalla Clase
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
-  else if (dentro(NAV(2).x1, NAV(2).y1, NAV(2).x2, NAV(2).y2) || tocado(btnHabilidades)) { estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); }
+  else if (dentro(NAV(2).x1, NAV(2).y1, NAV(2).x2, NAV(2).y2) || tocado(btnHabilidades)) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); } // pedido de Macarena: Clase reemplaza a Habilidades en la barra (a Habilidades se entra desde Clase)
   else if (dentro(NAV(3).x1, NAV(3).y1, NAV(3).x2, NAV(3).y2) || tocado(btnTienda)) { estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
   else {
     for (let i = 0; i < j.lugares("habilidades"); i++) {
@@ -831,7 +830,7 @@ if (sprNavTienda && btnTienda) {
   sprNavTienda.setScale(0.5); sprNavTienda.setX((c.x1 + c.x2) / 2 - 32); sprNavTienda.setY(c.y1 + 1);
   btnTienda.setX((c.x1 + c.x2) / 2 - 10); btnTienda.setY(c.y1 + 20); // zona de toque
 }
-// Ícono de Habilidades (libro de hechizos), igual que la Tienda: solo el dibujo
+// Ícono de Clase (reemplaza al de Habilidades), igual que la Tienda: solo el dibujo
 const sprNavHab = obj("SprNavHabilidades");
 if (sprNavHab && btnHabilidades) {
   const c = NAV(2);

@@ -289,7 +289,7 @@ def main():
         # Pestañas
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1222)]),
-        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1222)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1222)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1222)]),
         # Elegir clase (ventana encima de todo)
         ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
@@ -342,7 +342,7 @@ def main():
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
                  ("SprHabFila", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 6, 5),  # íconos de las equipadas
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
@@ -390,7 +390,7 @@ def main():
             ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
             ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
             ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
-            ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+            ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
             ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
             # Ficha de una habilidad (ventana encima de todo)
             ("TxtDetTitulo", "Detalles de " + titulo, 30, W, True, "left", [fuera]),
@@ -426,7 +426,7 @@ def main():
                      ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
                      ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
                      ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                     ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                     ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
@@ -449,7 +449,7 @@ def main():
         ("BtnSortear35", "Invocar 35 veces", 26, W, True, "center", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
-        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         ("TxtResTitulo", "Enhorabuena por conseguir", 30, "255;250;220", True, "left", [fuera]),
         ("TxtResBoton", "Invocar 15 veces", 24, W, True, "left", [fuera] * 2),
@@ -478,7 +478,7 @@ def main():
                  ("SprResIcono", iconos_hab + iconos_comp, *fuera, 55, 35),  # lo que tocó, uno por casillero
                  ("SprResMoneda", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png"), ("diamante", "diamante.png")], *fuera, 55, 2),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)

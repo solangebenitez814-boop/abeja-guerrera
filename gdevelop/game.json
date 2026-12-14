@@ -2441,6 +2441,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/nav_clase.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/nav_clase.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/nav_companeros.png",
         "kind": "image",
         "metadata": "",
@@ -12709,7 +12717,7 @@
           "behaviors": [],
           "animations": [
             {
-              "name": "habilidades",
+              "name": "clase",
               "useMultipleDirections": false,
               "directions": [
                 {
@@ -12719,7 +12727,7 @@
                   "sprites": [
                     {
                       "hasCustomCollisionMask": false,
-                      "image": "arte/nav_habilidades.png",
+                      "image": "arte/nav_clase.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -15166,7 +15174,7 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Habilidades",
+          "string": "Clase",
           "font": "",
           "textAlignment": "center",
           "characterSize": 18,
@@ -15189,7 +15197,7 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Habilidades",
+            "text": "Clase",
             "font": "",
             "textAlignment": "center",
             "verticalTextAlignment": "top",
@@ -17624,11 +17632,10 @@
             "  else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }",
             "  else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;",
             "  else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;",
-            "  else if (dentro(6, 4, 112, 112)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Clase\"); } // el retrato abre la pantalla Clase",
             "  else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;",
             "  else if (tocado(btnReiniciar)) { U.reiniciar(); return; }",
             "  else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Companeros\"); }",
-            "  else if (dentro(NAV(2).x1, NAV(2).y1, NAV(2).x2, NAV(2).y2) || tocado(btnHabilidades)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Habilidades\"); }",
+            "  else if (dentro(NAV(2).x1, NAV(2).y1, NAV(2).x2, NAV(2).y2) || tocado(btnHabilidades)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Clase\"); } // pedido de Macarena: Clase reemplaza a Habilidades en la barra (a Habilidades se entra desde Clase)",
             "  else if (dentro(NAV(3).x1, NAV(3).y1, NAV(3).x2, NAV(3).y2) || tocado(btnTienda)) { estado.verResultados = false; return U.irA(runtimeScene, \"Tienda\"); }",
             "  else {",
             "    for (let i = 0; i < j.lugares(\"habilidades\"); i++) {",
@@ -18375,7 +18382,7 @@
             "  sprNavTienda.setScale(0.5); sprNavTienda.setX((c.x1 + c.x2) / 2 - 32); sprNavTienda.setY(c.y1 + 1);",
             "  btnTienda.setX((c.x1 + c.x2) / 2 - 10); btnTienda.setY(c.y1 + 20); // zona de toque",
             "}",
-            "// Ícono de Habilidades (libro de hechizos), igual que la Tienda: solo el dibujo",
+            "// Ícono de Clase (reemplaza al de Habilidades), igual que la Tienda: solo el dibujo",
             "const sprNavHab = obj(\"SprNavHabilidades\");",
             "if (sprNavHab && btnHabilidades) {",
             "  const c = NAV(2);",
@@ -32501,7 +32508,7 @@
           "behaviors": [],
           "animations": [
             {
-              "name": "habilidades",
+              "name": "clase",
               "useMultipleDirections": false,
               "directions": [
                 {
@@ -32511,7 +32518,7 @@
                   "sprites": [
                     {
                       "hasCustomCollisionMask": false,
-                      "image": "arte/nav_habilidades.png",
+                      "image": "arte/nav_clase.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -37089,7 +37096,7 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Habilidades",
+          "string": "Clase",
           "font": "",
           "textAlignment": "center",
           "characterSize": 18,
@@ -37112,7 +37119,7 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Habilidades",
+            "text": "Clase",
             "font": "",
             "textAlignment": "center",
             "verticalTextAlignment": "top",
@@ -40563,8 +40570,8 @@
             "}",
             "if (toque) {",
             "  if (dentro(INFO)) estado.detalle = -1;",
-            "  else if (dentro(NAV(esComp ? 1 : 2))) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Juego\"); } // tocar de nuevo su botón cierra y vuelve a la pelea",
-            "  else if (dentro(NAV(esComp ? 2 : 1))) { estado.mensaje = \"\"; return U.irA(runtimeScene, otra); }",
+            "  else if (dentro(NAV(1))) { estado.mensaje = \"\"; return U.irA(runtimeScene, esComp ? \"Juego\" : \"Companeros\"); } // en Compañeros, tocarlo de nuevo vuelve a la pelea",
+            "  else if (dentro(NAV(2))) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Clase\"); } // Clase (a Habilidades se entra desde ahí)",
             "  else if (dentro(NAV(3))) { estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, \"Tienda\"); }",
             "  else if (dentro(BTN_AUTO[0])) {",
             "    j.equiparMejores(tipo);",
@@ -40705,17 +40712,17 @@
             "// =====================================================================",
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
-            "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
+            "    [obj(\"BtnHabilidades\"), \"Clase\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
             "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
             "    if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea",
-            "    if (i === (esComp ? 1 : 2)) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, \"255;230;150\", 140); // la abierta, resaltada",
+            "    if (i === 1 && esComp) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, \"255;230;150\", 140); // la abierta, resaltada",
             "    if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    R(c.x1, c.y1, c.x2, c.y2, \"90;70;50\");",
-            "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === (esComp ? 1 : 2) ? 255 : 170);",
+            "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 1 && esComp ? 255 : 170);",
             "    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);",
             "    U.ponerColor(p[0], \"0;0;0\");",
             "  });",
@@ -49986,7 +49993,7 @@
           "behaviors": [],
           "animations": [
             {
-              "name": "habilidades",
+              "name": "clase",
               "useMultipleDirections": false,
               "directions": [
                 {
@@ -49996,7 +50003,7 @@
                   "sprites": [
                     {
                       "hasCustomCollisionMask": false,
-                      "image": "arte/nav_habilidades.png",
+                      "image": "arte/nav_clase.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -50759,7 +50766,7 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Habilidades",
+          "string": "Clase",
           "font": "",
           "textAlignment": "center",
           "characterSize": 18,
@@ -50782,7 +50789,7 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Habilidades",
+            "text": "Clase",
             "font": "",
             "textAlignment": "center",
             "verticalTextAlignment": "top",
@@ -53436,8 +53443,8 @@
             "}",
             "if (toque) {",
             "  if (dentro(INFO)) estado.detalle = -1;",
-            "  else if (dentro(NAV(esComp ? 1 : 2))) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Juego\"); } // tocar de nuevo su botón cierra y vuelve a la pelea",
-            "  else if (dentro(NAV(esComp ? 2 : 1))) { estado.mensaje = \"\"; return U.irA(runtimeScene, otra); }",
+            "  else if (dentro(NAV(1))) { estado.mensaje = \"\"; return U.irA(runtimeScene, esComp ? \"Juego\" : \"Companeros\"); } // en Compañeros, tocarlo de nuevo vuelve a la pelea",
+            "  else if (dentro(NAV(2))) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Clase\"); } // Clase (a Habilidades se entra desde ahí)",
             "  else if (dentro(NAV(3))) { estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, \"Tienda\"); }",
             "  else if (dentro(BTN_AUTO[0])) {",
             "    j.equiparMejores(tipo);",
@@ -53578,17 +53585,17 @@
             "// =====================================================================",
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
-            "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
+            "    [obj(\"BtnHabilidades\"), \"Clase\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
             "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
             "    if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea",
-            "    if (i === (esComp ? 1 : 2)) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, \"255;230;150\", 140); // la abierta, resaltada",
+            "    if (i === 1 && esComp) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, \"255;230;150\", 140); // la abierta, resaltada",
             "    if (i === 3 && sprNavTienda) { U.texto(p[0], \"\"); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 2 && sprNavHab) { U.texto(p[0], \"\"); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    if (i === 1 && sprNavComp) { U.texto(p[0], \"\"); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }",
             "    R(c.x1, c.y1, c.x2, c.y2, \"90;70;50\");",
-            "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === (esComp ? 1 : 2) ? 255 : 170);",
+            "    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 1 && esComp ? 255 : 170);",
             "    centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);",
             "    U.ponerColor(p[0], \"0;0;0\");",
             "  });",
@@ -59520,7 +59527,7 @@
           "behaviors": [],
           "animations": [
             {
-              "name": "habilidades",
+              "name": "clase",
               "useMultipleDirections": false,
               "directions": [
                 {
@@ -59530,7 +59537,7 @@
                   "sprites": [
                     {
                       "hasCustomCollisionMask": false,
-                      "image": "arte/nav_habilidades.png",
+                      "image": "arte/nav_clase.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -60035,7 +60042,7 @@
           "variables": [],
           "effects": [],
           "behaviors": [],
-          "string": "Habilidades",
+          "string": "Clase",
           "font": "",
           "textAlignment": "center",
           "characterSize": 18,
@@ -60058,7 +60065,7 @@
             "shadowOpacity": 127,
             "smoothed": true,
             "underlined": false,
-            "text": "Habilidades",
+            "text": "Clase",
             "font": "",
             "textAlignment": "center",
             "verticalTextAlignment": "top",
@@ -62526,7 +62533,7 @@
             "  else if (dentro(BTN.treinta)) sortearDeNuevo(estado.tienda, P.tiradaGrande, false);",
             "  else if (dentro(NAV(3))) { estado.verResultados = false; estado.verProb = false; return U.irA(runtimeScene, \"Juego\"); } // tocar de nuevo Tienda vuelve a la pelea",
             "  else if (dentro(NAV(1))) { estado.verResultados = false; estado.mensaje = \"\"; return U.irA(runtimeScene, \"Companeros\"); }",
-            "  else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = \"\"; return U.irA(runtimeScene, \"Habilidades\"); }",
+            "  else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = \"\"; return U.irA(runtimeScene, \"Clase\"); }",
             "}",
             "const tipo = estado.tienda;",
             "",
@@ -62617,7 +62624,7 @@
             "// =====================================================================",
             "{",
             "  const pestanas = [[obj(\"BtnNavJuego\"), \"Pelea\", \"255;209;26\"], [obj(\"BtnCompaneros\"), \"Compañeros\", \"255;170;220\"],",
-            "    [obj(\"BtnHabilidades\"), \"Habilidades\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
+            "    [obj(\"BtnHabilidades\"), \"Clase\", \"170;200;255\"], [obj(\"BtnTienda\"), \"Tienda\", \"255;230;150\"]];",
             "  const sprNavTienda = obj(\"SprNavTienda\"), sprNavHab = obj(\"SprNavHabilidades\"), sprNavComp = obj(\"SprNavCompaneros\");",
             "  pestanas.forEach(function (p, i) {",
             "    const c = NAV(i);",
@@ -77415,7 +77422,7 @@
             "//   retrato con la skin actual, nivel y experiencia de la abeja; filas Clase / Armamento / Loc.;",
             "//   introducción; Habilidad Activa (el poder de la clase); 5 pasivas (\"?\" mientras estén bloqueadas);",
             "//   \"Alcanza Nv.X para evolucionar\"; botones \"Progreso de Evolución\" e \"Ir a Evolución\" (abren el árbol).",
-            "// Se abre tocando el retrato de la pantalla principal. La X vuelve a la pelea.",
+            "// Se abre con su ícono en la barra de abajo (reemplaza al de Habilidades). La X vuelve a la pelea.",
             "// =====================================================================",
             "const A = gdjs.abeja, U = A.ui;",
             "const estado = U.estado();",

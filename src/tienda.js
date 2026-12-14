@@ -91,7 +91,7 @@ if (toque) {
   else if (dentro(BTN.treinta)) sortearDeNuevo(estado.tienda, P.tiradaGrande, false);
   else if (dentro(NAV(3))) { estado.verResultados = false; estado.verProb = false; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo Tienda vuelve a la pelea
   else if (dentro(NAV(1))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
-  else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); }
+  else if (dentro(NAV(2))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); }
 }
 const tipo = estado.tienda;
 
@@ -182,7 +182,7 @@ TAB.forEach(function (c, i) {
 // =====================================================================
 {
   const pestanas = [[obj("BtnNavJuego"), "Pelea", "255;209;26"], [obj("BtnCompaneros"), "Compañeros", "255;170;220"],
-    [obj("BtnHabilidades"), "Habilidades", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
+    [obj("BtnHabilidades"), "Clase", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   pestanas.forEach(function (p, i) {
     const c = NAV(i);

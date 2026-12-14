@@ -4,7 +4,7 @@
 //   retrato con la skin actual, nivel y experiencia de la abeja; filas Clase / Armamento / Loc.;
 //   introducción; Habilidad Activa (el poder de la clase); 5 pasivas ("?" mientras estén bloqueadas);
 //   "Alcanza Nv.X para evolucionar"; botones "Progreso de Evolución" e "Ir a Evolución" (abren el árbol).
-// Se abre tocando el retrato de la pantalla principal. La X vuelve a la pelea.
+// Se abre con su ícono en la barra de abajo (reemplaza al de Habilidades). La X vuelve a la pelea.
 // =====================================================================
 const A = gdjs.abeja, U = A.ui;
 const estado = U.estado();
