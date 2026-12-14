@@ -103,6 +103,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)
   // y la 5.ª con el jefe (pedido de Macarena, 14-dic). "Grupo" = primer número (1..10): elige fondo, bicho menor y jefe.
   const OLAS_POR_ETAPA = 5;
+  // Colmenas por oleada de bichos: 1, 2 o 3 con estas probabilidades (supuesto mío, promedio 1,5); el jefe da 3.
+  const PROB_COLMENAS = [0.6, 0.3, 0.1], COLMENAS_JEFE = 3;
   const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)
   j.tiempoJefeTotal = TIEMPO_JEFE;
   // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;
@@ -113,18 +115,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const base = j.datosOleada(etapa); // datos de la etapa según la planilla (jefe = las X-10)
     const grande = base.jefe; // jefe grande en X-10
     const hpN = grande ? base.hp / P.jefeHp : base.hp, atkN = grande ? base.atk / P.jefeAtk : base.atk;
-    const oroN = grande ? base.oro / P.jefeOro : base.oro, tapsN = grande ? base.taps - P.jefeTaps : base.taps;
+    const oroN = grande ? base.oro / P.jefeOro : base.oro;
     const o = Object.assign({}, base, {
       ola: ola, olas: OLAS_POR_ETAPA,
       grupo: Math.floor((base.nivel - 1) / 10) + 1, sub: (base.nivel - 1) % 10 + 1,
       jefeGrande: false,
-      oro: Math.round(oroN / OLAS_POR_ETAPA), taps: Math.max(1, Math.round(tapsN / OLAS_POR_ETAPA)), // oro y taps en cada oleada (así juntar oro también da taps)
+      oro: Math.round(oroN / OLAS_POR_ETAPA), taps: 1, tapsMax: PROB_COLMENAS.length, // colmenas de la oleada: 1 seguro, a veces 2 o 3 (se tiran al ganarla)
     });
     if (ola < OLAS_POR_ETAPA) return Object.assign(o, { jefe: false, monstruos: P.monstruosPorOleada, hp: hpN * HP_MENOR, atk: atkN });
     return Object.assign(o, {
       jefe: true, jefeGrande: grande, monstruos: 1,
       hp: grande ? base.hp : hpN * HP_JEFE_ETAPA, atk: grande ? base.atk : atkN * ATK_JEFE_ETAPA,
-      oro: grande ? base.oro - 4 * Math.round(oroN / OLAS_POR_ETAPA) : Math.round(oroN / OLAS_POR_ETAPA), taps: grande ? base.taps : tapsN,
+      oro: grande ? base.oro - 4 * Math.round(oroN / OLAS_POR_ETAPA) : Math.round(oroN / OLAS_POR_ETAPA), taps: COLMENAS_JEFE, tapsMax: COLMENAS_JEFE,
     });
   };
   j.nombreEtapa = function (o) { return o.mapa + " " + o.grupo + "-" + o.sub; };
@@ -387,9 +389,24 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
   }
 
+  // Colmenas que caen (pedido de Macarena, 14-dic): cada oleada de bichos (1-4) suelta 1 colmena seguro y a veces 2 o 3;
+  // el jefe vencido suelta 3 siempre; juntando oro después de perder con el jefe NO caen colmenas (solo oro).
+  // Probabilidades en PROB_COLMENAS (arriba, junto a OLAS_POR_ETAPA).
+  j.probColmenas = PROB_COLMENAS; j.colmenasJefe = COLMENAS_JEFE;
+  j.colmenasCaidas = { n: 0, vez: 0 }; // para la animación de las colmenitas
+  function colmenasDeOla(o) {
+    if (g.farmeo) return 0;
+    if (o.ola >= OLAS_POR_ETAPA) return COLMENAS_JEFE;
+    let t = azar(), n = 1;
+    for (let k = 0; k < PROB_COLMENAS.length - 1 && t >= PROB_COLMENAS[k]; k++) { t -= PROB_COLMENAS[k]; n = k + 2; }
+    return n;
+  }
+
   function ganarOleada() {
     g.oro += j.oleada.oro;
-    g.taps += j.oleada.taps;
+    const colmenas = colmenasDeOla(j.oleada);
+    g.taps += colmenas;
+    if (colmenas > 0) j.colmenasCaidas = { n: colmenas, vez: j.colmenasCaidas.vez + 1 };
     j.descansando = PAUSA_ENTRE_OLEADAS;
     // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar "Desafiar"
     if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }
@@ -408,7 +425,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         j.rellenarVacios("companeros");
       }
     }
-    anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + j.oleada.taps + " taps");
+    anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + colmenas + " colmenas");
     g.etapa++;
     g.ola = 1;
     empezarOleada();

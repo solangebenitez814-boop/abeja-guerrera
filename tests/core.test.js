@@ -237,7 +237,7 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
   check(e.nombreEtapa(e.datosOla(1, 1)) === "Normal 1-1" && e.nombreEtapa(e.datosOla(10, 1)) === "Normal 1-10" && e.nombreEtapa(e.datosOla(11, 1)) === "Normal 2-1" && e.nombreEtapa(e.datosOla(100, 1)) === "Normal 10-10" && e.nombreEtapa(e.datosOla(101, 1)) === "Medio 1-1", "cartel: Normal 1-1 … 1-10, 2-1 … 10-10 y después Medio 1-1");
   check(e.datosOla(15, 2).grupo === 2 && e.datosOla(101, 1).grupo === 1 && e.datosOla(1000, 5).grupo === 10, "el grupo (fondo y jefe) es el primer número");
   const oroEtapa = [1, 2, 3, 4, 5].reduce((a, k2) => a + e.datosOla(10, k2).oro, 0);
-  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 5).taps === e.datosOleada(10).taps, "el oro de la etapa se reparte entre las 5 oleadas; taps en cada oleada y los de la etapa con el jefe");
+  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 1).taps === 1 && e.datosOla(10, 1).tapsMax === 3 && e.datosOla(10, 5).taps === 3, "el oro de la etapa se reparte entre las 5 oleadas; bichos 1 a 3 colmenas y el jefe 3");
   const t1 = e.guardado.tickets.companeros; e.guardado.equipo = e.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); e.calcularStats(); e.empezarOleada();
   for (let n = 0; n < 3000 && e.guardado.etapa === 1; n++) e.avanzar(0.1);
   check(e.guardado.etapa === 2 && e.guardado.ola === 1 && e.guardado.tickets.companeros === t1, "pasar Normal 1-1 lleva a 1-2 (oleada 1) y el jefe chico no da tickets");
@@ -246,11 +246,27 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
   const sigue = tj.guardado.etapa === 5 && tj.oleada.jefe;
   tj.avanzar(1.5);
   check(sigue && tj.guardado.etapa === 5 && tj.guardado.farmeo && tj.guardado.ola === 1, "contra el jefe hay 40 s: si se acaban, no se retrocede y salen bichos para juntar oro");
-  const olasVistas = [], oro0 = tj.guardado.oro;
+  const olasVistas = [], oro0 = tj.guardado.oro, taps0 = tj.guardado.taps;
   tj.monstruoHp = 1; tj.calcularStats(); tj.guardado.equipo = tj.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); tj.calcularStats();
   for (let t = 0; t < 120; t += 0.1) { tj.avanzar(0.1); if (olasVistas[olasVistas.length - 1] !== tj.guardado.ola) olasVistas.push(tj.guardado.ola); }
+  check(tj.guardado.taps === taps0, "juntando oro después de perder con el jefe NO caen colmenas (solo oro)");
   check(tj.guardado.etapa === 5 && tj.guardado.farmeo && Math.max(...olasVistas) === 4 && olasVistas.filter((x) => x === 1).length > 1 && tj.guardado.oro > oro0, "juntando oro se repiten las oleadas 1-4 (" + olasVistas.slice(0, 9).join(",") + "…) y suma oro");
   check(tj.desafiarJefe() && !tj.guardado.farmeo && tj.oleada.jefe && tj.tiempoJefe === 40, "Desafiar vuelve a pelear con el jefe, con 40 s");
+}
+{ // colmenas que caen: cada oleada de bichos 1 a 3 (1 seguro), el jefe 3 siempre
+  const c = nuevo(9); c.guardado.equipo = c.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); c.calcularStats(); c.guardado.etapa = 1; c.guardado.ola = 1; c.empezarOleada();
+  const cuenta = [0, 0, 0, 0], jefes = []; let antes = c.guardado.taps, ola = c.guardado.ola, vez = c.colmenasCaidas.vez;
+  for (let n = 0; n < 200000 && c.guardado.etapa < 120; n++) {
+    c.avanzar(0.1); c.abejaHp = c.stats.hp; c.guardado.taps = Math.min(c.guardado.taps, 1e9);
+    if (c.colmenasCaidas.vez !== vez) {
+      const d = c.guardado.taps - antes; vez = c.colmenasCaidas.vez;
+      if (ola === 5) jefes.push(d); else cuenta[Math.min(3, d)]++;
+      if (d !== c.colmenasCaidas.n) cuenta[0] += 1000;
+    }
+    antes = c.guardado.taps; ola = c.guardado.ola === ola ? ola : c.guardado.ola === 1 && ola === 5 ? 1 : c.guardado.ola;
+  }
+  const tot = cuenta[1] + cuenta[2] + cuenta[3];
+  check(cuenta[0] === 0 && tot > 300 && Math.abs(cuenta[1] / tot - 0.6) < 0.07 && Math.abs(cuenta[3] / tot - 0.1) < 0.05 && jefes.length > 50 && jefes.every((x) => x === 3), "oleadas de bichos sueltan 1 a 3 colmenas (" + cuenta.slice(1).join("/") + ") y el jefe 3 (" + jefes.length + " jefes)");
 }
 
 const copia = JSON.parse(JSON.stringify(j.guardado));

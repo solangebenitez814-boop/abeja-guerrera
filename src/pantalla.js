@@ -302,6 +302,8 @@ const MOV = {
   // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
   //     las monedas rebotan y después vuelan al contador de oro
   huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, rebote: 0.45, piso: 456, monedaVuela: 0.55,
+  // colmenitas que suelta la oleada: tamaño en px, cuándo vuelan a la colmena grande y cuánto tarda el viaje
+  colmenitaTam: 46, colmenitaVuela: 1.0, colmenitaViaje: 0.6,
 };
 const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 estado.tiempo = (estado.tiempo || 0) + dt;
@@ -658,6 +660,44 @@ an.restos.forEach(function (r) {
   r.x += r.vx * dt; r.y += r.vy * dt; r.vy += MOV.restosGravedad * dt; r.a += r.va * dt;
   if (r.y > MOV.piso && r.vy > 0) { r.y = MOV.piso; r.vy *= -MOV.rebote; r.vx *= 0.6; r.va *= 0.5; } // rebota en el piso
 });
+// Colmenitas (pedido de Macarena): las colmenas que suelta la oleada caen donde murió el bicho, rebotan en el piso
+// y después vuelan a la colmena grande de abajo (se suman a los taps). Dibujo = la colmena grande en chiquito.
+{
+  const cc = j.colmenasCaidas || { n: 0, vez: 0 };
+  if (an.vezColmenas === undefined) an.vezColmenas = cc.vez; // al cargar no repite las viejas
+  if (!an.colmenitas) an.colmenitas = [];
+  if (cc.vez !== an.vezColmenas) {
+    an.vezColmenas = cc.vez;
+    for (let i = 0; i < cc.n; i++) {
+      const ang = -Math.PI / 2 + (cc.n > 1 ? (i / (cc.n - 1) - 0.5) * 1.4 : 0) + (Math.random() - 0.5) * 0.3, v = 380 + Math.random() * 80;
+      an.colmenitas.push({ x: 530 + (Math.random() - 0.5) * 20, y: 390, vx: Math.cos(ang) * v * 0.7 - 40, vy: Math.sin(ang) * v, edad: -i * 0.08 });
+    }
+  }
+  const sprs = runtimeScene.getObjects("SprMiniColmena") || [];
+  an.colmenitas.forEach(function (c) {
+    c.edad += dt;
+    if (c.edad < 0) return;
+    if (c.edad > MOV.colmenitaVuela) { // vuela a la colmena grande
+      if (!c.desde) c.desde = [c.x, c.y];
+      const k = Math.min(1, (c.edad - MOV.colmenitaVuela) / MOV.colmenitaViaje), kk = suave(k);
+      c.x = c.desde[0] + (360 - c.desde[0]) * kk; c.y = c.desde[1] + (1090 - c.desde[1]) * kk - Math.sin(Math.PI * k) * 120;
+      c.tam = 1 - 0.35 * k;
+      if (k >= 1) c.listo = true;
+      return;
+    }
+    c.x += c.vx * dt; c.y += c.vy * dt; c.vy += MOV.restosGravedad * dt;
+    if (c.y > MOV.piso - 18 && c.vy > 0) { c.y = MOV.piso - 18; c.vy *= -MOV.rebote; c.vx *= 0.5; }
+  });
+  an.colmenitas = an.colmenitas.filter(function (c) { return !c.listo; }).slice(-sprs.length || undefined);
+  sprs.forEach(function (sp, i) {
+    const c = an.colmenitas[i];
+    U.mostrar(sp, !!c && c.edad >= 0);
+    if (!c || c.edad < 0) return;
+    const late = c.edad < MOV.colmenitaVuela ? 1 + 0.08 * Math.sin(c.edad * 14) : 1;
+    const e = MOV.colmenitaTam / 440 * (c.tam || 1) * late;
+    sp.setScale(e); sp.setX(c.x - 220 * e); sp.setY(c.y - 180 * e);
+  });
+}
 an.restos = an.restos.filter(function (r) { return r.edad < (r.tipo === "moneda" ? MOV.monedaVuela + 0.4 : MOV.restosDur); });
 an.restos.forEach(function (r) {
   const op = r.tipo === "moneda" ? 255 : 255 * Math.min(1, (MOV.restosDur - r.edad) / 0.35);
