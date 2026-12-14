@@ -229,6 +229,11 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     check(sm().anim === "j03", "en Medio los jefes siguen rotando: " + sm().anim);
     ver(951);
     check(sm().anim === "m10", "Infinito: " + sm().anim);
+    const fondo = () => (actual.objetos.SprFondo || []).map((o) => o.anim).join();
+    ver(1); const f1 = fondo(); ver(120); const f2 = fondo(); ver(951); const f10 = fondo();
+    check(f1 === "f01,f01" && f2 === "f02,f02" && f10 === "f10,f10", "cada mapa tiene su fondo: " + [f1, f2, f10].join(" / "));
+    const fx = actual.objetos.SprFondo.map((o) => o.x).sort((a, b) => a - b);
+    check(fx[0] <= 0 && fx[1] - fx[0] === 1398 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
     jm.oleada = jm.datosOleada(jm.guardado.etapa); frame();
   }
 }
