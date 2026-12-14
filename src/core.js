@@ -109,7 +109,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.tiempoJefeTotal = TIEMPO_JEFE;
   // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;
   // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).
-  const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;
+  const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5, ORO_JEFE_CHICO = 2;
   j.olasPorEtapa = OLAS_POR_ETAPA;
   j.datosOla = function (etapa, ola) {
     const base = j.datosOleada(etapa); // datos de la etapa según la planilla (jefe = las X-10)
@@ -126,7 +126,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return Object.assign(o, {
       jefe: true, jefeGrande: grande, monstruos: 1,
       hp: grande ? base.hp : hpN * HP_JEFE_ETAPA, atk: grande ? base.atk : atkN * ATK_JEFE_ETAPA,
-      oro: grande ? base.oro - 4 * Math.round(oroN / OLAS_POR_ETAPA) : Math.round(oroN / OLAS_POR_ETAPA), taps: COLMENAS_JEFE, tapsMax: COLMENAS_JEFE,
+      // jefe chico: el doble que una oleada de bichos (pedido de Macarena: más oro por jefe; el ×2 es supuesto mío)
+      oro: grande ? base.oro - 4 * Math.round(oroN / OLAS_POR_ETAPA) : ORO_JEFE_CHICO * Math.round(oroN / OLAS_POR_ETAPA), taps: COLMENAS_JEFE, tapsMax: COLMENAS_JEFE,
     });
   };
   j.nombreEtapa = function (o) { return o.mapa + " " + o.grupo + "-" + o.sub; };
@@ -465,7 +466,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // ------------------------------------------------------------ Colmena
   j.colmenaAlMaximo = function () { return g.colmena >= P.colmenaNivelMaximo; };
   j.costoMejora = function () {
-    return j.colmenaAlMaximo() ? 0 : Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
+    if (j.colmenaAlMaximo()) return 0;
+    if (g.colmena === 1 && P.colmenaCostoPrimerNivel) return Math.round(P.colmenaCostoPrimerNivel); // primer nivel más barato (dato de Macarena)
+    return Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
   };
   j.puedeMejorar = function () { return !j.colmenaAlMaximo() && g.oro >= j.costoMejora(); };
   // La mejora se paga en cuotas (como LoM: de 2 a 3 se paga 2 veces); máximo 5 (dato de Macarena)

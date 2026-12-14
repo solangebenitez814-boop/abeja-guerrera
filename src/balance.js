@@ -20,13 +20,14 @@ gdjs.abeja.BALANCE = {
     jefeCada: 10,
     jefeHp: 8,
     jefeAtk: 2,
-    oro: 40,
+    oro: 200,
     oroCrecimiento: 0.02,
     jefeOro: 5,
     taps: 2,
     tapsPorNivel: 0.02,
     jefeTaps: 5,
-    colmenaCosto: 4666.67,  // Oro para pasar la colmena de nivel 1 a 2
+    colmenaCosto: 4666.67,  // Base de la fórmula de costo (nivel N→N+1 = base × crecimiento^(N−1))
+    colmenaCostoPrimerNivel: 2000,  // El primer nivel tiene su propio precio (dato de Macarena)
     colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,
@@ -110,18 +111,18 @@ gdjs.abeja.BALANCE = {
   // ---- Rarezas (hoja Rarezas) ----
   // nombre, multiplicador de stats, aparece en colmena nivel, peso, cambio de peso por nivel, deja de salir en nivel, oro al descartar
   rarezas: [
-    {"nombre": "Normal", "mult": 1, "aparece": 1, "peso": 1000, "cambioPeso": -0.1, "dejaDeSalir": 21, "oroDescartar": 5},
-    {"nombre": "Útil", "mult": 1.25, "aparece": 1, "peso": 400, "cambioPeso": -0.05, "dejaDeSalir": 23, "oroDescartar": 7},
-    {"nombre": "Calidad superior", "mult": 1.6, "aparece": 2, "peso": 150, "cambioPeso": 0, "dejaDeSalir": 25, "oroDescartar": 10},
-    {"nombre": "Bien", "mult": 2, "aparece": 4, "peso": 60, "cambioPeso": 0.05, "dejaDeSalir": 27, "oroDescartar": 14},
-    {"nombre": "Muy bien", "mult": 2.6, "aparece": 6, "peso": 25, "cambioPeso": 0.08, "dejaDeSalir": 29, "oroDescartar": 21},
-    {"nombre": "Excelente", "mult": 3.4, "aparece": 9, "peso": 10, "cambioPeso": 0.1, "dejaDeSalir": 30, "oroDescartar": 31},
-    {"nombre": "Épico", "mult": 4.5, "aparece": 12, "peso": 4, "cambioPeso": 0.12, "dejaDeSalir": 99, "oroDescartar": 48},
-    {"nombre": "Mítico", "mult": 6, "aparece": 15, "peso": 1.5, "cambioPeso": 0.14, "dejaDeSalir": 99, "oroDescartar": 73},
-    {"nombre": "Misterioso", "mult": 8, "aparece": 18, "peso": 0.6, "cambioPeso": 0.15, "dejaDeSalir": 99, "oroDescartar": 113},
-    {"nombre": "Ancestral", "mult": 11, "aparece": 21, "peso": 0.25, "cambioPeso": 0.16, "dejaDeSalir": 99, "oroDescartar": 182},
-    {"nombre": "Legendario", "mult": 15, "aparece": 25, "peso": 0.1, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 290},
-    {"nombre": "Exótico", "mult": 20, "aparece": 28, "peso": 0.04, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 447},
+    {"nombre": "Normal", "mult": 1, "aparece": 1, "peso": 1000, "cambioPeso": -0.1, "dejaDeSalir": 21, "oroDescartar": 25},
+    {"nombre": "Útil", "mult": 1.25, "aparece": 1, "peso": 400, "cambioPeso": -0.05, "dejaDeSalir": 23, "oroDescartar": 35},
+    {"nombre": "Calidad superior", "mult": 1.6, "aparece": 2, "peso": 150, "cambioPeso": 0, "dejaDeSalir": 25, "oroDescartar": 51},
+    {"nombre": "Bien", "mult": 2, "aparece": 4, "peso": 60, "cambioPeso": 0.05, "dejaDeSalir": 27, "oroDescartar": 71},
+    {"nombre": "Muy bien", "mult": 2.6, "aparece": 6, "peso": 25, "cambioPeso": 0.08, "dejaDeSalir": 29, "oroDescartar": 105},
+    {"nombre": "Excelente", "mult": 3.4, "aparece": 9, "peso": 10, "cambioPeso": 0.1, "dejaDeSalir": 30, "oroDescartar": 157},
+    {"nombre": "Épico", "mult": 4.5, "aparece": 12, "peso": 4, "cambioPeso": 0.12, "dejaDeSalir": 99, "oroDescartar": 239},
+    {"nombre": "Mítico", "mult": 6, "aparece": 15, "peso": 1.5, "cambioPeso": 0.14, "dejaDeSalir": 99, "oroDescartar": 367},
+    {"nombre": "Misterioso", "mult": 8, "aparece": 18, "peso": 0.6, "cambioPeso": 0.15, "dejaDeSalir": 99, "oroDescartar": 566},
+    {"nombre": "Ancestral", "mult": 11, "aparece": 21, "peso": 0.25, "cambioPeso": 0.16, "dejaDeSalir": 99, "oroDescartar": 912},
+    {"nombre": "Legendario", "mult": 15, "aparece": 25, "peso": 0.1, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 1452},
+    {"nombre": "Exótico", "mult": 20, "aparece": 28, "peso": 0.04, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 2236},
   ],
   // ---- Atributos (ficha Detalles de Atributo, como Legend of Mushroom) (hoja Atributos) ----
   // nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)
