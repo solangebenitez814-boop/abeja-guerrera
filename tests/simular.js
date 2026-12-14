@@ -21,6 +21,7 @@ function simular(horas, clase, cambios, semillaInicial) {
   for (let t = 0; t < fin; t += dt) {
     j.avanzar(dt);
     if (j.necesitaElegirClase()) j.elegirClase(clase);
+    if (j.necesitaElegirCamino()) j.elegirCamino((cambios && cambios.camino) || 2);
     while (j.puedeTocarColmena()) { j.tocarColmena(); j.itemNuevoEsMejor() ? j.equipar() : j.descartar(); }
     while (j.mejorarColmena()) { hitosColmena[j.guardado.colmena] = t; }
     if (!(cambios && cambios.sinGacha)) {

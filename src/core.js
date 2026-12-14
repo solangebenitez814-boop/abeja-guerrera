@@ -37,7 +37,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
+        etapa: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
         ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena
         colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada
@@ -128,6 +128,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.necesitaElegirClase = function () {
     return g.clase === 0 && g.nivel >= P.nivelElegirClase;
   };
+  // En nivel 50 (dato de Macarena) se elige el camino de la clase: 1 = luz, 2 = oscuridad
+  j.necesitaElegirCamino = function () {
+    return g.clase > 0 && !g.camino && !!P.nivelElegirCamino && g.nivel >= P.nivelElegirCamino;
+  };
+  j.eligiendo = function () { return j.necesitaElegirClase() || j.necesitaElegirCamino(); };
 
   // ------------------------------------------------------------ Nivel de la abeja (solo sube con la colmena)
   j.experienciaParaSubir = function () {
@@ -150,6 +155,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       j.abejaHp = Math.min(j.stats.hp, j.abejaHp + (j.stats.hp - hpAntes));
       anotar("¡La abeja subió a nivel " + g.nivel + "!");
       if (j.necesitaElegirClase()) anotar("¡Nivel " + P.nivelElegirClase + "! Elegí tu clase.");
+      if (j.necesitaElegirCamino()) anotar("¡Nivel " + P.nivelElegirCamino + "! Elegí luz u oscuridad.");
+      const f = j.fase();
+      if (f && f.nivel === g.nivel && g.nivel > antes) anotar("¡Evolucionaste a " + f.nombre + "!");
     }
   }
 
@@ -159,7 +167,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
-    if (j.necesitaElegirClase()) return; // pausa hasta elegir clase
+    if (j.eligiendo()) return; // pausa hasta elegir clase o camino
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena: abre un ítem cada 0,3 s, equipa si es mejor y si no lo descarta
     if (g.autoColmena) {
@@ -835,12 +843,52 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return true;
   };
 
-  // Apariencia de la abeja según nivel y clase (dato de Macarena):
-  // "base" hasta elegir clase; después <clase>_15, <clase>_30 y <clase>_70 (abeja reina).
-  j.skinAbeja = function () {
-    if (g.clase === 0) return "base";
-    const clase = ["", "mago", "arquero", "espadachin"][g.clase];
-    return clase + "_" + (g.nivel >= 70 ? 70 : g.nivel >= 30 ? 30 : 15);
+  j.elegirCamino = function (camino) {
+    if (!j.necesitaElegirCamino() || (camino !== 1 && camino !== 2)) return false;
+    g.camino = camino;
+    j.calcularStats();
+    j.abejaHp = j.stats.hp;
+    anotar("¡Ahora sos " + j.fase().nombre + "!");
+    return true;
+  };
+
+  // ---- Árbol de personajes (dato de Macarena, hoja Personajes) ----
+  // Abeja 1-15 → Abeja Aventurera 15-30 → clase en 30 → camino luz u oscuridad en 50 → 70, 100, 150, 200 → despertar.
+  const PJ = B.personajes || [];
+  // Fases del camino actual (clase 0 + la clase elegida + el camino elegido), de menor a mayor nivel
+  j.fasesDe = function (clase, camino) {
+    return PJ.filter(function (f) {
+      return f.clase === 0 || (f.clase === clase && (f.camino === 0 || f.camino === camino));
+    }).sort(function (a, b) { return a.nivel - b.nivel || a.camino - b.camino; });
+  };
+  // Fase actual (la última alcanzada por nivel). Una partida vieja con clase antes de nivel 30 usa la de su clase.
+  j.fase = function () {
+    let f = null;
+    j.fasesDe(g.clase, g.camino || 0).forEach(function (x) { if (x.nivel <= g.nivel) f = x; });
+    if (g.clase > 0 && (!f || f.clase === 0)) f = PJ.find(function (x) { return x.clase === g.clase && x.camino === 0; }) || f;
+    return f;
+  };
+  j.nombrePersonaje = function () { const f = j.fase(); return f ? f.nombre : j.clase().nombre; };
+  // Primera fase de cada camino (para la ventana de elegir) y la del despertar
+  j.caminos = function () {
+    return [1, 2].map(function (c) {
+      const fs = PJ.filter(function (f) { return f.clase === g.clase && f.camino === c; }).sort(function (a, b) { return a.nivel - b.nivel; });
+      return { camino: c, primera: fs[0], despertar: fs[fs.length - 1] };
+    });
+  };
+
+  // Apariencia de la abeja = dibujo de la fase (abeja_<skin>.png). Si todavía no está, la pantalla prueba
+  // en orden con esta lista: las fases anteriores del mismo camino y después los dibujos viejos (_70, _30, _15).
+  j.skinAbeja = function () { const f = j.fase(); return f ? f.skin : "base"; };
+  j.skinsAlternativas = function () {
+    const f = j.fase(), lista = [];
+    j.fasesDe(g.clase, g.camino || 0).forEach(function (x) { if (!f || x.nivel <= f.nivel || x === f) lista.unshift(x.skin); });
+    if (g.clase > 0) {
+      const clase = ["", "mago", "arquero", "espadachin"][g.clase];
+      const viejas = [70, 30, 15].filter(function (n) { return n <= g.nivel; }).map(function (n) { return clase + "_" + n; });
+      lista.splice.apply(lista, [lista.indexOf("aventurera") >= 0 ? lista.indexOf("aventurera") : lista.length, 0].concat(viejas.length ? viejas : [clase + "_15"]));
+    }
+    return lista.filter(function (x, i) { return lista.indexOf(x) === i; });
   };
 
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
@@ -854,6 +902,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       (it.extras || []).forEach(function (x) { X[x.codigo] = (X[x.codigo] || 0) + x.valor; });
     }
     if (g.itemNuevo) g.itemNuevo = arreglarItem(g.itemNuevo);
+    // La fase del personaje suma sus atributos (hoja Personajes)
+    const fase = j.fase();
+    if (fase) Object.keys(fase.atributos || {}).forEach(function (cod) { X[cod] = (X[cod] || 0) + fase.atributos[cod]; });
     const x = function (cod) { return X[cod] || 0; };
     // Posesión de habilidades: suma % a Vida, Ataque y Defensa (como el nivel)
     // Posesión de habilidades y compañeros: suma % a Vida, Ataque y Defensa (como el nivel)
