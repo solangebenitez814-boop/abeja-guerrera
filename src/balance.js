@@ -5,16 +5,16 @@ gdjs.abeja = gdjs.abeja || {};
 gdjs.abeja.BALANCE = {
   // ---- Parámetros generales (hoja Parametros) ----
   parametros: {
-    abejaHp: 100,  // Vida de la abeja sin equipo
-    abejaAtk: 10,  // Ataque de la abeja sin equipo
-    abejaDef: 5,  // Defensa de la abeja sin equipo
+    abejaHp: 1080,  // Vida de la abeja sin equipo
+    abejaAtk: 60,  // Ataque de la abeja sin equipo
+    abejaDef: 20,  // Defensa de la abeja sin equipo
     abejaVelocidad: 1,  // Ataques por segundo
-    abejaCritico: 0.05,  // 0.05 = 5 %
-    abejaDanoCritico: 1.5,  // 1.5 = el crítico pega 50 % más
+    abejaCritico: 0,  // 0.05 = 5 %
+    abejaDanoCritico: 2,  // 1.5 = el crítico pega 50 % más
     nivelElegirClase: 15,  // Al llegar a este nivel de abeja se elige clase
-    monstruoHp: 40,
+    monstruoHp: 240,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
-    monstruoAtk: 5,
+    monstruoAtk: 54,
     monstruoAtkCrecimiento: 0.035,
     monstruosPorOleada: 3,
     jefeCada: 10,
@@ -63,6 +63,7 @@ gdjs.abeja.BALANCE = {
     lugarCompanero3: 30,
     lugarCompanero4: 50,
     lugarCompanero5: 90,
+    constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -118,6 +119,68 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Legendario", "mult": 15, "aparece": 25, "peso": 0.1, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 290},
     {"nombre": "Exótico", "mult": 20, "aparece": 28, "peso": 0.04, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 447},
   ],
+  // ---- Atributos (ficha Detalles de Atributo, como Legend of Mushroom) (hoja Atributos) ----
+  // nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)
+  atributos: [
+    {"nombre": "Vida", "codigo": "hp", "grupo": "Básico", "abeja": 1080, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "ATK", "codigo": "atk", "grupo": "Básico", "abeja": 60, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Defensa", "codigo": "def", "grupo": "Básico", "abeja": 20, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Vel. ATK", "codigo": "velocidad", "grupo": "Básico", "abeja": 1, "monstruo": 1, "tipo": "valor"},
+    {"nombre": "Crítico", "codigo": "critico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar crítico", "codigo": "ignorarCritico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño Crítico", "codigo": "danoCritico", "grupo": "Avanzado", "abeja": 2, "monstruo": 2, "tipo": "%"},
+    {"nombre": "RES Crítica", "codigo": "resCritica", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Combo", "codigo": "combo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar combo", "codigo": "ignorarCombo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Contraataque", "codigo": "contraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar contraataque", "codigo": "ignorarContraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Aturdimiento", "codigo": "aturdimiento", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar aturdimiento", "codigo": "ignorarAturdimiento", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Evasión", "codigo": "evasion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar evasión", "codigo": "ignorarEvasion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Recuperación", "codigo": "recuperacion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar recuperación", "codigo": "ignorarRecuperacion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Derribo", "codigo": "derribo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar derribo", "codigo": "ignorarDerribo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de ataque básico", "codigo": "basico", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de ataque básico", "codigo": "reducBasico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de combo", "codigo": "coefCombo", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de combo", "codigo": "reducCombo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de contraataque", "codigo": "coefContraataque", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de contraataque", "codigo": "reducContraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Críticos de habilidad", "codigo": "criticoHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar crítico de habilidad", "codigo": "ignorarCriticoHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño crítico de habilidad", "codigo": "danoCriticoHab", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Daño de habilidad", "codigo": "danoHab", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de habilidad", "codigo": "reducHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño a Jefe", "codigo": "danoJefe", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Reduc. Daño Jefe", "codigo": "reducJefe", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño de compañero", "codigo": "atributo", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de compañeros", "codigo": "reducCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Tasa de Curación", "codigo": "tasaCuracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Cantidad de Curación", "codigo": "cantidadCuracion", "grupo": "Avanzado", "abeja": 0.002, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Perforar armadura", "codigo": "perforar", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar perforación de armadura", "codigo": "ignorarPerforar", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Bloqueo", "codigo": "bloqueo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar bloqueo", "codigo": "ignorarBloqueo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Inspiración de compañero", "codigo": "inspiracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar inspiración de compañero", "codigo": "ignorarInspiracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia de compañero", "codigo": "resCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar resistencia de compañero", "codigo": "ignorarResCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración", "codigo": "penetracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración", "codigo": "resPenetracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración de habilidad", "codigo": "penetracionHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración de habilidad", "codigo": "resPenetracionHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración de compañero", "codigo": "penetracionComp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración de compañero", "codigo": "resPenetracionComp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Reduc. Daño", "codigo": "reduccion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de vida", "codigo": "bonusHp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de ataque", "codigo": "bonusAtk", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de defensa", "codigo": "bonusDef", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de Velocidad de Ataque", "codigo": "bonusVelocidad", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Aumento de daño final", "codigo": "danoFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Reducción de daño final", "codigo": "reducFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+  ],
   // ---- Clases (hoja Clases) ----
   // multiplicadores de hp, atk, def y velocidad; critico y danoCritico se suman
   clases: [
@@ -129,16 +192,16 @@ gdjs.abeja.BALANCE = {
   // ---- Espacios de equipo (hoja Equipamiento) ----
   // nombre, stat principal, valor base
   equipo: [
-    {"nombre": "Arma", "stat": "ATK", "base": 6},
-    {"nombre": "Antifaz", "stat": "ATK", "base": 2},
-    {"nombre": "Casco", "stat": "HP", "base": 30},
-    {"nombre": "Pechera", "stat": "DEF", "base": 4},
-    {"nombre": "Hombreras", "stat": "DEF", "base": 2},
-    {"nombre": "Cinturón", "stat": "HP", "base": 20},
-    {"nombre": "Guantes", "stat": "ATK", "base": 3},
-    {"nombre": "Brazalete", "stat": "ATK", "base": 2},
-    {"nombre": "Pantalones", "stat": "HP", "base": 25},
-    {"nombre": "Zapatos", "stat": "DEF", "base": 2},
+    {"nombre": "Arma", "stat": "ATK", "base": 36},
+    {"nombre": "Antifaz", "stat": "ATK", "base": 12},
+    {"nombre": "Casco", "stat": "HP", "base": 324},
+    {"nombre": "Pechera", "stat": "DEF", "base": 16},
+    {"nombre": "Hombreras", "stat": "DEF", "base": 8},
+    {"nombre": "Cinturón", "stat": "HP", "base": 216},
+    {"nombre": "Guantes", "stat": "ATK", "base": 18},
+    {"nombre": "Brazalete", "stat": "ATK", "base": 12},
+    {"nombre": "Pantalones", "stat": "HP", "base": 270},
+    {"nombre": "Zapatos", "stat": "DEF", "base": 8},
   ],
   // ---- Mapas de 100 niveles (hoja Mapas) ----
   // nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada
@@ -217,19 +280,19 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Hada", "efecto": "danoHabilidades", "texto": "Aumenta el daño de las habilidades un {x}%.", "activo": true},
     {"nombre": "Rocío", "efecto": "energia", "texto": "La recarga de las habilidades activas se acelera un {x}%.", "activo": true},
     {"nombre": "Ciervo Volante", "efecto": "reduccionDano", "texto": "Aumenta la reducción de daño un {x}%.", "activo": true},
-    {"nombre": "Oruga", "efecto": "regen", "texto": "Aumenta la regeneración de vida un {x}%.", "activo": false},
-    {"nombre": "Girasol", "efecto": "combo", "texto": "Aumenta el combo un {x}%.", "activo": false},
+    {"nombre": "Oruga", "efecto": "regen", "texto": "Aumenta la regeneración de vida un {x}%.", "activo": true},
+    {"nombre": "Girasol", "efecto": "combo", "texto": "Aumenta el combo un {x}%.", "activo": true},
     {"nombre": "Cactus", "efecto": "cadaTres", "texto": "Cada 3 ataques básicos causa un {x}% adicional de daño a distancia.", "activo": true},
     {"nombre": "Escarcha", "efecto": "lentitud", "texto": "Reduce la velocidad de ataque del enemigo un {x}%.", "activo": true},
     {"nombre": "Luciérnaga", "efecto": "explosion", "texto": "Tras usar una habilidad activa, el enemigo explota con un {x}% de daño.", "activo": true},
-    {"nombre": "Hongo", "efecto": "contraataque", "texto": "Aumenta el contraataque un {x}%.", "activo": false},
+    {"nombre": "Hongo", "efecto": "contraataque", "texto": "Aumenta el contraataque un {x}%.", "activo": true},
     {"nombre": "Escarabajo", "efecto": "danoCritico", "texto": "Aumenta el daño crítico un {x}%.", "activo": true},
     {"nombre": "Rábano", "efecto": "critico", "texto": "Aumenta el crítico un {x}%.", "activo": true},
     {"nombre": "Libélula", "efecto": "ataqueBasico2", "texto": "Aumenta un {x}% el daño de ataque básico y un {y}% el crítico de habilidad.", "activo": true},
     {"nombre": "Camaleón", "efecto": "atributo", "texto": "Aumenta el daño de los compañeros un {x}% y un {y}% la capacidad de ignorar reducciones.", "activo": true},
-    {"nombre": "Araña", "efecto": "comboDano", "texto": "Aumenta el daño de combo un {x}% y cada 3 impactos causa un {y}% más de daño de combo.", "activo": false},
-    {"nombre": "Avispa", "efecto": "aturdimiento", "texto": "Alarga el aturdimiento un {x}% y baja un {y}% la reducción de daño del enemigo aturdido.", "activo": false},
-    {"nombre": "Grillo", "efecto": "contraataqueDano", "texto": "Aumenta el daño del contraataque un {x}% y recupera un {y}% de la vida perdida.", "activo": false},
+    {"nombre": "Araña", "efecto": "comboDano", "texto": "Aumenta el daño de combo un {x}% y cada 3 impactos causa un {y}% más de daño de combo.", "activo": true},
+    {"nombre": "Avispa", "efecto": "aturdimiento", "texto": "Alarga el aturdimiento un {x}% y baja un {y}% la reducción de daño del enemigo aturdido.", "activo": true},
+    {"nombre": "Grillo", "efecto": "contraataqueDano", "texto": "Aumenta el daño del contraataque un {x}% y recupera un {y}% de la vida perdida.", "activo": true},
     {"nombre": "Bicho Bolita", "efecto": "escudo", "texto": "Consigue un escudo del {x}% de la vida máxima cuando la vida baja del {y}% (1 vez por oleada).", "activo": true},
   ],
   // ---- Compañeros (61, como Legend of Mushroom) (hoja Compañeros) ----

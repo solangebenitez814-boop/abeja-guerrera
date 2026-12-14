@@ -76,6 +76,7 @@ PARAMS = [
     ("Etapa vencida para abrir el lugar 3 de compañero", "lugarCompanero3", ""),
     ("Etapa vencida para abrir el lugar 4 de compañero", "lugarCompanero4", ""),
     ("Etapa vencida para abrir el lugar 5 de compañero", "lugarCompanero5", ""),
+    ("Constante de defensa", "constanteDefensa", "daño recibido = ATK × esto / (esto + DEF)"),
 ]
 
 
@@ -131,6 +132,15 @@ def main(xlsx_path):
           "nombre, multiplicador de stats, aparece en colmena nivel, peso, cambio de peso por nivel, deja de salir en nivel, oro al descartar",
           [{"nombre": r[1], "mult": num(r[2]), "aparece": r[3], "peso": num(r[4]), "cambioPeso": num(r[5]),
             "dejaDeSalir": r[6], "oroDescartar": num(r[7])} for r in rar])
+
+    atrs = []
+    for r in wb["Atributos"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        mon = r[5] if isinstance(r[5], (int, float)) else 0
+        atrs.append({"nombre": r[1], "codigo": r[2], "grupo": r[3], "abeja": num(round(r[4], 6)), "monstruo": num(round(mon, 6)), "tipo": r[6]})
+    table("atributos", "Atributos (ficha Detalles de Atributo, como Legend of Mushroom)", "Atributos",
+          "nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)", atrs)
 
     cls = []
     for r in wb["Clases"].iter_rows(min_row=2, values_only=True):

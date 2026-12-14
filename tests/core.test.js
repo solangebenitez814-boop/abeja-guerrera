@@ -11,14 +11,14 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 487.979437591998) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 239 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 2927.87662555199) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 239 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 1421 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(w101.hp === 320 && w101.mapa === "Medio" && w101.oro === 140 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 4453760337308.42 - 1) < 1e-9 && w1000.oro === 111959100 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(Math.abs(w101.hp - 1920) < 1e-6 && w101.mapa === "Medio" && w101.oro === 140 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 26722562023850.5 - 1) < 1e-9 && w1000.oro === 111959100 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
-check(Math.abs(j.valorItem(0, 0, 5) - 7.57486176) < 1e-6, "Arma Normal colmena 1 = 7,57");
+check(Math.abs(j.valorItem(0, 0, 5) - 45.44917056) < 1e-6, "Arma Normal colmena 1 = 45,4");
 check(j.costoMejora() === 4667, "mejorar colmena 1→2 cuesta 4667");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
@@ -217,6 +217,32 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
 const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
+
+// ---- Ficha de atributos (como Legend of Mushroom) ----
+const conAtr = (cambios, monstruo) => {
+  const B2 = JSON.parse(JSON.stringify(B));
+  B2.atributos.forEach((a) => { if (cambios[a.codigo] !== undefined) a.abeja = cambios[a.codigo]; if (monstruo && monstruo[a.codigo] !== undefined) a.monstruo = monstruo[a.codigo]; });
+  return gdjs.abeja.crearJuego(B2, null, semilla(3));
+};
+const fa = nuevo();
+check(B.atributos.length === 58 && fa.stats.hp === 1080 && fa.stats.atk === 60 && fa.stats.def === 20 && fa.stats.danoCritico === 2 && fa.stats.critico === 0, "abeja nivel 1 = ficha de LoM (1080 / 60 / 20, daño crítico 200 %)");
+check(B.atributos.every((a) => fa.stats[a.codigo] !== undefined), "la abeja tiene los 58 atributos de la ficha");
+const golpesEn = (jj, seg) => { for (let t = 0; t < seg; t += 0.1) jj.avanzar(0.1); return jj.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length; };
+check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "combo 100 %: cada ataque básico pega 2 veces");
+const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
+check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
+const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
+for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }
+check(conEv.abejaHp === conEv.stats.hp && sinEv.abejaHp < sinEv.stats.hp, "evasión de la abeja 100 %: no recibe daño");
+const at = conAtr({ aturdimiento: 1 }); for (let t = 0; t < 3; t += 0.1) at.avanzar(0.1);
+check(at.abejaHp === at.stats.hp, "aturdimiento 100 %: el monstruo no llega a pegar");
+const bon = conAtr({ bonusAtk: 0.5, bonusHp: 0.1 });
+check(Math.abs(bon.stats.atk - 90) < 1e-9 && Math.abs(bon.stats.hp - 1188) < 1e-9, "bonificación de ataque/vida suma % al total");
+const jf = conAtr({ danoJefe: 1 }); jf.guardado.etapa = 10; jf.empezarOleada(); jf.avanzar(1.05);
+const jf0 = nuevo(3); jf0.guardado.etapa = 10; jf0.empezarOleada(); jf0.avanzar(1.05);
+check(Math.abs(jf.golpes[0].dano - 2 * jf0.golpes[0].dano) < 1e-9, "daño a jefe 100 %: pega el doble al jefe");
+const rp = conAtr({ resPenetracion: 2000 }), rp0 = nuevo(3);
+check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistencia a la penetración no cambia la defensa");
 
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");
