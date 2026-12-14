@@ -80,6 +80,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
+  else if (dentro(6, 4, 112, 112)) { estado.mensaje = ""; return U.irA(runtimeScene, "Evolucion"); } // el retrato abre el Progreso de Evolución
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }

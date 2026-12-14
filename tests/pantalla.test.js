@@ -308,6 +308,26 @@ tocar("BtnOscuridad");
 check(oculto("BtnLuz") && txt("TxtNombre").includes("Ballestero"), "elegir oscuridad: " + txt("TxtNombre"));
 gdjs.abeja.estado.juego.guardado.nivel = 100; frame();
 check(txt("TxtNombre").includes("Ballestero Nocturno"), "nivel 100: " + txt("TxtNombre"));
+console.log("Pantalla Progreso de Evolución:");
+check(actual.nombre === "Juego", "estamos en la pelea");
+tocarEn(50, 50); frame();
+check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolución");
+{
+  const ev = gdjs.abeja.estado, sk = actual.objetos.SprEvoSkin;
+  const vis = (n) => actual.objetos[n].filter((o) => !o.oculto);
+  const iActual = ev.evoArbol.pj.findIndex((p) => p.skin === "arquero_oscuridad_100");
+  check(ev.evoArbol.pj.length === 41 && new Set(ev.evoArbol.pj.map((p) => p.skin)).size === 41, "el árbol tiene a la abeja y los 40 personajes");
+  check(!oculto("SprEvoPedestalActual") && sk[iActual].anim === "arquero_oscuridad_100" && !sk[iActual].oculto, "abre centrado en el personaje actual (Nocturno), en el pedestal dorado");
+  const iMago = ev.evoArbol.pj.findIndex((p) => p.skin === "mago_luz_100"), iNoct50 = ev.evoArbol.pj.findIndex((p) => p.skin === "arquero_oscuridad_50");
+  check(!actual.objetos.SprEvoCandado[iMago].oculto && sk[iMago].color === "153;153;153" && actual.objetos.SprEvoCandado[iNoct50].oculto && sk[iNoct50].color === "255;255;255", "los de otro camino van oscuros con candado; los ya pasados, sin candado");
+  const antes = ev.evoScroll;
+  cursor = [600, 600]; presionado = true; frame(); cursor = [300, 600]; frame(); presionado = false; soltado = true; frame();
+  check(actual.nombre === "Evolucion" && Math.abs(ev.evoScroll - Math.min(2290 - 720, antes + 300)) < 1e-6, "se arrastra de costado (" + Math.round(antes) + " → " + Math.round(ev.evoScroll) + ") y arrastrar no cuenta como toque");
+  cursor = [600, 600]; presionado = true; frame(); cursor = [2600, 600]; frame(); presionado = false; soltado = true; frame();
+  check(ev.evoScroll === 0 && !sk[0].oculto && sk[0].anim === "base" && txt("TxtEvoNombre", 0) === "Abeja" && vis("TxtEvoNivel").length >= 3, "al principio se ven la Abeja, la Aventurera y las etiquetas de nivel");
+  tocar("BtnVolver"); frame();
+  check(actual.nombre === "Juego", "Volver lleva a la pelea");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
