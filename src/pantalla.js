@@ -286,7 +286,7 @@ const MOV = {
   respiraVel: 3, respiraTam: 0.035, flotaAlto: 4, flotaVel: 2.2, // abeja: respira (se estira y aplasta suave) y flota un poquito
   // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
-  vsDur: 1.8,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
+  vsDur: 2.2, vsJunta: 0.35, vsDestello: 0.3, vsRebote: 0.4,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha
   colaPaso: 52, colaAlto: 16, colaTam: 0.7,                      // oleadas de 3: los que esperan, atrás del primero (separación, altura y tamaño)
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
@@ -1127,23 +1127,45 @@ if (eligiendo) {
   }
 }
 
-// ---------- Presentación "VS" del jefe (pantalla entera, arte de Macarena: fondo_vs + letras_vs) ----------
+// ---------- Presentación "VS" del jefe (pantalla entera, arte de Macarena) ----------
+// Animado (propuesta aceptada por Macarena): la mitad de miel entra desde la izquierda con la abeja y la de bichos
+// desde la derecha con el jefe; cuando se juntan, destello + rayo dorado en la unión y las letras VS saltan rebotando.
 {
   const fondoVs = obj("SprVsFondo"), letras = obj("SprVsLetras"), sprA = obj("SprVsAbeja"), sprJ = obj("SprVsJefe"), txtVs = obj("TxtVs");
+  const miel = obj("SprVsMiel"), bichos = obj("SprVsBichos"), rayo = obj("SprVsRayo"), destello = obj("SprVsDestello");
+  const mitades = !!miel && !!bichos;
   const ver = an.vs < MOV.vsDur;
-  [fondoVs, letras, sprA, sprJ].forEach(function (x) { U.mostrar(x, ver); });
+  [letras, sprA, sprJ].forEach(function (x) { U.mostrar(x, ver); });
+  U.mostrar(fondoVs, ver && !mitades);
+  [miel, bichos, rayo, destello].forEach(function (x) { U.mostrar(x, ver && mitades); });
   U.mostrar(txtVs, ver && !letras);
   if (ver) {
-    const t = an.vs, dur = MOV.vsDur;
-    const op = Math.round(255 * Math.min(1, t / 0.15, (dur - t) / 0.25));
-    const entra = 1 - suave(Math.min(1, t / 0.3));
-    if (fondoVs) { fondoVs.setX(0); fondoVs.setY(0); if (fondoVs.setOpacity) fondoVs.setOpacity(op); }
+    const t = an.vs, dur = MOV.vsDur, T = MOV.vsJunta;
+    const op = Math.round(255 * Math.min(1, (dur - t) / 0.25, mitades ? 1 : t / 0.15));
+    const entra = 1 - suave(Math.min(1, t / (mitades ? T : 0.3))); // 1 = afuera, 0 = en su lugar
+    const tras = t - T, tiembla = mitades && tras > 0 && tras < 0.3 ? Math.sin(tras * 70) * 8 * (1 - tras / 0.3) : 0;
+    const dx = mitades ? -720 * entra * entra : 0; // la mitad de miel (y la abeja) vienen desde la izquierda; la otra al revés
+    const ponOp = function (x, o) { if (x && x.setOpacity) x.setOpacity(o); };
+    if (mitades) {
+      miel.setX(dx + tiembla); miel.setY(tiembla * 0.5); bichos.setX(-dx + tiembla); bichos.setY(-tiembla * 0.5);
+      ponOp(miel, op); ponOp(bichos, op);
+      if (rayo) { // aparece cuando se juntan, con un golpe de tamaño
+        const k = tras < 0 ? 0 : 1, e = 1 + 0.25 * Math.max(0, 1 - tras / 0.25);
+        rayo.setScale(e); rayo.setX(360 - 360 * e + tiembla); rayo.setY(640 - 640 * e);
+        ponOp(rayo, Math.round(op * k * (0.85 + 0.15 * Math.sin(t * 20))));
+      }
+      if (destello) { // flash blanco a pantalla entera en el choque
+        const f = tras < 0 ? 0 : Math.max(0, 1 - tras / MOV.vsDestello);
+        destello.setScale(80); destello.setX(0); destello.setY(0); U.mostrar(destello, f > 0); ponOp(destello, Math.round(235 * f));
+      }
+    } else if (fondoVs) { fondoVs.setX(0); fondoVs.setY(0); ponOp(fondoVs, op); }
     else for (let y = 150; y < 702; y += 6) { // sin el dibujo: pantalla partida en diagonal hecha con rectángulos
       const xb = 360 + (425 - y) * 1.2;
       U.rect(pintorArriba, 0, y, Math.max(0, xb - 22), y + 6, "35;80;140", op);
       U.rect(pintorArriba, Math.max(0, xb - 22), y, Math.min(720, xb + 22), y + 6, "255;240;205", op);
       U.rect(pintorArriba, Math.min(720, xb + 22), y, 720, y + 6, "190;30;40", op);
     }
+    const conArte = mitades || !!fondoVs;
     if (sprA) { // la abeja (skin actual) abajo a la izquierda, del lado de la miel
       const nombre = j.skinAbeja();
       if (sprA.__skin !== nombre) {
@@ -1151,21 +1173,29 @@ if (eligiendo) {
         const probar = [nombre].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat(["base"]);
         for (let k = 0; k < probar.length; k++) { sprA.setAnimationName(probar[k]); if (sprA.getAnimationName() === probar[k]) break; }
       }
-      sprA.setScale(fondoVs ? 380 / 320 : 0.8);
-      sprA.setX((fondoVs ? 20 : 42) - entra * 460); sprA.setY(fondoVs ? 700 : 416);
-      if (sprA.setOpacity) sprA.setOpacity(op);
+      sprA.setScale(conArte ? 380 / 320 : 0.8);
+      sprA.setX((conArte ? 20 : 42) + (mitades ? dx + tiembla : -entra * 460)); sprA.setY(mitades ? 790 : conArte ? 700 : 416);
+      ponOp(sprA, op);
     }
     if (sprJ) { // el jefe del grupo arriba a la derecha, del lado oscuro
       const b = j.bicho(), nombre = "j" + String(b.numero).padStart(2, "0");
       if (sprJ.__anim !== nombre) { sprJ.__anim = nombre; sprJ.setAnimationName(nombre); }
-      sprJ.setScale(fondoVs ? 1 : 0.7);
-      sprJ.setX((fondoVs ? 330 : 400) + entra * 460); sprJ.setY(fondoVs ? 170 : 150);
-      if (sprJ.setOpacity) sprJ.setOpacity(op);
+      sprJ.setScale(conArte ? 1 : 0.7);
+      sprJ.setX((conArte ? 330 : 400) + (mitades ? -dx + tiembla : entra * 460)); sprJ.setY(mitades ? 110 : conArte ? 170 : 150);
+      ponOp(sprJ, op);
     }
+    if (letras && mitades) { // VS salta rebotando después del choque (0 → 1,25 → 1) y después late suave
+      const k = Math.max(0, Math.min(1, (t - T - 0.05) / MOV.vsRebote));
+      const c1 = 2.2, rebote = k <= 0 ? 0 : 1 + (c1 + 1) * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); // "ease out back"
+      const e = 0.62 * rebote * (1 + 0.04 * Math.sin(t * 10));
+      U.mostrar(letras, e > 0.01);
+      letras.setScale(Math.max(0.001, e)); letras.setX(360 - 300 * e); letras.setY(640 - 285 * e);
+      ponOp(letras, op);
+    } else {
     const late = 1 + 0.06 * Math.sin(t * 18), pop = 1 + 0.6 * entra;
     if (letras) { // letras VS (miel y fuego) al 75 %, centradas en (360, 640), con un golpe al aparecer
       const e = 0.75 * pop * late;
-      letras.setScale(e); letras.setX(360 - 253 * e); letras.setY(640 - 260 * e);
+      letras.setScale(e); letras.setX(360 - 300 * e); letras.setY(640 - 285 * e);
       if (letras.setOpacity) letras.setOpacity(op);
     } else {
       [[0, 0, 70, "255;120;20"], [-30, -25, 38, "255;80;20"], [28, -30, 34, "255;170;40"], [0, -10, 50, "255;210;60"]].forEach(function (c) {
@@ -1173,6 +1203,7 @@ if (eligiendo) {
       });
       U.centrarEn(txtVs, "VS", 360, 425);
       if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);
+    }
     }
   }
 }

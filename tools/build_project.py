@@ -344,7 +344,11 @@ def main():
                  ("SprRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], -500, -500, 9),
                  ("SprVsFondo", [("fondo", "fondo_vs.jpg")], -500, -500, 70),  # presentación "VS" del jefe (pantalla entera, encima de todo)
                  ("SprVsAbeja", skins_abeja(), -500, -500, 71),
-                 ("SprVsLetras", [("vs", "letras_vs.png")], -500, -500, 73),
+                 ("SprVsMiel", [("miel", "vs_mitad_miel.png")], -500, -500, 70),  # VS animado: mitades que entran de cada lado
+                 ("SprVsBichos", [("bichos", "vs_mitad_bichos.png")], -500, -500, 70),
+                 ("SprVsRayo", [("rayo", "vs_rayo.png")], -500, -500, 73),
+                 ("SprVsLetras", [("vs", "letras_vs.png")], -500, -500, 75),
+                 ("SprVsDestello", [("flash", "vs_destello.png")], -500, -500, 76),
                  ("SprVsJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], -500, -500, 72),
                  ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)], -500, -500, 4, 2),  # oleadas de 3: los que esperan
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja

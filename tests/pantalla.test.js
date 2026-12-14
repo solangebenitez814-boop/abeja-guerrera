@@ -230,9 +230,12 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     check(sm().anim === "j01" && cola().length === 0 && !oculto("TxtRelojJefe") && /^00:[0-4]\d$/.test(txt("TxtRelojJefe")), "la 5.ª oleada es el jefe del grupo (" + sm().anim + ") con reloj " + txt("TxtRelojJefe"));
     { // al llegar la oleada del jefe sale el "VS" y la pelea espera
       const an = gdjs.abeja.estado.anim; jm.descansando = 0; jm.oleada = jm.datosOla(2, 5); jm.monstruosRestantes = 1; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; frame();
-      const vsSe = !oculto("SprVsFondo") && !oculto("SprVsLetras") && !oculto("SprVsAbeja") && !oculto("SprVsJefe") && actual.objetos.SprVsJefe[0].anim === "j01" && jm.descansando > 0;
+      const vsSe = oculto("SprVsFondo") && !oculto("SprVsMiel") && !oculto("SprVsBichos") && !oculto("SprVsAbeja") && !oculto("SprVsJefe") && actual.objetos.SprVsJefe[0].anim === "j01" && jm.descansando > 0;
+      const mielAfuera = actual.objetos.SprVsMiel[0].x < -100; // la mitad de miel entra desde la izquierda
+      for (let k = 0; k < 40; k++) frame();
+      const juntas = Math.abs(actual.objetos.SprVsMiel[0].x) < 10 && Math.abs(actual.objetos.SprVsBichos[0].x) < 10 && !oculto("SprVsLetras") && !oculto("SprVsRayo");
       for (let k = 0; k < 140; k++) frame();
-      check(vsSe && oculto("SprVsFondo") && oculto("SprVsLetras") && an.vs > 1.8, "al llegar el jefe aparece el VS (abeja contra jefe_01) y después se va");
+      check(vsSe && mielAfuera && juntas && oculto("SprVsMiel") && oculto("SprVsBichos") && oculto("SprVsLetras") && oculto("SprVsRayo") && an.vs > 2.2, "al llegar el jefe: las mitades del VS entran de cada lado, se juntan con el rayo y las letras, y después se va");
     }
     ver(4, 3);
     const celdas = actual.objetos.SprOlaCelda.map((c) => c.anim).join();
