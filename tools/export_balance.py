@@ -79,6 +79,8 @@ PARAMS = [
     ("Constante de defensa", "constanteDefensa", "daño recibido = ATK × esto / (esto + DEF)"),
     ("Nivel de abeja en que se elige camino (luz u oscuridad)", "nivelElegirCamino", "Dato de Macarena: en 50 se elige luz u oscuridad"),
     ("Nivel del despertar", "nivelDespertar", "Supuesto"),
+    ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
+    ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
 ]
 
 

@@ -31,7 +31,7 @@ function simular(horas, clase, cambios, semillaInicial) {
         if (j.subirTodo(tipo) || cambio || j.equipados(tipo).length < j.lugaresAbiertos(tipo)) j.equiparMejores(tipo); // Mejorar automático + Equipar automático
       }
     }
-    for (const n of [15, 25, 50, 75, 100]) if (hitosNivel[n] === undefined && j.guardado.nivel >= n) hitosNivel[n] = t;
+    for (const n of [15, 30, 50, 70, 100, 150]) if (hitosNivel[n] === undefined && j.guardado.nivel >= n) hitosNivel[n] = t;
     for (const e of etapas) if (hitosEtapa[e] === undefined && j.guardado.etapaMaxima >= e) hitosEtapa[e] = t;
   }
   return { j, hitosColmena, hitosEtapa, hitosNivel };

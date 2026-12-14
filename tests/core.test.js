@@ -137,6 +137,10 @@ k.guardado.diamantes = P.tiradaGrandeDiamantes;
 check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
 k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
 check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
+// Curva de experiencia: hasta el 50 crece un %, después en línea recta (igual que la hoja Niveles de abeja)
+const cx = nuevo(2); let totalExp = 0;
+for (let n = 1; n < 100; n++) { cx.guardado.nivel = n; totalExp += cx.experienciaParaSubir(); }
+check(totalExp === 634479, "experiencia total hasta nivel 100 = 634.479 (hoja Niveles de abeja)");
 // Árbol de personajes (dato de Macarena): Abeja → Aventurera (15) → clase (30) → luz u oscuridad (50) → … → despertar
 let sk = nuevo(41);
 check(sk.skinAbeja() === "base" && sk.nombrePersonaje() === "Abeja", "empieza como Abeja con el dibujo base");

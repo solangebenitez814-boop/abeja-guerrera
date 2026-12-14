@@ -137,7 +137,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // ------------------------------------------------------------ Nivel de la abeja (solo sube con la colmena)
   j.experienciaParaSubir = function () {
     if (g.nivel >= P.nivelMaximo) return 0;
-    return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, g.nivel - 1));
+    const q = P.experienciaQuiebre || Infinity; // curva más suave desde el nivel 50 (elegido por Macarena)
+    if (g.nivel < q) return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, g.nivel - 1));
+    return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, q - 1)) + P.experienciaExtraPorNivel * (g.nivel - q);
   };
   j.experienciaPorTap = function () { return P.experienciaPorTap * g.colmena; };
   function ganarExperiencia(xp) {

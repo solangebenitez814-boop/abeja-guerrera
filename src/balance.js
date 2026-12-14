@@ -66,6 +66,8 @@ gdjs.abeja.BALANCE = {
     constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
     nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad
     nivelDespertar: 250,  // Supuesto
+    experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
+    experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
