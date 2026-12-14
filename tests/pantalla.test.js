@@ -78,7 +78,7 @@ const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); 
 
 console.log("Pantalla Juego:");
 frame();
-check(txt("TxtEtapa").startsWith("Etapa 1"), "arranca en la etapa 1: " + txt("TxtEtapa"));
+check(txt("TxtEtapa").startsWith("Normal 1-1   Oleada 1/5"), "arranca en Normal 1-1, oleada 1 de 5: " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
 for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
@@ -217,24 +217,28 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   const jm = gdjs.abeja.estado.juego, sm = () => actual.objetos.SprMonstruo[0];
   sm().setAnimationName("m01");
   if (sm().anim === "m01") {
-    const ver = (e) => { jm.descansando = 0; jm.oleada = jm.datosOleada(e); jm.monstruosRestantes = jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; gdjs.abeja.estado.anim.muerte = 9; frame(); };
-    ver(1);
+    const ver = (e, ola, quedan) => { jm.descansando = 0; jm.oleada = jm.datosOla(e, ola || 1); jm.monstruosRestantes = quedan || jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; gdjs.abeja.estado.anim.muerte = 9; frame(); };
     const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.anim); // de la más cercana a la más lejana
-    check(jm.oleada.monstruos === 3 && sm().anim === "m01" && cola().join() === "m02,m03", "oleada de 3: adelante monstruo_01 y esperando " + cola().join(" "));
-    ver(2);
-    check(sm().anim === "m04", "la oleada siguiente sigue rotando: " + sm().anim);
-    ver(10); const j1 = sm().anim; ver(20); const j2 = sm().anim;
-    check(j1 === "j01" && j2 === "j02" && cola().length === 0, "cada 10 oleadas un jefe distinto: " + j1 + ", " + j2);
-    ver(120);
-    check(sm().anim === "j03", "en Medio los jefes siguen rotando: " + sm().anim);
-    ver(951);
-    check(sm().anim === "m10", "Infinito: " + sm().anim);
+    ver(1, 1);
+    check(jm.oleada.monstruos === 5 && sm().anim === "m01" && cola().join() === "m01", "oleada de 5 menores: salen 2 primero (" + [sm().anim].concat(cola()).join(" ") + ")");
+    ver(1, 1, 4);
+    check(cola().length === 0, "cae el 2.º de la 1.ª tanda: no queda nadie esperando");
+    ver(1, 1, 3);
+    check(cola().length === 2 && gdjs.abeja.estado.anim.entrada < 0.5, "después entran 3 más caminando");
+    ver(1, 5);
+    check(sm().anim === "j01" && cola().length === 0 && txt("TxtEtapa").includes("Oleada 5/5"), "la 5.ª oleada es el jefe del grupo: " + sm().anim);
+    ver(10, 5); const j1 = sm().anim; ver(11, 5); const j2 = sm().anim; ver(19, 2); const m2 = sm().anim;
+    check(j1 === "j01" && j2 === "j02" && m2 === "m02", "Normal 1-1 a 1-10 = jefe 1, 2-1 a 2-10 = jefe 2 y su bicho: " + [j1, j2, m2].join(" "));
+    ver(101, 5);
+    check(sm().anim === "j01" && txt("TxtEtapa").startsWith("Medio 1-1"), "en Medio 1-1 vuelve el jefe 1: " + txt("TxtEtapa"));
+    ver(1000, 1);
+    check(sm().anim === "m10", "Infinito 10-10: " + sm().anim);
     const fondo = () => (actual.objetos.SprFondo || []).map((o) => o.anim).join();
-    ver(1); const f1 = fondo(); ver(120); const f2 = fondo(); ver(951); const f10 = fondo();
-    check(f1 === "f01,f01" && f2 === "f02,f02" && f10 === "f10,f10", "cada mapa tiene su fondo: " + [f1, f2, f10].join(" / "));
+    ver(1); const f1 = fondo(); ver(15); const f2 = fondo(); ver(110); const f1b = fondo(); ver(1000); const f10 = fondo();
+    check(f1 === "f01,f01" && f2 === "f02,f02" && f1b === "f01,f01" && f10 === "f10,f10", "el fondo va con el primer número: " + [f1, f2, f1b, f10].join(" / "));
     const fx = actual.objetos.SprFondo.map((o) => o.x).sort((a, b) => a - b);
     check(fx[0] <= 0 && fx[1] - fx[0] === 1398 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
-    jm.oleada = jm.datosOleada(jm.guardado.etapa); frame();
+    jm.empezarOleada(); frame();
   }
 }
 if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
@@ -304,8 +308,28 @@ tocar("BtnOscuridad");
 check(oculto("BtnLuz") && txt("TxtNombre").includes("Ballestero"), "elegir oscuridad: " + txt("TxtNombre"));
 gdjs.abeja.estado.juego.guardado.nivel = 100; frame();
 check(txt("TxtNombre").includes("Ballestero Nocturno"), "nivel 100: " + txt("TxtNombre"));
+console.log("Pantalla Progreso de Evolución:");
+check(actual.nombre === "Juego", "estamos en la pelea");
+tocarEn(50, 50); frame();
+check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolución");
+{
+  const ev = gdjs.abeja.estado, sk = actual.objetos.SprEvoSkin;
+  const vis = (n) => actual.objetos[n].filter((o) => !o.oculto);
+  const iActual = ev.evoArbol.pj.findIndex((p) => p.skin === "arquero_oscuridad_100");
+  check(ev.evoArbol.pj.length === 41 && new Set(ev.evoArbol.pj.map((p) => p.skin)).size === 41, "el árbol tiene a la abeja y los 40 personajes");
+  check(!oculto("SprEvoPedestalActual") && sk[iActual].anim === "arquero_oscuridad_100" && !sk[iActual].oculto, "abre centrado en el personaje actual (Nocturno), en el pedestal dorado");
+  const iMago = ev.evoArbol.pj.findIndex((p) => p.skin === "mago_luz_100"), iNoct50 = ev.evoArbol.pj.findIndex((p) => p.skin === "arquero_oscuridad_50");
+  check(!actual.objetos.SprEvoCandado[iMago].oculto && sk[iMago].color === "153;153;153" && actual.objetos.SprEvoCandado[iNoct50].oculto && sk[iNoct50].color === "255;255;255", "los de otro camino van oscuros con candado; los ya pasados, sin candado");
+  const antes = ev.evoScroll;
+  cursor = [600, 600]; presionado = true; frame(); cursor = [300, 600]; frame(); presionado = false; soltado = true; frame();
+  check(actual.nombre === "Evolucion" && Math.abs(ev.evoScroll - Math.min(2290 - 720, antes + 300)) < 1e-6, "se arrastra de costado (" + Math.round(antes) + " → " + Math.round(ev.evoScroll) + ") y arrastrar no cuenta como toque");
+  cursor = [600, 600]; presionado = true; frame(); cursor = [2600, 600]; frame(); presionado = false; soltado = true; frame();
+  check(ev.evoScroll === 0 && !sk[0].oculto && sk[0].anim === "base" && txt("TxtEvoNombre", 0) === "Abeja" && vis("TxtEvoNivel").length >= 3, "al principio se ven la Abeja, la Aventurera y las etiquetas de nivel");
+  tocar("BtnVolver"); frame();
+  check(actual.nombre === "Juego", "Volver lleva a la pelea");
+}
 tocar("BtnReiniciar"); frame();
-check(txt("TxtEtapa").startsWith("Etapa 1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
+check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

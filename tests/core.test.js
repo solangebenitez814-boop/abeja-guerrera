@@ -229,8 +229,19 @@ k.guardado.etapa = 10; k.guardado.etapaMaxima = 9;
 const t0 = k.guardado.tickets.companeros, d0 = k.guardado.diamantes;
 k.calcularStats(); k.guardado.equipo = k.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 }));
 k.calcularStats(); k.empezarOleada();
-for (let n = 0; n < 200 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
-check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer un jefe da tickets y diamantes");
+for (let n = 0; n < 2000 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
+check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer el jefe de X-10 da tickets y diamantes");
+{ // etapas de 5 oleadas (pedido de Macarena): 4 de 5 bichos menores + 1 de jefe; cartel Normal X-Y
+  const e = nuevo(5), o1 = e.datosOla(1, 1), o5 = e.datosOla(1, 5), o10 = e.datosOla(10, 5), o4 = e.datosOla(10, 4);
+  check(o1.monstruos === 5 && !o1.jefe && o5.jefe && o5.monstruos === 1 && !o5.jefeGrande && o10.jefeGrande && !o4.jefe, "cada etapa: oleadas 1-4 de 5 menores y la 5.ª con jefe (el grande en X-10)");
+  check(e.nombreEtapa(e.datosOla(1, 1)) === "Normal 1-1" && e.nombreEtapa(e.datosOla(10, 1)) === "Normal 1-10" && e.nombreEtapa(e.datosOla(11, 1)) === "Normal 2-1" && e.nombreEtapa(e.datosOla(100, 1)) === "Normal 10-10" && e.nombreEtapa(e.datosOla(101, 1)) === "Medio 1-1", "cartel: Normal 1-1 … 1-10, 2-1 … 10-10 y después Medio 1-1");
+  check(e.datosOla(15, 2).grupo === 2 && e.datosOla(101, 1).grupo === 1 && e.datosOla(1000, 5).grupo === 10, "el grupo (fondo y jefe) es el primer número");
+  const oroEtapa = [1, 2, 3, 4, 5].reduce((a, k2) => a + e.datosOla(10, k2).oro, 0);
+  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 5).taps === e.datosOleada(10).taps, "el oro de la etapa se reparte entre las 5 oleadas y los taps llegan al vencer al jefe");
+  const t1 = e.guardado.tickets.companeros; e.guardado.equipo = e.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); e.calcularStats(); e.empezarOleada();
+  for (let n = 0; n < 3000 && e.guardado.etapa === 1; n++) e.avanzar(0.1);
+  check(e.guardado.etapa === 2 && e.guardado.ola === 1 && e.guardado.tickets.companeros === t1, "pasar Normal 1-1 lleva a 1-2 (oleada 1) y el jefe chico no da tickets");
+}
 
 const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
@@ -250,14 +261,15 @@ check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "co
 const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
 check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
 const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
+sinEv.monstruoHp = conEv.monstruoHp = 1e15; // que la oleada no termine (al empezar otra la abeja se cura)
 for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }
 check(conEv.abejaHp === conEv.stats.hp && sinEv.abejaHp < sinEv.stats.hp, "evasión de la abeja 100 %: no recibe daño");
 const at = conAtr({ aturdimiento: 1 }); for (let t = 0; t < 3; t += 0.1) at.avanzar(0.1);
 check(at.abejaHp === at.stats.hp, "aturdimiento 100 %: el monstruo no llega a pegar");
 const bon = conAtr({ bonusAtk: 0.5, bonusHp: 0.1 });
 check(Math.abs(bon.stats.atk - 90) < 1e-9 && Math.abs(bon.stats.hp - 1188) < 1e-9, "bonificación de ataque/vida suma % al total");
-const jf = conAtr({ danoJefe: 1 }); jf.guardado.etapa = 10; jf.empezarOleada(); jf.avanzar(1.05);
-const jf0 = nuevo(3); jf0.guardado.etapa = 10; jf0.empezarOleada(); jf0.avanzar(1.05);
+const jf = conAtr({ danoJefe: 1 }); jf.guardado.etapa = 10; jf.guardado.ola = 5; jf.empezarOleada(); jf.avanzar(1.05);
+const jf0 = nuevo(3); jf0.guardado.etapa = 10; jf0.guardado.ola = 5; jf0.empezarOleada(); jf0.avanzar(1.05);
 check(Math.abs(jf.golpes[0].dano - 2 * jf0.golpes[0].dano) < 1e-9, "daño a jefe 100 %: pega el doble al jefe");
 const rp = conAtr({ resPenetracion: 2000 }), rp0 = nuevo(3);
 check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistencia a la penetración no cambia la defensa");

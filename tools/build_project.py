@@ -36,6 +36,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
+CON_BORDE |= {"TxtEvoNombre"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -480,7 +481,25 @@ def main():
                  ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)])
 
-    layouts = [juego, companeros, habilidades, tienda]
+    # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
+    N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
+    evolucion = scene("Evolucion", [
+        ("TxtEvoNivel", "Nv 1", 24, "90;55;30", True, "left", [fuera] * 9),
+        ("TxtEvoNombre", "Abeja", 18, "255;245;220", True, "left", [fuera] * N_PJ),
+        ("BtnVolver", "X", 34, "0;0;0", True, "center", [(670, 14)]),
+    ], set(), "evolucion.js",
+        "PANTALLA PROGRESO DE EVOLUCIÓN: árbol Abeja → Aventurera → clases → luz u oscuridad → 50…200 → Despertar.\n"
+        "Se arrastra con el dedo de costado. Los bloqueados van oscuros y con candado; el actual, en el pedestal dorado.",
+        sprites=[("SprEvoFondo", [("fondo", "fondo_evolucion.jpg")], 0, 0, 0),
+                 ("SprEvoFlecha", [("flecha", "evo_flecha.png")], *fuera, 2, 44),
+                 ("SprEvoEtiqueta", [("etiqueta", "evo_etiqueta_nivel.png")], *fuera, 3, 9),
+                 ("SprEvoPedestal", [("pedestal", "evo_pedestal.png")], *fuera, 3, N_PJ),
+                 ("SprEvoPedestalActual", [("actual", "evo_pedestal_actual.png")], *fuera, 3),
+                 ("SprEvoSkin", skins_abeja(), *fuera, 4, N_PJ),
+                 ("SprEvoCartel", [("cartel", "evo_cartel_nombre.png")], *fuera, 5, N_PJ),
+                 ("SprEvoCandado", [("candado", "evo_candado.png")], *fuera, 6, N_PJ)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion]
 
     project = {
         "firstLayout": "Juego",

@@ -80,6 +80,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
+  else if (dentro(6, 4, 112, 112)) { estado.mensaje = ""; return U.irA(runtimeScene, "Evolucion"); } // el retrato abre el Progreso de Evolución
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -161,7 +162,7 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
 }
 // Etapa (arriba de la pelea)
 R(150, 176, 570, 210, "0;0;0", 150);
-U.texto(obj("TxtEtapa"), "Etapa " + o.etapa + " · " + o.mapa + " " + o.nivel + (o.jefe ? "  ¡JEFE!" : ""));
+U.texto(obj("TxtEtapa"), (o.grupo ? j.nombreEtapa(o) + "   Oleada " + o.ola + "/" + o.olas : "Etapa " + o.etapa) + (o.jefe ? "  ¡JEFE!" : "")); // cartel "Normal 1-1" (pedido de Macarena)
 U.ponerColor(obj("TxtEtapa"), o.jefe ? "255;120;120" : "255;255;255");
 U.centrarEn(obj("TxtEtapa"), undefined, 360, 193);
 U.texto(btnVelocidad, "x" + U.VELOCIDADES[estado.velocidad]);
@@ -304,12 +305,12 @@ an.enPeleaAntes = enPelea;
 an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)
 const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
 const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba
-// El fondo se mueve hacia la izquierda. Cada mapa tiene su fondo (fondo_mapa_01..10, temático de su jefe) que ya empalma
+// El fondo se mueve hacia la izquierda. Cada grupo (Normal 1-1 a 1-10 = fondo 1, 2-1 a 2-10 = fondo 2…) tiene su fondo (fondo_mapa_01..10, temático de su jefe) que ya empalma
 // solo: 2 copias seguidas y se corren en loop. Si falta, el de antes: dibujo normal + espejado al lado.
 const ANCHO_FONDO = [1418, 1318, 1378, 1378, 1378, 1418, 1398, 1398, 1398, 1398]; // ancho de cada fondo_mapa_NN
 {
   const fondos = todos("SprFondo");
-  const mapa = (j.oleada && j.oleada.mapaNumero) || 1, nombre = "f" + String(mapa).padStart(2, "0");
+  const mapa = (j.oleada && j.oleada.grupo) || 1, nombre = "f" + String(mapa).padStart(2, "0");
   estado.fondoX = (estado.fondoX || 0) + MOV.fondoVel * w * dt;
   fondos.forEach(function (fo, i) {
     if (i > 1) return;
@@ -441,16 +442,23 @@ const sprMonstruo = obj("SprMonstruo");
 const nombreBicho = function (b) { return (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0"); };
 const frenteNombre = nombreBicho(j.bicho(j.frente()));
 an.frenteNombre = frenteNombre;
-// Los que esperan su turno (oleadas de 3, pedido de Macarena): atrás del primero, un poco más chicos, saltando
+// Los 5 menores no salen juntos (pedido de Macarena): primero 2 y, cuando caen, entran 3 más
+const TANDAS = [2, 3];
+const frente = j.frente();
+let finTanda = 0;
+for (let k = 0; k < TANDAS.length && finTanda <= frente; k++) finTanda += TANDAS[k];
+if (!o.jefe && o.monstruos === 5 && frente === TANDAS[0] && an.frenteAntes === TANDAS[0] - 1) an.entrada = 0; // entra la 2.ª tanda caminando
+an.frenteAntes = frente;
+// Los que esperan su turno en la tanda: atrás del primero, un poco más chicos, saltando
 {
   const cola = U.todos(runtimeScene, "SprMonstruoCola");
-  const quedan = enPelea && !o.jefe ? Math.max(0, j.monstruosRestantes - 1) : 0;
+  const quedan = enPelea && !o.jefe ? Math.max(0, Math.min(j.monstruosRestantes, o.monstruos === 5 ? finTanda - frente : j.monstruosRestantes) - 1) : 0;
   const entraCola = 1 - suave(an.entrada / MOV.entradaDur);
   cola.forEach(function (spr, i) {
     const ver = i < quedan;
     U.mostrar(spr, ver);
     if (!ver) return;
-    const nombre = nombreBicho(j.bicho(j.frente() + 1 + i));
+    const nombre = nombreBicho(j.bicho());
     if (spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
     const t = 140 * MOV.colaTam, cx = 540 + MOV.colaPaso * (i + 1) + entraCola * MOV.entradaDist;
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (i + 1) * 1.7)) * MOV.saltoMonstruo;
