@@ -301,17 +301,26 @@ an.enPeleaAntes = enPelea;
 an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)
 const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
 const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba
-// El fondo se mueve hacia la izquierda: dibujo normal + dibujo espejado al lado, así no se nota la unión
+// El fondo se mueve hacia la izquierda. Cada mapa tiene su fondo (fondo_mapa_01..10, temático de su jefe) que ya empalma
+// solo: 2 copias seguidas y se corren en loop. Si falta, el de antes: dibujo normal + espejado al lado.
+const ANCHO_FONDO = [1418, 1318, 1378, 1378, 1378, 1418, 1398, 1398, 1398, 1398]; // ancho de cada fondo_mapa_NN
 {
   const fondos = todos("SprFondo");
-  estado.fondoX = ((estado.fondoX || 0) + MOV.fondoVel * w * dt) % 1440;
-  const x0 = -estado.fondoX;
+  const mapa = (j.oleada && j.oleada.mapaNumero) || 1, nombre = "f" + String(mapa).padStart(2, "0");
+  estado.fondoX = (estado.fondoX || 0) + MOV.fondoVel * w * dt;
   fondos.forEach(function (fo, i) {
     if (i > 1) return;
-    let x = i === 0 ? x0 : x0 + 720;
-    if (i === 0 && x <= -720) x += 1440;
+    if (fo.__anim !== nombre) {
+      fo.__anim = nombre;
+      fo.setAnimationName(nombre);
+      if (fo.getAnimationName && fo.getAnimationName() !== nombre) fo.setAnimationName("normal");
+    }
+    const propio = !fo.getAnimationName || fo.getAnimationName() !== "normal";
+    const ancho = propio ? ANCHO_FONDO[mapa - 1] : 720, x0 = -(estado.fondoX % (propio ? ancho : 1440));
+    let x = x0 + ancho * i;
+    if (!propio && i === 0 && x <= -720) x += 1440;
     fo.setX(x); fo.setY(0);
-    if (fo.flipX) fo.flipX(i === 1);
+    if (fo.flipX) fo.flipX(!propio && i === 1);
   });
 }
 // Rayas de velocidad y nubecitas de polvo en los pies

@@ -106,11 +106,11 @@ ARTE = os.path.join(ROOT, "gdevelop", "arte")
 
 
 def image_resources():
-    """Cada PNG de gdevelop/arte/ es un recurso de imagen del proyecto."""
+    """Cada PNG (o JPG, los fondos) de gdevelop/arte/ es un recurso de imagen del proyecto."""
     if not os.path.isdir(ARTE):
         return []
     return [{"file": "arte/" + f, "kind": "image", "metadata": "", "name": "arte/" + f, "smoothed": True, "userAdded": True}
-            for f in sorted(os.listdir(ARTE)) if f.endswith(".png")]
+            for f in sorted(os.listdir(ARTE)) if f.endswith((".png", ".jpg"))]
 
 
 def sprite_object(name, animations):
@@ -299,7 +299,7 @@ def main():
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
-        sprites=[("SprFondo", [("normal", "fondo_pelea.png")], 0, 0, 0, 2),  # debajo de todo; 2 copias (la 2.ª espejada) para que el fondo se mueva al caminar
+        sprites=[("SprFondo", [("normal", "fondo_pelea.png")] + [(f"f{k:02d}", f"fondo_mapa_{k:02d}.jpg") for k in range(1, 11)], 0, 0, 0, 2),  # debajo de todo; 2 copias seguidas para que el fondo se mueva al caminar; uno por mapa (f01..f10)
                  ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []), 110, 330),
                  # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
                  ("SprAbejaAlas", [("alas", "abeja_alas.png")], -500, -500, 3),
