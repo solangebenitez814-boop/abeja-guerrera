@@ -245,9 +245,14 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     { // perdiste con el jefe: botón Desafiar en lugar de los puntos
       jm.guardado.farmeo = true; ver(3, 2);
       const conBoton = !oculto("TxtDesafiar") && txt("TxtDesafiar") === "Desafiar" && !oculto("SprDesafiar") && oculto("SprOlaBarra");
+      const conCartel = !oculto("SprDerrotaCartel") && !oculto("SprDerrotaFranja") && actual.objetos.SprDesafiar[0].y > 450;
+      tocarEn(360, 535);
+      check(conBoton && conCartel && !jm.guardado.farmeo && jm.oleada.jefe && jm.guardado.ola === 5, "al perder con el jefe sale el cartel DERROTA con Desafiar abajo, y al tocarlo vuelve el jefe");
+      frame(); check(oculto("TxtDesafiar") && oculto("SprDesafiar") && !oculto("SprOlaBarra") && oculto("SprDerrotaCartel"), "y el botón y el cartel se van");
+      jm.guardado.farmeo = true; frame(); const salio = !oculto("SprDerrotaCartel"); for (let k = 0; k < 400 && !oculto("SprDerrotaCartel"); k++) frame();
+      const arriba = oculto("SprDerrotaCartel") && oculto("SprDerrotaFranja") && actual.objetos.SprDesafiar[0].y < 300;
       tocarEn(360, 232);
-      check(conBoton && !jm.guardado.farmeo && jm.oleada.jefe && jm.guardado.ola === 5, "después de perder con el jefe aparece Desafiar y al tocarlo vuelve el jefe");
-      frame(); check(oculto("TxtDesafiar") && oculto("SprDesafiar") && !oculto("SprOlaBarra"), "y el botón se va");
+      check(salio && arriba && !jm.guardado.farmeo, "el cartel se va solo y Desafiar vuelve arriba (" + Math.round(actual.objetos.SprDesafiar[0].y) + ")");
     }
     ver(10, 5); const j1 = sm().anim; ver(11, 5); const j2 = sm().anim; ver(19, 2); const m2 = sm().anim;
     check(j1 === "j01" && j2 === "j02" && m2 === "m02", "Normal 1-1 a 1-10 = jefe 1, 2-1 a 2-10 = jefe 2 y su bicho: " + [j1, j2, m2].join(" "));

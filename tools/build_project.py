@@ -303,7 +303,7 @@ def main():
         ("TxtElegirCamino", "¡Elegí tu camino!", 44, W, True, "left", [(170, 200)]),
         ("BtnLuz", "Luz", 24, "0;0;0", True, "center", [(90, 340)]),
         ("BtnOscuridad", "Oscuridad", 24, W, True, "center", [(90, 700)]),
-    ], {"TxtVs", "TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
+    ], {"TxtVs", "TxtDesafiar", "TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
@@ -336,7 +336,9 @@ def main():
                  ("SprOlaLlena", [(f"p{k}", f"oleada_barra_llena_{k}.png") for k in range(1, 6)], -500, -500, 8),
                  ("SprOlaCelda", [("apagada", "oleada_celda_apagada.png"), ("encendida", "oleada_celda_encendida.png"), ("actual", "oleada_celda_actual.png")], -500, -500, 9, 4),
                  ("SprOlaJefe", [("rojo", "oleada_jefe.png"), ("gris", "oleada_jefe_apagado.png")], -500, -500, 9),
-                 ("SprDesafiar", [("desafiar", "boton_desafiar.png")], -500, -500, 9),
+                 ("SprDesafiar", [("desafiar", "boton_desafiar.png")], -500, -500, 42),
+                 ("SprDerrotaFranja", [("franja", "derrota_franja.png")], -500, -500, 40),  # cartel DERROTA al perder con el jefe
+                 ("SprDerrotaCartel", [("derrota", "cartel_derrota.png")], -500, -500, 41),
                  ("SprMiniColmena", [("colmena", "colmena.png")], -500, -500, 30, 6),  # colmenitas que caen de las oleadas
                  # reloj del jefe (40 s): reloj de arena + barra de madera + relleno celeste/rojo en 20 pasos
                  ("SprRelojJefe", [("reloj", "reloj_jefe.png")], -500, -500, 9),

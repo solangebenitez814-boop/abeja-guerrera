@@ -80,7 +80,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
-  else if (g.farmeo && dentro(300, 200, 420, 282)) j.desafiarJefe(); // botón "Desafiar" (volver a pelear con el jefe)
+  else if (g.farmeo && (estado.zonaDesafiar ? dentro.apply(null, estado.zonaDesafiar) : dentro(300, 200, 420, 282))) { j.desafiarJefe(); if (estado.cartelDerrota) estado.cartelDerrota.derrota = 99; } // botón "Desafiar" (volver a pelear con el jefe)
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -169,6 +169,30 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
 // Con los dibujos del hilo de arte (oleada_*.png); si faltan, se dibuja con círculos.
 {
   const Ci = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
+  // Cartel de DERROTA (arte de Macarena): al perder con el jefe se oscurece solo una franja del medio de la pelea,
+  // el cartel cae rebotando y el botón Desafiar queda abajo del cartel; a los MOV.derrotaDur s se va y el botón vuelve arriba.
+  const anD = estado.cartelDerrota = estado.cartelDerrota || {};
+  if (anD.farmeoAntes === false && g.farmeo) anD.derrota = 0;
+  anD.farmeoAntes = !!g.farmeo;
+  if (anD.derrota === undefined || !g.farmeo) anD.derrota = 99;
+  anD.derrota += Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+  const DD = { dur: 3.2, cae: 0.6, franja: [300, 640], y: 400, esc: 0.62, boton: [360, 535], escBoton: 0.42 };
+  const enDerrota = !!g.farmeo && anD.derrota < DD.dur;
+  {
+    const franja = obj("SprDerrotaFranja"), cartel = obj("SprDerrotaCartel"), t = anD.derrota;
+    const sale = Math.min(1, Math.max(0, (DD.dur - t) / 0.35)), entra = Math.min(1, t / 0.25);
+    U.mostrar(franja, enDerrota && !!cartel); U.mostrar(cartel, enDerrota && !!cartel);
+    if (enDerrota && franja && cartel) {
+      franja.setScaleX ? (franja.setScaleX(80), franja.setScaleY((DD.franja[1] - DD.franja[0]) / 16)) : franja.setScale(80);
+      franja.setX(0); franja.setY(DD.franja[0]); if (franja.setOpacity) franja.setOpacity(Math.round(165 * entra * sale));
+      const k = Math.min(1, t / DD.cae); // cae desde arriba y rebota (ease out bounce)
+      const rb = k < 1 / 2.75 ? 7.5625 * k * k : k < 2 / 2.75 ? 7.5625 * (k - 1.5 / 2.75) * (k - 1.5 / 2.75) + 0.75 : k < 2.5 / 2.75 ? 7.5625 * (k - 2.25 / 2.75) * (k - 2.25 / 2.75) + 0.9375 : 7.5625 * (k - 2.625 / 2.75) * (k - 2.625 / 2.75) + 0.984375;
+      const cy = -150 + (DD.y + 150) * rb, e = DD.esc;
+      cartel.setScale(e); cartel.setX(360 - 450 * e); cartel.setY(cy - 148 * e);
+      if (cartel.setOpacity) cartel.setOpacity(Math.round(255 * sale));
+    }
+  }
+  estado.zonaDesafiar = enDerrota && obj("SprDerrotaCartel") ? [DD.boton[0] - 70, DD.boton[1] - 60, DD.boton[0] + 70, DD.boton[1] + 85] : null;
   const txtDesafiar = obj("TxtDesafiar");
   U.mostrar(txtDesafiar, !!g.farmeo);
   if (g.farmeo && !obj("SprDesafiar")) { // perdiste con el jefe: botón "Desafiar" (calavera roja que late) en lugar de los puntos
@@ -178,7 +202,7 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
     Ci(360, 229, 11, "250;245;235"); R(354, 235, 366, 244, "250;245;235");
     Ci(355, 228, 3, "60;10;10"); Ci(365, 228, 3, "60;10;10");
   }
-  if (g.farmeo) U.centrarEn(txtDesafiar, "Desafiar", 360, 272);
+  if (g.farmeo) U.centrarEn(txtDesafiar, "Desafiar", 360, estado.zonaDesafiar ? DD.boton[1] + 62 : 272);
   const olas = o.olas || 5, x0 = 260, paso = 50, y = 216, actualOla = o.ola || 1;
   // Con los dibujos (barra de madera con miel, celditas de panal y emblema del jefe)
   const barra = obj("SprOlaBarra"), llena = obj("SprOlaLlena"), celdas = runtimeScene.getObjects("SprOlaCelda") || [], emblema = obj("SprOlaJefe");
@@ -206,8 +230,9 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
     emblema.setScale(ej); emblema.setX(460 - 236 * ej / 2); emblema.setY(y - 231 * ej / 2);
   }
   if (g.farmeo && desafiar) { // botón Desafiar con su dibujo (hexágono rojo que late)
-    const late = 1 + 0.06 * Math.sin(estado.tiempo * 5), e = 0.3 * late;
-    desafiar.setScale(e); desafiar.setX(360 - 128 * e); desafiar.setY(230 - 128 * e);
+    const abajo = !!estado.zonaDesafiar, late = 1 + 0.06 * Math.sin(estado.tiempo * 5), e = (abajo ? DD.escBoton : 0.3) * late;
+    const by = abajo ? DD.boton[1] : 230;
+    desafiar.setScale(e); desafiar.setX(360 - 128 * e); desafiar.setY(by - 128 * e);
   }
   if (!g.farmeo && !conDibujos) {
     R(x0, y - 4, x0 + paso * (olas - 1), y + 4, "25;25;25");
