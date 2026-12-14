@@ -57,10 +57,13 @@ const btnEquipar = obj("BtnEquipar"), btnDescartar = obj("BtnDescartar");
 const btnVelocidad = obj("BtnVelocidad"), btnReiniciar = obj("BtnReiniciar"), btnAuto = obj("BtnAuto");
 const btnCompaneros = obj("BtnCompaneros"), btnHabilidades = obj("BtnHabilidades"), btnTienda = obj("BtnTienda");
 const botonesClase = [null, obj("BtnMago"), obj("BtnArquero"), obj("BtnEspadachin")];
+const botonesCamino = [null, obj("BtnLuz"), obj("BtnOscuridad")];
 const hayItem = function () { return !!g.itemNuevo; };
 
 if (j.necesitaElegirClase()) {
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
+} else if (j.necesitaElegirCamino()) {
+  for (let i = 1; i < botonesCamino.length; i++) if (tocado(botonesCamino[i])) j.elegirCamino(i);
 } else if (toque && estado.verMejora) {
   // Ventana "Mejora de Colmena": Comprar paga, Mejorar sube el nivel; la X o tocar afuera la cierra
   if (dentroZ(MEJ_COMPRAR)) {
@@ -92,7 +95,7 @@ if (j.necesitaElegirClase()) {
     }
   }
 }
-const eligiendo = j.necesitaElegirClase(); // puede haber cambiado con el toque
+const eligiendo = j.eligiendo(); // clase o camino (puede haber cambiado con el toque)
 const s = j.stats, o = j.oleada;
 
 // =====================================================================
@@ -116,7 +119,7 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
 {
   const barra = obj("SprBarraNombre"), t = obj("TxtNombre");
   if (barra) { barra.setScale(0.42); barra.setX(118); barra.setY(4); } else R(118, 4, 331, 61, "0;0;0", 150);
-  U.centrarEn(t, j.clase().nombre, 224, 32); // centro del cartel de madera
+  U.centrarEn(t, j.nombrePersonaje(), 224, 32); // centro del cartel de madera (nombre de la fase: Abeja Aventurera, Mago Arcano…)
   const icono = obj("SprIconoPoder");
   if (icono) { icono.setScale(0.25); icono.setX(334); icono.setY(10); }
   const tp = obj("TxtPoder");
@@ -370,9 +373,8 @@ if (sprAbeja) {
   const anim = enPiezas ? "cuerpo" : skin;
   if (sprAbeja.__skin !== anim) {
     sprAbeja.__skin = anim;
-    // si todavía no está el dibujo de esa evolución, se usa la anterior que haya
-    const clase = skin.split("_")[0];
-    const probar = [anim].concat([70, 30, 15].map(function (n) { return clase + "_" + n; }), ["base"]);
+    // si todavía no está el dibujo de esa evolución, se usa la anterior que haya (mismo camino, después los viejos)
+    const probar = enPiezas ? [anim, "base"] : j.skinsAlternativas();
     for (let k = 0; k < probar.length; k++) {
       sprAbeja.setAnimationName(probar[k]);
       if (sprAbeja.getAnimationName() === probar[k]) break;
@@ -636,7 +638,7 @@ if (sprPoder) {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
-  const ventanaAbierta = !!estado.verMejora || j.necesitaElegirClase();
+  const ventanaAbierta = !!estado.verMejora || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
     const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
     const vacia = r === undefined || r < 0;
@@ -727,7 +729,7 @@ if (sprPoder) {
       const t = textos[nTexto++];
       if (!t) return;
       const d = A.BALANCE.equipo[esp];
-      U.texto(t, it ? d.stat + " +" + f(it.valor) : (ico ? "" : d.nombre));
+      U.texto(t, it ? "Nv " + it.nivel : (ico ? "" : d.nombre)); // como LoM: el casillero muestra el nivel
       t.setX(x1 + 6); t.setY(y1 + LADO - 24);
       U.ponerColor(t, "255;255;255");
     }
@@ -742,11 +744,22 @@ if (item && !eligiendo) {
   const describir = function (titulo, it, espacio) {
     if (!it) return titulo + "\n" + A.BALANCE.equipo[espacio].nombre + "\n(vacío)";
     const e = A.BALANCE.equipo[it.espacio];
-    return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "\nNv " + it.nivel + "   " + e.stat + " +" + f(it.valor);
+    // Como LoM: Vida, ATK y Defensa, y abajo los extras
+    const nombreAtr = function (cod) {
+      if (cod === "velItem") return "Vel. ATK";
+      const at = (A.BALANCE.atributos || []).find(function (x) { return x.codigo === cod; });
+      return at ? at.nombre : cod;
+    };
+    const extras = (it.extras || []).map(function (x) {
+      return nombreAtr(x.codigo) + " +" + (x.codigo === "velItem" ? String(Math.round(x.valor * 100) / 100).replace(".", ",") : String(Math.round(x.valor * 1000) / 10).replace(".", ",") + "%");
+    });
+    return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "  Nv " + it.nivel +
+      "\nVida +" + f(it.hp || 0) + "  ATK +" + f(it.atk || 0) + "  DEF +" + f(it.def || 0) +
+      (extras.length ? "\n" + extras.join("\n") : "") + "\nPoder " + f(it.valor);
   };
   U.rect(pintorArriba, 0, 702, 720, 1057, "40;30;20");
-  U.rect(pintorArriba, 32, 714, 352, 900, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
-  U.rect(pintorArriba, 368, 714, 688, 900, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
+  U.rect(pintorArriba, 32, 714, 352, 930, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);
+  U.rect(pintorArriba, 368, 714, 688, 930, actual ? U.COLORES_RAREZA[actual.rareza % U.COLORES_RAREZA.length] : "120;120;120", 60);
   U.texto(obj("TxtItemNuevo"), describir("NUEVO", n));
   U.texto(obj("TxtItemActual"), describir("EQUIPADO", actual, n.espacio));
   U.texto(btnEquipar, j.itemNuevoEsMejor() ? "Equipar (¡mejor!)" : "Equipar");
@@ -843,13 +856,28 @@ pestanas.forEach(function (p, i) {
 });
 
 // =====================================================================
-// ELEGIR CLASE (al llegar a nivel 15)
+// ELEGIR CLASE (nivel 30) y CAMINO luz u oscuridad (nivel 50)
 // =====================================================================
-U.mostrar(obj("TxtElegirClase"), eligiendo);
+const eligeClase = j.necesitaElegirClase(), eligeCamino = j.necesitaElegirCamino();
+U.mostrar(obj("TxtElegirClase"), eligeClase);
+U.mostrar(obj("TxtElegirCamino"), eligeCamino);
+const nombreAtr = function (cod) { const a = (A.BALANCE.atributos || []).find(function (x) { return x.codigo === cod; }); return a ? a.nombre : cod; };
+const textoAtrs = function (atr) {
+  return Object.keys(atr || {}).map(function (cod) { return nombreAtr(cod) + " +" + String(Math.round(atr[cod] * 1000) / 10).replace(".", ",") + "%"; }).join("\n");
+};
+const infoCaminos = eligeCamino ? j.caminos() : [];
+for (let i = 1; i < botonesCamino.length; i++) {
+  const b = botonesCamino[i];
+  U.mostrar(b, eligeCamino);
+  const c = infoCaminos[i - 1];
+  if (eligeCamino && b && c && c.primera) {
+    U.texto(b, (i === 1 ? "LUZ" : "OSCURIDAD") + ": " + c.primera.nombre + "\n" + textoAtrs(c.primera.atributos) + "\nDespertar: " + c.despertar.nombre);
+  }
+}
 for (let i = 1; i < botonesClase.length; i++) {
   const b = botonesClase[i];
-  U.mostrar(b, eligiendo);
-  if (eligiendo && b) {
+  U.mostrar(b, eligeClase);
+  if (eligeClase && b) {
     const c = A.BALANCE.clases[i];
     U.texto(b, c.nombre + "\n" + c.rol + "\nHP ×" + c.hp + "  ATK ×" + c.atk + "  DEF ×" + c.def + "  Vel ×" + c.velocidad);
   }
@@ -858,15 +886,18 @@ if (eligiendo) {
   U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 210);
   for (let i = 1; i < botonesClase.length; i++) {
     const b = botonesClase[i];
-    if (b) { const c = U.caja(b, 18); U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, "255;209;26"); U.ponerColor(b, "0;0;0"); }
+    if (b && eligeClase) { const c = U.caja(b, 18); U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, "255;209;26"); U.ponerColor(b, "0;0;0"); }
   }
+  [[botonesCamino[1], "255;240;170", "0;0;0"], [botonesCamino[2], "70;40;90", "255;255;255"]].forEach(function (x) {
+    if (x[0] && eligeCamino) { const c = U.caja(x[0], 18); U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, x[1]); U.ponerColor(x[0], x[2]); }
+  });
 }
 
 // =====================================================================
 // Ventana "Mejora de Colmena" (como "Mejora de Lámpara Mágica" de LoM, con la plantilla de Macarena)
 // =====================================================================
 {
-  const ver = !!estado.verMejora && !j.necesitaElegirClase();
+  const ver = !!estado.verMejora && !j.eligiendo();
   const ventana = obj("SprVentanaColmena"), encima = obj("DibujoFicha") || pintorArriba;
   const nombres = U.todos(runtimeScene, "TxtMejNombre"), ahora = U.todos(runtimeScene, "TxtMejAhora"), sig = U.todos(runtimeScene, "TxtMejSig");
   const monedas = runtimeScene.getObjects("SprMejMoneda") || [];

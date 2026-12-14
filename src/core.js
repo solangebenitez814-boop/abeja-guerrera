@@ -20,14 +20,24 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   const P = B.parametros;
   const azar = aleatorio || Math.random;
   const PAUSA_ENTRE_OLEADAS = 1.5; // segundos de "caminar" entre oleadas (el fondo se mueve y la abeja da pasitos)
-  const ATAQUES_MONSTRUO_POR_SEG = 1;
-  const CONSTANTE_DEFENSA = 100; // daño recibido = ATK × 100 / (100 + DEF)
+  const CONSTANTE_DEFENSA = P.constanteDefensa || 100; // daño recibido = ATK × K / (K + DEF)
+  // Ficha "Detalles de Atributo" (como Legend of Mushroom): valores base de la abeja y del monstruo
+  const ATR = B.atributos || [];
+  const MONSTRUO = {}; // atributos del monstruo (Vida y ATK salen de la oleada)
+  ATR.forEach(function (a) { MONSTRUO[a.codigo] = a.monstruo; });
+  if (MONSTRUO.velocidad === undefined) MONSTRUO.velocidad = 1;
+  if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;
+  const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM
+  const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
+  const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto
+  const TOPE_PUNTOS = 0.5;           // ... hasta 50 %
+  const PENETRACION_CADA = 1000;     // penetración: cada 1000 puntos de diferencia, +10 % (o ×0,9 recibido)
 
   const j = {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
+        etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
         ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena
         colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada
@@ -135,6 +145,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
     j._escudoUsado = false;
+    j.monstruoQuieto = 0; // segundos que el monstruo no puede actuar (aturdido o derribado)
+    j.abejaQuieta = 0;
   }
 
   j.empezarOleada = empezarOleada; // vuelve a empezar la oleada de la etapa actual
@@ -142,11 +154,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.necesitaElegirClase = function () {
     return g.clase === 0 && g.nivel >= P.nivelElegirClase;
   };
+  // En nivel 50 (dato de Macarena) se elige el camino de la clase: 1 = luz, 2 = oscuridad
+  j.necesitaElegirCamino = function () {
+    return g.clase > 0 && !g.camino && !!P.nivelElegirCamino && g.nivel >= P.nivelElegirCamino;
+  };
+  j.eligiendo = function () { return j.necesitaElegirClase() || j.necesitaElegirCamino(); };
 
   // ------------------------------------------------------------ Nivel de la abeja (solo sube con la colmena)
   j.experienciaParaSubir = function () {
     if (g.nivel >= P.nivelMaximo) return 0;
-    return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, g.nivel - 1));
+    const q = P.experienciaQuiebre || Infinity; // curva más suave desde el nivel 50 (elegido por Macarena)
+    if (g.nivel < q) return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, g.nivel - 1));
+    return Math.round(P.experienciaBase * Math.pow(1 + P.experienciaCrecimiento, q - 1)) + P.experienciaExtraPorNivel * (g.nivel - q);
   };
   j.experienciaPorTap = function () { return P.experienciaPorTap * g.colmena; };
   function ganarExperiencia(xp) {
@@ -164,6 +183,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       j.abejaHp = Math.min(j.stats.hp, j.abejaHp + (j.stats.hp - hpAntes));
       anotar("¡La abeja subió a nivel " + g.nivel + "!");
       if (j.necesitaElegirClase()) anotar("¡Nivel " + P.nivelElegirClase + "! Elegí tu clase.");
+      if (j.necesitaElegirCamino()) anotar("¡Nivel " + P.nivelElegirCamino + "! Elegí luz u oscuridad.");
+      const f = j.fase();
+      if (f && f.nivel === g.nivel && g.nivel > antes) anotar("¡Evolucionaste a " + f.nombre + "!");
     }
   }
 
@@ -173,7 +195,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
-    if (j.necesitaElegirClase()) return; // pausa hasta elegir clase
+    if (j.eligiendo()) return; // pausa hasta elegir clase o camino
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena: abre un ítem cada 0,3 s, equipa si es mejor y si no lo descarta
     if (g.autoColmena) {
@@ -186,15 +208,21 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     if (j.descansando > 0) { j.descansando -= dt; return; }
 
-    // La abeja ataca al monstruo de adelante
-    j._timerAbeja += dt;
-    const intervaloAbeja = 1 / Math.max(0.01, j.stats.velocidad);
+    const s = j.stats, M = MONSTRUO;
+    // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)
+    const recAbeja = Math.max(0, s.recuperacion - M.ignorarRecuperacion);
+    if (recAbeja > 0) j.abejaHp = Math.min(s.hp, j.abejaHp + s.hp * recAbeja * dt);
+    const recMonstruo = Math.max(0, M.recuperacion - s.ignorarRecuperacion);
+    if (recMonstruo > 0 && j.monstruosRestantes > 0) j.monstruoHp = Math.min(j.oleada.hp, j.monstruoHp + j.oleada.hp * recMonstruo * dt);
+
+    // La abeja ataca al monstruo de adelante (si no está aturdida o derribada)
+    if (j.abejaQuieta > 0) j.abejaQuieta = Math.max(0, j.abejaQuieta - dt);
+    else j._timerAbeja += dt;
+    const intervaloAbeja = 1 / Math.max(0.01, s.velocidad);
     while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
       j._timerAbeja -= intervaloAbeja;
-      const critico = azar() < j.stats.critico;
-      golpear(j.stats.atk * j.stats.basico * (critico ? j.stats.danoCritico : 1), critico ? "critico" : "abeja");
-      // Cactus: cada 3 ataques básicos, daño extra a distancia
-      if (j.stats.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; golpear(j.stats.atk * j.stats.cadaTres, "companero"); }
+      ataqueBasicoAbeja();
+      if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo
     }
 
     // Cada compañero pega solo, con su velocidad de ataque
@@ -206,7 +234,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad);
       while (j._timerCompaneros[i] >= intervaloComp && j.monstruosRestantes > 0) {
         j._timerCompaneros[i] -= intervaloComp;
-        golpear(j.danoCompanero(k), "companero", i); // i = lugar del compañero (para la animación)
+        pegarAlMonstruo(j.danoCompanero(k), "comp", "companero", i); // i = lugar del compañero (para la animación)
       }
     }
 
@@ -224,27 +252,102 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
-    // Solo el monstruo de adelante le pega a la abeja
-    j._timerMonstruo += dt;
-    const intervaloMonstruo = 1 / (ATAQUES_MONSTRUO_POR_SEG * Math.max(0.05, 1 - j.stats.lentitud)); // Escarcha: el monstruo pega más lento
-    while (j._timerMonstruo >= intervaloMonstruo) {
+    // Solo el monstruo de adelante le pega a la abeja (si no está aturdido o derribado)
+    if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
+    else j._timerMonstruo += dt;
+    const intervaloMonstruo = 1 / (Math.max(0.01, M.velocidad) * Math.max(0.05, 1 - s.lentitud)); // Escarcha: el monstruo pega más lento
+    while (j._timerMonstruo >= intervaloMonstruo && j.monstruosRestantes > 0) {
       j._timerMonstruo -= intervaloMonstruo;
       j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
-      j.abejaHp -= j.danoRecibido(j.oleada.atk) * Math.max(0, 1 - j.stats.reduccion); // Ciervo Volante: reducción de daño
-      // Bicho Bolita: escudo cuando la vida baja del límite (1 vez por oleada)
-      if (j.stats.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < j.stats.hp * j.stats.escudo.limite) {
-        j._escudoUsado = true;
-        j.abejaHp += j.stats.hp * j.stats.escudo.valor;
-      }
+      ataqueBasicoMonstruo();
       if (j.abejaHp <= 0) return perderOleada();
     }
+    if (j.monstruosRestantes <= 0) return ganarOleada(); // lo mató un contraataque
   };
+
+  // ------------------------------------------------------------ Atributos en la pelea
+  // Supuestos míos donde el Consejo de LoM no dice la cuenta exacta:
+  // - Probabilidades: la propia menos el "ignorar" del rival (ej.: crítico − ignorar crítico).
+  // - Crítico: pega × (daño crítico − (RES crítica del rival − 100 %)), nunca menos que ×1.
+  // - Crítico de habilidad: pega × (1 + daño crítico de habilidad).
+  // - Reducciones: la específica (básico, combo, contraataque, habilidad, compañero) + jefe + bloqueo
+  //   (tope 90 %), después Reduc. Daño y Reducción de daño final. Perforar/inspiración las bajan.
+  // - Bloqueo, perforar, inspiración y resistencia de compañero siempre activos (LoM no dice la probabilidad).
+  // - Aturdimiento dura 1 s (Avispa lo alarga); derribo 0,5 s (dato). Un combo por ataque básico.
+  function sale(prob) { return prob > 0 && azar() < prob; } // solo tira el dado si hay chance
+  function puntos(propio, ignorar) { return Math.min(TOPE_PUNTOS, Math.max(0, propio - ignorar) * POR_PUNTO); }
+  function porPenetracion(pen, res) { return Math.floor(Math.max(0, pen - res) / PENETRACION_CADA); }
+  const REDUC = { basico: "reducBasico", combo: "reducCombo", contra: "reducContraataque", hab: "reducHab", comp: "reducCompanero" };
+  const PEN = { basico: ["penetracion", "resPenetracion"], combo: ["penetracion", "resPenetracion"], contra: ["penetracion", "resPenetracion"],
+    hab: ["penetracionHab", "resPenetracionHab"], comp: ["penetracionComp", "resPenetracionComp"] };
+  // Daño que hace "atacante" a "defensor" (los dos son fichas de atributos). clase: basico, combo, contra, hab, comp
+  function danoContra(base, clase, atacante, defensor, contraJefe) {
+    let d = base * (1 + (atacante.danoFinal || 0)) * (contraJefe ? 1 + (atacante.danoJefe || 0) : 1);
+    const pen = PEN[clase];
+    d *= Math.pow(1.1, porPenetracion(atacante[pen[0]] || 0, defensor[pen[1]] || 0));
+    d *= Math.pow(0.9, porPenetracion(defensor[pen[1]] || 0, atacante[pen[0]] || 0));
+    const ignora = clase === "comp" ? puntos(atacante.inspiracion || 0, defensor.ignorarInspiracion || 0) : puntos(atacante.perforar || 0, defensor.ignorarPerforar || 0);
+    const extra = clase === "comp" ? puntos(defensor.resCompanero || 0, atacante.ignorarResCompanero || 0) : puntos(defensor.bloqueo || 0, atacante.ignorarBloqueo || 0);
+    const reduc = Math.min(0.9, (defensor[REDUC[clase]] || 0) + extra) * (1 - ignora);
+    d *= Math.max(0, 1 - reduc) * Math.max(0, 1 - (defensor.reduccion || 0)) * Math.max(0, 1 - (defensor.reducFinal || 0));
+    return d;
+  }
+  function multCritico(atacante, defensor) { return Math.max(1, atacante.danoCritico - ((defensor.resCritica || 1) - 1)); }
+  // Golpe de la abeja al monstruo (aplica atributos del monstruo y daño a jefe)
+  function pegarAlMonstruo(base, clase, tipo, lugar) {
+    golpear(danoContra(base, clase, j.stats, MONSTRUO, j.oleada.jefe) * CONSTANTE_DEFENSA / (CONSTANTE_DEFENSA + (MONSTRUO.def || 0)), tipo, lugar);
+  }
+  // Golpe del monstruo a la abeja (defensa, reducciones, jefe, escudo del Bicho Bolita)
+  function pegarALaAbeja(base, clase) {
+    const s = j.stats;
+    let d = danoContra(j.danoRecibido(base), clase, MONSTRUO, s, false);
+    if (j.oleada.jefe) d *= Math.max(0, 1 - (s.reducJefe || 0));
+    j.abejaHp -= d;
+    if (s.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < s.hp * s.escudo.limite) {
+      j._escudoUsado = true;
+      j.abejaHp += s.hp * s.escudo.valor;
+    }
+  }
+  function ataqueBasicoAbeja() {
+    const s = j.stats, M = MONSTRUO;
+    const critico = azar() < Math.max(0, s.critico - M.ignorarCritico);
+    if (sale(M.evasion - s.ignorarEvasion)) return; // el monstruo esquivó
+    pegarAlMonstruo(s.atk * s.basico * (critico ? multCritico(s, M) : 1), "basico", critico ? "critico" : "abeja");
+    if (sale(s.aturdimiento - M.ignorarAturdimiento)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento);
+    if (sale(s.derribo - M.ignorarDerribo)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_DERRIBO);
+    if (sale(s.tasaCuracion)) j.abejaHp = Math.min(s.hp, j.abejaHp + s.hp * s.cantidadCuracion);
+    // Combo: un ataque extra
+    if (j.monstruosRestantes > 0 && sale(s.combo - M.ignorarCombo)) {
+      const c2 = sale(s.critico - M.ignorarCritico);
+      pegarAlMonstruo(s.atk * s.coefCombo * (c2 ? multCritico(s, M) : 1), "combo", c2 ? "critico" : "abeja");
+    }
+    // Cactus: cada 3 ataques básicos, daño extra a distancia
+    if (s.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; pegarAlMonstruo(s.atk * s.cadaTres, "basico", "companero"); }
+    // Contraataque del monstruo
+    if (j.monstruosRestantes > 0 && sale(M.contraataque - s.ignorarContraataque)) pegarALaAbeja(j.oleada.atk * M.coefContraataque, "contra");
+  }
+  function ataqueBasicoMonstruo() {
+    const s = j.stats, M = MONSTRUO;
+    if (sale(s.evasion - M.ignorarEvasion)) return; // la abeja esquivó
+    const critico = sale(M.critico - s.ignorarCritico);
+    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico");
+    if (sale(M.aturdimiento - s.ignorarAturdimiento)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO);
+    if (sale(M.derribo - s.ignorarDerribo)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_DERRIBO);
+    if (sale(M.combo - s.ignorarCombo)) pegarALaAbeja(j.oleada.atk * M.coefCombo, "combo");
+    // Contraataque de la abeja (Grillo: además recupera un % de la vida perdida)
+    if (j.abejaHp > 0 && sale(s.contraataque - M.ignorarContraataque)) {
+      const c2 = sale(s.critico - M.ignorarCritico);
+      pegarAlMonstruo(s.atk * s.coefContraataque * (c2 ? multCritico(s, M) : 1), "contra", c2 ? "critico" : "abeja");
+      if (s.curaContraataque > 0) j.abejaHp = Math.min(s.hp, j.abejaHp + (s.hp - j.abejaHp) * s.curaContraataque);
+    }
+  }
 
   function usarHabilidad(i) {
     const k = g.equipados.habilidades[i];
     j._timerHabilidades[i] -= H[k].enfriamiento;
-    golpear(j.danoHabilidad(k), "habilidad");
-    if (j.stats.explosion > 0) golpear(j.stats.atk * j.stats.explosion, "companero"); // Luciérnaga: explota el enemigo
+    const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
+    pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1), "hab", "habilidad");
+    if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
   }
   // Carga de la habilidad del lugar i: 0 = recién usada, 1 = lista
   j.cargaHabilidad = function (i) {
@@ -334,9 +437,47 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return pesos.map(function (p) { return total > 0 ? p / total : 0; });
   };
 
-  j.valorItem = function (espacio, rareza, nivel) {
-    return B.equipo[espacio].base * B.rarezas[rareza].mult * Math.pow(1 + P.itemCrecimiento, nivel - 1);
+  // ---- Equipo como LoM: cada ítem da Vida + ATK + DEF, y desde Calidad superior trae extras al azar ----
+  const RAREZA_EXTRAS = 2; // Calidad superior (supuesto mío)
+  // Cuántos extras trae según la rareza: 1 (Calidad superior–Muy bien), 2 (Excelente–Mítico), 3 (Misterioso–Legendario), 4 (Exótico)
+  j.cantidadExtras = function (rareza) { return rareza < RAREZA_EXTRAS ? 0 : Math.min(4, 1 + Math.floor((rareza - RAREZA_EXTRAS) / 3)); };
+  // Vida, ATK y DEF del ítem
+  j.statsItem = function (espacio, rareza, nivel) {
+    const e = B.equipo[espacio], m = B.rarezas[rareza].mult * Math.pow(1 + P.itemCrecimiento, nivel - 1);
+    return { hp: e.hp * m, atk: e.atk * m, def: e.def * m };
   };
+  // "Poder" del ítem para comparar (como el poder de LoM): ATK + Vida/18 + DEF×3 (las proporciones de la abeja
+  // nivel 1: 60 ATK = 1080 Vida = 20 DEF), y cada extra suma un 5 % por cada "valor de Calidad superior".
+  j.poderItem = function (it) {
+    const base = it.atk + it.hp / 18 + it.def * 3;
+    const extras = (it.extras || []).reduce(function (a, x) {
+      const ref = (B.extrasEquipo || []).find(function (e) { return e.codigo === x.codigo; });
+      return a + (ref ? x.valor / ref.valor : 0);
+    }, 0);
+    return base * (1 + 0.05 * extras);
+  };
+  j.valorItem = function (espacio, rareza, nivel) { // poder de un ítem sin extras (para planilla y pruebas)
+    return j.poderItem(j.statsItem(espacio, rareza, nivel));
+  };
+  function crearItem(espacio, rareza, nivel) {
+    const it = Object.assign({ espacio: espacio, rareza: rareza, nivel: nivel, extras: [] }, j.statsItem(espacio, rareza, nivel));
+    const e = B.equipo[espacio];
+    if (e.extra) it.extras.push({ codigo: e.extra, valor: e.extraValor * (1 + 0.1 * rareza) }); // Arma: Vel. ATK (LoM: Normal 0,1, Superior 0,11)
+    const lista = (B.extrasEquipo || []).slice();
+    for (let k = 0; k < j.cantidadExtras(rareza) && lista.length > 0; k++) {
+      const x = lista.splice(Math.floor(azar() * lista.length), 1)[0];
+      it.extras.push({ codigo: x.codigo, valor: x.valor * Math.pow(x.mult, rareza - RAREZA_EXTRAS) });
+    }
+    it.valor = j.poderItem(it);
+    return it;
+  }
+  // Partidas viejas: ítems con un solo stat → se recalculan con Vida + ATK + DEF (sin extras)
+  function arreglarItem(it) {
+    if (!it || it.hp !== undefined) return it;
+    const nuevo = Object.assign({ espacio: it.espacio, rareza: it.rareza, nivel: it.nivel, extras: [] }, j.statsItem(it.espacio, it.rareza, it.nivel));
+    nuevo.valor = j.poderItem(nuevo);
+    return nuevo;
+  }
 
   j.tocarColmena = function () {
     if (!j.puedeTocarColmena()) return null;
@@ -352,7 +493,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     const espacio = Math.floor(azar() * B.equipo.length);
     const nivel = j.nivelItem();
-    g.itemNuevo = { espacio: espacio, rareza: rareza, nivel: nivel, valor: j.valorItem(espacio, rareza, nivel) };
+    g.itemNuevo = crearItem(espacio, rareza, nivel);
     return g.itemNuevo;
   };
 
@@ -633,7 +774,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const n = nivel || Math.max(1, j.nivelHabilidad(k));
     return H[k].dano * (1 + P.habilidadDanoPorNivel * (n - 1)) * j.stats.atk * (j.stats.danoHab || 1);
   };
-  j.dpsHabilidad = function (k) { return j.danoHabilidad(k) / H[k].enfriamiento * (j.stats.energia || 1); };
+  j.dpsHabilidad = function (k) { return j.danoHabilidad(k) * (1 + (j.stats.criticoHab || 0) * (j.stats.danoCriticoHab || 0)) / H[k].enfriamiento * (j.stats.energia || 1); };
   function recibirHabilidad(k) { recibir("habilidades", k); }
   j.dpsTotal = function () { return j.stats.dps + j.dpsCompaneros() + j.dpsHabilidades(); };
 
@@ -733,50 +874,118 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return true;
   };
 
-  // Apariencia de la abeja según nivel y clase (dato de Macarena):
-  // "base" hasta elegir clase; después <clase>_15, <clase>_30 y <clase>_70 (abeja reina).
-  j.skinAbeja = function () {
-    if (g.clase === 0) return "base";
-    const clase = ["", "mago", "arquero", "espadachin"][g.clase];
-    return clase + "_" + (g.nivel >= 70 ? 70 : g.nivel >= 30 ? 30 : 15);
+  j.elegirCamino = function (camino) {
+    if (!j.necesitaElegirCamino() || (camino !== 1 && camino !== 2)) return false;
+    g.camino = camino;
+    j.calcularStats();
+    j.abejaHp = j.stats.hp;
+    anotar("¡Ahora sos " + j.fase().nombre + "!");
+    return true;
+  };
+
+  // ---- Árbol de personajes (dato de Macarena, hoja Personajes) ----
+  // Abeja 1-15 → Abeja Aventurera 15-30 → clase en 30 → camino luz u oscuridad en 50 → 70, 100, 150, 200 → despertar.
+  const PJ = B.personajes || [];
+  // Fases del camino actual (clase 0 + la clase elegida + el camino elegido), de menor a mayor nivel
+  j.fasesDe = function (clase, camino) {
+    return PJ.filter(function (f) {
+      return f.clase === 0 || (f.clase === clase && (f.camino === 0 || f.camino === camino));
+    }).sort(function (a, b) { return a.nivel - b.nivel || a.camino - b.camino; });
+  };
+  // Fase actual (la última alcanzada por nivel). Una partida vieja con clase antes de nivel 30 usa la de su clase.
+  j.fase = function () {
+    let f = null;
+    j.fasesDe(g.clase, g.camino || 0).forEach(function (x) { if (x.nivel <= g.nivel) f = x; });
+    if (g.clase > 0 && (!f || f.clase === 0)) f = PJ.find(function (x) { return x.clase === g.clase && x.camino === 0; }) || f;
+    return f;
+  };
+  j.nombrePersonaje = function () { const f = j.fase(); return f ? f.nombre : j.clase().nombre; };
+  // Primera fase de cada camino (para la ventana de elegir) y la del despertar
+  j.caminos = function () {
+    return [1, 2].map(function (c) {
+      const fs = PJ.filter(function (f) { return f.clase === g.clase && f.camino === c; }).sort(function (a, b) { return a.nivel - b.nivel; });
+      return { camino: c, primera: fs[0], despertar: fs[fs.length - 1] };
+    });
+  };
+
+  // Apariencia de la abeja = dibujo de la fase (abeja_<skin>.png). Si todavía no está, la pantalla prueba
+  // en orden con esta lista: las fases anteriores del mismo camino y después los dibujos viejos (_70, _30, _15).
+  j.skinAbeja = function () { const f = j.fase(); return f ? f.skin : "base"; };
+  j.skinsAlternativas = function () {
+    const f = j.fase(), lista = [];
+    j.fasesDe(g.clase, g.camino || 0).forEach(function (x) { if (!f || x.nivel <= f.nivel || x === f) lista.unshift(x.skin); });
+    if (g.clase > 0) {
+      const clase = ["", "mago", "arquero", "espadachin"][g.clase];
+      const viejas = [70, 30, 15].filter(function (n) { return n <= g.nivel; }).map(function (n) { return clase + "_" + n; });
+      lista.splice.apply(lista, [lista.indexOf("aventurera") >= 0 ? lista.indexOf("aventurera") : lista.length, 0].concat(viejas.length ? viejas : [clase + "_15"]));
+    }
+    return lista.filter(function (x, i) { return lista.indexOf(x) === i; });
   };
 
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
     let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
+    const X = {}; // extras del equipo, por código de atributo
     for (let i = 0; i < g.equipo.length; i++) {
-      const it = g.equipo[i];
+      const it = g.equipo[i] = arreglarItem(g.equipo[i]);
       if (!it) continue;
-      const stat = B.equipo[i].stat;
-      if (stat === "ATK") atk += it.valor;
-      else if (stat === "HP") hp += it.valor;
-      else if (stat === "DEF") def += it.valor;
+      hp += it.hp; atk += it.atk; def += it.def;
+      (it.extras || []).forEach(function (x) { X[x.codigo] = (X[x.codigo] || 0) + x.valor; });
     }
+    if (g.itemNuevo) g.itemNuevo = arreglarItem(g.itemNuevo);
+    // La fase del personaje suma sus atributos (hoja Personajes)
+    const fase = j.fase();
+    if (fase) Object.keys(fase.atributos || {}).forEach(function (cod) { X[cod] = (X[cod] || 0) + fase.atributos[cod]; });
+    const x = function (cod) { return X[cod] || 0; };
     // Posesión de habilidades: suma % a Vida, Ataque y Defensa (como el nivel)
     // Posesión de habilidades y compañeros: suma % a Vida, Ataque y Defensa (como el nivel)
     const c = j.clase(), n = (1 + (g.nivel - 1) * P.nivelBonus) * (1 + j.posesionTotal());
     // Efectos de despliegue de los compañeros (por raza, vale el de mayor rareza)
     const E = j.efectosDespliegue ? j.efectosDespliegue() : {};
     const v = function (cod) { return E[cod] ? E[cod].valor : 0; };
-    j.stats = {
-      hp: hp * c.hp * n,
-      atk: atk * c.atk * n,
-      def: def * c.def * n,
-      velocidad: P.abejaVelocidad * c.velocidad * (1 + v("velAtaque")),   // Colibrí
-      critico: P.abejaCritico + c.critico + v("critico"),               // Rábano
-      danoCritico: P.abejaDanoCritico + c.danoCritico + v("danoCritico"), // Escarabajo
-      basico: 1 + v("ataqueBasico") + v("ataqueBasico2"),              // Mariquita y Libélula: ataque básico
-      cadaTres: v("cadaTres"),                                          // Cactus
-      danoHab: 1 + v("danoHabilidades"),                                // Hada
-      energia: 1 + v("energia"),                                        // Rocío
-      explosion: v("explosion"),                                        // Luciérnaga
-      lentitud: v("lentitud"),                                          // Escarcha
-      reduccion: Math.min(0.9, v("reduccionDano")),                     // Ciervo Volante
-      atributo: 1 + v("atributo"),                                      // Camaleón
+    const v2 = function (cod) { return E[cod] ? E[cod].valor2 : 0; };
+    // Ficha completa de atributos: arranca con los valores base de la hoja Atributos
+    const st = {};
+    ATR.forEach(function (a) { st[a.codigo] = a.abeja; });
+    Object.keys(X).forEach(function (cod) { if (st[cod] !== undefined) st[cod] += X[cod]; }); // extras del equipo
+    const base0 = function (cod, def) { return st[cod] === undefined ? def + x(cod) : st[cod]; };
+    const regen = 1 + v("regen"); // Oruga: más recuperación y curación
+    // Bonificaciones % (Bonificación de vida, ataque, defensa y velocidad) van al final, sobre el total
+    Object.assign(st, {
+      hp: hp * c.hp * n * (1 + base0("bonusHp", 0)),
+      atk: atk * c.atk * n * (1 + base0("bonusAtk", 0)),
+      def: def * c.def * n * (1 + base0("bonusDef", 0)),
+      velocidad: (P.abejaVelocidad + 0.1 * x("velItem")) * c.velocidad * (1 + v("velAtaque")) * (1 + base0("bonusVelocidad", 0)), // Colibrí
+      critico: P.abejaCritico + c.critico + v("critico") + x("critico"),                 // Rábano
+      danoCritico: P.abejaDanoCritico + c.danoCritico + v("danoCritico") + x("danoCritico"), // Escarabajo
+      basico: base0("basico", 1) + v("ataqueBasico") + v("ataqueBasico2"), // Mariquita y Libélula: ataque básico
+      criticoHab: base0("criticoHab", 0) + v2("ataqueBasico2"),          // Libélula: crítico de habilidad
+      danoHab: base0("danoHab", 1) + v("danoHabilidades"),                 // Hada
+      reduccion: Math.min(0.9, base0("reduccion", 0) + v("reduccionDano")), // Ciervo Volante
+      atributo: base0("atributo", 1) + v("atributo"),                      // Camaleón: daño de compañero
+      combo: base0("combo", 0) + v("combo"),                               // Girasol
+      coefCombo: base0("coefCombo", 1) + v("comboDano"),                   // Araña
+      contraataque: base0("contraataque", 0) + v("contraataque"),         // Hongo
+      coefContraataque: base0("coefContraataque", 1) + v("contraataqueDano"), // Grillo
+      curaContraataque: v2("contraataqueDano"),                            // Grillo: recupera % de la vida perdida
+      duracionAturdimiento: 1 + v("aturdimiento"),                         // Avispa
+      recuperacion: base0("recuperacion", 0) * regen,
+      cantidadCuracion: base0("cantidadCuracion", 0) * regen,
+      cadaTres: v("cadaTres"),                                             // Cactus
+      energia: 1 + v("energia"),                                           // Rocío
+      explosion: v("explosion"),                                           // Luciérnaga
+      lentitud: v("lentitud"),                                             // Escarcha
       escudo: E.escudo ? { valor: E.escudo.valor, limite: E.escudo.valor2 } : null, // Bicho Bolita
-    };
-    j.stats.dps = j.stats.atk * j.stats.velocidad * (j.stats.basico * (1 + j.stats.critico * (j.stats.danoCritico - 1)) + j.stats.cadaTres / 3);
+    });
+    ["danoCriticoHab", "coefCombo", "coefContraataque", "resCritica"].forEach(function (cod) { if (st[cod] === undefined) st[cod] = 1; });
+    j.stats = st;
+    const critProm = 1 + Math.min(1, st.critico) * (st.danoCritico - 1);
+    st.dps = st.atk * st.velocidad * (critProm * (st.basico + Math.min(1, st.combo) * st.coefCombo) + st.cadaTres / 3) * (1 + (st.danoFinal || 0));
   };
+
+  // Valor de un atributo para mostrar en la ficha (por código)
+  j.atributo = function (cod) { return j.stats[cod] === undefined ? 0 : j.stats[cod]; };
+  j.atributosMonstruo = function () { return Object.assign({}, MONSTRUO, { hp: j.oleada ? j.oleada.hp : 0, atk: j.oleada ? j.oleada.atk : 0 }); };
 
   // ------------------------------------------------------------ Utilidades
   function anotar(texto) {

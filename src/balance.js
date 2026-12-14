@@ -5,16 +5,16 @@ gdjs.abeja = gdjs.abeja || {};
 gdjs.abeja.BALANCE = {
   // ---- Parámetros generales (hoja Parametros) ----
   parametros: {
-    abejaHp: 100,  // Vida de la abeja sin equipo
-    abejaAtk: 10,  // Ataque de la abeja sin equipo
-    abejaDef: 5,  // Defensa de la abeja sin equipo
+    abejaHp: 1080,  // Vida de la abeja sin equipo
+    abejaAtk: 60,  // Ataque de la abeja sin equipo
+    abejaDef: 20,  // Defensa de la abeja sin equipo
     abejaVelocidad: 1,  // Ataques por segundo
-    abejaCritico: 0.05,  // 0.05 = 5 %
-    abejaDanoCritico: 1.5,  // 1.5 = el crítico pega 50 % más
-    nivelElegirClase: 15,  // Al llegar a este nivel de abeja se elige clase
-    monstruoHp: 40,
+    abejaCritico: 0,  // 0.05 = 5 %
+    abejaDanoCritico: 2,  // 1.5 = el crítico pega 50 % más
+    nivelElegirClase: 30,  // Al llegar a este nivel de abeja se elige clase
+    monstruoHp: 240,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
-    monstruoAtk: 5,
+    monstruoAtk: 54,
     monstruoAtkCrecimiento: 0.035,
     monstruosPorOleada: 5,
     jefeCada: 10,
@@ -49,7 +49,7 @@ gdjs.abeja.BALANCE = {
     experienciaBase: 5,  // Experiencia del primer nivel
     experienciaCrecimiento: 0.15,  // Cada nivel pide este % más
     nivelBonus: 0.01,  // 0.01 = +1 % por nivel
-    nivelMaximo: 100,  // Tope de nivel de la abeja
+    nivelMaximo: 300,  // Tope de nivel de la abeja
     ticketsIniciales: 15,
     minutosPorTicketTiempo: 5,
     diamantesPorMinuto: 1,  // para terminar la espera ya
@@ -63,6 +63,11 @@ gdjs.abeja.BALANCE = {
     lugarCompanero3: 30,
     lugarCompanero4: 50,
     lugarCompanero5: 90,
+    constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
+    nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad
+    nivelDespertar: 250,  // Supuesto
+    experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
+    experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -118,6 +123,113 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Legendario", "mult": 15, "aparece": 25, "peso": 0.1, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 290},
     {"nombre": "Exótico", "mult": 20, "aparece": 28, "peso": 0.04, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 447},
   ],
+  // ---- Atributos (ficha Detalles de Atributo, como Legend of Mushroom) (hoja Atributos) ----
+  // nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)
+  atributos: [
+    {"nombre": "Vida", "codigo": "hp", "grupo": "Básico", "abeja": 1080, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "ATK", "codigo": "atk", "grupo": "Básico", "abeja": 60, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Defensa", "codigo": "def", "grupo": "Básico", "abeja": 20, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Vel. ATK", "codigo": "velocidad", "grupo": "Básico", "abeja": 1, "monstruo": 1, "tipo": "valor"},
+    {"nombre": "Crítico", "codigo": "critico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar crítico", "codigo": "ignorarCritico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño Crítico", "codigo": "danoCritico", "grupo": "Avanzado", "abeja": 2, "monstruo": 2, "tipo": "%"},
+    {"nombre": "RES Crítica", "codigo": "resCritica", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Combo", "codigo": "combo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar combo", "codigo": "ignorarCombo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Contraataque", "codigo": "contraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar contraataque", "codigo": "ignorarContraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Aturdimiento", "codigo": "aturdimiento", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar aturdimiento", "codigo": "ignorarAturdimiento", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Evasión", "codigo": "evasion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar evasión", "codigo": "ignorarEvasion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Recuperación", "codigo": "recuperacion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar recuperación", "codigo": "ignorarRecuperacion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Derribo", "codigo": "derribo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar derribo", "codigo": "ignorarDerribo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de ataque básico", "codigo": "basico", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de ataque básico", "codigo": "reducBasico", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de combo", "codigo": "coefCombo", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de combo", "codigo": "reducCombo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Coeficiente de contraataque", "codigo": "coefContraataque", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de contraataque", "codigo": "reducContraataque", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Críticos de habilidad", "codigo": "criticoHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Ignorar crítico de habilidad", "codigo": "ignorarCriticoHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño crítico de habilidad", "codigo": "danoCriticoHab", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Daño de habilidad", "codigo": "danoHab", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de habilidad", "codigo": "reducHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño a Jefe", "codigo": "danoJefe", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Reduc. Daño Jefe", "codigo": "reducJefe", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Daño de compañero", "codigo": "atributo", "grupo": "Avanzado", "abeja": 1, "monstruo": 1, "tipo": "%"},
+    {"nombre": "Reducción de daño de compañeros", "codigo": "reducCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Tasa de Curación", "codigo": "tasaCuracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Cantidad de Curación", "codigo": "cantidadCuracion", "grupo": "Avanzado", "abeja": 0.002, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Perforar armadura", "codigo": "perforar", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar perforación de armadura", "codigo": "ignorarPerforar", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Bloqueo", "codigo": "bloqueo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar bloqueo", "codigo": "ignorarBloqueo", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Inspiración de compañero", "codigo": "inspiracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar inspiración de compañero", "codigo": "ignorarInspiracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia de compañero", "codigo": "resCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Ignorar resistencia de compañero", "codigo": "ignorarResCompanero", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración", "codigo": "penetracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración", "codigo": "resPenetracion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración de habilidad", "codigo": "penetracionHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración de habilidad", "codigo": "resPenetracionHab", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Penetración de compañero", "codigo": "penetracionComp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Resistencia a la penetración de compañero", "codigo": "resPenetracionComp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "puntos"},
+    {"nombre": "Reduc. Daño", "codigo": "reduccion", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de vida", "codigo": "bonusHp", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de ataque", "codigo": "bonusAtk", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de defensa", "codigo": "bonusDef", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Bonificación de Velocidad de Ataque", "codigo": "bonusVelocidad", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Aumento de daño final", "codigo": "danoFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+    {"nombre": "Reducción de daño final", "codigo": "reducFinal", "grupo": "Avanzado", "abeja": 0, "monstruo": 0, "tipo": "%"},
+  ],
+  // ---- Árbol de personajes (dato de Macarena): fases por clase y camino (hoja Personajes) ----
+  // clase (0 abeja, 1 mago, 2 arquero, 3 espadachín), camino (0 ninguno, 1 luz, 2 oscuridad), desde nivel, nombre, dibujo, atributos que suma, pasiva (texto)
+  personajes: [
+    {"clase": 0, "camino": 0, "nivel": 1, "nombre": "Abeja", "skin": "base", "atributos": {}, "pasiva": "—"},
+    {"clase": 0, "camino": 0, "nivel": 15, "nombre": "Abeja Aventurera", "skin": "aventurera", "atributos": {"bonusHp": 0.03, "bonusAtk": 0.03}, "pasiva": "Alas de exploradora: +3 % de vida y ataque."},
+    {"clase": 1, "camino": 0, "nivel": 30, "nombre": "Mago", "skin": "mago", "atributos": {"criticoHab": 0.05, "danoHab": 0.05}, "pasiva": "Polen mareante: las habilidades ralentizan al enemigo 10 % por 3 s."},
+    {"clase": 1, "camino": 1, "nivel": 50, "nombre": "Mago Clérigo", "skin": "mago_luz_50", "atributos": {"criticoHab": 0.08, "danoHab": 0.1, "recuperacion": 0.002, "tasaCuracion": 0.03}, "pasiva": "Bendición de miel: cada habilidad cura 2 % de la vida máxima."},
+    {"clase": 1, "camino": 1, "nivel": 70, "nombre": "Mago Sacerdote", "skin": "mago_luz_70", "atributos": {"criticoHab": 0.1, "danoHab": 0.15, "recuperacion": 0.003, "tasaCuracion": 0.05}, "pasiva": "Néctar persistente: aturdir y ralentizar duran 30 % más."},
+    {"clase": 1, "camino": 1, "nivel": 100, "nombre": "Mago Sabio", "skin": "mago_luz_100", "atributos": {"criticoHab": 0.13, "danoHab": 0.2, "recuperacion": 0.004, "tasaCuracion": 0.07}, "pasiva": "Aura sagrada: +10 % de reducción de daño mientras haya una habilidad activa."},
+    {"clase": 1, "camino": 1, "nivel": 150, "nombre": "Obispo", "skin": "mago_luz_150", "atributos": {"criticoHab": 0.16, "danoHab": 0.25, "recuperacion": 0.005, "tasaCuracion": 0.09}, "pasiva": "Colmena sagrada: cada habilidad sube 10 % el daño de la siguiente (máx. 5)."},
+    {"clase": 1, "camino": 1, "nivel": 200, "nombre": "Soberano de la radiancia", "skin": "mago_luz_200", "atributos": {"criticoHab": 0.2, "danoHab": 0.3, "recuperacion": 0.006, "tasaCuracion": 0.12}, "pasiva": "Luz de la reina: al bajar del 30 % de vida, cura 20 % (1 vez por oleada)."},
+    {"clase": 1, "camino": 1, "nivel": 250, "nombre": "Azrael", "skin": "mago_luz_despertar", "atributos": {"criticoHab": 0.25, "danoHab": 0.4, "recuperacion": 0.008, "tasaCuracion": 0.15}, "pasiva": "Ala del juicio: las habilidades ignoran 30 % de la reducción de daño del enemigo."},
+    {"clase": 1, "camino": 2, "nivel": 50, "nombre": "Mago Arcano", "skin": "mago_oscuridad_50", "atributos": {"criticoHab": 0.08, "danoHab": 0.1, "danoCriticoHab": 0.1, "aturdimiento": 0.02}, "pasiva": "Polen arcano: las habilidades queman 3 % del daño por segundo durante 3 s."},
+    {"clase": 1, "camino": 2, "nivel": 70, "nombre": "Hechicero Arcano", "skin": "mago_oscuridad_70", "atributos": {"criticoHab": 0.1, "danoHab": 0.2, "danoCriticoHab": 0.2, "aturdimiento": 0.03}, "pasiva": "Tormenta de polen: +30 % de daño a enemigos con menos del 50 % de vida."},
+    {"clase": 1, "camino": 2, "nivel": 100, "nombre": "Archimago", "skin": "mago_oscuridad_100", "atributos": {"criticoHab": 0.13, "danoHab": 0.3, "danoCriticoHab": 0.3, "aturdimiento": 0.05}, "pasiva": "Eco arcano: después de cada habilidad, el próximo ataque básico hace 200 % de daño."},
+    {"clase": 1, "camino": 2, "nivel": 150, "nombre": "Vidente", "skin": "mago_oscuridad_150", "atributos": {"criticoHab": 0.16, "danoHab": 0.4, "danoCriticoHab": 0.4, "aturdimiento": 0.06}, "pasiva": "Visión del enjambre: +15 % de crítico de habilidad contra jefes."},
+    {"clase": 1, "camino": 2, "nivel": 200, "nombre": "Nigromante", "skin": "mago_oscuridad_200", "atributos": {"criticoHab": 0.2, "danoHab": 0.5, "danoCriticoHab": 0.5, "aturdimiento": 0.08}, "pasiva": "Enjambre de almas: al morir un monstruo, explota con 50 % del ATK."},
+    {"clase": 1, "camino": 2, "nivel": 250, "nombre": "Lucifer", "skin": "mago_oscuridad_despertar", "atributos": {"criticoHab": 0.25, "danoHab": 0.65, "danoCriticoHab": 0.7, "aturdimiento": 0.1}, "pasiva": "Caída del lucero: cada 6 habilidades, una lluvia de fuego de 1000 % del ATK."},
+    {"clase": 2, "camino": 0, "nivel": 30, "nombre": "Arquero", "skin": "arquero", "atributos": {"combo": 0.05, "critico": 0.03}, "pasiva": "Aguijón doble: cada combo dispara 2 aguijones (el 2.º hace 50 %)."},
+    {"clase": 2, "camino": 1, "nivel": 50, "nombre": "Arquero Iniciado", "skin": "arquero_luz_50", "atributos": {"combo": 0.08, "critico": 0.04, "bonusVelocidad": 0.03, "evasion": 0.02}, "pasiva": "Flecha de luz: los críticos curan 1 % de la vida máxima."},
+    {"clase": 2, "camino": 1, "nivel": 70, "nombre": "Arquero Consagrado", "skin": "arquero_luz_70", "atributos": {"combo": 0.1, "critico": 0.05, "bonusVelocidad": 0.05, "evasion": 0.03}, "pasiva": "Ojo de vigía: ignora 20 % de la evasión del enemigo."},
+    {"clase": 2, "camino": 1, "nivel": 100, "nombre": "Arquero Vigía", "skin": "arquero_luz_100", "atributos": {"combo": 0.13, "critico": 0.07, "bonusVelocidad": 0.08, "evasion": 0.05}, "pasiva": "Vuelo veloz: cada 10 s, +3,5 % de velocidad de ataque (hasta 10 veces)."},
+    {"clase": 2, "camino": 1, "nivel": 150, "nombre": "Arquero Serafín", "skin": "arquero_luz_150", "atributos": {"combo": 0.16, "critico": 0.09, "bonusVelocidad": 0.1, "evasion": 0.06}, "pasiva": "Plumas de serafín: +30 % de combo durante 5 s al empezar cada oleada."},
+    {"clase": 2, "camino": 1, "nivel": 200, "nombre": "Soberano del alba", "skin": "arquero_luz_200", "atributos": {"combo": 0.2, "critico": 0.1, "bonusVelocidad": 0.13, "evasion": 0.08}, "pasiva": "Amanecer: los combos disparan un aguijón extra."},
+    {"clase": 2, "camino": 1, "nivel": 250, "nombre": "Uriel", "skin": "arquero_luz_despertar", "atributos": {"combo": 0.25, "critico": 0.12, "bonusVelocidad": 0.15, "evasion": 0.1}, "pasiva": "Fuego del alba: después de un crítico, +15 % de ATK por 1 s."},
+    {"clase": 2, "camino": 2, "nivel": 50, "nombre": "Ballestero", "skin": "arquero_oscuridad_50", "atributos": {"combo": 0.08, "coefCombo": 0.1, "danoCritico": 0.1, "danoJefe": 0.05}, "pasiva": "Ojo compuesto: +1 % de daño por cada 10 % de vida que le quede al enemigo."},
+    {"clase": 2, "camino": 2, "nivel": 70, "nombre": "Ballestero Acechador", "skin": "arquero_oscuridad_70", "atributos": {"combo": 0.1, "coefCombo": 0.2, "danoCritico": 0.2, "danoJefe": 0.08}, "pasiva": "Acecho: el primer ataque de cada oleada siempre es crítico."},
+    {"clase": 2, "camino": 2, "nivel": 100, "nombre": "Ballestero Nocturno", "skin": "arquero_oscuridad_100", "atributos": {"combo": 0.13, "coefCombo": 0.3, "danoCritico": 0.3, "danoJefe": 0.1}, "pasiva": "Lluvia de aguijones: cada ataque básico dispara 2 aguijones (el 2.º hace 30 %)."},
+    {"clase": 2, "camino": 2, "nivel": 150, "nombre": "Ballestero del abismo", "skin": "arquero_oscuridad_150", "atributos": {"combo": 0.16, "coefCombo": 0.4, "danoCritico": 0.4, "danoJefe": 0.13}, "pasiva": "Aguijón del abismo: los críticos hacen 1 % de la vida actual del enemigo."},
+    {"clase": 2, "camino": 2, "nivel": 200, "nombre": "Cazador de Almas", "skin": "arquero_oscuridad_200", "atributos": {"combo": 0.2, "coefCombo": 0.5, "danoCritico": 0.5, "danoJefe": 0.16}, "pasiva": "Cazadora de almas: +5 % de ATK por cada monstruo vencido en la oleada (máx. 5)."},
+    {"clase": 2, "camino": 2, "nivel": 250, "nombre": "Belial", "skin": "arquero_oscuridad_despertar", "atributos": {"combo": 0.25, "coefCombo": 0.65, "danoCritico": 0.7, "danoJefe": 0.2}, "pasiva": "Marca de Belial: los combos bajan 10 % la defensa del enemigo por 3 s."},
+    {"clase": 3, "camino": 0, "nivel": 30, "nombre": "Espadachín", "skin": "espadachin", "atributos": {"contraataque": 0.05, "bonusHp": 0.03}, "pasiva": "Cera protectora: escudo del 10 % de la vida máxima cada 15 s."},
+    {"clase": 3, "camino": 1, "nivel": 50, "nombre": "Espadachín consagrado", "skin": "espadachin_luz_50", "atributos": {"contraataque": 0.08, "bonusHp": 0.05, "bonusDef": 0.05, "reduccion": 0.02}, "pasiva": "Escudo de panal: escudo del 15 % de la vida máxima cada 12 s."},
+    {"clase": 3, "camino": 1, "nivel": 70, "nombre": "Caballero del alba", "skin": "espadachin_luz_70", "atributos": {"contraataque": 0.1, "bonusHp": 0.08, "bonusDef": 0.08, "reduccion": 0.03}, "pasiva": "Guardiana: +0,2 % de reducción de daño por cada 1 % de vida perdida."},
+    {"clase": 3, "camino": 1, "nivel": 100, "nombre": "Paladín Radiante", "skin": "espadachin_luz_100", "atributos": {"contraataque": 0.13, "bonusHp": 0.1, "bonusDef": 0.1, "reduccion": 0.04}, "pasiva": "Juramento: los contraataques curan 2 % de la vida máxima."},
+    {"clase": 3, "camino": 1, "nivel": 150, "nombre": "Templario Serafín", "skin": "espadachin_luz_150", "atributos": {"contraataque": 0.16, "bonusHp": 0.13, "bonusDef": 0.13, "reduccion": 0.05}, "pasiva": "Alas de serafín: +30 % de contraataque y +20 % de su daño."},
+    {"clase": 3, "camino": 1, "nivel": 200, "nombre": "Soberano del Filo", "skin": "espadachin_luz_200", "atributos": {"contraataque": 0.2, "bonusHp": 0.16, "bonusDef": 0.16, "reduccion": 0.06}, "pasiva": "Filo soberano: +50 % de defensa durante 8 s al empezar cada oleada."},
+    {"clase": 3, "camino": 1, "nivel": 250, "nombre": "Miguel", "skin": "espadachin_luz_despertar", "atributos": {"contraataque": 0.25, "bonusHp": 0.2, "bonusDef": 0.2, "reduccion": 0.08}, "pasiva": "Espada de Miguel: al recibir un golpe mortal, queda con 1 de vida (1 vez por oleada)."},
+    {"clase": 3, "camino": 2, "nivel": 50, "nombre": "Berserker", "skin": "espadachin_oscuridad_50", "atributos": {"contraataque": 0.08, "coefContraataque": 0.1, "bonusAtk": 0.05, "danoFinal": 0.02}, "pasiva": "Espinas de abeja: devuelve el 20 % del daño recibido."},
+    {"clase": 3, "camino": 2, "nivel": 70, "nombre": "Bruto del abismo", "skin": "espadachin_oscuridad_70", "atributos": {"contraataque": 0.1, "coefContraataque": 0.2, "bonusAtk": 0.08, "danoFinal": 0.04}, "pasiva": "Furia: +0,3 % de ATK por cada 1 % de vida perdida."},
+    {"clase": 3, "camino": 2, "nivel": 100, "nombre": "Segador Nocturno", "skin": "espadachin_oscuridad_100", "atributos": {"contraataque": 0.13, "coefContraataque": 0.3, "bonusAtk": 0.1, "danoFinal": 0.06}, "pasiva": "Siega: los contraataques hacen 1 % de la vida actual del enemigo."},
+    {"clase": 3, "camino": 2, "nivel": 150, "nombre": "Verdugo de las Tinieblas", "skin": "espadachin_oscuridad_150", "atributos": {"contraataque": 0.16, "coefContraataque": 0.4, "bonusAtk": 0.13, "danoFinal": 0.08}, "pasiva": "Verdugo: +30 % de daño a enemigos con menos del 30 % de vida."},
+    {"clase": 3, "camino": 2, "nivel": 200, "nombre": "Devorador de Almas", "skin": "espadachin_oscuridad_200", "atributos": {"contraataque": 0.2, "coefContraataque": 0.5, "bonusAtk": 0.16, "danoFinal": 0.1}, "pasiva": "Devorar: cada monstruo vencido cura 3 % de la vida máxima."},
+    {"clase": 3, "camino": 2, "nivel": 250, "nombre": "Azazel", "skin": "espadachin_oscuridad_despertar", "atributos": {"contraataque": 0.25, "coefContraataque": 0.65, "bonusAtk": 0.2, "danoFinal": 0.13}, "pasiva": "Ira de Azazel: por debajo del 50 % de vida, +25 % de daño final."},
+  ],
   // ---- Clases (hoja Clases) ----
   // multiplicadores de hp, atk, def y velocidad; critico y danoCritico se suman
   clases: [
@@ -126,19 +238,39 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Arquero", "hp": 0.9, "atk": 1.3, "def": 0.8, "velocidad": 1.4, "critico": 0.1, "danoCritico": 0.3, "rol": "Ataca rápido, mucho crítico."},
     {"nombre": "Espadachín", "hp": 1.5, "atk": 1.1, "def": 1.5, "velocidad": 1, "critico": 0.03, "danoCritico": 0.2, "rol": "Tanque, aguanta jefes."},
   ],
-  // ---- Espacios de equipo (hoja Equipamiento) ----
-  // nombre, stat principal, valor base
+  // ---- Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM) (hoja Equipamiento) ----
+  // nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal
   equipo: [
-    {"nombre": "Arma", "stat": "ATK", "base": 6},
-    {"nombre": "Antifaz", "stat": "ATK", "base": 2},
-    {"nombre": "Casco", "stat": "HP", "base": 30},
-    {"nombre": "Pechera", "stat": "DEF", "base": 4},
-    {"nombre": "Hombreras", "stat": "DEF", "base": 2},
-    {"nombre": "Cinturón", "stat": "HP", "base": 20},
-    {"nombre": "Guantes", "stat": "ATK", "base": 3},
-    {"nombre": "Brazalete", "stat": "ATK", "base": 2},
-    {"nombre": "Pantalones", "stat": "HP", "base": 25},
-    {"nombre": "Zapatos", "stat": "DEF", "base": 2},
+    {"nombre": "Arma", "hp": 76.13, "atk": 5.2, "def": 5.12, "extra": "velItem", "extraValor": 0.1},
+    {"nombre": "Antifaz", "hp": 95.62, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Casco", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Pechera", "hp": 75.2, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Hombreras", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Cinturón", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Guantes", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Brazalete", "hp": 77.05, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
+    {"nombre": "Pantalones", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Zapatos", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+  ],
+  // ---- Extras al azar del equipo (desde Calidad superior) (hoja Extras de equipo) ----
+  // código del atributo, nombre, valor en Calidad superior, multiplicador por cada rareza más
+  extrasEquipo: [
+    {"codigo": "recuperacion", "nombre": "Recuperación", "valor": 0.001, "mult": 1.3},
+    {"codigo": "critico", "nombre": "Crítico", "valor": 0.01, "mult": 1.3},
+    {"codigo": "danoCritico", "nombre": "Daño Crítico", "valor": 0.05, "mult": 1.3},
+    {"codigo": "combo", "nombre": "Combo", "valor": 0.01, "mult": 1.3},
+    {"codigo": "contraataque", "nombre": "Contraataque", "valor": 0.01, "mult": 1.3},
+    {"codigo": "evasion", "nombre": "Evasión", "valor": 0.01, "mult": 1.3},
+    {"codigo": "aturdimiento", "nombre": "Aturdimiento", "valor": 0.01, "mult": 1.3},
+    {"codigo": "derribo", "nombre": "Derribo", "valor": 0.01, "mult": 1.3},
+    {"codigo": "tasaCuracion", "nombre": "Tasa de Curación", "valor": 0.01, "mult": 1.3},
+    {"codigo": "danoHab", "nombre": "Daño de habilidad", "valor": 0.02, "mult": 1.3},
+    {"codigo": "atributo", "nombre": "Daño de compañero", "valor": 0.02, "mult": 1.3},
+    {"codigo": "danoJefe", "nombre": "Daño a Jefe", "valor": 0.02, "mult": 1.3},
+    {"codigo": "reduccion", "nombre": "Reduc. Daño", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusHp", "nombre": "Bonificación de vida", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusAtk", "nombre": "Bonificación de ataque", "valor": 0.01, "mult": 1.3},
+    {"codigo": "bonusDef", "nombre": "Bonificación de defensa", "valor": 0.01, "mult": 1.3},
   ],
   // ---- Mapas de 100 niveles (hoja Mapas) ----
   // nombre, salto de HP/ATK/oro contra el mapa anterior, taps extra por oleada
@@ -217,19 +349,19 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Hada", "efecto": "danoHabilidades", "texto": "Aumenta el daño de las habilidades un {x}%.", "activo": true},
     {"nombre": "Rocío", "efecto": "energia", "texto": "La recarga de las habilidades activas se acelera un {x}%.", "activo": true},
     {"nombre": "Ciervo Volante", "efecto": "reduccionDano", "texto": "Aumenta la reducción de daño un {x}%.", "activo": true},
-    {"nombre": "Oruga", "efecto": "regen", "texto": "Aumenta la regeneración de vida un {x}%.", "activo": false},
-    {"nombre": "Girasol", "efecto": "combo", "texto": "Aumenta el combo un {x}%.", "activo": false},
+    {"nombre": "Oruga", "efecto": "regen", "texto": "Aumenta la regeneración de vida un {x}%.", "activo": true},
+    {"nombre": "Girasol", "efecto": "combo", "texto": "Aumenta el combo un {x}%.", "activo": true},
     {"nombre": "Cactus", "efecto": "cadaTres", "texto": "Cada 3 ataques básicos causa un {x}% adicional de daño a distancia.", "activo": true},
     {"nombre": "Escarcha", "efecto": "lentitud", "texto": "Reduce la velocidad de ataque del enemigo un {x}%.", "activo": true},
     {"nombre": "Luciérnaga", "efecto": "explosion", "texto": "Tras usar una habilidad activa, el enemigo explota con un {x}% de daño.", "activo": true},
-    {"nombre": "Hongo", "efecto": "contraataque", "texto": "Aumenta el contraataque un {x}%.", "activo": false},
+    {"nombre": "Hongo", "efecto": "contraataque", "texto": "Aumenta el contraataque un {x}%.", "activo": true},
     {"nombre": "Escarabajo", "efecto": "danoCritico", "texto": "Aumenta el daño crítico un {x}%.", "activo": true},
     {"nombre": "Rábano", "efecto": "critico", "texto": "Aumenta el crítico un {x}%.", "activo": true},
     {"nombre": "Libélula", "efecto": "ataqueBasico2", "texto": "Aumenta un {x}% el daño de ataque básico y un {y}% el crítico de habilidad.", "activo": true},
     {"nombre": "Camaleón", "efecto": "atributo", "texto": "Aumenta el daño de los compañeros un {x}% y un {y}% la capacidad de ignorar reducciones.", "activo": true},
-    {"nombre": "Araña", "efecto": "comboDano", "texto": "Aumenta el daño de combo un {x}% y cada 3 impactos causa un {y}% más de daño de combo.", "activo": false},
-    {"nombre": "Avispa", "efecto": "aturdimiento", "texto": "Alarga el aturdimiento un {x}% y baja un {y}% la reducción de daño del enemigo aturdido.", "activo": false},
-    {"nombre": "Grillo", "efecto": "contraataqueDano", "texto": "Aumenta el daño del contraataque un {x}% y recupera un {y}% de la vida perdida.", "activo": false},
+    {"nombre": "Araña", "efecto": "comboDano", "texto": "Aumenta el daño de combo un {x}% y cada 3 impactos causa un {y}% más de daño de combo.", "activo": true},
+    {"nombre": "Avispa", "efecto": "aturdimiento", "texto": "Alarga el aturdimiento un {x}% y baja un {y}% la reducción de daño del enemigo aturdido.", "activo": true},
+    {"nombre": "Grillo", "efecto": "contraataqueDano", "texto": "Aumenta el daño del contraataque un {x}% y recupera un {y}% de la vida perdida.", "activo": true},
     {"nombre": "Bicho Bolita", "efecto": "escudo", "texto": "Consigue un escudo del {x}% de la vida máxima cuando la vida baja del {y}% (1 vez por oleada).", "activo": true},
   ],
   // ---- Compañeros (61, como Legend of Mushroom) (hoja Compañeros) ----

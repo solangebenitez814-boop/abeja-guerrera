@@ -129,14 +129,17 @@ def sprite_object(name, animations):
     }
 
 
+PIEZAS_ABEJA = {"abeja_alas.png", "abeja_brazo.png", "abeja_cuerpo.png", "abeja_cara_enojada.png", "abeja_cara_parpadeo.png",
+                "abeja_cara_dolor.png", "abeja_pierna_adelante.png", "abeja_pierna_atras.png"}
+
+
 def skins_abeja():
-    """Skins de la abeja: 'base' primero y después abeja_<clase>_<nivel>.png que existan."""
+    """Skins de la abeja: 'base' primero y después cada abeja_<algo>.png que exista (aventurera, mago,
+    mago_luz_50 … mago_oscuridad_despertar, y las viejas mago_15/30/70). Animación = nombre sin 'abeja_'."""
     skins = [("base", "abeja_base.png")]
-    for clase in ("mago", "arquero", "espadachin"):
-        for nivel in (15, 30, 70):
-            f = f"abeja_{clase}_{nivel}.png"
-            if os.path.exists(os.path.join(ARTE, f)):
-                skins.append((f"{clase}_{nivel}", f))
+    for f in sorted(os.listdir(ARTE)):
+        if f.startswith("abeja_") and f.endswith(".png") and f != "abeja_base.png" and f not in PIEZAS_ABEJA:
+            skins.append((f[len("abeja_"):-len(".png")], f))
     return skins
 
 
@@ -257,8 +260,8 @@ def main():
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
         # Panel de equipo (la derecha queda libre)
         ("TxtEspacio", "", 15, W, True, "left", [(40 + 90 * i, 760) for i in range(10)]),
-        ("TxtItemNuevo", "NUEVO", 22, W, True, "left", [(44, 726)]),
-        ("TxtItemActual", "EQUIPADO", 22, W, True, "left", [(380, 726)]),
+        ("TxtItemNuevo", "NUEVO", 18, W, True, "left", [(44, 726)]),
+        ("TxtItemActual", "EQUIPADO", 18, W, True, "left", [(380, 726)]),
         ("BtnEquipar", "Equipar", 24, "0;0;0", True, "center", [(70, 950)]),
         ("BtnDescartar", "Descartar", 24, "0;0;0", True, "center", [(380, 950)]),
         # Abajo: colmena
@@ -292,7 +295,11 @@ def main():
         ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
         ("BtnArquero", "Arquero", 28, "0;0;0", True, "center", [(90, 560)]),
         ("BtnEspadachin", "Espadachín", 28, "0;0;0", True, "center", [(90, 790)]),
-    ], {"TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin",
+        # Elegir camino luz u oscuridad (nivel 50)
+        ("TxtElegirCamino", "¡Elegí tu camino!", 44, W, True, "left", [(170, 200)]),
+        ("BtnLuz", "Luz", 24, "0;0;0", True, "center", [(90, 340)]),
+        ("BtnOscuridad", "Oscuridad", 24, W, True, "center", [(90, 700)]),
+    ], {"TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",

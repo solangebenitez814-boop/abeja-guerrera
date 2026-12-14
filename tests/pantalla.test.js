@@ -87,7 +87,7 @@ check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "
 tocar("BtnColmena");
 check(!oculto("BtnEquipar") && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
 tocar("BtnEquipar");
-check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.includes("+")), "equipar lo pone en el panel de equipo");
+check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.startsWith("Nv ")), "equipar lo pone en el panel de equipo");
 tocar("BtnColmena"); tocar("BtnDescartar");
 check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
@@ -295,17 +295,21 @@ check(actual.nombre === "Juego", "tocar otra vez Habilidades vuelve a la pelea")
 
 console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
-check(!oculto("BtnMago"), "aparece la elección de clase");
-tocar("BtnArquero");
-check(actual.objetos.SprAbeja[0].anim === "arquero_15", "elegir Arquero cambia el dibujo a arquero_15");
-if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "con clase la abeja es un dibujo entero (sin piezas)");
+check(oculto("BtnMago") && txt("TxtNombre").includes("Abeja Aventurera"), "nivel 15: Abeja Aventurera, todavía sin elegir clase");
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
-check(actual.objetos.SprAbeja[0].anim === "arquero_30", "a nivel 30 evoluciona: arquero_30");
-gdjs.abeja.estado.juego.guardado.nivel = 70; frame();
-check(actual.objetos.SprAbeja[0].anim === "arquero_70", "a nivel 70 abeja reina: arquero_70");
+check(!oculto("BtnMago"), "nivel 30: aparece la elección de clase");
+tocar("BtnArquero");
+check(["arquero", "arquero_30"].includes(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
+if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "con clase la abeja es un dibujo entero (sin piezas)");
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
+gdjs.abeja.estado.juego.guardado.nivel = 50; frame();
+check(!oculto("BtnLuz") && !oculto("BtnOscuridad") && txt("BtnLuz").includes("Arquero Iniciado") && txt("BtnOscuridad").includes("Belial"), "nivel 50: elegir luz u oscuridad");
+tocar("BtnOscuridad");
+check(oculto("BtnLuz") && txt("TxtNombre").includes("Ballestero"), "elegir oscuridad: " + txt("TxtNombre"));
+gdjs.abeja.estado.juego.guardado.nivel = 100; frame();
+check(txt("TxtNombre").includes("Ballestero Nocturno"), "nivel 100: " + txt("TxtNombre"));
 tocar("BtnReiniciar"); frame();
-check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre").includes("Abeja base"), "Reset empieza de cero");
+check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

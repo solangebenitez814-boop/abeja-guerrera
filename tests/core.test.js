@@ -11,14 +11,14 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 487.979437591998) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 239 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 2927.87662555199) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 239 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 1421 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(w101.hp === 320 && w101.mapa === "Medio" && w101.oro === 140 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 4453760337308.42 - 1) < 1e-9 && w1000.oro === 111959100 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(Math.abs(w101.hp - 1920) < 1e-6 && w101.mapa === "Medio" && w101.oro === 140 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 26722562023850.5 - 1) < 1e-9 && w1000.oro === 111959100 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
-check(Math.abs(j.valorItem(0, 0, 5) - 7.57486176) < 1e-6, "Arma Normal colmena 1 = 7,57");
+check(Math.abs(j.statsItem(0, 0, 5).hp - 76.13 * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
 check(j.costoMejora() === 4667, "mejorar colmena 1→2 cuesta 4667");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
@@ -50,7 +50,7 @@ check(!j.mejorarColmena(), "la colmena no pasa de 30");
   e.avanzar(1e6);
   check(e.terminarMejoraColmena() && e.guardado.colmena === 11, "pasado el tiempo, Mejorar la sube");
 }
-check(!j.elegirClase(1), "no se elige clase antes del nivel 15");
+check(!j.elegirClase(1), "no se elige clase antes del nivel 30");
 // Nivel de la abeja: sube solo con la colmena
 const PA = B.parametros;
 let a = nuevo(21);
@@ -66,13 +66,13 @@ check(a.stats.atk > atk1, "subir de nivel sube los stats");
 a.guardado.colmena = 10; const xpAntes = a.guardado.experiencia; a.tocarColmena(); a.descartar();
 check(a.guardado.experiencia - xpAntes === 10 * PA.experienciaPorTap || a.guardado.nivel > 2, "con colmena 10 cada tap da 10 veces más");
 while (a.guardado.nivel < PA.nivelElegirClase - 1) { a.tocarColmena(); a.descartar(); }
-check(!a.necesitaElegirClase(), "en nivel 14 todavía no se elige clase");
+check(!a.necesitaElegirClase(), "en nivel 29 todavía no se elige clase");
 while (a.guardado.nivel < PA.nivelElegirClase) { a.tocarColmena(); a.descartar(); }
-check(a.necesitaElegirClase() && a.elegirClase(3) && a.clase().nombre === "Espadachín", "a nivel 15 se elige clase");
+check(a.necesitaElegirClase() && a.elegirClase(3) && a.clase().nombre === "Espadachín", "a nivel 30 se elige clase");
 a.guardado.nivel = PA.nivelMaximo; a.tocarColmena(); a.descartar();
 check(a.guardado.nivel === PA.nivelMaximo && a.experienciaParaSubir() === 0, "nivel máximo " + PA.nivelMaximo);
 j.guardado.nivel = PA.nivelElegirClase;
-check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "con nivel 15 se elige Mago");
+check(j.necesitaElegirClase() && j.elegirClase(1) && j.clase().nombre === "Mago", "con nivel 30 se elige Mago");
 check(!j.elegirClase(2), "la clase se elige una sola vez");
 // Compañeros y habilidades
 const P = B.parametros;
@@ -137,13 +137,31 @@ k.guardado.diamantes = P.tiradaGrandeDiamantes;
 check(k.sortear("habilidades", P.tiradaGrande) && k.guardado.diamantes === 0, "si no hay tickets se paga con diamantes");
 k.guardado.tickets.habilidades = P.tiradaGrandeRepetidaTickets;
 check(k.comoPagar("habilidades", P.tiradaGrande, true).moneda === "tickets" && !k.comoPagar("habilidades", P.tiradaGrande, false), "repetir la de 35 cuesta 30 tickets");
-// Apariencia según nivel y clase
+// Curva de experiencia: hasta el 50 crece un %, después en línea recta (igual que la hoja Niveles de abeja)
+const cx = nuevo(2); let totalExp = 0;
+for (let n = 1; n < 100; n++) { cx.guardado.nivel = n; totalExp += cx.experienciaParaSubir(); }
+check(totalExp === 634479, "experiencia total hasta nivel 100 = 634.479 (hoja Niveles de abeja)");
+// Árbol de personajes (dato de Macarena): Abeja → Aventurera (15) → clase (30) → luz u oscuridad (50) → … → despertar
 let sk = nuevo(41);
-check(sk.skinAbeja() === "base", "empieza con el dibujo base");
-sk.guardado.nivel = 15; sk.elegirClase(1);
-check(sk.skinAbeja() === "mago_15", "a nivel 15 con Mago: mago_15");
-sk.guardado.nivel = 30; check(sk.skinAbeja() === "mago_30", "a nivel 30 evoluciona");
-sk.guardado.nivel = 70; check(sk.skinAbeja() === "mago_70", "a nivel 70 es abeja reina");
+check(sk.skinAbeja() === "base" && sk.nombrePersonaje() === "Abeja", "empieza como Abeja con el dibujo base");
+sk.guardado.nivel = 15; sk.calcularStats();
+check(sk.nombrePersonaje() === "Abeja Aventurera" && sk.skinAbeja() === "aventurera" && !sk.necesitaElegirClase(), "nivel 15: Abeja Aventurera (todavía sin clase)");
+check(Math.abs(sk.stats.bonusHp - 0.03) < 1e-12, "la Aventurera suma +3 % de vida");
+sk.guardado.nivel = 30; sk.elegirClase(1);
+check(sk.nombrePersonaje() === "Mago" && sk.skinAbeja() === "mago" && sk.skinsAlternativas().indexOf("mago_30") > 0, "nivel 30: Mago (si falta el dibujo nuevo usa mago_30)");
+sk.guardado.nivel = 49; check(!sk.necesitaElegirCamino(), "en 49 todavía no se elige camino");
+sk.guardado.nivel = 50; check(sk.necesitaElegirCamino() && sk.eligiendo(), "en 50 se elige luz u oscuridad (la pelea se pausa)");
+check(sk.caminos()[0].primera.nombre === "Mago Clérigo" && sk.caminos()[1].despertar.nombre === "Lucifer", "caminos del Mago: Clérigo (luz) … Lucifer (oscuridad)");
+check(sk.elegirCamino(2) && sk.nombrePersonaje() === "Mago Arcano" && sk.skinAbeja() === "mago_oscuridad_50", "elegir oscuridad: Mago Arcano");
+check(!sk.elegirCamino(1), "el camino se elige una sola vez");
+sk.guardado.nivel = 100; sk.calcularStats();
+check(sk.nombrePersonaje() === "Archimago" && sk.skinsAlternativas()[1] === "mago_oscuridad_70", "nivel 100: Archimago (si falta, usa el dibujo de 70)");
+sk.guardado.nivel = B.parametros.nivelDespertar; sk.calcularStats();
+check(sk.nombrePersonaje() === "Lucifer" && sk.skinAbeja() === "mago_oscuridad_despertar", "despertar: Lucifer");
+const ce = nuevo(9); ce.guardado.clase = 3; ce.guardado.camino = 1; ce.guardado.nivel = 70; ce.calcularStats();
+check(ce.nombrePersonaje() === "Caballero del alba" && ce.stats.contraataque > 0 && ce.stats.bonusDef > 0, "Espadachín luz 70: Caballero del alba, con contraataque y defensa");
+const pvClase = nuevo(9); pvClase.guardado.clase = 2; pvClase.guardado.nivel = 20; pvClase.calcularStats();
+check(pvClase.nombrePersonaje() === "Arquero" && pvClase.skinsAlternativas().indexOf("arquero_15") >= 0, "partida vieja con clase en nivel 20: sigue siendo Arquero");
 
 // AUTO de habilidades apagado: esperan un toque
 let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
@@ -197,8 +215,8 @@ check(kn.nivelTienda("companeros").nivel === 25 && kn.siguienteNivelTienda("comp
 let kg = nuevo(11); kg.guardado.tickets.companeros = 1000; kg.guardado.garantia.companeros = P.garantiaCada - 1;
 const rg = kg.sortear("companeros", 1);
 check(rg[0] === 1, "la garantía en nivel 1 da Normal (la única de ese nivel)");
-const vieja2 = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [20, 10, 5, 0, 0, 0, 0, 0], habilidades: [0, 0, 0, 0, 0, 0, 0, 0] } });
-check(vieja2.guardado.tiradas.companeros === 35 && vieja2.nivelTienda("companeros").nivel === 3, "una partida vieja cuenta sus tiradas: nivel " + vieja2.nivelTienda("companeros").nivel);
+const viejaClase = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [20, 10, 5, 0, 0, 0, 0, 0], habilidades: [0, 0, 0, 0, 0, 0, 0, 0] } });
+check(viejaClase.guardado.tiradas.companeros === 35 && viejaClase.nivelTienda("companeros").nivel === 3, "una partida vieja cuenta sus tiradas: nivel " + viejaClase.nivelTienda("companeros").nivel);
 
 let k2 = nuevo(5); k2.guardado.tickets.companeros = 100000;
 let maxSinMitico = 0;
@@ -228,6 +246,53 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
 const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
+
+// ---- Ficha de atributos (como Legend of Mushroom) ----
+const conAtr = (cambios, monstruo) => {
+  const B2 = JSON.parse(JSON.stringify(B));
+  B2.atributos.forEach((a) => { if (cambios[a.codigo] !== undefined) a.abeja = cambios[a.codigo]; if (monstruo && monstruo[a.codigo] !== undefined) a.monstruo = monstruo[a.codigo]; });
+  return gdjs.abeja.crearJuego(B2, null, semilla(3));
+};
+const fa = nuevo();
+check(B.atributos.length === 58 && fa.stats.hp === 1080 && fa.stats.atk === 60 && fa.stats.def === 20 && fa.stats.danoCritico === 2 && fa.stats.critico === 0, "abeja nivel 1 = ficha de LoM (1080 / 60 / 20, daño crítico 200 %)");
+check(B.atributos.every((a) => fa.stats[a.codigo] !== undefined), "la abeja tiene los 58 atributos de la ficha");
+const golpesEn = (jj, seg) => { for (let t = 0; t < seg; t += 0.1) jj.avanzar(0.1); return jj.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length; };
+check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "combo 100 %: cada ataque básico pega 2 veces");
+const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
+check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
+const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
+sinEv.monstruoHp = conEv.monstruoHp = 1e15; // que la oleada no termine (al empezar otra la abeja se cura)
+for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }
+check(conEv.abejaHp === conEv.stats.hp && sinEv.abejaHp < sinEv.stats.hp, "evasión de la abeja 100 %: no recibe daño");
+const at = conAtr({ aturdimiento: 1 }); for (let t = 0; t < 3; t += 0.1) at.avanzar(0.1);
+check(at.abejaHp === at.stats.hp, "aturdimiento 100 %: el monstruo no llega a pegar");
+const bon = conAtr({ bonusAtk: 0.5, bonusHp: 0.1 });
+check(Math.abs(bon.stats.atk - 90) < 1e-9 && Math.abs(bon.stats.hp - 1188) < 1e-9, "bonificación de ataque/vida suma % al total");
+const jf = conAtr({ danoJefe: 1 }); jf.guardado.etapa = 10; jf.guardado.ola = 5; jf.empezarOleada(); jf.avanzar(1.05);
+const jf0 = nuevo(3); jf0.guardado.etapa = 10; jf0.guardado.ola = 5; jf0.empezarOleada(); jf0.avanzar(1.05);
+check(Math.abs(jf.golpes[0].dano - 2 * jf0.golpes[0].dano) < 1e-9, "daño a jefe 100 %: pega el doble al jefe");
+const rp = conAtr({ resPenetracion: 2000 }), rp0 = nuevo(3);
+check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistencia a la penetración no cambia la defensa");
+
+// ---- Equipo como LoM ----
+const eq = nuevo(5);
+check([0, 1, 2, 4, 5, 8, 11].map(eq.cantidadExtras).join() === "0,0,1,1,2,3,4", "extras por rareza: 0 hasta Útil, 1 desde Calidad superior … 4 en Exótico");
+eq.guardado.taps = 200; let vistos = 0, okItems = true;
+for (let i = 0; i < 200; i++) {
+  const it = eq.tocarColmena(); if (!it) break; vistos++;
+  const fijos = B.equipo[it.espacio].extra ? 1 : 0;
+  if (!(it.hp > 0 && it.atk > 0 && it.def > 0) || it.extras.length !== fijos + eq.cantidadExtras(it.rareza)) okItems = false;
+  eq.descartar();
+}
+check(vistos === 200 && okItems, "cada ítem da Vida + ATK + DEF y la cantidad de extras que corresponde");
+const ev2 = nuevo(5); ev2.guardado.equipo[0] = { espacio: 0, rareza: 1, nivel: 1, hp: 0, atk: 0, def: 0, extras: [{ codigo: "velItem", valor: 0.11 }], valor: 0 };
+ev2.calcularStats();
+check(Math.abs(ev2.stats.velocidad - 1.011) < 1e-9, "Arma con Vel. ATK 0,11 → velocidad 1,01 (como la captura de LoM)");
+const ev3 = nuevo(5); ev3.guardado.equipo[2] = { espacio: 2, rareza: 5, nivel: 10, hp: 0, atk: 0, def: 0, extras: [{ codigo: "critico", valor: 0.05 }, { codigo: "recuperacion", valor: 0.001 }], valor: 0 };
+ev3.calcularStats();
+check(Math.abs(ev3.stats.critico - 0.05) < 1e-12 && Math.abs(ev3.stats.recuperacion - 0.001) < 1e-12, "los extras del equipo suman a la ficha (crítico, recuperación)");
+const vieja = nuevo(5); vieja.guardado.equipo[0] = { espacio: 0, rareza: 3, nivel: 10, valor: 50 }; vieja.calcularStats();
+check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vieja.stats.hp > 1080, "partida vieja: el ítem de un solo stat pasa a Vida + ATK + DEF");
 
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");
