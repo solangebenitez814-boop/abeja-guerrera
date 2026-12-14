@@ -183,9 +183,9 @@ const MOV = {
   anticipo: 0.09, soltar: 0.10, volver: 0.22,                  // segundos de cada parte
   aplastaImpulso: 0.13, estiraSoltar: 0.11, rebote: 0.04,      // cuánto se aplasta / se estira (0,1 = 10 %)
   giroImpulso: -8, giroSoltar: 9, avanceSoltar: 12,             // se inclina atrás (-) y adelante (+) en grados; avanza en px al soltar
-  caraEnojada: 0.32, caraDolor: 0.35,                           // segundos que dura cada cara (dibujos abeja_cara_*.png)
+  caraEnojada: 0.32,                           // segundos que dura cada cara (dibujos abeja_cara_*.png)
   parpadeoCada: 3, parpadeoDur: 0.14,                           // parpadea sola cada ~3 s (un poco al azar), con los ojos cerrados parpadeoDur s
-  // --- abeja al recibir un golpe: se aplasta, se echa atrás y pone cara de dolor
+  // --- abeja al recibir un golpe: se aplasta y se echa atrás, sin cambiar la cara (pedido de Macarena)
   recibeDur: 0.28, recibeAplasta: 0.14, recibeGiro: -10, recibeEmpuje: 14,
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
   brazoGiro: -30, brazoDur: 0.22, brazoPausa: 0.15, hombroX: 196, hombroY: 198, manoPiezaX: 261, manoPiezaY: 211, // abeja en piezas: el brazo sube al disparar y vuelve a su lugar (descansa brazoPausa antes de volver a subir)
@@ -245,7 +245,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (lleno) pegar(gp); else an.balas.push({ lugar: gp.lugar, edad: 0, dur: MOV.balaDur, gp: gp });
   } else if (gp.tipo === "abeja" || gp.tipo === "critico") {
     if (an.disparo > PREPARA) an.disparo = 0; // empieza el impulso (si ya estaba en uno, el tiro sale con ese)
-    if (an.ataque > MOV.recibeDur) an.cara = { tipo: "enojada", edad: 0 };
+    an.cara = { tipo: "enojada", edad: 0 };
     if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0; // el brazo hace el movimiento completo y vuelve a su lugar
     // el tiro sale recién cuando termina el impulso (edad negativa = todavía no salió)
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });
@@ -266,7 +266,7 @@ j.golpes.splice(0).forEach(function (gp) {
 });
 an.balas.forEach(function (b) { b.edad += dt; if (b.edad >= b.dur && !b.llego) { b.llego = true; pegar(b.gp); } });
 an.balas = an.balas.filter(function (b) { return !b.llego; });
-if ((j.ataquesMonstruo || 0) !== an.ataques) { an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; an.cara = { tipo: "dolor", edad: 0 }; }
+if ((j.ataquesMonstruo || 0) !== an.ataques) { an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
 // círculo con el pintor (si no hay círculos, un cuadradito)
 const C = function (x, y, r, color, op) {
   if (pintor && pintor.drawCircle) { pintor.setFillColor(color); pintor.setFillOpacity(op === undefined ? 255 : op); pintor.drawCircle(x, y, r); }
@@ -389,8 +389,8 @@ if (sprAbeja) {
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
   piernas.forEach(function (p) { U.mostrar(p, enPiezas); });
-  // Cara: enojada al disparar, dolor al recibir (solo la abeja base; si falta el dibujo, queda la de siempre)
-  let cara = an.cara.tipo && an.cara.edad < (an.cara.tipo === "dolor" ? MOV.caraDolor : MOV.caraEnojada) ? an.cara.tipo : "";
+  // Cara: enojada al disparar y parpadeo (al recibir no hace gesto, pedido de Macarena) (solo la abeja base; si falta el dibujo, queda la de siempre)
+  let cara = an.cara.tipo && an.cara.edad < MOV.caraEnojada ? an.cara.tipo : "";
   // parpadeo: cuando no tiene otra cara, cada tanto cierra los ojos
   an.parpadeo = (an.parpadeo === undefined ? MOV.parpadeoCada : an.parpadeo) - dt;
   if (an.parpadeo < 0) { if (!cara) cara = "parpadeo"; if (an.parpadeo < -MOV.parpadeoDur) an.parpadeo = MOV.parpadeoCada * (0.6 + Math.random() * 0.8); }
