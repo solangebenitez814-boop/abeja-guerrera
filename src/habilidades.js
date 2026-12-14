@@ -158,8 +158,8 @@ if (toque && estado.detalle !== undefined) {
 }
 if (toque) {
   if (dentro(INFO)) estado.detalle = -1;
-  else if (dentro(NAV(esComp ? 1 : 2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo su botón cierra y vuelve a la pelea
-  else if (dentro(NAV(esComp ? 2 : 1))) { estado.mensaje = ""; return U.irA(runtimeScene, otra); }
+  else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, esComp ? "Juego" : "Companeros"); } // en Compañeros, tocarlo de nuevo vuelve a la pelea
+  else if (dentro(NAV(2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); } // Clase (a Habilidades se entra desde ahí)
   else if (dentro(NAV(3))) { estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
   else if (dentro(BTN_AUTO[0])) {
     j.equiparMejores(tipo);
@@ -300,17 +300,17 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
 // =====================================================================
 {
   const pestanas = [[obj("BtnNavJuego"), "Pelea", "255;209;26"], [obj("BtnCompaneros"), "Compañeros", "255;170;220"],
-    [obj("BtnHabilidades"), "Habilidades", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
+    [obj("BtnHabilidades"), "Clase", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
-    if (i === (esComp ? 1 : 2)) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    if (i === 1 && esComp) R(c.x1 + 40, c.y1 + 2, c.x2 - 40, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
     if (i === 3 && sprNavTienda) { U.texto(p[0], ""); ubicar(sprNavTienda, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 2 && sprNavHab) { U.texto(p[0], ""); ubicar(sprNavHab, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     if (i === 1 && sprNavComp) { U.texto(p[0], ""); ubicar(sprNavComp, (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
     R(c.x1, c.y1, c.x2, c.y2, "90;70;50");
-    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === (esComp ? 1 : 2) ? 255 : 170);
+    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], i === 1 && esComp ? 255 : 170);
     centrar(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 20);
     U.ponerColor(p[0], "0;0;0");
   });

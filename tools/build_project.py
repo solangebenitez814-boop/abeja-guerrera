@@ -36,7 +36,7 @@ CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtA
              "TxtMonedaNombre", "TxtMoneda", "TxtTab", "TxtNivelTienda", "BtnSortear15", "BtnSortear15D", "BtnSortear35", "TxtAvisoTienda", "TxtAyuda", "TxtVacio", "TxtProbNombre", "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNombre", "TxtMejAhora", "TxtMejSig", "TxtMejComprar", "TxtMejBoton", "TxtMejBarra", "TxtProbNivel", "TxtProbTitulo",
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
-CON_BORDE |= {"TxtEvoNombre"}  # nombres en los cartelitos del árbol de evolución
+CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -289,7 +289,7 @@ def main():
         # Pestañas
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1222)]),
-        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1222)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1222)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1222)]),
         # Elegir clase (ventana encima de todo)
         ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
@@ -342,7 +342,7 @@ def main():
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
                  ("SprHabFila", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 6, 5),  # íconos de las equipadas
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
@@ -390,7 +390,7 @@ def main():
             ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
             ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
             ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
-            ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+            ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
             ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
             # Ficha de una habilidad (ventana encima de todo)
             ("TxtDetTitulo", "Detalles de " + titulo, 30, W, True, "left", [fuera]),
@@ -426,7 +426,7 @@ def main():
                      ("SprBotonAzul", [("azul", "boton_azul.png")], 56, 1098, 5),
                      ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
                      ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                     ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                     ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
@@ -449,7 +449,7 @@ def main():
         ("BtnSortear35", "Invocar 35 veces", 26, W, True, "center", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
-        ("BtnHabilidades", "Habilidades", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         ("TxtResTitulo", "Enhorabuena por conseguir", 30, "255;250;220", True, "left", [fuera]),
         ("TxtResBoton", "Invocar 15 veces", 24, W, True, "left", [fuera] * 2),
@@ -478,7 +478,7 @@ def main():
                  ("SprResIcono", iconos_hab + iconos_comp, *fuera, 55, 35),  # lo que tocó, uno por casillero
                  ("SprResMoneda", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png"), ("diamante", "diamante.png")], *fuera, 55, 2),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
-                 ("SprNavHabilidades", [("habilidades", "nav_habilidades.png")], 370, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
@@ -499,7 +499,35 @@ def main():
                  ("SprEvoCartel", [("cartel", "evo_cartel_nombre.png")], *fuera, 5, N_PJ),
                  ("SprEvoCandado", [("candado", "evo_candado.png")], *fuera, 6, N_PJ)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion]
+    # Pantalla Clase (ficha como la de LoM, sobre el fondo de Macarena); se abre tocando el retrato
+    marron = "90;55;30"
+    clase = scene("Clase", [
+        ("TxtClaseNivel", "1", 26, W, True, "left", [fuera]),
+        ("TxtClaseExp", "0/5", 18, W, True, "left", [fuera]),
+        ("TxtClaseProgreso", "Progreso de\nEvolución", 18, W, True, "center", [fuera]),
+        ("TxtClaseEtiqueta", "Clase", 12, W, True, "left", [fuera] * 3),
+        ("TxtClaseValor", "Abeja", 19, marron, True, "left", [fuera] * 3),
+        ("TxtClaseIntro", "Introducción", 18, "120;90;60", True, "left", [fuera]),
+        ("TxtClaseCintaActiva", "Habilidad Activa", 24, marron, True, "left", [fuera]),
+        ("TxtClaseActNombre", "", 24, "130;80;30", True, "left", [fuera]),
+        ("TxtClaseActTexto", "", 19, "60;130;40", True, "left", [fuera]),
+        ("TxtClaseCintaPasiva", "Habilidad Pasiva", 24, marron, True, "left", [fuera]),
+        ("TxtClasePasivaNivel", "Nv.15", 14, marron, True, "left", [fuera] * 5),
+        ("TxtClasePasivaInfo", "", 19, marron, True, "center", [fuera]),
+        ("TxtClaseAviso", "", 20, "255;245;220", True, "left", [fuera]),
+        ("TxtClaseIr", "Ir a Evolución", 30, W, True, "left", [fuera]),
+        ("TxtClaseTab", "Clase", 22, W, True, "left", [fuera]),
+        ("TxtClaseTabHab", "Habilidad", 20, "230;215;190", True, "left", [fuera]),
+        ("BtnCerrarClase", "X", 34, "0;0;0", True, "center", [(670, 18)]),
+    ], {"TxtClasePasivaInfo"}, "clase.js",
+        "PANTALLA CLASE (como la ficha de clase de Legend of Mushroom): skin, nivel, experiencia, clase,\n"
+        "habilidad activa y 5 pasivas. Los botones naranja y azul abren el Progreso de Evolución.",
+        sprites=[("SprClaseFondo", [("fondo", "fondo_pantalla_clase.jpg")], 0, 0, 0),
+                 ("SprClaseSkin", skins_abeja(), *fuera, 4),
+                 ("SprClasePoder", [(k, f"poder_{k}.png") for k in ("abeja", "mago", "arquero", "espadachin")], *fuera, 4),
+                 ("SprClasePasiva", skins_abeja(), *fuera, 4, 5)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase]
 
     project = {
         "firstLayout": "Juego",

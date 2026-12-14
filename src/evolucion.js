@@ -99,7 +99,7 @@ let toque = null;
 const ox = -estado.evoScroll; // corrimiento de todo el árbol
 
 const btnVolver = obj("BtnVolver");
-if (toque && U.tocado(toque, btnVolver)) { estado.evoScroll = undefined; return U.irA(runtimeScene, "Juego"); }
+if (toque && U.tocado(toque, btnVolver)) { estado.evoScroll = undefined; return U.irA(runtimeScene, "Clase"); } // vuelve a la pantalla Clase
 
 // ---------- Dibujo ----------
 const fondo = obj("SprEvoFondo");

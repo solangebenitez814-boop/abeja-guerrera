@@ -70,6 +70,7 @@ const tocar = (nombre, n) => {
   if (!o) throw new Error("No hay " + nombre + " en " + actual.nombre);
   const a = o.getAABB(); cursor = [a.min[0] + 5, a.min[1] + 5]; soltado = true; frame();
 };
+const tocarEn = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 const txt = (n, i) => actual.objetos[n][i || 0].texto;
 const oculto = (n, i) => actual.objetos[n][i || 0].oculto;
 
@@ -242,18 +243,19 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   }
 }
 if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
-check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
+check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Clase (reemplaza a Habilidades) es solo su ícono");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
 const jh = gdjs.abeja.estado.juego;
 while (jh.habilidadesPorPoder().length < 7) { jh.guardado.tickets.habilidades += 15; jh.sortear("habilidades", 15); } // al menos 7 distintas
 tocar("BtnHabilidades"); frame();
-check(actual.nombre === "Habilidades" && txt("TxtTitulo") === "Habilidad", "se abre la pantalla de habilidades");
+check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");
+tocarEn(545, 1196); frame();
+check(actual.nombre === "Habilidades" && txt("TxtTitulo") === "Habilidad", "desde Clase, la pestaña Habilidad abre la pantalla de habilidades");
 check(/^Vida, Ataque, Defensa \+\d/.test(txt("TxtPosesion")) && !txt("TxtPosesion").endsWith("+0%"), "posesión total: " + txt("TxtPosesion"));
 const visibles = () => actual.objetos.TxtHabCopias.filter((t) => !t.oculto);
 check(visibles().length >= 15 && visibles().length < 38, "la grilla muestra " + visibles().length + " (el resto con scroll)");
 check(actual.objetos.TxtLugarNivel.filter((t) => !t.oculto).length === 5, "los 5 lugares muestran lo equipado");
-const tocarEn = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 const quitada = jh.guardado.equipados.habilidades[0];
 tocarEn(84, 260); // primer lugar
 check(!oculto("TxtDetalle") && txt("BtnDetEquipar") === "Quitar", "tocar un lugar abre la ficha: " + txt("TxtDetNombre") + " · " + txt("TxtDetTitulo"));
@@ -273,7 +275,8 @@ check(txt("BtnDetMejorar") === "Ir a Tienda" && oculto("BtnDetEquipar") && txt("
 tocar("BtnDetMejorar");
 check(actual.nombre === "Tienda", "Ir a Tienda lleva a la Tienda");
 tocarEn(360, 1247); frame();
-check(actual.nombre === "Habilidades", "desde la Tienda, el libro vuelve a Habilidades");
+check(actual.nombre === "Clase", "desde la Tienda, el ícono del medio va a Clase");
+tocarEn(545, 1196); frame();
 tocarEn(660, 40);
 check(!oculto("TxtDetalle") && txt("TxtDetTitulo") === "Cómo funcionan", "(i) muestra la ayuda");
 tocarEn(10, 10);
@@ -291,7 +294,9 @@ tocarEn(192, 1150);
 check(jh.equipados("habilidades").length === 5, "Equipar automático llena los 5");
 check(bloqueada >= 0 && (actual.objetos.SprHabCandado || []).some((s) => !s.oculto), "las que no tenés muestran candado");
 tocarEn(360, 1247); frame();
-check(actual.nombre === "Juego", "tocar otra vez Habilidades vuelve a la pelea");
+check(actual.nombre === "Clase", "desde Habilidades, el ícono del medio vuelve a Clase");
+tocar("BtnCerrarClase"); frame();
+check(actual.nombre === "Juego", "y la X de Clase vuelve a la pelea");
 
 console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
@@ -311,7 +316,21 @@ check(txt("TxtNombre").includes("Ballestero Nocturno"), "nivel 100: " + txt("Txt
 console.log("Pantalla Progreso de Evolución:");
 check(actual.nombre === "Juego", "estamos en la pelea");
 tocarEn(50, 50); frame();
-check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolución");
+check(actual.nombre === "Juego", "tocar el retrato ya no abre nada (pedido de Macarena)");
+tocar("BtnHabilidades"); frame();
+check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");
+console.log("Pantalla Clase:");
+check(txt("TxtClaseNivel") === "100" && txt("TxtClaseValor", 0).replace("\n", " ") === "Ballestero Nocturno" && txt("TxtClaseValor", 1) === "Proyectil" && txt("TxtClaseValor", 2) === "Oscuridad", "nivel y filas Clase / Armamento / Loc.: " + [0, 1, 2].map((i) => txt("TxtClaseValor", i).replace("\n", " ")).join(" · "));
+check(actual.objetos.SprClaseSkin[0].anim === "arquero_oscuridad_100" && actual.objetos.SprClasePoder[0].anim === "arquero" && txt("TxtClaseActNombre") === "Flecha de Hoja", "retrato con la skin actual y la habilidad activa de la clase");
+check(/^\d.*\/\d/.test(txt("TxtClaseExp")) && txt("TxtClaseAviso") === "Alcanza Nv.150 de abeja para evolucionar (100/150)", "experiencia " + txt("TxtClaseExp") + " · " + txt("TxtClaseAviso"));
+const pasivasVis = actual.objetos.SprClasePasiva.filter((o) => !o.oculto).map((o) => o.anim);
+check(pasivasVis.join() === "arquero,arquero_oscuridad_50,arquero_oscuridad_70,arquero_oscuridad_100" && txt("TxtClasePasivaNivel", 4) === "Nv.150", "pasivas: las 4 ya ganadas con su dibujo y la de Nv.150 todavía con \"?\": " + pasivasVis.join(" "));
+tocarEn(592, 1004);
+check(!oculto("TxtClasePasivaInfo") && txt("TxtClasePasivaInfo").includes("Bloqueada"), "tocar una pasiva muestra qué hace: " + txt("TxtClasePasivaInfo").split("\n")[0]);
+tocarEn(360, 600);
+check(oculto("TxtClasePasivaInfo"), "otro toque cierra el cartelito");
+tocarEn(528, 121); frame();
+check(actual.nombre === "Evolucion", "el botón Progreso de Evolución abre el árbol");
 {
   const ev = gdjs.abeja.estado, sk = actual.objetos.SprEvoSkin;
   const vis = (n) => actual.objetos[n].filter((o) => !o.oculto);
@@ -326,7 +345,11 @@ check(actual.nombre === "Evolucion", "tocar el retrato abre el Progreso de Evolu
   cursor = [600, 600]; presionado = true; frame(); cursor = [2600, 600]; frame(); presionado = false; soltado = true; frame();
   check(ev.evoScroll === 0 && !sk[0].oculto && sk[0].anim === "base" && txt("TxtEvoNombre", 0) === "Abeja" && vis("TxtEvoNivel").length >= 3, "al principio se ven la Abeja, la Aventurera y las etiquetas de nivel");
   tocar("BtnVolver"); frame();
-  check(actual.nombre === "Juego", "Volver lleva a la pelea");
+  check(actual.nombre === "Clase", "la X vuelve a la pantalla Clase");
+  tocarEn(362, 1196); frame();
+  check(actual.nombre === "Evolucion", "Ir a Evolución también abre el árbol");
+  tocar("BtnVolver"); frame(); tocar("BtnCerrarClase"); frame();
+  check(actual.nombre === "Juego", "la X de Clase vuelve a la pelea");
 }
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
