@@ -208,6 +208,19 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   check(eqc.length > 0 && compPelea().length === eqc.length && compPelea().every((o, i) => o.anim === "c" + String(eqc[i] + 1).padStart(2, "0")), "los compañeros equipados (" + eqc.length + ") aparecen con su dibujo al lado de la abeja");
   jc.guardado.equipados.companeros = []; frame();
 }
+{
+  const jm = gdjs.abeja.estado.juego, sm = () => actual.objetos.SprMonstruo[0];
+  sm().setAnimationName("m01");
+  if (sm().anim === "m01") {
+    jm.descansando = 0; jm.oleada = jm.datosOleada(1); frame();
+    check(sm().anim === "m01", "mapa Normal: monstruo_01 (" + sm().anim + ")");
+    jm.oleada = jm.datosOleada(120); frame();
+    check(sm().anim === "j02", "jefe del mapa Medio: jefe_02 (" + sm().anim + ")");
+    jm.oleada = jm.datosOleada(951); frame();
+    check(sm().anim === "m10", "Infinito: monstruo_10 (" + sm().anim + ")");
+    jm.oleada = jm.datosOleada(jm.guardado.etapa); frame();
+  }
+}
 if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Habilidades es solo el ícono del libro");
 

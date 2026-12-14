@@ -1761,6 +1761,86 @@
         "userAdded": true
       },
       {
+        "file": "arte/jefe_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_01.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_03.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_04.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_05.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_06.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_07.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_08.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_09.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_10.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/mas.png",
         "kind": "image",
         "metadata": "",
@@ -1781,6 +1861,86 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/monstruo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_01.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_03.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_04.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_05.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_06.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_07.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_08.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_09.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_10.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -5725,6 +5885,606 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/monstruo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_10.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -12785,6 +13545,7 @@
             "      return {",
             "        etapa: etapa,",
             "        mapa: mapa.nombre,",
+            "        mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)",
             "        nivel: nivel,",
             "        jefe: jefe,",
             "        monstruos: jefe ? 1 : P.monstruosPorOleada,",
@@ -13957,7 +14718,19 @@
             "U.mostrar(sprMonstruo, enPelea || muriendo);",
             "if (enPelea || muriendo) {",
             "  const t = o.jefe ? 200 : 140, cx = 540;",
-            "  let esc = t / 280, x = cx - t / 2, y = 454 - t, op = 255, sx = 1, sy = 1;",
+            "  // un bicho distinto por mapa: monstruo_01..10 (280 px) y jefe_01..10 (400 px); si falta, el slime de antes",
+            "  let lienzo = 280;",
+            "  if (sprMonstruo) {",
+            "    const nombre = (o.jefe ? \"j\" : \"m\") + String(o.mapaNumero || 1).padStart(2, \"0\");",
+            "    if (sprMonstruo.__anim !== nombre) {",
+            "      sprMonstruo.__anim = nombre;",
+            "      sprMonstruo.setAnimationName(nombre);",
+            "      if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== nombre) sprMonstruo.setAnimationName(\"monstruo\");",
+            "    }",
+            "    if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === \"j\") lienzo = 400;",
+            "  }",
+            "  const conDibujoPropio = !!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== \"monstruo\";",
+            "  let esc = t / lienzo, x = cx - t / 2, y = 454 - t, op = 255, sx = 1, sy = 1;",
             "  const golpe = curva(an.golpe, MOV.golpeDur);",
             "  x += Math.sin(an.golpe * 70) * MOV.sacudon * golpe;                       // sacudón",
             "  sx = 1 + MOV.aplastar * golpe; sy = 1 - MOV.aplastar * golpe;               // se aplasta un poco",
@@ -13966,11 +14739,10 @@
             "  if (muriendo) { const p = an.muerte / MOV.muerteDur; sx = sy = 1 - 0.6 * p; y -= 40 * p; op = 255 * (1 - p); }",
             "  if (apareciendo) { const p = (an.muerte - MOV.muerteDur) / MOV.apareceDur; sx = sy = 0.4 + 0.6 * p + 0.15 * Math.sin(Math.PI * p); }",
             "  if (sprMonstruo) {",
-            "    // el jefe es el mismo monstruo más grande y rojizo (hasta que llegue jefe.png)",
             "    sprMonstruo.setScaleX(esc * sx); sprMonstruo.setScaleY(esc * sy);",
             "    sprMonstruo.setX(x + t * (1 - sx) / 2); sprMonstruo.setY(y + t * (1 - sy));",
             "    if (sprMonstruo.setOpacity) sprMonstruo.setOpacity(golpe > 0.5 && !muriendo ? MOV.parpadeo : op); // parpadea al recibir",
-            "    U.ponerColor(sprMonstruo, o.jefe ? \"255;140;140\" : \"255;255;255\");",
+            "    U.ponerColor(sprMonstruo, o.jefe && !conDibujoPropio ? \"255;140;140\" : \"255;255;255\"); // rojizo solo si el jefe no tiene dibujo",
             "  } else R(cx - t / 2, 450 - t, cx + t / 2, 450, o.jefe ? \"140;13;26\" : \"128;51;153\");",
             "  if (enPelea) {",
             "    R(450, 266, 630, 282, \"0;0;0\", 170);",
@@ -35008,6 +35780,7 @@
             "      return {",
             "        etapa: etapa,",
             "        mapa: mapa.nombre,",
+            "        mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)",
             "        nivel: nivel,",
             "        jefe: jefe,",
             "        monstruos: jefe ? 1 : P.monstruosPorOleada,",
@@ -47499,6 +48272,7 @@
             "      return {",
             "        etapa: etapa,",
             "        mapa: mapa.nombre,",
+            "        mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)",
             "        nivel: nivel,",
             "        jefe: jefe,",
             "        monstruos: jefe ? 1 : P.monstruosPorOleada,",
@@ -56274,6 +57048,7 @@
             "      return {",
             "        etapa: etapa,",
             "        mapa: mapa.nombre,",
+            "        mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)",
             "        nivel: nivel,",
             "        jefe: jefe,",
             "        monstruos: jefe ? 1 : P.monstruosPorOleada,",

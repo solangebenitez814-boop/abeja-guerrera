@@ -308,7 +308,19 @@ const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && an.muerte
 U.mostrar(sprMonstruo, enPelea || muriendo);
 if (enPelea || muriendo) {
   const t = o.jefe ? 200 : 140, cx = 540;
-  let esc = t / 280, x = cx - t / 2, y = 454 - t, op = 255, sx = 1, sy = 1;
+  // un bicho distinto por mapa: monstruo_01..10 (280 px) y jefe_01..10 (400 px); si falta, el slime de antes
+  let lienzo = 280;
+  if (sprMonstruo) {
+    const nombre = (o.jefe ? "j" : "m") + String(o.mapaNumero || 1).padStart(2, "0");
+    if (sprMonstruo.__anim !== nombre) {
+      sprMonstruo.__anim = nombre;
+      sprMonstruo.setAnimationName(nombre);
+      if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== nombre) sprMonstruo.setAnimationName("monstruo");
+    }
+    if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === "j") lienzo = 400;
+  }
+  const conDibujoPropio = !!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== "monstruo";
+  let esc = t / lienzo, x = cx - t / 2, y = 454 - t, op = 255, sx = 1, sy = 1;
   const golpe = curva(an.golpe, MOV.golpeDur);
   x += Math.sin(an.golpe * 70) * MOV.sacudon * golpe;                       // sacudón
   sx = 1 + MOV.aplastar * golpe; sy = 1 - MOV.aplastar * golpe;               // se aplasta un poco
@@ -317,11 +329,10 @@ if (enPelea || muriendo) {
   if (muriendo) { const p = an.muerte / MOV.muerteDur; sx = sy = 1 - 0.6 * p; y -= 40 * p; op = 255 * (1 - p); }
   if (apareciendo) { const p = (an.muerte - MOV.muerteDur) / MOV.apareceDur; sx = sy = 0.4 + 0.6 * p + 0.15 * Math.sin(Math.PI * p); }
   if (sprMonstruo) {
-    // el jefe es el mismo monstruo más grande y rojizo (hasta que llegue jefe.png)
     sprMonstruo.setScaleX(esc * sx); sprMonstruo.setScaleY(esc * sy);
     sprMonstruo.setX(x + t * (1 - sx) / 2); sprMonstruo.setY(y + t * (1 - sy));
     if (sprMonstruo.setOpacity) sprMonstruo.setOpacity(golpe > 0.5 && !muriendo ? MOV.parpadeo : op); // parpadea al recibir
-    U.ponerColor(sprMonstruo, o.jefe ? "255;140;140" : "255;255;255");
+    U.ponerColor(sprMonstruo, o.jefe && !conDibujoPropio ? "255;140;140" : "255;255;255"); // rojizo solo si el jefe no tiene dibujo
   } else R(cx - t / 2, 450 - t, cx + t / 2, 450, o.jefe ? "140;13;26" : "128;51;153");
   if (enPelea) {
     R(450, 266, 630, 282, "0;0;0", 170);

@@ -79,6 +79,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return {
       etapa: etapa,
       mapa: mapa.nombre,
+      mapaNumero: Math.min(mapaIndice, ultimo) + 1, // 1 Normal … 10 Infinito (elige el dibujo del monstruo)
       nivel: nivel,
       jefe: jefe,
       monstruos: jefe ? 1 : P.monstruosPorOleada,
