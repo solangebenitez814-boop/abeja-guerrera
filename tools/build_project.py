@@ -337,6 +337,7 @@ def main():
                  ("SprOlaCelda", [("apagada", "oleada_celda_apagada.png"), ("encendida", "oleada_celda_encendida.png"), ("actual", "oleada_celda_actual.png")], -500, -500, 9, 4),
                  ("SprOlaJefe", [("rojo", "oleada_jefe.png"), ("gris", "oleada_jefe_apagado.png")], -500, -500, 9),
                  ("SprDesafiar", [("desafiar", "boton_desafiar.png")], -500, -500, 9),
+                 ("SprMiniColmena", [("colmena", "colmena.png")], -500, -500, 30, 6),  # colmenitas que caen de las oleadas
                  # reloj del jefe (40 s): reloj de arena + barra de madera + relleno celeste/rojo en 20 pasos
                  ("SprRelojJefe", [("reloj", "reloj_jefe.png")], -500, -500, 9),
                  ("SprRelojBarra", [("vacia", "reloj_barra_vacia.png")], -500, -500, 8),
