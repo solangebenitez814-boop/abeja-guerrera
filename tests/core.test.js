@@ -19,7 +19,7 @@ check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "desp
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
 check(Math.abs(j.statsItem(0, 0, 5).hp - 76.13 * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
-check(j.costoMejora() === 4667, "mejorar colmena 1→2 cuesta 4667");
+check(j.costoMejora() === 2000, "mejorar colmena 1→2 cuesta 2000 (dato de Macarena)");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
 j.guardado.taps = 3;
