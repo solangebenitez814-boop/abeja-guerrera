@@ -80,6 +80,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
+  else if (g.farmeo && dentro(300, 200, 420, 282)) j.desafiarJefe(); // botón "Desafiar" (volver a pelear con el jefe)
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -160,10 +161,56 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
   });
 }
 // Etapa (arriba de la pelea)
-R(150, 176, 570, 210, "0;0;0", 150);
-U.texto(obj("TxtEtapa"), (o.grupo ? j.nombreEtapa(o) + "   Oleada " + o.ola + "/" + o.olas : "Etapa " + o.etapa) + (o.jefe ? "  ¡JEFE!" : "")); // cartel "Normal 1-1" (pedido de Macarena)
-U.ponerColor(obj("TxtEtapa"), o.jefe ? "255;120;120" : "255;255;255");
-U.centrarEn(obj("TxtEtapa"), undefined, 360, 193);
+R(210, 174, 510, o.jefe ? 252 : 230, "0;0;0", g.farmeo ? 0 : 120);
+if (g.farmeo) R(260, 174, 460, 204, "0;0;0", 120);
+U.texto(obj("TxtEtapa"), o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa); // cartel "Normal 1-1" (pedido de Macarena)
+U.ponerColor(obj("TxtEtapa"), "255;255;255");
+U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
+// Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.
+// Las ya pasadas quedan verdes y la actual brilla. Hecho por código hasta que estén los dibujos.
+{
+  const Ci = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
+  const txtDesafiar = obj("TxtDesafiar");
+  U.mostrar(txtDesafiar, !!g.farmeo);
+  if (g.farmeo) { // perdiste con el jefe: botón "Desafiar" (calavera roja que late) en lugar de los puntos
+    const late = 1 + 0.08 * Math.sin(estado.tiempo * 5);
+    Ci(360, 232, 30 * late, "255;80;80"); Ci(360, 232, 24 * late, "200;30;40");
+    Ci(348, 214, 5, "250;245;235"); Ci(372, 214, 5, "250;245;235");
+    Ci(360, 229, 11, "250;245;235"); R(354, 235, 366, 244, "250;245;235");
+    Ci(355, 228, 3, "60;10;10"); Ci(365, 228, 3, "60;10;10");
+    U.centrarEn(txtDesafiar, "Desafiar", 360, 270);
+  }
+  const olas = o.olas || 5, x0 = 260, paso = 50, y = 216, actualOla = o.ola || 1;
+  if (!g.farmeo) {
+    R(x0, y - 4, x0 + paso * (olas - 1), y + 4, "25;25;25");
+    if (actualOla > 1) R(x0, y - 2, x0 + paso * (actualOla - 1), y + 2, "120;210;110");
+    for (let k = 1; k <= olas; k++) {
+      const cx = x0 + paso * (k - 1), pasada = k < actualOla, ahora = k === actualOla;
+      if (k < olas) {
+        Ci(cx, y, ahora ? 11 : 9, "25;25;25");
+        Ci(cx, y, ahora ? 8 : 6, ahora ? "255;255;255" : pasada ? "120;210;110" : "70;70;70");
+      } else { // calavera del jefe: círculo rojo con carita y cuernitos
+        Ci(cx - 10, y - 12, 4, "250;245;235"); Ci(cx + 10, y - 12, 4, "250;245;235");
+        Ci(cx, y, 15, "60;10;10");
+        Ci(cx, y, 13, ahora ? "230;40;40" : "160;30;30");
+        Ci(cx, y - 1, 7, "250;245;235"); R(cx - 4, y + 3, cx + 4, y + 8, "250;245;235");
+        Ci(cx - 3, y - 1, 2, "60;10;10"); Ci(cx + 3, y - 1, 2, "60;10;10");
+      }
+    }
+  }
+  // Contra el jefe: reloj y barra celeste de 40 s que se vacía
+  const txtReloj = obj("TxtRelojJefe");
+  U.mostrar(txtReloj, !!o.jefe);
+  if (o.jefe) {
+    const total = j.tiempoJefeTotal || 40, queda = Math.max(0, j.tiempoJefe === undefined ? total : j.tiempoJefe);
+    Ci(292, 238, 12, "200;150;30"); Ci(292, 238, 9, "255;255;255");
+    R(291, 231, 293, 239, "40;40;60"); R(292, 237, 297, 239, "40;40;60");
+    R(308, 231, 440, 245, "25;25;25");
+    R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? "255;110;90" : "80;200;240");
+    const seg = Math.ceil(queda);
+    U.centrarEn(txtReloj, "00:" + String(seg).padStart(2, "0"), 374, 238);
+  }
+}
 U.texto(btnVelocidad, "x" + U.VELOCIDADES[estado.velocidad]);
 U.fondoBoton(pintor, btnVelocidad, true, "255;209;26");
 U.fondoBoton(pintor, btnReiniciar, true, "200;200;200");
@@ -198,6 +245,7 @@ const MOV = {
   respiraVel: 3, respiraTam: 0.035, flotaAlto: 4, flotaVel: 2.2, // abeja: respira (se estira y aplasta suave) y flota un poquito
   // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
+  vsDur: 1.8,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha
   colaPaso: 52, colaAlto: 16, colaTam: 0.7,                      // oleadas de 3: los que esperan, atrás del primero (separación, altura y tamaño)
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
@@ -298,6 +346,14 @@ const CLAVES_DISPARO = [[0, 0, 0, 0], [A_, MOV.aplastaImpulso, MOV.giroImpulso, 
 const CLAVES_RECIBE = [[0, 0, 0, 0], [MOV.recibeDur * 0.25, MOV.recibeAplasta, MOV.recibeGiro, -MOV.recibeEmpuje], [MOV.recibeDur, 0, 0, 0]];
 
 // ---------- Caminata entre oleadas ----------
+// Llega la oleada del jefe: presentación "VS" (como Legend of Mushroom) y recién después empieza la pelea (y su reloj)
+{
+  const clave = o.etapa + "-" + (o.ola || 1);
+  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) an.vs = 0; an.claveOla = clave; }
+  if (an.vs === undefined) an.vs = 99;
+  an.vs += dt;
+  if (an.vs < MOV.vsDur) j.descansando = Math.max(j.descansando, 0.05); // la pelea espera
+}
 const enPelea = j.descansando <= 0;
 if (enPelea && an.enPeleaAntes === false) an.entrada = 0; // empieza la oleada nueva: el monstruo entra caminando
 an.enPeleaAntes = enPelea;
@@ -987,5 +1043,51 @@ if (eligiendo) {
     const pb = MEJ_BOTON;
     if (lista) U.rect(encima, pb.x1 + 6, pb.y1 + 6, pb.x2 - 6, pb.y2 - 10, "100;180;50", 245);
     U.centrarEn(obj("TxtMejBoton"), "Mejorar", (pb.x1 + pb.x2) / 2, (pb.y1 + pb.y2) / 2 - 3);
+  }
+}
+
+// ---------- Presentación "VS" del jefe (encima de la pelea) ----------
+{
+  const sprA = obj("SprVsAbeja"), sprJ = obj("SprVsJefe"), txtVs = obj("TxtVs");
+  const ver = an.vs < MOV.vsDur;
+  U.mostrar(sprA, ver); U.mostrar(sprJ, ver); U.mostrar(txtVs, ver);
+  if (ver) {
+    const t = an.vs, dur = MOV.vsDur;
+    const op = Math.round(255 * Math.min(1, t / 0.15, (dur - t) / 0.25));
+    const entra = 1 - suave(Math.min(1, t / 0.3));
+    // pantalla partida en diagonal: rojo arriba a la derecha (el jefe), azul abajo a la izquierda (la abeja), franja crema en el medio
+    for (let y = 150; y < 702; y += 6) {
+      const xb = 360 + (425 - y) * 1.2;
+      U.rect(pintorArriba, 0, y, Math.max(0, xb - 22), y + 6, "35;80;140", op);
+      U.rect(pintorArriba, Math.max(0, xb - 22), y, Math.min(720, xb + 22), y + 6, "255;240;205", op);
+      U.rect(pintorArriba, Math.min(720, xb + 22), y, 720, y + 6, "190;30;40", op);
+    }
+    for (let k = 0; k < 6; k++) { // rayas de velocidad
+      const yy = 180 + k * 90, xx = ((t * 900 + k * 230) % 900) - 100;
+      U.rect(pintorArriba, xx, yy, xx + 140, yy + 4, "255;255;255", Math.round(op * 0.35));
+    }
+    if (sprA) {
+      const nombre = j.skinAbeja();
+      if (sprA.__skin !== nombre) {
+        sprA.__skin = nombre;
+        const probar = [nombre].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat(["base"]);
+        for (let k = 0; k < probar.length; k++) { sprA.setAnimationName(probar[k]); if (sprA.getAnimationName() === probar[k]) break; }
+      }
+      sprA.setScale(0.8); sprA.setX(170 - 128 - entra * 420); sprA.setY(670 - 254);
+      if (sprA.setOpacity) sprA.setOpacity(op);
+    }
+    if (sprJ) {
+      const b = j.bicho(), nombre = "j" + String(b.numero).padStart(2, "0");
+      if (sprJ.__anim !== nombre) { sprJ.__anim = nombre; sprJ.setAnimationName(nombre); }
+      sprJ.setScale(0.7); sprJ.setX(540 - 140 + entra * 420); sprJ.setY(430 - 280);
+      if (sprJ.setOpacity) sprJ.setOpacity(op);
+    }
+    // "VS" grande con fuego
+    const late = 1 + 0.08 * Math.sin(t * 18);
+    [[0, 0, 70, "255;120;20"], [-30, -25, 38, "255;80;20"], [28, -30, 34, "255;170;40"], [0, -10, 50, "255;210;60"]].forEach(function (c) {
+      CA(360 + c[0], 425 + c[1], c[2] * late * (1 - entra * 0.6), c[3], Math.round(op * 0.85));
+    });
+    U.centrarEn(txtVs, "VS", 360, 425);
+    if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);
   }
 }

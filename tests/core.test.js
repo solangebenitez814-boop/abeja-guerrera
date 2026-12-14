@@ -237,10 +237,20 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
   check(e.nombreEtapa(e.datosOla(1, 1)) === "Normal 1-1" && e.nombreEtapa(e.datosOla(10, 1)) === "Normal 1-10" && e.nombreEtapa(e.datosOla(11, 1)) === "Normal 2-1" && e.nombreEtapa(e.datosOla(100, 1)) === "Normal 10-10" && e.nombreEtapa(e.datosOla(101, 1)) === "Medio 1-1", "cartel: Normal 1-1 … 1-10, 2-1 … 10-10 y después Medio 1-1");
   check(e.datosOla(15, 2).grupo === 2 && e.datosOla(101, 1).grupo === 1 && e.datosOla(1000, 5).grupo === 10, "el grupo (fondo y jefe) es el primer número");
   const oroEtapa = [1, 2, 3, 4, 5].reduce((a, k2) => a + e.datosOla(10, k2).oro, 0);
-  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 5).taps === e.datosOleada(10).taps, "el oro de la etapa se reparte entre las 5 oleadas y los taps llegan al vencer al jefe");
+  check(Math.abs(oroEtapa - e.datosOleada(10).oro) <= 1 && e.datosOla(10, 5).taps === e.datosOleada(10).taps, "el oro de la etapa se reparte entre las 5 oleadas; taps en cada oleada y los de la etapa con el jefe");
   const t1 = e.guardado.tickets.companeros; e.guardado.equipo = e.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); e.calcularStats(); e.empezarOleada();
   for (let n = 0; n < 3000 && e.guardado.etapa === 1; n++) e.avanzar(0.1);
   check(e.guardado.etapa === 2 && e.guardado.ola === 1 && e.guardado.tickets.companeros === t1, "pasar Normal 1-1 lleva a 1-2 (oleada 1) y el jefe chico no da tickets");
+  const tj = nuevo(6); tj.guardado.etapa = 5; tj.guardado.ola = 5; tj.empezarOleada(); tj.monstruoHp = 1e300; tj.abejaHp = 1e300; tj.stats.hp = 1e300;
+  for (let t = 0; t < 39; t += 0.5) tj.avanzar(0.5);
+  const sigue = tj.guardado.etapa === 5 && tj.oleada.jefe;
+  tj.avanzar(1.5);
+  check(sigue && tj.guardado.etapa === 5 && tj.guardado.farmeo && tj.guardado.ola === 1, "contra el jefe hay 40 s: si se acaban, no se retrocede y salen bichos para juntar oro");
+  const olasVistas = [], oro0 = tj.guardado.oro;
+  tj.monstruoHp = 1; tj.calcularStats(); tj.guardado.equipo = tj.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); tj.calcularStats();
+  for (let t = 0; t < 120; t += 0.1) { tj.avanzar(0.1); if (olasVistas[olasVistas.length - 1] !== tj.guardado.ola) olasVistas.push(tj.guardado.ola); }
+  check(tj.guardado.etapa === 5 && tj.guardado.farmeo && Math.max(...olasVistas) === 4 && olasVistas.filter((x) => x === 1).length > 1 && tj.guardado.oro > oro0, "juntando oro se repiten las oleadas 1-4 (" + olasVistas.slice(0, 9).join(",") + "…) y suma oro");
+  check(tj.desafiarJefe() && !tj.guardado.farmeo && tj.oleada.jefe && tj.tiempoJefe === 40, "Desafiar vuelve a pelear con el jefe, con 40 s");
 }
 
 const copia = JSON.parse(JSON.stringify(j.guardado));

@@ -20,6 +20,8 @@ function simular(horas, clase, cambios, semillaInicial) {
   const etapas = [20, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
   for (let t = 0; t < fin; t += dt) {
     j.avanzar(dt);
+    // Después de perder con el jefe el jugador junta oro y lo vuelve a desafiar cada 2 minutos
+    if (j.guardado.farmeo) { j._esperaDesafio = (j._esperaDesafio || 0) + dt; if (j._esperaDesafio > 120) { j._esperaDesafio = 0; j.desafiarJefe(); } }
     if (j.necesitaElegirClase()) j.elegirClase(clase);
     if (j.necesitaElegirCamino()) j.elegirCamino((cambios && cambios.camino) || 2);
     while (j.puedeTocarColmena()) { j.tocarColmena(); j.itemNuevoEsMejor() ? j.equipar() : j.descartar(); }

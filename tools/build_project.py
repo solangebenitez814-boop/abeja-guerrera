@@ -28,7 +28,7 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa",
+CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
              "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
@@ -252,6 +252,9 @@ def main():
         ("BtnVelocidad", "x1", 24, "0;0;0", True, "center", [(634, 18)]),
         ("BtnReiniciar", "Reset", 18, "0;0;0", True, "center", [(624, 82)]),
         ("TxtEtapa", "Etapa 1 · Normal 1", 24, W, True, "left", [(170, 180)]),
+        ("TxtRelojJefe", "00:40", 16, W, True, "left", [(350, 248)]),
+        ("TxtDesafiar", "Desafiar", 26, W, True, "left", [(-500, -500)]),
+        ("TxtVs", "VS", 110, "255;215;60", True, "left", [(-500, -500)]),
         # Centro: la pelea
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
@@ -300,7 +303,7 @@ def main():
         ("TxtElegirCamino", "¡Elegí tu camino!", 44, W, True, "left", [(170, 200)]),
         ("BtnLuz", "Luz", 24, "0;0;0", True, "center", [(90, 340)]),
         ("BtnOscuridad", "Oscuridad", 24, W, True, "center", [(90, 700)]),
-    ], {"TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
+    ], {"TxtVs", "TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
@@ -328,6 +331,8 @@ def main():
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))], 470, 350),
+                 ("SprVsAbeja", skins_abeja(), -500, -500, 55),  # presentación "VS" del jefe
+                 ("SprVsJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], -500, -500, 55),
                  ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)], -500, -500, 4, 2),  # oleadas de 3: los que esperan
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
