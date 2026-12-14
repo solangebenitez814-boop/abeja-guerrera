@@ -28,6 +28,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   if (MONSTRUO.velocidad === undefined) MONSTRUO.velocidad = 1;
   if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;
   const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM
+  const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas "cada N habilidades" (como LoM)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
   const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto
   const TOPE_PUNTOS = 0.5;           // ... hasta 50 %
@@ -65,6 +66,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _basicos: 0,          // ataques básicos seguidos (para el efecto "cada 3 ataques")
     _escudoUsado: false,  // el escudo de Bicho Bolita sale 1 vez por oleada
     _timerHabilidades: [],
+    _timerPoder: 0,       // carga del poder de la clase (habilidad activa)
+    _lanzadas: 0,         // habilidades lanzadas (poder + gacha), para las pasivas "cada N habilidades"
+    _buffs: [],           // efectos con duración del poder: { codigo, valor, resta }
+    _lento: { valor: 0, resta: 0 },      // el monstruo pega más lento
+    _vulnerable: { valor: 0, resta: 0 }, // el monstruo recibe más daño de habilidades
+    escudo: { hp: 0, resta: 0 },         // escudo de la abeja (absorbe daño)
+    _tramoVida: 0,        // tramos de 10 % de vida perdida (para las pasivas "por cada 10 % de vida perdida")
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
   };
@@ -148,6 +156,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.monstruoHp = j.oleada.hp;
     j.tiempoJefe = TIEMPO_JEFE;
     j.abejaHp = j.stats.hp;
+    if (j._tramoVida) { j._tramoVida = 0; j.calcularStats(); j.abejaHp = j.stats.hp; }
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
     j._escudoUsado = false;
@@ -220,6 +229,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       if (j.tiempoJefe <= 0) { anotar("¡Se acabó el tiempo contra el jefe!"); return perderOleada(); }
     }
 
+    // Efectos con duración (poder y escudo); si cambia algo, se recalcula la ficha
+    let recalcular = false;
+    j._buffs = j._buffs.filter(function (b) { b.resta -= dt; if (b.resta <= 0) recalcular = true; return b.resta > 0; });
+    [j._lento, j._vulnerable, j.escudo].forEach(function (e) { if (e.resta > 0) e.resta -= dt; });
+    if (j.escudo.resta <= 0) j.escudo.hp = 0;
+    const tramo = j.stats.porVida ? tramoVida() : 0;
+    if (tramo !== j._tramoVida) { j._tramoVida = tramo; recalcular = true; }
+    if (recalcular) j.calcularStats();
+
     const s = j.stats, M = MONSTRUO;
     // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)
     const recAbeja = Math.max(0, s.recuperacion - M.ignorarRecuperacion);
@@ -250,6 +268,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       }
     }
 
+    // Poder de la clase: con AUTO se lanza solo cuando termina su espera; sin AUTO espera un toque
+    const pod = j.poder();
+    if (pod && j.monstruosRestantes > 0) {
+      j._timerPoder += dt * j.stats.energia;
+      if (j._timerPoder >= pod.espera) {
+        if (g.autoHabilidades) usarPoder();
+        else j._timerPoder = pod.espera;
+      }
+    }
+    if (j.monstruosRestantes <= 0) return ganarOleada();
+
     // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
     const habilidades = g.equipados.habilidades;
     for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
@@ -267,7 +296,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     // Solo el monstruo de adelante le pega a la abeja (si no está aturdido o derribado)
     if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
     else j._timerMonstruo += dt;
-    const intervaloMonstruo = 1 / (Math.max(0.01, M.velocidad) * Math.max(0.05, 1 - s.lentitud)); // Escarcha: el monstruo pega más lento
+    const intervaloMonstruo = 1 / (Math.max(0.01, M.velocidad) * Math.max(0.05, 1 - s.lentitud - (j._lento.resta > 0 ? j._lento.valor : 0))); // Escarcha: el monstruo pega más lento
     while (j._timerMonstruo >= intervaloMonstruo && j.monstruosRestantes > 0) {
       j._timerMonstruo -= intervaloMonstruo;
       j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
@@ -306,14 +335,16 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
   function multCritico(atacante, defensor) { return Math.max(1, atacante.danoCritico - ((defensor.resCritica || 1) - 1)); }
   // Golpe de la abeja al monstruo (aplica atributos del monstruo y daño a jefe)
-  function pegarAlMonstruo(base, clase, tipo, lugar) {
-    golpear(danoContra(base, clase, j.stats, MONSTRUO, j.oleada.jefe) * CONSTANTE_DEFENSA / (CONSTANTE_DEFENSA + (MONSTRUO.def || 0)), tipo, lugar);
+  function pegarAlMonstruo(base, clase, tipo, lugar, ignorarDef) {
+    const def = (MONSTRUO.def || 0) * (1 - (ignorarDef || 0));
+    golpear(danoContra(base, clase, j.stats, MONSTRUO, j.oleada.jefe) * CONSTANTE_DEFENSA / (CONSTANTE_DEFENSA + def), tipo, lugar);
   }
   // Golpe del monstruo a la abeja (defensa, reducciones, jefe, escudo del Bicho Bolita)
   function pegarALaAbeja(base, clase) {
     const s = j.stats;
     let d = danoContra(j.danoRecibido(base), clase, MONSTRUO, s, false);
     if (j.oleada.jefe) d *= Math.max(0, 1 - (s.reducJefe || 0));
+    if (j.escudo.hp > 0) { const a = Math.min(j.escudo.hp, d); j.escudo.hp -= a; d -= a; } // el escudo absorbe primero
     j.abejaHp -= d;
     if (s.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < s.hp * s.escudo.limite) {
       j._escudoUsado = true;
@@ -358,9 +389,92 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const k = g.equipados.habilidades[i];
     j._timerHabilidades[i] -= H[k].enfriamiento;
     const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
-    pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1), "hab", "habilidad");
+    pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
+    habilidadLanzada();
   }
+  function multVulnerable() { return 1 + (j._vulnerable.resta > 0 ? j._vulnerable.valor : 0); }
+  function tramoVida() { return Math.max(0, Math.min(9, Math.floor((1 - j.abejaHp / j.stats.hp) * 10 + 1e-9))); }
+  function curar(fraccion) { j.abejaHp = Math.min(j.stats.hp, j.abejaHp + j.stats.hp * fraccion); }
+  function darEscudo(fraccion, segundos) {
+    j.escudo.hp = Math.max(j.escudo.hp, j.stats.hp * fraccion);
+    j.escudo.resta = Math.max(j.escudo.resta, segundos);
+  }
+  // Pasivas "cada N habilidades lanzadas" (cuentan el poder y las del gacha)
+  function habilidadLanzada() {
+    j._lanzadas++;
+    (j.stats.cadaN || []).forEach(function (c) {
+      if (j._lanzadas % c.cada !== 0) return;
+      if (c.tipo === "escudoCada") darEscudo(c.valor, ESCUDO_PASIVA);
+      else curar(c.valor);
+    });
+  }
+
+  // ------------------------------------------------------------ Poder de la clase (habilidad activa)
+  // Cada fase tiene su poder (hoja Personajes). Daño = golpes × daño por golpe × ATK × daño de habilidad.
+  j.poder = function () { const f = j.fase(); return f && f.poder ? f.poder : null; };
+  function usarPoder() {
+    const p = j.poder(), s = j.stats;
+    j._timerPoder = Math.max(0, j._timerPoder - p.espera);
+    const ign = p.efectos.reduce(function (a, e) { return e.efecto === "ignorarDef" ? a + e.valor : a; }, 0);
+    for (let i = 0; i < p.golpes && j.monstruosRestantes > 0; i++) {
+      const critico = sale(s.criticoHab - MONSTRUO.ignorarCriticoHab);
+      pegarAlMonstruo(p.dano * s.atk * (s.danoHab || 1) * (critico ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "poder", -1, ign);
+    }
+    let recalcular = false;
+    p.efectos.forEach(function (e) {
+      if (e.efecto === "cura") curar(e.valor);
+      else if (e.efecto === "escudo") darEscudo(e.valor, e.duracion);
+      else if (e.efecto === "lento") j._lento = { valor: e.valor, resta: e.duracion };
+      else if (e.efecto === "vulnerable") j._vulnerable = { valor: e.valor, resta: e.duracion };
+      else if (e.efecto !== "ignorarDef") { // atributo por unos segundos (no se acumula: se renueva)
+        j._buffs = j._buffs.filter(function (b) { return b.codigo !== e.efecto; });
+        j._buffs.push({ codigo: e.efecto, valor: e.valor, resta: e.duracion });
+        recalcular = true;
+      }
+    });
+    if (recalcular) j.calcularStats();
+    j.poderesLanzados = (j.poderesLanzados || 0) + 1; // la pantalla lo usa para animar
+    habilidadLanzada();
+  }
+  // Carga del poder: 0 = recién usado, 1 = listo
+  j.cargaPoder = function () { const p = j.poder(); return p ? Math.min(1, j._timerPoder / p.espera) : 0; };
+  // Usar el poder a mano (con AUTO apagado). Devuelve true si se usó.
+  j.usarPoder = function () {
+    if (!j.poder() || j.cargaPoder() < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
+    usarPoder();
+    if (j.monstruosRestantes <= 0) ganarOleada();
+    return true;
+  };
+  j.dpsPoder = function () {
+    const p = j.poder(), s = j.stats;
+    if (!p) return 0;
+    return p.golpes * p.dano * s.atk * (s.danoHab || 1) * (1 + Math.min(1, s.criticoHab || 0) * (s.danoCriticoHab || 0)) / p.espera * (s.energia || 1);
+  };
+  // Texto del poder para la pantalla Clase (sale de los números de la planilla)
+  j.textoPoder = function (p) {
+    if (!p) return "";
+    const pc = function (v) { return String(Math.round(v * 1000) / 10).replace(".", ","); };
+    let t = p.golpes > 1 ? "Lanza " + p.golpes + " ataques a distancia de " + pc(p.dano) + " % de daño cada uno."
+      : "Causa " + pc(p.dano) + " % de daño a distancia.";
+    const ef = p.efectos.map(function (e) {
+      const d = e.duracion ? " por " + e.duracion + " s" : "";
+      if (e.efecto === "cura") return "te cura " + pc(e.valor) + " % de tu vida máxima";
+      if (e.efecto === "escudo") return "escudo del " + pc(e.valor) + " % de tu vida máxima" + d;
+      if (e.efecto === "lento") return "el enemigo ataca " + pc(e.valor) + " % más lento" + d;
+      if (e.efecto === "vulnerable") return "el enemigo recibe " + pc(e.valor) + " % más daño de habilidades" + d;
+      if (e.efecto === "ignorarDef") return "ignora " + pc(e.valor) + " % de la defensa";
+      const a = ATR.find(function (x) { return x.codigo === e.efecto; });
+      const nombre = { bonusAtk: "ataque", bonusVelocidad: "velocidad de ataque", criticoHab: "crítico de habilidad" }[e.efecto] || (a ? a.nombre.toLowerCase() : e.efecto);
+      return "+" + pc(e.valor) + " % de " + nombre + d;
+    });
+    if (ef.length) t += " Además: " + ef.join(" y ") + ".";
+    return t;
+  };
+  // Pasivas ganadas: todas las fases ya alcanzadas del camino (se suman, como LoM)
+  j.pasivasGanadas = function () {
+    return j.fasesDe(g.clase, g.camino || 0).filter(function (x) { return x.nivel <= g.nivel && x.efectosPasiva; });
+  };
   // Carga de la habilidad del lugar i: 0 = recién usada, 1 = lista
   j.cargaHabilidad = function (i) {
     if (g.equipados.habilidades[i] < 0) return 0;
@@ -828,7 +942,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   j.dpsHabilidad = function (k) { return j.danoHabilidad(k) * (1 + (j.stats.criticoHab || 0) * (j.stats.danoCriticoHab || 0)) / H[k].enfriamiento * (j.stats.energia || 1); };
   function recibirHabilidad(k) { recibir("habilidades", k); }
-  j.dpsTotal = function () { return j.stats.dps + j.dpsCompaneros() + j.dpsHabilidades(); };
+  j.dpsTotal = function () { return j.stats.dps + j.dpsCompaneros() + j.dpsHabilidades() + (j.dpsPoder ? j.dpsPoder() : 0); };
 
   // Precio de una tirada. repetida = tirada grande repetida desde la pantalla de resultados.
   j.precioSorteo = function (cantidad, repetida) {
@@ -988,6 +1102,19 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     // La fase del personaje suma sus atributos (hoja Personajes)
     const fase = j.fase();
     if (fase) Object.keys(fase.atributos || {}).forEach(function (cod) { X[cod] = (X[cod] || 0) + fase.atributos[cod]; });
+    // Pasivas: se suman las de todas las fases ganadas. "<código>PorVida" = por cada 10 % de vida perdida.
+    const cadaN = []; let porVida = false;
+    (j.pasivasGanadas ? j.pasivasGanadas() : []).forEach(function (f) {
+      const e = f.efectosPasiva;
+      Object.keys(e).forEach(function (cod) {
+        if (cod === "cada") return;
+        if (cod === "escudoCada" || cod === "curaCada") { cadaN.push({ tipo: cod, valor: e[cod], cada: e.cada || 6 }); return; }
+        if (/PorVida$/.test(cod)) { porVida = true; const b = cod.replace(/PorVida$/, ""); X[b] = (X[b] || 0) + e[cod] * (j._tramoVida || 0); return; }
+        X[cod] = (X[cod] || 0) + e[cod];
+      });
+    });
+    // Efectos del poder que duran unos segundos
+    (j._buffs || []).forEach(function (b) { X[b.codigo] = (X[b.codigo] || 0) + b.valor; });
     const x = function (cod) { return X[cod] || 0; };
     // Posesión de habilidades: suma % a Vida, Ataque y Defensa (como el nivel)
     // Posesión de habilidades y compañeros: suma % a Vida, Ataque y Defensa (como el nivel)
@@ -1030,6 +1157,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       escudo: E.escudo ? { valor: E.escudo.valor, limite: E.escudo.valor2 } : null, // Bicho Bolita
     });
     ["danoCriticoHab", "coefCombo", "coefContraataque", "resCritica"].forEach(function (cod) { if (st[cod] === undefined) st[cod] = 1; });
+    st.cadaN = cadaN; st.porVida = porVida;
     j.stats = st;
     const critProm = 1 + Math.min(1, st.critico) * (st.danoCritico - 1);
     st.dps = st.atk * st.velocidad * (critProm * (st.basico + Math.min(1, st.combo) * st.coefCombo) + st.cadaTres / 3) * (1 + (st.danoFinal || 0));

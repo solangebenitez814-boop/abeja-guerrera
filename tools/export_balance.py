@@ -161,10 +161,32 @@ def main(xlsx_path):
                 if r[k] not in [a["codigo"] for a in atrs]:
                     sys.exit(f"Personajes: el atributo '{r[k]}' de '{r[3]}' no está en la hoja Atributos")
                 atr[r[k]] = num(round(r[k + 1] or 0, 6))
+        r = list(r) + [None] * 30
+        codigos = [a["codigo"] for a in atrs]
+        especiales = ["escudoCada", "curaCada"]
+        efectos = {}
+        for k in (14, 16):
+            if r[k]:
+                base = r[k][:-len("PorVida")] if r[k].endswith("PorVida") else r[k]
+                if base not in codigos and r[k] not in especiales:
+                    sys.exit(f"Personajes: el atributo de pasiva '{r[k]}' de '{r[3]}' no está en la hoja Atributos")
+                efectos[r[k]] = num(round(r[k + 1] or 0, 6))
+        if r[18]:
+            efectos["cada"] = num(r[18])
+        poder = None
+        if r[19]:
+            efs = []
+            for k in (23, 26):
+                if r[k]:
+                    if r[k] not in codigos and r[k] not in ("lento", "escudo", "cura", "vulnerable", "ignorarDef"):
+                        sys.exit(f"Personajes: el efecto de poder '{r[k]}' de '{r[3]}' no existe")
+                    efs.append({"efecto": r[k], "valor": num(round(r[k + 1] or 0, 6)), "duracion": num(r[k + 2] or 0)})
+            poder = {"nombre": r[19], "golpes": num(r[20]), "dano": num(round(r[21], 6)), "espera": num(r[22]), "efectos": efs}
         pjs.append({"clase": nombres_clase.index(r[0]), "camino": caminos[r[1]], "nivel": num(r[2]), "nombre": r[3],
-                    "skin": str(r[4]).replace("abeja_", "", 1).replace(".png", ""), "atributos": atr, "pasiva": r[13] or ""})
+                    "skin": str(r[4]).replace("abeja_", "", 1).replace(".png", ""), "atributos": atr, "pasiva": r[13] or "",
+                    "efectosPasiva": efectos, "poder": poder})
     table("personajes", "Árbol de personajes (dato de Macarena): fases por clase y camino", "Personajes",
-          "clase (0 abeja, 1 mago, 2 arquero, 3 espadachín), camino (0 ninguno, 1 luz, 2 oscuridad), desde nivel, nombre, dibujo, atributos que suma, pasiva (texto)", pjs)
+          "clase (0 abeja, 1 mago, 2 arquero, 3 espadachín), camino (0 ninguno, 1 luz, 2 oscuridad), desde nivel, nombre, dibujo, atributos que suma, pasiva (texto y efectos; se suman todas las ganadas), poder (habilidad activa)", pjs)
 
     cls = []
     for r in wb["Clases"].iter_rows(min_row=2, values_only=True):
