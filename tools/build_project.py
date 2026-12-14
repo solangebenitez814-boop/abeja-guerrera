@@ -337,6 +337,10 @@ def main():
                  ("SprOlaCelda", [("apagada", "oleada_celda_apagada.png"), ("encendida", "oleada_celda_encendida.png"), ("actual", "oleada_celda_actual.png")], -500, -500, 9, 4),
                  ("SprOlaJefe", [("rojo", "oleada_jefe.png"), ("gris", "oleada_jefe_apagado.png")], -500, -500, 9),
                  ("SprDesafiar", [("desafiar", "boton_desafiar.png")], -500, -500, 9),
+                 # reloj del jefe (40 s): reloj de arena + barra de madera + relleno celeste/rojo en 20 pasos
+                 ("SprRelojJefe", [("reloj", "reloj_jefe.png")], -500, -500, 9),
+                 ("SprRelojBarra", [("vacia", "reloj_barra_vacia.png")], -500, -500, 8),
+                 ("SprRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], -500, -500, 9),
                  ("SprVsFondo", [("fondo", "fondo_vs.jpg")], -500, -500, 70),  # presentación "VS" del jefe (pantalla entera, encima de todo)
                  ("SprVsAbeja", skins_abeja(), -500, -500, 71),
                  ("SprVsLetras", [("vs", "letras_vs.png")], -500, -500, 73),
