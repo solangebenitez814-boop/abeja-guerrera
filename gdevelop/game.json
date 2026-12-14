@@ -3013,6 +3013,36 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprVsAbeja",
+          "persistentUuid": "49a26512-85ab-59a5-8ce4-a7428577c798",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprVsJefe",
+          "persistentUuid": "406e335c-fefa-5bb2-b4d9-5d8513930837",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMonstruoCola",
           "persistentUuid": "3f4d6dd9-69f3-5e90-a3b4-aea17663fa88",
           "width": 0,
@@ -4129,6 +4159,51 @@
           "x": 170,
           "y": 180,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtRelojJefe",
+          "persistentUuid": "2b411b40-71ff-5685-b1a8-1bd29d30a800",
+          "width": 0,
+          "x": 350,
+          "y": 248,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDesafiar",
+          "persistentUuid": "471cad2f-23b8-5fa8-911f-f3f6ed9c9c32",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtVs",
+          "persistentUuid": "15677d76-5329-5038-bf1f-68b4b104c8b3",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -8501,6 +8576,1832 @@
                 }
               ]
             },
+            {
+              "name": "j01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprVsAbeja",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "base",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_base.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_aventurera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprVsJefe",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
             {
               "name": "j01",
               "useMultipleDirections": false,
@@ -13834,6 +15735,135 @@
           "assetStoreId": "",
           "bold": true,
           "italic": false,
+          "name": "TxtRelojJefe",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "00:40",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "00:40",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtDesafiar",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "Desafiar",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 26,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "Desafiar",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 26,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtVs",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "VS",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 110,
+          "color": {
+            "b": 60,
+            "g": 215,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "VS",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 110,
+            "lineHeight": 0,
+            "color": "255;215;60"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
           "name": "TxtAbeja",
           "smoothed": true,
           "type": "TextObject::Text",
@@ -15618,6 +17648,12 @@
             "objectName": "SprMonstruo"
           },
           {
+            "objectName": "SprVsAbeja"
+          },
+          {
+            "objectName": "SprVsJefe"
+          },
+          {
             "objectName": "SprMonstruoCola"
           },
           {
@@ -15703,6 +17739,15 @@
           },
           {
             "objectName": "TxtEtapa"
+          },
+          {
+            "objectName": "TxtRelojJefe"
+          },
+          {
+            "objectName": "TxtDesafiar"
+          },
+          {
+            "objectName": "TxtVs"
           },
           {
             "objectName": "TxtAbeja"
@@ -16396,7 +18441,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -16462,6 +18507,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -16500,6 +18547,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -16566,6 +18614,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -16741,6 +18795,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -16762,12 +18818,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",
@@ -17632,6 +19709,7 @@
             "  else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }",
             "  else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;",
             "  else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;",
+            "  else if (g.farmeo && dentro(300, 200, 420, 282)) j.desafiarJefe(); // botón \"Desafiar\" (volver a pelear con el jefe)",
             "  else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;",
             "  else if (tocado(btnReiniciar)) { U.reiniciar(); return; }",
             "  else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = \"\"; return U.irA(runtimeScene, \"Companeros\"); }",
@@ -17712,10 +19790,56 @@
             "  });",
             "}",
             "// Etapa (arriba de la pelea)",
-            "R(150, 176, 570, 210, \"0;0;0\", 150);",
-            "U.texto(obj(\"TxtEtapa\"), (o.grupo ? j.nombreEtapa(o) + \"   Oleada \" + o.ola + \"/\" + o.olas : \"Etapa \" + o.etapa) + (o.jefe ? \"  ¡JEFE!\" : \"\")); // cartel \"Normal 1-1\" (pedido de Macarena)",
-            "U.ponerColor(obj(\"TxtEtapa\"), o.jefe ? \"255;120;120\" : \"255;255;255\");",
-            "U.centrarEn(obj(\"TxtEtapa\"), undefined, 360, 193);",
+            "R(210, 174, 510, o.jefe ? 252 : 230, \"0;0;0\", g.farmeo ? 0 : 120);",
+            "if (g.farmeo) R(260, 174, 460, 204, \"0;0;0\", 120);",
+            "U.texto(obj(\"TxtEtapa\"), o.grupo ? j.nombreEtapa(o) : \"Etapa \" + o.etapa); // cartel \"Normal 1-1\" (pedido de Macarena)",
+            "U.ponerColor(obj(\"TxtEtapa\"), \"255;255;255\");",
+            "U.centrarEn(obj(\"TxtEtapa\"), undefined, 360, 189);",
+            "// Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.",
+            "// Las ya pasadas quedan verdes y la actual brilla. Hecho por código hasta que estén los dibujos.",
+            "{",
+            "  const Ci = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };",
+            "  const txtDesafiar = obj(\"TxtDesafiar\");",
+            "  U.mostrar(txtDesafiar, !!g.farmeo);",
+            "  if (g.farmeo) { // perdiste con el jefe: botón \"Desafiar\" (calavera roja que late) en lugar de los puntos",
+            "    const late = 1 + 0.08 * Math.sin(estado.tiempo * 5);",
+            "    Ci(360, 232, 30 * late, \"255;80;80\"); Ci(360, 232, 24 * late, \"200;30;40\");",
+            "    Ci(348, 214, 5, \"250;245;235\"); Ci(372, 214, 5, \"250;245;235\");",
+            "    Ci(360, 229, 11, \"250;245;235\"); R(354, 235, 366, 244, \"250;245;235\");",
+            "    Ci(355, 228, 3, \"60;10;10\"); Ci(365, 228, 3, \"60;10;10\");",
+            "    U.centrarEn(txtDesafiar, \"Desafiar\", 360, 270);",
+            "  }",
+            "  const olas = o.olas || 5, x0 = 260, paso = 50, y = 216, actualOla = o.ola || 1;",
+            "  if (!g.farmeo) {",
+            "    R(x0, y - 4, x0 + paso * (olas - 1), y + 4, \"25;25;25\");",
+            "    if (actualOla > 1) R(x0, y - 2, x0 + paso * (actualOla - 1), y + 2, \"120;210;110\");",
+            "    for (let k = 1; k <= olas; k++) {",
+            "      const cx = x0 + paso * (k - 1), pasada = k < actualOla, ahora = k === actualOla;",
+            "      if (k < olas) {",
+            "        Ci(cx, y, ahora ? 11 : 9, \"25;25;25\");",
+            "        Ci(cx, y, ahora ? 8 : 6, ahora ? \"255;255;255\" : pasada ? \"120;210;110\" : \"70;70;70\");",
+            "      } else { // calavera del jefe: círculo rojo con carita y cuernitos",
+            "        Ci(cx - 10, y - 12, 4, \"250;245;235\"); Ci(cx + 10, y - 12, 4, \"250;245;235\");",
+            "        Ci(cx, y, 15, \"60;10;10\");",
+            "        Ci(cx, y, 13, ahora ? \"230;40;40\" : \"160;30;30\");",
+            "        Ci(cx, y - 1, 7, \"250;245;235\"); R(cx - 4, y + 3, cx + 4, y + 8, \"250;245;235\");",
+            "        Ci(cx - 3, y - 1, 2, \"60;10;10\"); Ci(cx + 3, y - 1, 2, \"60;10;10\");",
+            "      }",
+            "    }",
+            "  }",
+            "  // Contra el jefe: reloj y barra celeste de 40 s que se vacía",
+            "  const txtReloj = obj(\"TxtRelojJefe\");",
+            "  U.mostrar(txtReloj, !!o.jefe);",
+            "  if (o.jefe) {",
+            "    const total = j.tiempoJefeTotal || 40, queda = Math.max(0, j.tiempoJefe === undefined ? total : j.tiempoJefe);",
+            "    Ci(292, 238, 12, \"200;150;30\"); Ci(292, 238, 9, \"255;255;255\");",
+            "    R(291, 231, 293, 239, \"40;40;60\"); R(292, 237, 297, 239, \"40;40;60\");",
+            "    R(308, 231, 440, 245, \"25;25;25\");",
+            "    R(310, 233, 310 + 128 * queda / total, 243, queda < 10 ? \"255;110;90\" : \"80;200;240\");",
+            "    const seg = Math.ceil(queda);",
+            "    U.centrarEn(txtReloj, \"00:\" + String(seg).padStart(2, \"0\"), 374, 238);",
+            "  }",
+            "}",
             "U.texto(btnVelocidad, \"x\" + U.VELOCIDADES[estado.velocidad]);",
             "U.fondoBoton(pintor, btnVelocidad, true, \"255;209;26\");",
             "U.fondoBoton(pintor, btnReiniciar, true, \"200;200;200\");",
@@ -17750,6 +19874,7 @@
             "  respiraVel: 3, respiraTam: 0.035, flotaAlto: 4, flotaVel: 2.2, // abeja: respira (se estira y aplasta suave) y flota un poquito",
             "  // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad",
             "  fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita",
+            "  vsDur: 1.8,                                                   // presentación \"VS\" antes de pelear con el jefe (pedido de Macarena)",
             "  entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha",
             "  colaPaso: 52, colaAlto: 16, colaTam: 0.7,                      // oleadas de 3: los que esperan, atrás del primero (separación, altura y tamaño)",
             "  // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás",
@@ -17850,6 +19975,14 @@
             "const CLAVES_RECIBE = [[0, 0, 0, 0], [MOV.recibeDur * 0.25, MOV.recibeAplasta, MOV.recibeGiro, -MOV.recibeEmpuje], [MOV.recibeDur, 0, 0, 0]];",
             "",
             "// ---------- Caminata entre oleadas ----------",
+            "// Llega la oleada del jefe: presentación \"VS\" (como Legend of Mushroom) y recién después empieza la pelea (y su reloj)",
+            "{",
+            "  const clave = o.etapa + \"-\" + (o.ola || 1);",
+            "  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) an.vs = 0; an.claveOla = clave; }",
+            "  if (an.vs === undefined) an.vs = 99;",
+            "  an.vs += dt;",
+            "  if (an.vs < MOV.vsDur) j.descansando = Math.max(j.descansando, 0.05); // la pelea espera",
+            "}",
             "const enPelea = j.descansando <= 0;",
             "if (enPelea && an.enPeleaAntes === false) an.entrada = 0; // empieza la oleada nueva: el monstruo entra caminando",
             "an.enPeleaAntes = enPelea;",
@@ -18539,6 +20672,52 @@
             "    const pb = MEJ_BOTON;",
             "    if (lista) U.rect(encima, pb.x1 + 6, pb.y1 + 6, pb.x2 - 6, pb.y2 - 10, \"100;180;50\", 245);",
             "    U.centrarEn(obj(\"TxtMejBoton\"), \"Mejorar\", (pb.x1 + pb.x2) / 2, (pb.y1 + pb.y2) / 2 - 3);",
+            "  }",
+            "}",
+            "",
+            "// ---------- Presentación \"VS\" del jefe (encima de la pelea) ----------",
+            "{",
+            "  const sprA = obj(\"SprVsAbeja\"), sprJ = obj(\"SprVsJefe\"), txtVs = obj(\"TxtVs\");",
+            "  const ver = an.vs < MOV.vsDur;",
+            "  U.mostrar(sprA, ver); U.mostrar(sprJ, ver); U.mostrar(txtVs, ver);",
+            "  if (ver) {",
+            "    const t = an.vs, dur = MOV.vsDur;",
+            "    const op = Math.round(255 * Math.min(1, t / 0.15, (dur - t) / 0.25));",
+            "    const entra = 1 - suave(Math.min(1, t / 0.3));",
+            "    // pantalla partida en diagonal: rojo arriba a la derecha (el jefe), azul abajo a la izquierda (la abeja), franja crema en el medio",
+            "    for (let y = 150; y < 702; y += 6) {",
+            "      const xb = 360 + (425 - y) * 1.2;",
+            "      U.rect(pintorArriba, 0, y, Math.max(0, xb - 22), y + 6, \"35;80;140\", op);",
+            "      U.rect(pintorArriba, Math.max(0, xb - 22), y, Math.min(720, xb + 22), y + 6, \"255;240;205\", op);",
+            "      U.rect(pintorArriba, Math.min(720, xb + 22), y, 720, y + 6, \"190;30;40\", op);",
+            "    }",
+            "    for (let k = 0; k < 6; k++) { // rayas de velocidad",
+            "      const yy = 180 + k * 90, xx = ((t * 900 + k * 230) % 900) - 100;",
+            "      U.rect(pintorArriba, xx, yy, xx + 140, yy + 4, \"255;255;255\", Math.round(op * 0.35));",
+            "    }",
+            "    if (sprA) {",
+            "      const nombre = j.skinAbeja();",
+            "      if (sprA.__skin !== nombre) {",
+            "        sprA.__skin = nombre;",
+            "        const probar = [nombre].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat([\"base\"]);",
+            "        for (let k = 0; k < probar.length; k++) { sprA.setAnimationName(probar[k]); if (sprA.getAnimationName() === probar[k]) break; }",
+            "      }",
+            "      sprA.setScale(0.8); sprA.setX(170 - 128 - entra * 420); sprA.setY(670 - 254);",
+            "      if (sprA.setOpacity) sprA.setOpacity(op);",
+            "    }",
+            "    if (sprJ) {",
+            "      const b = j.bicho(), nombre = \"j\" + String(b.numero).padStart(2, \"0\");",
+            "      if (sprJ.__anim !== nombre) { sprJ.__anim = nombre; sprJ.setAnimationName(nombre); }",
+            "      sprJ.setScale(0.7); sprJ.setX(540 - 140 + entra * 420); sprJ.setY(430 - 280);",
+            "      if (sprJ.setOpacity) sprJ.setOpacity(op);",
+            "    }",
+            "    // \"VS\" grande con fuego",
+            "    const late = 1 + 0.08 * Math.sin(t * 18);",
+            "    [[0, 0, 70, \"255;120;20\"], [-30, -25, 38, \"255;80;20\"], [28, -30, 34, \"255;170;40\"], [0, -10, 50, \"255;210;60\"]].forEach(function (c) {",
+            "      CA(360 + c[0], 425 + c[1], c[2] * late * (1 - entra * 0.6), c[3], Math.round(op * 0.85));",
+            "    });",
+            "    U.centrarEn(txtVs, \"VS\", 360, 425);",
+            "    if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);",
             "  }",
             "}"
           ],
@@ -39256,7 +41435,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -39322,6 +41501,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -39360,6 +41541,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -39426,6 +41608,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -39601,6 +41789,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -39622,12 +41812,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",
@@ -52129,7 +54340,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -52195,6 +54406,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -52233,6 +54446,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -52299,6 +54513,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -52474,6 +54694,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -52495,12 +54717,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",
@@ -61286,7 +63529,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -61352,6 +63595,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -61390,6 +63635,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -61456,6 +63702,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -61631,6 +63883,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -61652,12 +63906,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",
@@ -69720,7 +71995,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -69786,6 +72061,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -69824,6 +72101,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -69890,6 +72168,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -70065,6 +72349,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -70086,12 +72372,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",
@@ -76262,7 +78569,7 @@
             "      B: B,",
             "      guardado: Object.assign(",
             "        {",
-            "          etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
+            "          etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,",
             "          diamantes: 0,",
             "          ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena",
             "          colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada",
@@ -76328,6 +78635,8 @@
             "    // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)",
             "    // y la 5.ª con el jefe (pedido de Macarena, 14-dic). \"Grupo\" = primer número (1..10): elige fondo, bicho menor y jefe.",
             "    const OLAS_POR_ETAPA = 5;",
+            "    const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)",
+            "    j.tiempoJefeTotal = TIEMPO_JEFE;",
             "    // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;",
             "    // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).",
             "    const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;",
@@ -76366,6 +78675,7 @@
             "      j.oleada = j.datosOla(g.etapa, g.ola);",
             "      j.monstruosRestantes = j.oleada.monstruos;",
             "      j.monstruoHp = j.oleada.hp;",
+            "      j.tiempoJefe = TIEMPO_JEFE;",
             "      j.abejaHp = j.stats.hp;",
             "      j._timerAbeja = 0;",
             "      j._timerMonstruo = 0;",
@@ -76432,6 +78742,12 @@
             "        }",
             "      }",
             "      if (j.descansando > 0) { j.descansando -= dt; return; }",
+            "",
+            "      // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).",
+            "      if (j.oleada.jefe) {",
+            "        j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);",
+            "        if (j.tiempoJefe <= 0) { anotar(\"¡Se acabó el tiempo contra el jefe!\"); return perderOleada(); }",
+            "      }",
             "",
             "      const s = j.stats, M = MONSTRUO;",
             "      // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)",
@@ -76607,6 +78923,8 @@
             "      g.oro += j.oleada.oro;",
             "      g.taps += j.oleada.taps;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar \"Desafiar\"",
+            "      if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }",
             "      if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa",
             "      if (j.oleada.jefeGrande) {",
             "        g.tickets.companeros += P.ticketsCompaneroJefe;",
@@ -76628,12 +78946,33 @@
             "      empezarOleada();",
             "    }",
             "",
+            "    // Volver a pelear con el jefe (botón \"Desafiar\", pedido de Macarena)",
+            "    j.desafiarJefe = function () {",
+            "      if (!g.farmeo) return false;",
+            "      g.farmeo = false;",
+            "      g.ola = OLAS_POR_ETAPA;",
+            "      j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "      empezarOleada();",
+            "      return true;",
+            "    };",
+            "",
             "    function perderOleada() {",
+            "      // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro",
+            "      // hasta que toques \"Desafiar\" (pedido de Macarena, como LoM)",
+            "      if (j.oleada.jefe) {",
+            "        anotar(\"¡El jefe de \" + j.nombreEtapa(j.oleada) + \" ganó! Juntá oro y tocá Desafiar.\");",
+            "        g.farmeo = true;",
+            "        g.ola = 1;",
+            "        j.descansando = PAUSA_ENTRE_OLEADAS;",
+            "        empezarOleada();",
+            "        return;",
+            "      }",
             "      const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;",
             "      anotar(\"La abeja cayó en \" + j.nombreEtapa(j.oleada) + \". \" +",
             "        (tieneTickets ? \"¡Usá tus tickets en Compañeros o Habilidades!\" : \"¡Buscá mejor equipo en la colmena!\"));",
             "      if (g.etapa > 1) g.etapa--;",
             "      g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1",
+            "      g.farmeo = false;",
             "      j.descansando = PAUSA_ENTRE_OLEADAS;",
             "      empezarOleada();",
             "    }",

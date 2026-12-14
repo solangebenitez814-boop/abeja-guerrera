@@ -37,7 +37,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     B: B,
     guardado: Object.assign(
       {
-        etapa: 1, ola: 1, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
+        etapa: 1, ola: 1, farmeo: false, etapaMaxima: 0, oro: 0, taps: 0, colmena: 1, clase: 0, camino: 0, nivel: 1, experiencia: 0, autoHabilidades: true, autoColmena: false, equipo: [], itemNuevo: null,
         diamantes: 0,
         ticketsTiempo: P.ticketsTiempoIniciales || 0, // cada uno baja la espera de la mejora de colmena
         colmenaEspera: 0, // segundos que faltan para poder terminar la mejora ya pagada
@@ -103,6 +103,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Cada etapa (Normal 1-1, 1-2 … 10-10) tiene 5 oleadas: 4 de bichos menores (5 cada una, salen 2 y después 3)
   // y la 5.ª con el jefe (pedido de Macarena, 14-dic). "Grupo" = primer número (1..10): elige fondo, bicho menor y jefe.
   const OLAS_POR_ETAPA = 5;
+  const TIEMPO_JEFE = 40; // segundos para vencer al jefe (dato de Macarena)
+  j.tiempoJefeTotal = TIEMPO_JEFE;
   // Supuestos míos (ajustables): vida de cada bicho menor y del jefe de etapa contra la vida de la planilla;
   // el jefe de X-10 es el jefe de siempre (vida ×jefeHp, oro ×jefeOro, tickets y diamantes).
   const HP_MENOR = 0.2, HP_JEFE_ETAPA = 2, ATK_JEFE_ETAPA = 1.5;
@@ -116,7 +118,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       ola: ola, olas: OLAS_POR_ETAPA,
       grupo: Math.floor((base.nivel - 1) / 10) + 1, sub: (base.nivel - 1) % 10 + 1,
       jefeGrande: false,
-      oro: Math.round(oroN / OLAS_POR_ETAPA), taps: 0, // el oro se reparte entre las 5 oleadas; los taps al terminar la etapa
+      oro: Math.round(oroN / OLAS_POR_ETAPA), taps: Math.max(1, Math.round(tapsN / OLAS_POR_ETAPA)), // oro y taps en cada oleada (así juntar oro también da taps)
     });
     if (ola < OLAS_POR_ETAPA) return Object.assign(o, { jefe: false, monstruos: P.monstruosPorOleada, hp: hpN * HP_MENOR, atk: atkN });
     return Object.assign(o, {
@@ -141,6 +143,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.oleada = j.datosOla(g.etapa, g.ola);
     j.monstruosRestantes = j.oleada.monstruos;
     j.monstruoHp = j.oleada.hp;
+    j.tiempoJefe = TIEMPO_JEFE;
     j.abejaHp = j.stats.hp;
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
@@ -207,6 +210,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       }
     }
     if (j.descansando > 0) { j.descansando -= dt; return; }
+
+    // Pelea con el jefe: 40 segundos (pedido de Macarena, como LoM). Si se acaba el tiempo, cuenta como derrota (supuesto mío).
+    if (j.oleada.jefe) {
+      j.tiempoJefe = Math.max(0, j.tiempoJefe - dt);
+      if (j.tiempoJefe <= 0) { anotar("¡Se acabó el tiempo contra el jefe!"); return perderOleada(); }
+    }
 
     const s = j.stats, M = MONSTRUO;
     // Recuperación: % de la vida máxima por segundo (Oruga la aumenta)
@@ -382,6 +391,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     g.oro += j.oleada.oro;
     g.taps += j.oleada.taps;
     j.descansando = PAUSA_ENTRE_OLEADAS;
+    // Juntando oro (después de perder con el jefe): las oleadas de bichos 1-4 se repiten hasta tocar "Desafiar"
+    if (g.farmeo && j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola % (OLAS_POR_ETAPA - 1) + 1; empezarOleada(); return; }
     if (j.oleada.ola < OLAS_POR_ETAPA) { g.ola = j.oleada.ola + 1; empezarOleada(); return; } // sigue la próxima oleada de la etapa
     if (j.oleada.jefeGrande) {
       g.tickets.companeros += P.ticketsCompaneroJefe;
@@ -403,12 +414,33 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     empezarOleada();
   }
 
+  // Volver a pelear con el jefe (botón "Desafiar", pedido de Macarena)
+  j.desafiarJefe = function () {
+    if (!g.farmeo) return false;
+    g.farmeo = false;
+    g.ola = OLAS_POR_ETAPA;
+    j.descansando = PAUSA_ENTRE_OLEADAS;
+    empezarOleada();
+    return true;
+  };
+
   function perderOleada() {
+    // Con el jefe (se acabó el tiempo o te ganó) no se retrocede: se quedan saliendo bichos para juntar oro
+    // hasta que toques "Desafiar" (pedido de Macarena, como LoM)
+    if (j.oleada.jefe) {
+      anotar("¡El jefe de " + j.nombreEtapa(j.oleada) + " ganó! Juntá oro y tocá Desafiar.");
+      g.farmeo = true;
+      g.ola = 1;
+      j.descansando = PAUSA_ENTRE_OLEADAS;
+      empezarOleada();
+      return;
+    }
     const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;
     anotar("La abeja cayó en " + j.nombreEtapa(j.oleada) + ". " +
       (tieneTickets ? "¡Usá tus tickets en Compañeros o Habilidades!" : "¡Buscá mejor equipo en la colmena!"));
     if (g.etapa > 1) g.etapa--;
     g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1
+    g.farmeo = false;
     j.descansando = PAUSA_ENTRE_OLEADAS;
     empezarOleada();
   }
