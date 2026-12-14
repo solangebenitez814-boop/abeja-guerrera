@@ -304,8 +304,11 @@ def main():
                  # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
                  ("SprAbejaAlas", [("alas", "abeja_alas.png")], -500, -500, 3),
                  ("SprAbejaBrazo", [("brazo", "abeja_brazo.png")], -500, -500, 4),
-                 # caras de la abeja base encima del cuerpo: enojada al disparar, dolor al recibir
-                 ("SprAbejaCara", [("enojada", "abeja_cara_enojada.png"), ("dolor", "abeja_cara_dolor.png")], -500, -500, 6), ("SprAvatar", [("avatar", "avatar.png")], 22, 18),  # brazo detrás del torso (pedido de Macarena)
+                 # piernas de la abeja base (detrás del cuerpo): se mueven al caminar entre oleadas
+                 ("SprAbejaPiernaAtras", [("pierna", "abeja_pierna_atras.png")], -500, -500, 2),
+                 ("SprAbejaPiernaAdelante", [("pierna", "abeja_pierna_adelante.png")], -500, -500, 2),
+                 # caras de la abeja base encima del cuerpo: enojada al disparar y parpadeo cada tanto
+                 ("SprAbejaCara", [("enojada", "abeja_cara_enojada.png"), ("parpadeo", "abeja_cara_parpadeo.png")], -500, -500, 6), ("SprAvatar", [("avatar", "avatar.png")], 22, 18),  # brazo detrás del torso (pedido de Macarena)
                  # barra de perfil de arriba (arte estilo LoM, hilo de arte)
                  ("SprMarcoAvatar", [("marco", "perfil_marco_avatar.png")], 6, 4, 3),
                  ("SprBarraNombre", [("barra", "perfil_barra_nombre.png")], 118, 4, 3),
