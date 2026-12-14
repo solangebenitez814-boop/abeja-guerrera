@@ -204,6 +204,9 @@ const MOV = {
   compFlota: 6, compVel: 2.6, compSalto: 12, compSaltoDur: 0.18, // compañeros: flotan y dan un saltito al disparar
   balaDur: 0.28, balaTam: 9, balaColor: "255;205;60", balasMax: 16, // compañeros: bolita de miel que vuela al monstruo
   numVel: 230, numGravedad: 420, numDur: 0.9, numPop: 0.7,      // números de daño: saltan, caen y empiezan grandes
+  // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
+  //     las monedas rebotan y después vuelan al contador de oro
+  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, rebote: 0.45, piso: 456, monedaVuela: 0.55,
 };
 const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 estado.tiempo = (estado.tiempo || 0) + dt;
@@ -213,6 +216,7 @@ for (const c of ["disparo", "brazo", "impacto", "entrada"]) if (an[c] === undefi
 if (!an.efectos) an.efectos = [];
 if (!an.rayas) an.rayas = [];
 if (!an.polvos) an.polvos = [];
+if (!an.restos) an.restos = [];
 if (an.camina === undefined) { an.camina = 0; an.polvoT = 0; an.cara = { tipo: "", edad: 9 }; }
 for (const c of ["disparo", "brazo", "golpe", "muerte", "ataque", "impacto", "entrada"]) an[c] += dt;
 an.cara.edad += dt;
@@ -245,6 +249,15 @@ j.golpes.splice(0).forEach(function (gp) {
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });
   } else pegar(gp); // habilidades: pegan enseguida
   if (gp.mata) {
+    // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
+    const sale = function (tipo, i, n) {
+      const ang = -Math.PI / 2 + (i / Math.max(1, n - 1) - 0.5) * 2.2 + (Math.random() - 0.5) * 0.4, v = 300 + Math.random() * 160;
+      an.restos.push({ tipo: tipo, x: 540 + (Math.random() - 0.5) * 30, y: 400, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 });
+    };
+    for (let i = 0; i < MOV.huesos; i++) sale("hueso", i, MOV.huesos);
+    if (MOV.calavera) sale("calavera", 0.5, 2);
+    for (let i = 0; i < MOV.monedas; i++) sale("moneda", i, MOV.monedas);
+    if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
     an.muerte = 0;
     for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: 540, y: 384, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
@@ -472,6 +485,41 @@ an.efectos.forEach(function (e) {
 an.chispas.forEach(function (c) { c.edad += dt; c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 600 * dt; });
 an.chispas = an.chispas.filter(function (c) { return c.edad < 0.5; });
 an.chispas.forEach(function (c) { const r = 7 * (1 - c.edad / 0.5) + 2; C(c.x, c.y, r, o.jefe ? "255;120;90" : "150;235;110", 255 * (1 - c.edad / 0.5)); });
+// Restos del monstruo: huesos y calavera giran, rebotan y se desvanecen; las monedas rebotan y vuelan al oro
+an.restos.forEach(function (r) {
+  r.edad += dt;
+  if (r.tipo === "moneda" && r.edad > MOV.monedaVuela) { // vuela al contador de oro (arriba a la izquierda)
+    const k = Math.min(1, (r.edad - MOV.monedaVuela) / 0.35);
+    if (!r.desde) r.desde = [r.x, r.y];
+    r.x = r.desde[0] + (78 - r.desde[0]) * k * k; r.y = r.desde[1] + (150 - r.desde[1]) * k * k;
+    if (k >= 1) r.edad = 99;
+    return;
+  }
+  r.x += r.vx * dt; r.y += r.vy * dt; r.vy += MOV.restosGravedad * dt; r.a += r.va * dt;
+  if (r.y > MOV.piso && r.vy > 0) { r.y = MOV.piso; r.vy *= -MOV.rebote; r.vx *= 0.6; r.va *= 0.5; } // rebota en el piso
+});
+an.restos = an.restos.filter(function (r) { return r.edad < (r.tipo === "moneda" ? MOV.monedaVuela + 0.4 : MOV.restosDur); });
+an.restos.forEach(function (r) {
+  const op = r.tipo === "moneda" ? 255 : 255 * Math.min(1, (MOV.restosDur - r.edad) / 0.35);
+  if (r.tipo === "moneda") { CA(r.x, r.y, 9, "150;90;10", op); CA(r.x, r.y, 7, "255;200;40", op); CA(r.x - 2, r.y - 2, 2.5, "255;250;200", op); return; }
+  if (r.tipo === "calavera") {
+    CA(r.x, r.y, 13, "70;55;45", op); CA(r.x, r.y, 11.5, "250;245;230", op);       // cráneo
+    CA(r.x + 2, r.y + 10, 7, "70;55;45", op); CA(r.x + 2, r.y + 10, 5.5, "240;232;215", op); // mandíbula
+    const dx = Math.cos(r.a) * 4.5, dy = Math.sin(r.a) * 1.5;
+    CA(r.x - dx, r.y - 1 - dy, 3.5, "40;30;30", op); CA(r.x + dx, r.y - 1 + dy, 3.5, "40;30;30", op); // ojos
+    return;
+  }
+  // hueso: un palito de círculos con dos bolitas en cada punta, girando
+  const c = Math.cos(r.a), sn = Math.sin(r.a), L = 13;
+  [["70;55;45", 1.5], ["250;245;230", 0]].forEach(function (capa) {
+    const g = capa[1];
+    for (let k = -2; k <= 2; k++) CA(r.x + c * L * k / 2.5, r.y + sn * L * k / 2.5, 3 + g, capa[0], op);
+    [-1, 1].forEach(function (lado) {
+      const px = r.x + c * L * lado, py = r.y + sn * L * lado;
+      CA(px - sn * 3.5, py + c * 3.5, 4 + g, capa[0], op); CA(px + sn * 3.5, py - c * 3.5, 4 + g, capa[0], op);
+    });
+  });
+});
 U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Monstruos " + j.monstruosRestantes + "  ") + f(Math.max(0, j.monstruoHp)), 540, 254);
 // Números de daño: saltan del monstruo, empiezan grandes y caen
 {
