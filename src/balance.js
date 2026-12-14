@@ -26,7 +26,8 @@ gdjs.abeja.BALANCE = {
     taps: 2,
     tapsPorNivel: 0.02,
     jefeTaps: 5,
-    colmenaCosto: 4666.67,  // Oro para pasar la colmena de nivel 1 a 2
+    colmenaCosto: 4666.67,  // Base de la fórmula de costo (nivel N→N+1 = base × crecimiento^(N−1))
+    colmenaCostoPrimerNivel: 2000,  // El primer nivel tiene su propio precio (dato de Macarena)
     colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,

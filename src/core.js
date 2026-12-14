@@ -465,7 +465,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // ------------------------------------------------------------ Colmena
   j.colmenaAlMaximo = function () { return g.colmena >= P.colmenaNivelMaximo; };
   j.costoMejora = function () {
-    return j.colmenaAlMaximo() ? 0 : Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
+    if (j.colmenaAlMaximo()) return 0;
+    if (g.colmena === 1 && P.colmenaCostoPrimerNivel) return Math.round(P.colmenaCostoPrimerNivel); // primer nivel más barato (dato de Macarena)
+    return Math.round(P.colmenaCosto * Math.pow(1 + P.colmenaCostoCrecimiento, g.colmena - 1));
   };
   j.puedeMejorar = function () { return !j.colmenaAlMaximo() && g.oro >= j.costoMejora(); };
   // La mejora se paga en cuotas (como LoM: de 2 a 3 se paga 2 veces); máximo 5 (dato de Macarena)
