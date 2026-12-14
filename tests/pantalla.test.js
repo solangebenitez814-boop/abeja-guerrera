@@ -230,16 +230,21 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     check(sm().anim === "j01" && cola().length === 0 && !oculto("TxtRelojJefe") && /^00:[0-4]\d$/.test(txt("TxtRelojJefe")), "la 5.ª oleada es el jefe del grupo (" + sm().anim + ") con reloj " + txt("TxtRelojJefe"));
     { // al llegar la oleada del jefe sale el "VS" y la pelea espera
       const an = gdjs.abeja.estado.anim; jm.descansando = 0; jm.oleada = jm.datosOla(2, 5); jm.monstruosRestantes = 1; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; frame();
-      const vsSe = !oculto("TxtVs") && !oculto("SprVsJefe") && actual.objetos.SprVsJefe[0].anim === "j01" && jm.descansando > 0;
+      const vsSe = !oculto("SprVsFondo") && !oculto("SprVsLetras") && !oculto("SprVsAbeja") && !oculto("SprVsJefe") && actual.objetos.SprVsJefe[0].anim === "j01" && jm.descansando > 0;
       for (let k = 0; k < 140; k++) frame();
-      check(vsSe && oculto("TxtVs") && an.vs > 1.8, "al llegar el jefe aparece el VS (abeja contra jefe_01) y después se va");
+      check(vsSe && oculto("SprVsFondo") && oculto("SprVsLetras") && an.vs > 1.8, "al llegar el jefe aparece el VS (abeja contra jefe_01) y después se va");
     }
+    ver(4, 3);
+    const celdas = actual.objetos.SprOlaCelda.map((c) => c.anim).join();
+    check(celdas === "encendida,encendida,actual,apagada" && actual.objetos.SprOlaLlena[0].anim === "p3" && actual.objetos.SprOlaJefe[0].anim === "gris", "indicador de oleada con dibujos: 2 pasadas, la 3.ª actual, jefe apagado (" + celdas + ")");
+    ver(4, 5);
+    check(actual.objetos.SprOlaJefe[0].anim === "rojo" && actual.objetos.SprOlaLlena[0].anim === "p5", "en la oleada del jefe el emblema se prende");
     { // perdiste con el jefe: botón Desafiar en lugar de los puntos
       jm.guardado.farmeo = true; ver(3, 2);
-      const conBoton = !oculto("TxtDesafiar") && txt("TxtDesafiar") === "Desafiar";
+      const conBoton = !oculto("TxtDesafiar") && txt("TxtDesafiar") === "Desafiar" && !oculto("SprDesafiar") && oculto("SprOlaBarra");
       tocarEn(360, 232);
       check(conBoton && !jm.guardado.farmeo && jm.oleada.jefe && jm.guardado.ola === 5, "después de perder con el jefe aparece Desafiar y al tocarlo vuelve el jefe");
-      frame(); check(oculto("TxtDesafiar"), "y el botón se va");
+      frame(); check(oculto("TxtDesafiar") && oculto("SprDesafiar") && !oculto("SprOlaBarra"), "y el botón se va");
     }
     ver(10, 5); const j1 = sm().anim; ver(11, 5); const j2 = sm().anim; ver(19, 2); const m2 = sm().anim;
     check(j1 === "j01" && j2 === "j02" && m2 === "m02", "Normal 1-1 a 1-10 = jefe 1, 2-1 a 2-10 = jefe 2 y su bicho: " + [j1, j2, m2].join(" "));

@@ -167,21 +167,50 @@ U.texto(obj("TxtEtapa"), o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa); // ca
 U.ponerColor(obj("TxtEtapa"), "255;255;255");
 U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
 // Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.
-// Las ya pasadas quedan verdes y la actual brilla. Hecho por código hasta que estén los dibujos.
+// Con los dibujos del hilo de arte (oleada_*.png); si faltan, se dibuja con círculos.
 {
   const Ci = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
   const txtDesafiar = obj("TxtDesafiar");
   U.mostrar(txtDesafiar, !!g.farmeo);
-  if (g.farmeo) { // perdiste con el jefe: botón "Desafiar" (calavera roja que late) en lugar de los puntos
+  if (g.farmeo && !obj("SprDesafiar")) { // perdiste con el jefe: botón "Desafiar" (calavera roja que late) en lugar de los puntos
     const late = 1 + 0.08 * Math.sin(estado.tiempo * 5);
     Ci(360, 232, 30 * late, "255;80;80"); Ci(360, 232, 24 * late, "200;30;40");
     Ci(348, 214, 5, "250;245;235"); Ci(372, 214, 5, "250;245;235");
     Ci(360, 229, 11, "250;245;235"); R(354, 235, 366, 244, "250;245;235");
     Ci(355, 228, 3, "60;10;10"); Ci(365, 228, 3, "60;10;10");
-    U.centrarEn(txtDesafiar, "Desafiar", 360, 270);
   }
+  if (g.farmeo) U.centrarEn(txtDesafiar, "Desafiar", 360, 272);
   const olas = o.olas || 5, x0 = 260, paso = 50, y = 216, actualOla = o.ola || 1;
-  if (!g.farmeo) {
+  // Con los dibujos (barra de madera con miel, celditas de panal y emblema del jefe)
+  const barra = obj("SprOlaBarra"), llena = obj("SprOlaLlena"), celdas = runtimeScene.getObjects("SprOlaCelda") || [], emblema = obj("SprOlaJefe");
+  const conDibujos = !!barra && !!emblema && celdas.length >= olas - 1;
+  [barra, llena, emblema].concat(celdas).forEach(function (x) { U.mostrar(x, conDibujos && !g.farmeo); });
+  const desafiar = obj("SprDesafiar");
+  U.mostrar(desafiar, !!g.farmeo && !!desafiar);
+  if (conDibujos && !g.farmeo) {
+    barra.setScale(250 / 863); barra.setX(235); barra.setY(y - 14);
+    if (llena) {
+      const n = "p" + Math.min(olas, actualOla);
+      if (llena.__anim !== n) { llena.__anim = n; llena.setAnimationName(n); }
+      llena.setScale(250 / 862); llena.setX(235); llena.setY(y - 14.6);
+    }
+    celdas.forEach(function (c, i) {
+      const k = i + 1, cx = 255 + paso * i;
+      const estadoC = k < actualOla ? "encendida" : k === actualOla ? "actual" : "apagada";
+      if (c.__anim !== estadoC) { c.__anim = estadoC; c.setAnimationName(estadoC); }
+      const lado = estadoC === "actual" ? 234 : 178, esc = 36 / 178; // la "actual" trae 28 px de brillo a cada lado
+      c.setScale(esc); c.setX(cx - lado * esc / 2); c.setY(y - (estadoC === "actual" ? 239 : 183) * esc / 2);
+    });
+    const jefeAhora = actualOla >= olas, an2 = jefeAhora ? "rojo" : "gris";
+    if (emblema.__anim !== an2) { emblema.__anim = an2; emblema.setAnimationName(an2); }
+    const ej = (jefeAhora ? 52 : 46) / 236;
+    emblema.setScale(ej); emblema.setX(460 - 236 * ej / 2); emblema.setY(y - 231 * ej / 2);
+  }
+  if (g.farmeo && desafiar) { // botón Desafiar con su dibujo (hexágono rojo que late)
+    const late = 1 + 0.06 * Math.sin(estado.tiempo * 5), e = 0.3 * late;
+    desafiar.setScale(e); desafiar.setX(360 - 128 * e); desafiar.setY(230 - 128 * e);
+  }
+  if (!g.farmeo && !conDibujos) {
     R(x0, y - 4, x0 + paso * (olas - 1), y + 4, "25;25;25");
     if (actualOla > 1) R(x0, y - 2, x0 + paso * (actualOla - 1), y + 2, "120;210;110");
     for (let k = 1; k <= olas; k++) {
@@ -1046,48 +1075,52 @@ if (eligiendo) {
   }
 }
 
-// ---------- Presentación "VS" del jefe (encima de la pelea) ----------
+// ---------- Presentación "VS" del jefe (pantalla entera, arte de Macarena: fondo_vs + letras_vs) ----------
 {
-  const sprA = obj("SprVsAbeja"), sprJ = obj("SprVsJefe"), txtVs = obj("TxtVs");
+  const fondoVs = obj("SprVsFondo"), letras = obj("SprVsLetras"), sprA = obj("SprVsAbeja"), sprJ = obj("SprVsJefe"), txtVs = obj("TxtVs");
   const ver = an.vs < MOV.vsDur;
-  U.mostrar(sprA, ver); U.mostrar(sprJ, ver); U.mostrar(txtVs, ver);
+  [fondoVs, letras, sprA, sprJ].forEach(function (x) { U.mostrar(x, ver); });
+  U.mostrar(txtVs, ver && !letras);
   if (ver) {
     const t = an.vs, dur = MOV.vsDur;
     const op = Math.round(255 * Math.min(1, t / 0.15, (dur - t) / 0.25));
     const entra = 1 - suave(Math.min(1, t / 0.3));
-    // pantalla partida en diagonal: rojo arriba a la derecha (el jefe), azul abajo a la izquierda (la abeja), franja crema en el medio
-    for (let y = 150; y < 702; y += 6) {
+    if (fondoVs) { fondoVs.setX(0); fondoVs.setY(0); if (fondoVs.setOpacity) fondoVs.setOpacity(op); }
+    else for (let y = 150; y < 702; y += 6) { // sin el dibujo: pantalla partida en diagonal hecha con rectángulos
       const xb = 360 + (425 - y) * 1.2;
       U.rect(pintorArriba, 0, y, Math.max(0, xb - 22), y + 6, "35;80;140", op);
       U.rect(pintorArriba, Math.max(0, xb - 22), y, Math.min(720, xb + 22), y + 6, "255;240;205", op);
       U.rect(pintorArriba, Math.min(720, xb + 22), y, 720, y + 6, "190;30;40", op);
     }
-    for (let k = 0; k < 6; k++) { // rayas de velocidad
-      const yy = 180 + k * 90, xx = ((t * 900 + k * 230) % 900) - 100;
-      U.rect(pintorArriba, xx, yy, xx + 140, yy + 4, "255;255;255", Math.round(op * 0.35));
-    }
-    if (sprA) {
+    if (sprA) { // la abeja (skin actual) abajo a la izquierda, del lado de la miel
       const nombre = j.skinAbeja();
       if (sprA.__skin !== nombre) {
         sprA.__skin = nombre;
         const probar = [nombre].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat(["base"]);
         for (let k = 0; k < probar.length; k++) { sprA.setAnimationName(probar[k]); if (sprA.getAnimationName() === probar[k]) break; }
       }
-      sprA.setScale(0.8); sprA.setX(170 - 128 - entra * 420); sprA.setY(670 - 254);
+      sprA.setScale(fondoVs ? 380 / 320 : 0.8);
+      sprA.setX((fondoVs ? 20 : 42) - entra * 460); sprA.setY(fondoVs ? 700 : 416);
       if (sprA.setOpacity) sprA.setOpacity(op);
     }
-    if (sprJ) {
+    if (sprJ) { // el jefe del grupo arriba a la derecha, del lado oscuro
       const b = j.bicho(), nombre = "j" + String(b.numero).padStart(2, "0");
       if (sprJ.__anim !== nombre) { sprJ.__anim = nombre; sprJ.setAnimationName(nombre); }
-      sprJ.setScale(0.7); sprJ.setX(540 - 140 + entra * 420); sprJ.setY(430 - 280);
+      sprJ.setScale(fondoVs ? 1 : 0.7);
+      sprJ.setX((fondoVs ? 330 : 400) + entra * 460); sprJ.setY(fondoVs ? 170 : 150);
       if (sprJ.setOpacity) sprJ.setOpacity(op);
     }
-    // "VS" grande con fuego
-    const late = 1 + 0.08 * Math.sin(t * 18);
-    [[0, 0, 70, "255;120;20"], [-30, -25, 38, "255;80;20"], [28, -30, 34, "255;170;40"], [0, -10, 50, "255;210;60"]].forEach(function (c) {
-      CA(360 + c[0], 425 + c[1], c[2] * late * (1 - entra * 0.6), c[3], Math.round(op * 0.85));
-    });
-    U.centrarEn(txtVs, "VS", 360, 425);
-    if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);
+    const late = 1 + 0.06 * Math.sin(t * 18), pop = 1 + 0.6 * entra;
+    if (letras) { // letras VS (miel y fuego) al 75 %, centradas en (360, 640), con un golpe al aparecer
+      const e = 0.75 * pop * late;
+      letras.setScale(e); letras.setX(360 - 253 * e); letras.setY(640 - 260 * e);
+      if (letras.setOpacity) letras.setOpacity(op);
+    } else {
+      [[0, 0, 70, "255;120;20"], [-30, -25, 38, "255;80;20"], [28, -30, 34, "255;170;40"], [0, -10, 50, "255;210;60"]].forEach(function (c) {
+        CA(360 + c[0], 425 + c[1], c[2] * late * (1 - entra * 0.6), c[3], Math.round(op * 0.85));
+      });
+      U.centrarEn(txtVs, "VS", 360, 425);
+      if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);
+    }
   }
 }
