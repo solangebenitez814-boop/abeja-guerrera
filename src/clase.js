@@ -39,13 +39,7 @@ const BTN_IR = { x1: 243, y1: 1157, x2: 481, y2: 1238 };
 const TAB_HAB = { x1: 481, y1: 1160, x2: 609, y2: 1232 };
 const PASIVA_X = [127, 243, 360, 476, 592], PASIVA_Y = 1004;
 const CLASES = ["abeja", "mago", "arquero", "espadachin"];
-// Habilidad activa = el ataque de la clase (todos los golpes son a distancia, dato de Macarena). Nombres: supuesto mío.
-const ACTIVAS = [
-  ["Aguijón de Miel", "Lanza 1 aguijón dorado que causa un 100 % de daño."],
-  ["Esfera de Miel", "Lanza 1 esfera de miel que causa un 100 % de daño."],
-  ["Flecha de Hoja", "Lanza 1 flecha de hoja que causa un 100 % de daño."],
-  ["Onda de Panal", "Lanza 1 onda de panal que causa un 100 % de daño."],
-];
+// Habilidad activa = el poder de la fase (hoja Personajes; todos los golpes son a distancia, dato de Macarena).
 
 // ---------- Datos del personaje ----------
 const fase = j.fase();
@@ -116,9 +110,9 @@ if (poder) {
   if (poder.__p !== p) { poder.__p = p; poder.setAnimationName(p); }
   poder.setScale(0.6); poder.setX(150 - 48); poder.setY(742 - 48);
 }
-const act = ACTIVAS[g.clase] || ACTIVAS[0];
-ponerIzq(obj("TxtClaseActNombre"), act[0], 222, 700);
-ponerIzq(obj("TxtClaseActTexto"), partir(act[1], 34), 222, 765);
+const pod = j.poder();
+ponerIzq(obj("TxtClaseActNombre"), pod ? pod.nombre + "  (espera " + pod.espera + " s)" : "—", 222, 700);
+ponerIzq(obj("TxtClaseActTexto"), partir(j.textoPoder(pod), 38), 222, 772);
 
 // ---------- Pasivas ----------
 U.centrarEn(obj("TxtClaseCintaPasiva"), "Habilidad Pasiva", 360, 889);

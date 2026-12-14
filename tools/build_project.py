@@ -29,7 +29,7 @@ def read(name):
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
 CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
-             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "BtnAuto",
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
@@ -262,6 +262,7 @@ def main():
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
+        ("TxtPoderCarga", "", 30, W, True, "left", [(140, 630)]),  # segundos que faltan para el poder
         # Panel de equipo (la derecha queda libre)
         ("TxtEspacio", "", 15, W, True, "left", [(40 + 90 * i, 760) for i in range(10)]),
         ("TxtItemNuevo", "NUEVO", 18, W, True, "left", [(44, 726)]),
@@ -303,7 +304,7 @@ def main():
         ("TxtElegirCamino", "¡Elegí tu camino!", 44, W, True, "left", [(170, 200)]),
         ("BtnLuz", "Luz", 24, "0;0;0", True, "center", [(90, 340)]),
         ("BtnOscuridad", "Oscuridad", 24, W, True, "center", [(90, 700)]),
-    ], {"TxtVs", "TxtHabilidad", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
+    ], {"TxtVs", "TxtHabilidad", "TxtPoderCarga", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
@@ -532,7 +533,7 @@ def main():
         ("TxtClaseIntro", "Introducción", 18, "120;90;60", True, "left", [fuera]),
         ("TxtClaseCintaActiva", "Habilidad Activa", 24, marron, True, "left", [fuera]),
         ("TxtClaseActNombre", "", 24, "130;80;30", True, "left", [fuera]),
-        ("TxtClaseActTexto", "", 19, "60;130;40", True, "left", [fuera]),
+        ("TxtClaseActTexto", "", 17, "60;130;40", True, "left", [fuera]),
         ("TxtClaseCintaPasiva", "Habilidad Pasiva", 24, marron, True, "left", [fuera]),
         ("TxtClasePasivaNivel", "Nv.15", 14, marron, True, "left", [fuera] * 5),
         ("TxtClasePasivaInfo", "", 19, marron, True, "center", [fuera]),
