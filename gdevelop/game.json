@@ -73,6 +73,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/abeja_arquero.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/abeja_arquero_15.png",
         "kind": "image",
         "metadata": "",
@@ -93,6 +101,110 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/abeja_arquero_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_luz_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_luz_despertar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_arquero_oscuridad_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_arquero_oscuridad_despertar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_aventurera.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_aventurera.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -137,6 +249,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/abeja_espadachin.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/abeja_espadachin_15.png",
         "kind": "image",
         "metadata": "",
@@ -161,6 +281,110 @@
         "userAdded": true
       },
       {
+        "file": "arte/abeja_espadachin_luz_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_luz_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_luz_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_luz_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_luz_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_luz_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_luz_despertar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_espadachin_oscuridad_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_espadachin_oscuridad_despertar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/abeja_mago_15.png",
         "kind": "image",
         "metadata": "",
@@ -181,6 +405,102 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/abeja_mago_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_luz_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_luz_despertar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_100.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_100.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_150.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_150.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_200.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_200.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_50.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_50.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_70.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_70.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/abeja_mago_oscuridad_despertar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/abeja_mago_oscuridad_despertar.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -5592,6 +5912,36 @@
               ]
             },
             {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "arquero_15",
               "useMultipleDirections": false,
               "directions": [
@@ -5663,6 +6013,426 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_arquero_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_aventurera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -5772,6 +6542,396 @@
               ]
             },
             {
+              "name": "espadachin_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "mago_15",
               "useMultipleDirections": false,
               "directions": [
@@ -5843,6 +7003,366 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_mago_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_despertar.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
