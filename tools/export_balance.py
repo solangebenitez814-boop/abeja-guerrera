@@ -76,6 +76,7 @@ PARAMS = [
     ("Etapa vencida para abrir el lugar 3 de compañero", "lugarCompanero3", ""),
     ("Etapa vencida para abrir el lugar 4 de compañero", "lugarCompanero4", ""),
     ("Etapa vencida para abrir el lugar 5 de compañero", "lugarCompanero5", ""),
+    ("Constante de defensa", "constanteDefensa", "daño recibido = ATK × esto / (esto + DEF)"),
 ]
 
 
@@ -132,6 +133,15 @@ def main(xlsx_path):
           [{"nombre": r[1], "mult": num(r[2]), "aparece": r[3], "peso": num(r[4]), "cambioPeso": num(r[5]),
             "dejaDeSalir": r[6], "oroDescartar": num(r[7])} for r in rar])
 
+    atrs = []
+    for r in wb["Atributos"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        mon = r[5] if isinstance(r[5], (int, float)) else 0
+        atrs.append({"nombre": r[1], "codigo": r[2], "grupo": r[3], "abeja": num(round(r[4], 6)), "monstruo": num(round(mon, 6)), "tipo": r[6]})
+    table("atributos", "Atributos (ficha Detalles de Atributo, como Legend of Mushroom)", "Atributos",
+          "nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)", atrs)
+
     cls = []
     for r in wb["Clases"].iter_rows(min_row=2, values_only=True):
         if r[0] is None or r[0] == "Stats sin equipo":
@@ -142,10 +152,21 @@ def main(xlsx_path):
 
     slots = []
     for r in wb["Equipamiento"].iter_rows(min_row=2, values_only=True):
-        if r[1] not in ("ATK", "HP", "DEF"):
+        if not isinstance(r[1], (int, float)):
             break
-        slots.append({"nombre": r[0], "stat": r[1], "base": num(r[2])})
-    table("equipo", "Espacios de equipo", "Equipamiento", "nombre, stat principal, valor base", slots)
+        slots.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "extra": r[4] or "", "extraValor": num(r[5] or 0)})
+    table("equipo", "Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM)", "Equipamiento",
+          "nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal", slots)
+    codigos = [a["codigo"] for a in atrs]
+    extras = []
+    for r in wb["Extras de equipo"].iter_rows(min_row=2, values_only=True):
+        if not r[0] or not isinstance(r[2], (int, float)):
+            break
+        if r[0] not in codigos:
+            sys.exit(f"Extras de equipo: el código '{r[0]}' no está en la hoja Atributos")
+        extras.append({"codigo": r[0], "nombre": r[1], "valor": num(r[2]), "mult": num(r[3])})
+    table("extrasEquipo", "Extras al azar del equipo (desde Calidad superior)", "Extras de equipo",
+          "código del atributo, nombre, valor en Calidad superior, multiplicador por cada rareza más", extras)
 
     maps = [{"nombre": r[1], "saltoHp": num(r[4]), "saltoAtk": num(r[5]), "saltoOro": num(r[6]), "tapsExtra": num(r[7])}
             for r in wb["Mapas"].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
