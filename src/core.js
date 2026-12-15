@@ -37,7 +37,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     "Guardia de Zánganos": { seg: 10, porSeg: 3 }, // fantasmas con velocidad de ataque 3, 148 % por golpe, 10 s (44,4 = 1,48 × 30)
   };
   const DURAN_PRIMERO = 0.6; // el primer golpe de las que duran sale cuando llega la animación
-  const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
+  const CLON_SEG = 10, CLON_BASICO = 0.1, CLON_VIDA = 0.3; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
   const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto
   const TOPE_PUNTOS = 0.5;           // ... hasta 50 %
@@ -85,7 +85,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
     lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima
-    clon: { resta: 0, timer: 0, dano: 0 },
+    clon: { resta: 0, dano: 0, hp: 0, hpMax: 0, escudo: 0, escudoResta: 0 },
     _duran: [], // habilidades que pegan durante unos segundos (trampas, rocas, invocaciones): { resta, cada, timer, dano } // Abeja Espejo: clon que pega con ataques básicos (como el "Ataque Clon" de LoM)
     _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación
   };
@@ -271,6 +271,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     while (j._timerAbeja >= intervaloAbeja && j.monstruosRestantes > 0) {
       j._timerAbeja -= intervaloAbeja;
       ataqueBasicoAbeja();
+      if (j.clon && j.clon.resta > 0 && j.monstruosRestantes > 0) ataqueClon(); // Abeja Espejo: el clon pega a la vez que la abeja
       if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo
     }
 
@@ -284,14 +285,10 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       }
       return d.resta > 0;
     });
-    // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)
+    // Abeja Espejo: el clon dura CLON_SEG (pega junto con cada básico de la abeja, ver arriba)
     if (j.clon && j.clon.resta > 0) {
-      j.clon.resta -= dt; j.clon.timer += dt;
-      while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {
-        j.clon.timer -= intervaloAbeja;
-        const cc = sale(s.critico - M.ignorarCritico);
-        pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), "hab", "clon");
-      }
+      j.clon.resta -= dt;
+      if (j.clon.escudoResta > 0) { j.clon.escudoResta -= dt; if (j.clon.escudoResta <= 0) j.clon.escudo = 0; }
     }
 
     // Cada compañero pega solo, con su velocidad de ataque
@@ -379,10 +376,20 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     golpear(danoContra(base, clase, j.stats, MONSTRUO, j.oleada.jefe) * CONSTANTE_DEFENSA / (CONSTANTE_DEFENSA + def), tipo, lugar);
   }
   // Golpe del monstruo a la abeja (defensa, reducciones, jefe, escudo del Bicho Bolita)
+  function ataqueClon() { // básico del clon (hereda el crítico de la abeja)
+    const cc = sale(j.stats.critico - MONSTRUO.ignorarCritico);
+    pegarAlMonstruo(j.clon.dano * (cc ? multCritico(j.stats, MONSTRUO) : 1) * multVulnerable(), "hab", "clon");
+  }
   function pegarALaAbeja(base, clase) {
     const s = j.stats;
     let d = danoContra(j.danoRecibido(base), clase, MONSTRUO, s, false);
     if (j.oleada.jefe) d *= Math.max(0, 1 - (s.reducJefe || 0));
+    if (j.clon && j.clon.resta > 0 && j.clon.hp > 0) { // el clon está adelante: los bichos le pegan primero a él
+      if (j.clon.escudo > 0) { const a = Math.min(j.clon.escudo, d); j.clon.escudo -= a; d -= a; }
+      j.clon.hp -= d;
+      if (j.clon.hp <= 0) { j.clon.hp = 0; j.clon.resta = 0; } // se rompe el clon
+      return;
+    }
     if (j.escudo.hp > 0) { const a = Math.min(j.escudo.hp, d); j.escudo.hp -= a; d -= a; } // el escudo absorbe primero
     j.abejaHp -= d;
     if (s.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < s.hp * s.escudo.limite) {
@@ -429,7 +436,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j._timerHabilidades[i] -= H[k].enfriamiento;
     lanzar({ hab: k });
     if (H[k].nombre === "Abeja Espejo") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG
-      j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };
+      const vida = j.stats.hp * CLON_VIDA; // clon con 30 % de la vida de la abeja (tabla LoM); si la abeja tiene escudo, el clon también
+      j.clon = { resta: CLON_SEG, dano: j.danoHabilidad(k) * CLON_BASICO, hp: vida, hpMax: vida, escudo: j.escudo.hp > 0 ? j.escudo.hp : 0, escudoResta: j.escudo.hp > 0 ? j.escudo.resta : 0 };
       j._lanzActual = 0;
       return habilidadLanzada();
     }
@@ -458,6 +466,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function darEscudo(fraccion, segundos) {
     j.escudo.hp = Math.max(j.escudo.hp, j.stats.hp * fraccion);
     j.escudo.resta = Math.max(j.escudo.resta, segundos);
+    if (j.clon && j.clon.resta > 0) { j.clon.escudo = Math.max(j.clon.escudo, j.stats.hp * fraccion); j.clon.escudoResta = Math.max(j.clon.escudoResta, segundos); } // el clon recibe el mismo escudo
   }
   // Pasivas "cada N habilidades lanzadas" (cuentan el poder y las del gacha)
   function habilidadLanzada() {

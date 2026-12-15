@@ -351,7 +351,7 @@ def main():
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")] + [(f"f{k:02d}", f"fondo_mapa_{k:02d}.jpg") for k in range(1, 11)], 0, 0, 0, 2),  # debajo de todo; 2 copias seguidas para que el fondo se mueva al caminar; uno por mapa (f01..f10)
                  ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []), 110, 330),
                  # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
-                 ("SprClon", skins_abeja(), -500, -500, 4),  # Abeja Espejo: clon brillante detrás de la abeja (como el "Ataque Clon" de LoM)
+                 ("SprClon", skins_abeja(), -500, -500, 7),  # Abeja Espejo: clon brillante adelante de la abeja (como el "Ataque Clon" de LoM)
                  ("SprAbejaAlas", [("alas", "abeja_alas.png")], -500, -500, 3),
                  ("SprAbejaBrazo", [("brazo", "abeja_brazo.png")], -500, -500, 4),
                  # piernas de la abeja base (detrás del cuerpo): se mueven al caminar entre oleadas
@@ -380,7 +380,7 @@ def main():
                  ("SprDerrotaCartel", [("derrota", "cartel_derrota.png")], -500, -500, 41),
                  ("SprMiniColmena", [("colmena", "colmena.png")], -500, -500, 30, 6),  # colmenitas que caen de las oleadas
                  # dibujos de efecto de las habilidades y poderes (efecto_<nombre>.png, 256 px centrados); si faltan, se dibujan formas
-                 *([("SprEfecto", efectos_habilidades(), -500, -500, 30, 24)] if efectos_habilidades() else []),
+                 *([("SprEfecto", efectos_habilidades(), -500, -500, 51, 24)] if efectos_habilidades() else []),
                  # reloj del jefe (40 s): reloj de arena + barra de madera + relleno celeste/rojo en 20 pasos
                  ("SprRelojJefe", [("reloj", "reloj_jefe.png")], -500, -500, 9),
                  ("SprRelojBarra", [("vacia", "reloj_barra_vacia.png")], -500, -500, 8),

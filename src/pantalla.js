@@ -456,6 +456,7 @@ if (!obj("SprFondo")) {
 // Cuánto más abajo (px) está la línea del piso de la pelea: antes los pies quedaban en y 454 y parecía que volaba (pedido de Macarena)
 const BAJA = 85;
 const MOV = {
+  clonX: 320, // Abeja Espejo: pies del clon, adelante de la abeja (entre ella y los bichos)
   // --- abeja al disparar (todos sus golpes son a distancia), como el hongo de Legend of Mushroom:
   //     1) IMPULSO: se agacha (se aplasta) y se echa para atrás   2) SUELTA: se estira hacia adelante y sale el tiro
   //     3) VUELVE a su lugar con un rebotecito. La cara se pone enojada mientras dura.
@@ -532,7 +533,7 @@ const HAB_ANIM = [
   { m: "A", d: "polen", c: "255;225;70", c2: "255;250;200", n: 5 },    // 2 Ráfaga de Polen
   { m: "A", d: "gota", c: "255;170;20", c2: "255;230;140", n: 1, arco: 90, grande: 1.6 },   // 3 Gota de Miel Gigante
   { m: "D", d: "charco", c: "240;160;20", c2: "255;215;110", durar: 5, marca: "lento", seg: 5 },    // 4 Charco de Miel
-  { m: "F", f: "ondas", c: "255;80;50", c2: "255;190;150", aura: "255;90;60", marca: "abejaAtk", seg: 5 }, // 5 Grito de Guerra
+  { m: "F", f: "ondas", onda: "onda_grito", c: "255;80;50", c2: "255;190;150", aura: "255;90;60", marca: "abejaAtk", seg: 5 }, // 5 Grito de Guerra
   { m: "B", d: "cristal", c: "200;235;255", c2: "255;255;255", n: 15, durar: 5 },    // 6 Granizo de Cera
   { m: "D", d: "celdas", c: "250;205;90", c2: "255;240;190", marca: "atrapado", seg: 1.5 },  // 7 Trampa de Cera
   { m: "A", d: "aguijon", c: "120;220;255", c2: "230;250;255", n: 3, aura: "120;220;255", rayas: true, marca: "abejaVel", seg: 5 }, // 8 Vuelo Veloz
@@ -547,7 +548,7 @@ const HAB_ANIM = [
   { m: "A", d: "colmena", c: "255;190;40", c2: "255;120;30", n: 1, grande: 1.4 },    // 17 Llamado de la Colmena
   { m: "B", d: "castana", c: "140;90;40", c2: "200;150;80", n: 3, rebota: true, marca: "lento", seg: 5 }, // 18 Castañas Espinosas
   { m: "A", d: "cardo", c: "170;90;200", c2: "120;180;80", n: 1, gira: true, marca: "menos", seg: 5 },    // 19 Cardo Punzante
-  { m: "F", f: "ondas", c: "200;200;255", c2: "255;255;255", marca: "lento", seg: 5 },      // 20 Zumbido Ensordecedor
+  { m: "F", f: "ondas", onda: "onda_zumbido", c: "200;200;255", c2: "255;255;255", marca: "lento", seg: 5 },      // 20 Zumbido Ensordecedor
   { m: "A", d: "moneda", c: "255;200;40", c2: "255;245;170", n: 1, gira: true, aura: "255;210;60", marca: "abejaAtk", seg: 5 }, // 21 Moneda de Miel
   { m: "A", d: "gota", c: "140;220;255", c2: "235;250;255", n: 8, chorro: true, marca: "desarmado", seg: 3 }, // 22 Chorro de Rocío
   { m: "F", f: "nube", d: "polen", c: "190;140;255", c2: "240;220;255", n: 10, envuelve: true, marca: "aturdido", seg: 1.5 }, // 23 Polen Dormilón
@@ -587,8 +588,8 @@ const PODER_ANIM = {
   "Aguijón de Miel": { m: "A", d: "aguijon", c: "255;200;30", c2: "255;250;200", n: 1 },
   "Ráfaga Exploradora": { m: "A", d: "aguijon", c: "255;200;30", c2: "255;250;200", n: 3 },
   "Esfera de Miel": { m: "A", d: "esfera", c: "170;90;230", c2: "240;210;255", n: 1, grande: 1.5 },
-  "Rayo de Jalea Real": { m: "E", c: "255;225;110", c2: "255;255;235", aura: "130;240;130" },
-  "Juicio Alado": { m: "E", d: "pluma", c: "255;245;200", c2: "255;255;255", aura: "255;240;170", alas: true, plumas: 8 },
+  "Rayo de Jalea Real": { m: "E", pilar: "rayo_jalea", c: "255;225;110", c2: "255;255;235", aura: "130;240;130" },
+  "Juicio Alado": { m: "E", pilar: "rayo_dorado", d: "pluma", c: "255;245;200", c2: "255;255;255", aura: "255;240;170", alas: true, plumas: 8 },
   "Meteoro de Polen Negro": { m: "B", d: "meteoro", c: "90;50;120", c2: "200;120;255", n: 1, diagonal: true, grande: 2.2 },
   "Estrella Caída": { m: "B", d: "estrella", c: "120;40;160", c2: "255;150;255", n: 1, diagonal: true, grande: 2.8, onda: true },
   "Flecha de Hoja": { m: "A", d: "flecha", c: "110;200;70", c2: "220;255;190", n: 4 },
@@ -596,9 +597,9 @@ const PODER_ANIM = {
   "Flecha del Sol": { m: "B", d: "flecha_dorada", c: "255;170;40", c2: "255;250;200", n: 10, rayo: true },
   "Virote Perforante": { m: "A", d: "virote", c: "120;60;160", c2: "220;170;255", n: 1, atraviesa: true, grande: 1.5 },
   "Enjambre Sombrío": { m: "C", d: "avispa_sombra", c: "90;50;120", c2: "20;10;30", n: 8 },
-  "Onda de Panal": { m: "F", f: "ondas", hex: true, c: "255;200;60", c2: "255;245;190", aura: "150;220;255" },
+  "Onda de Panal": { m: "F", f: "ondas", onda: "onda_panal", hex: true, c: "255;200;60", c2: "255;245;190", aura: "150;220;255" },
   "Martillo de Cera": { m: "B", d: "martillo", c: "250;215;120", c2: "255;245;210", n: 1, grande: 2.4, onda: true, aura: "150;220;255" },
-  "Espada Celestial": { m: "E", d: "espada", c: "200;235;255", c2: "255;255;255", espada: true, aura: "150;220;255" },
+  "Espada Celestial": { m: "E", pilar: "rayo_celeste", d: "espada", c: "200;235;255", c2: "255;255;255", espada: true, aura: "150;220;255" },
   "Torbellino de Aguijones": { m: "F", f: "remolino", d: "aguijon_oscuro", c: "160;60;80", c2: "255;150;150", n: 10, aura: "255;80;60" },
   "Furia del Abismo": { m: "F", f: "remolino", d: "llama", c: "120;20;40", c2: "255;90;60", n: 12, aura: "255;40;40" },
 };
@@ -874,14 +875,15 @@ if (sprAbeja) {
     const skin = j.skinAbeja(), probar = skin === "base" ? ["base"] : j.skinsAlternativas();
     if (sprClon.__skin !== skin) { sprClon.__skin = skin; for (let k = 0; k < probar.length; k++) { sprClon.setAnimationName(probar[k]); if (sprClon.getAnimationName() === probar[k]) break; } }
     const aparece = Math.min(1, (10 - resta) / 0.3, resta / 0.4), pd = pose(an.clonDisparo, CLAVES_DISPARO);
-    const e = 0.45 * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);
-    const pies = [118 + pd[2], 454 + BAJA - 62 - Math.sin(estado.tiempo * 2.6) * 6]; // atrás de la abeja, flotando
+    const e = 0.42 * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);
+    const pies = [MOV.clonX + pd[2], 454 + BAJA]; // ADELANTE de la abeja, parado en el piso: es lo primero a lo que le pegan los bichos (pedido de Macarena)
     sprClon.setScaleX(sx); sprClon.setScaleY(sy); sprClon.setX(pies[0] - 160 * sx); sprClon.setY(pies[1] - 318 * sy);
     if (sprClon.setAngle) sprClon.setAngle(pd[1]);
     if (sprClon.setOpacity) sprClon.setOpacity(170 * aparece);
     U.ponerColor(sprClon, "170;225;255"); // tinte celeste de reflejo
     an.manoClon = [pies[0] + (MOV.manoX - 160) * sx, pies[1] + (MOV.manoY - 318) * sy];
     C(pies[0], pies[1] - 75, 85 + 6 * Math.sin(estado.tiempo * 5), "200;240;255", 60 * aparece); // brillo detrás
+    an.clonPies = pies; an.clonAparece = aparece;
     if (Math.random() < dt * 10) an.estallidos.push({ x: pies[0] + (Math.random() - 0.5) * 90, y: pies[1] - Math.random() * 150, edad: 0.2, tam: 8, c: "220;245;255", c2: "255;255;255" }); // chispitas
   }
 }
@@ -1022,19 +1024,32 @@ const HB = { // dónde pasan las cosas en la pelea
   bicho: [530, 385 + BAJA], piso: 454 + BAJA, abeja: [190, 380 + BAJA],
   cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },
 };
+const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };
+const FIJO_EF = { sol: 0, charco: 1, raices: 1, onda_grito: 1, onda_zumbido: 1, onda_panal: 1, tornado: 1, rayo_dorado: 1, rayo_jalea: 1, rayo_celeste: 1, burbuja_dorada: 1, colmena: 0, llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
 // Pieza de efecto: el dibujo efecto_<d>.png si está (SprEfecto), si no, una forma de su color
 const efectosSpr = U.todos(runtimeScene, "SprEfecto");
 let efectoUsado = 0;
-const pieza = function (d, x, y, tam, ang, c, c2, op) {
-  op = op === undefined ? 255 : op;
+// ¿hay dibujo de Macarena para este efecto?
+const dib = function (d) {
+  const spr = efectosSpr[0];
+  if (!spr || !d) return false;
+  const antes = spr.getAnimationName ? spr.getAnimationName() : null;
+  spr.setAnimationName(d); const ok = spr.getAnimationName && spr.getAnimationName() === d;
+  if (antes) spr.setAnimationName(antes); spr.__anim = antes;
+  return ok;
+};
+const pieza = function (d, x, y, tam, ang, c, c2, op, alto) {
+  op = op === undefined ? 255 : op; alto = alto || 1;
   const spr = efectosSpr[efectoUsado];
   if (spr && d) {
     if (spr.__anim !== d) { spr.__anim = d; spr.setAnimationName(d); }
     if (spr.getAnimationName && spr.getAnimationName() === d) { // hay dibujo (256 px, centrado)
       efectoUsado++;
-      const e = tam * 2.4 / 256;
-      U.mostrar(spr, true); spr.setScale(e); spr.setX(x - 128 * e); spr.setY(y - 128 * e);
-      if (spr.setAngle) spr.setAngle(ang * 180 / Math.PI);
+      const e = tam * 3.4 / 256; // el dibujo trae su brillo alrededor: un poco más grande que la forma
+      U.mostrar(spr, true); spr.setScale(e); if (alto !== 1 && spr.setScaleY) spr.setScaleY(e * alto); spr.setX(x - 128 * e); spr.setY(y - 128 * e * alto);
+      // los dibujos miran a la derecha; estos están parados (espada, martillo...) o no tienen que girar con el viaje
+      const rot = FIJO_EF[d] ? 0 : ang + (ORIENT_EF[d] || 0);
+      if (spr.setAngle) spr.setAngle(rot * 180 / Math.PI);
       if (spr.setOpacity) spr.setOpacity(op);
       return;
     }
@@ -1102,6 +1117,16 @@ const NOCHE = function (e, dur, op) { const k = Math.min(1, e / 0.2, (dur - e) /
 const ESPECIAL = {
   sol: { dibujo: function (h, e, m, T, E) {
     const sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3), sy = 330 - 60 * sube;
+    if (dib("sol")) { // dibujos de Macarena: sol, pilares de luz y burbuja dorada
+      pieza("sol", T[0] + 55, sy, 42 * Math.max(0.05, sube), e * 0.6, "255;220;80", "255;255;230", 255 * apaga);
+      [0.5, 0.65, 0.8].forEach(function (t0, i) {
+        const k = e - t0; if (k < 0 || k > 0.35) return;
+        const w = 50 * E * curva(k, 0.35), x = T[0] + 55 + (i - 1) * 30, tam = Math.max(1, w * 1.4 / 0.4 / 3.4), esc = tam * 3.4 / 256;
+        pieza("rayo_dorado", x, (sy + HB.piso + 25) / 2, tam, 0, "255;210;60", "255;255;230", 255, (HB.piso + 25 - sy) / 256 / esc);
+      });
+      if (e > 0.5) pieza("burbuja_dorada", HB.abeja[0], HB.abeja[1] - 20, 36, 0, "255;220;80", "255;255;230", 150 * apaga);
+      return;
+    }
     for (let i = 0; i < 3; i++) C(T[0], sy, (120 - i * 30) * sube, "255;230;120", 60 * apaga);
     EST(T[0], sy, 16, 90 * sube, 55 * sube, e * 60, "255;200;60", 220 * apaga);
     CA(T[0], sy, 50 * sube, "255;240;160", 255 * apaga); CA(T[0], sy, 30 * sube, "255;255;235", 255 * apaga);
@@ -1157,10 +1182,13 @@ const ESPECIAL = {
     const ab = HB.abeja, sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3);
     const hx = ab[0] + 30, hy = ab[1] - 150 + 60 * (1 - sube), boca = [hx + 75, hy + 25];
     // cabeza de dragón de miel (detrás, arriba de la abeja)
-    ELI(hx - 40, hy + 40, 120, 70, "200;110;20", 200 * apaga);
-    ELI(hx, hy, 150 * sube, 100 * sube, "240;150;30", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, "250;175;50", 255 * apaga);
-    EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, "255;220;120", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, "255;220;120", 255 * apaga); // cuernos
-    CA(hx + 10, hy - 15, 10 * sube, "255;255;220", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, "120;20;0", 255 * apaga); // ojo
+    if (efectosSpr.length) pieza("dragon", hx + 10, hy + 10, 75 * sube, 0, "240;150;30", "255;220;120", 255 * apaga); // dibujo de la cabeza
+    else {
+      ELI(hx - 40, hy + 40, 120, 70, "200;110;20", 200 * apaga);
+      ELI(hx, hy, 150 * sube, 100 * sube, "240;150;30", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, "250;175;50", 255 * apaga);
+      EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, "255;220;120", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, "255;220;120", 255 * apaga);
+      CA(hx + 10, hy - 15, 10 * sube, "255;255;220", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, "120;20;0", 255 * apaga);
+    }
     if (e > 0.35 && e < 0.6) for (let i = 0; i < 3; i++) { const r = 30 + ((e - 0.35) / 0.25 + i * 0.33) % 1 * 90; for (let k = 0; k < 12; k++) { const a = k * 0.52; CA(boca[0] + Math.cos(a) * r, boca[1] + Math.sin(a) * r, 3, "255;230;150", 180); } } // rugido
     if (e > 0.55 && e < h.dur - 0.15) for (let i = 0; i < 26; i++) { // aliento de fuego de miel (cono)
       const q = ((e * 2.2 + i / 26) % 1), x = boca[0] + (T[0] + 40 - boca[0]) * q, y = boca[1] + (T[1] - boca[1]) * q + Math.sin(i * 7.3 + e * 20) * 40 * q;
@@ -1170,7 +1198,8 @@ const ESPECIAL = {
   luna: { dibujo: function (h, e, m, T, E) {
     NOCHE(e, h.dur, 130);
     const sube = suave(e / 0.45), lx = T[0] - 40, ly = 340 - 90 * sube;
-    C(lx, ly, 80 * sube, "230;40;60", 60); CA(lx, ly, 52 * sube, "235;50;70", 255); CA(lx + 18, ly - 12, 44 * sube, "120;20;40", 160); // luna roja
+    C(lx, ly, 80 * sube, "230;40;60", 60);
+    if (efectosSpr.length) pieza("luna", lx, ly, 45 * sube, 0, "230;40;60", "255;170;170"); else { CA(lx, ly, 52 * sube, "235;50;70", 255); CA(lx + 18, ly - 12, 44 * sube, "120;20;40", 160); } // luna roja
     [0.6, 0.75, 0.9].forEach(function (t0, i) { // tres medialunas que cortan
       const k = (e - t0) / 0.25; if (k < 0 || k > 1) return;
       const a = -0.8 + i * 0.8, x = T[0] - 120 + 240 * k, y = T[1] - 60 + i * 40;
@@ -1208,9 +1237,12 @@ const ESPECIAL = {
   reina: { dibujo: function (h, e, m, T, E) {
     const ab = HB.abeja, sube = suave(e / 0.5), op = 150 * Math.min(1, (h.dur - e) / 0.35), x = ab[0] + 20, y = ab[1] - 120 - 50 * sube;
     C(x, y + 30, 120 * sube, "180;230;255", op * 0.35); // halo
-    ELI(x - 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); // alas
-    ELI(x, y + 60, 70 * sube, 110 * sube, "200;235;255", op); CA(x, y, 40 * sube, "215;240;255", op); // cuerpo y cabeza
-    EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, "255;220;80", 255 * Math.min(1, (h.dur - e) / 0.35)); // corona
+    if (efectosSpr.length) pieza("reina", x, y + 20, 75 * sube, 0, "200;235;255", "255;255;255", Math.min(255, op * 1.5)); // la reina fantasma (dibujo)
+    else {
+      ELI(x - 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8);
+      ELI(x, y + 60, 70 * sube, 110 * sube, "200;235;255", op); CA(x, y, 40 * sube, "215;240;255", op);
+      EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, "255;220;80", 255 * Math.min(1, (h.dur - e) / 0.35));
+    }
     [0.55, 0.7, 0.85, 1.0].forEach(function (t0, i) { // orbes de espíritu
       const p = (e - t0) / 0.22; if (p < 0 || p > 1) return;
       const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p - Math.sin(Math.PI * p) * 50;
@@ -1252,7 +1284,7 @@ an.hab.forEach(function (h) {
       if (h.poder || h.rareza >= 6) an.temblor = h.poder ? 0.3 : 0.2;
       if (d.marca && !h.poder) {
         an.marcas = an.marcas.filter(function (m) { return m.tipo !== d.marca; });
-        an.marcas.push({ tipo: d.marca, resta: d.seg || 3, c: d.c, c2: d.c2 });
+        an.marcas.push({ tipo: d.marca, resta: d.seg || 3, c: d.c, c2: d.c2, d: d.d });
       }
     }
     h.hechos++;
@@ -1268,10 +1300,10 @@ an.hab.forEach(function (h) {
     const k = Math.min(1, e / 0.6), col = d.aura || d.c, apaga = 1 - k;
     ELIabajo(HB.abeja[0], HB.piso, 120 + 120 * k, 30 + 26 * k, col, 170 * apaga);
     for (let i = 0; i < 7; i++) { const px = HB.abeja[0] - 60 + i * 20, py = HB.piso - 20 - k * (80 + (i % 3) * 40); CA(px, py, 5 * apaga + 1, col, 230 * apaga); }
-    if (h.poder) C(HB.abeja[0], HB.abeja[1] - 10, 95 + 20 * curva(e, 0.6), d.c2, 110 * apaga);
+    if (h.poder && !efectosSpr.length) C(HB.abeja[0], HB.abeja[1] - 10, 95 + 20 * curva(e, 0.6), d.c2, 110 * apaga);
   }
   if (d.rayas) for (let i = 0; i < 5; i++) { const k = (e * 3 + i * 0.2) % 1; RA(250 - k * 260, HB.abeja[1] - 70 + i * 30, 330 - k * 260, HB.abeja[1] - 67 + i * 30, "255;255;255", 200 * (1 - e / h.dur)); }
-  if (d.alas) { const k = curva(e, h.dur); ELI(HB.abeja[0] - 70, HB.abeja[1] - 70, 160 * k, 260 * k, "255;250;220", 120 * k); ELI(HB.abeja[0] + 30, HB.abeja[1] - 80, 130 * k, 220 * k, "255;250;220", 90 * k); }
+  if (d.alas && !efectosSpr.length) { const k = curva(e, h.dur); ELI(HB.abeja[0] - 70, HB.abeja[1] - 70, 160 * k, 260 * k, "255;250;220", 120 * k); ELI(HB.abeja[0] + 30, HB.abeja[1] - 80, 130 * k, 220 * k, "255;250;220", 90 * k); }
   if (d.m === "X") ESPECIAL[d.u].dibujo(h, e, m, T, E);
   else if (d.m === "A") {
     if (d.espejo) { const k = curva(e, h.dur); C(HB.abeja[0] - 70, HB.abeja[1] - 40, 70 * k, d.c, 90 * k); C(HB.abeja[0] - 70, HB.abeja[1] - 40, 45 * k, d.c2, 120 * k); }
@@ -1323,6 +1355,13 @@ an.hab.forEach(function (h) {
     }
   } else if (d.m === "D") {
     const crece = Math.min(1, e / 0.25), apaga = Math.max(0, Math.min(1, (h.dur - e) / 0.3));
+    if ((d.d === "charco" || d.d === "raices" || d.d === "celdas") && dib(d.d)) { // dibujos de Macarena
+      // cuando ya pegó, la jaula o las raíces quedan como marca sobre el bicho (abajo): no dibujar dos veces
+      if (d.marca && an.marcas.some(function (mk) { return mk.tipo === d.marca && mk.d === d.d && mk.resta > 0; })) { /* sigue la marca */ }
+      else if (d.d === "celdas") { const cae = suave(Math.min(1, e / 0.35)), rebote = e > 0.35 ? Math.sin(Math.min(1, (e - 0.35) / 0.2) * Math.PI) * 10 : 0; pieza("celdas", T[0] + 55, 220 + (HB.piso - 80 - 220) * cae - rebote, 50, 0, d.c, d.c2, 240 * apaga); }
+      else if (d.d === "charco") pieza("charco", T[0], HB.piso - 8, 72 * E, 0, d.c, d.c2, 255 * apaga, 0.35 + 0.65 * crece);
+      else { const sube = Math.max(0.05, suave((e - 0.1) / 0.3)); pieza("raices", T[0] + 55, HB.piso + 15 - 85 * sube, 52, 0, d.c, d.c2, 255 * apaga, sube); }
+    } else {
     ELIabajo(T[0], HB.piso, 230 * crece * E, 50 * crece * E, d.c, 200 * apaga);
     ELIabajo(T[0], HB.piso, 150 * crece * E, 30 * crece * E, d.c2, 170 * apaga);
     const sube = suave((e - 0.2) / 0.2);
@@ -1335,6 +1374,7 @@ an.hab.forEach(function (h) {
       if (d.d === "cardo") EST(px + (i % 2 ? 8 : -8), HB.piso - alto, 10, 13, 7, 0, d.c, 255 * apaga);
     }
     else for (let i = 0; i < 4; i++) { const k = (e * 2 + i * 0.25) % 1; CA(T[0] - 60 + i * 40, HB.piso - 6 - k * 14, 7 * (1 - k) + 2, d.c2, 220 * apaga); } // burbujas
+    }
   } else if (d.m === "E") {
     const k = curva(e, h.dur), ancho = 70 * E * Math.min(1, e / 0.15) * (e > h.dur - 0.25 ? (h.dur - e) / 0.25 : 1);
     if (d.horizontal) {
@@ -1343,18 +1383,25 @@ an.hab.forEach(function (h) {
     } else {
       if (d.luna) pieza("luna", T[0], 260, 40 * k, 0, d.c, d.c2);
       if (d.espiritu) { C(T[0] - 20, 320, 90 * k, d.c2, 70 * k); EST(T[0] - 20, 250, 5, 30 * k, 14 * k, 0, "255;220;80", 220 * k); }
-      if (d.espada) { const caida = suave(Math.min(1, e / 0.2)); pieza("espada", T[0], -120 + (HB.piso - 20 + 120) * caida, 40 * E, Math.PI / 2, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.3)); }
+      if (d.espada) { const caida = suave(Math.min(1, e / 0.2)); pieza("espada", T[0] + 55, -120 + (HB.piso - 20 + 120) * caida, 40 * E, Math.PI / 2, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.3)); }
       const y0 = d.luna ? 260 : 230; // el cielo de la pelea empieza abajo del perfil
+      if (d.pilar && dib(d.pilar)) { // pilar de luz dibujado, estirado de arriba al piso
+        const tam = Math.max(1, ancho * 1.4 / 0.4 / 3.4), esc = tam * 3.4 / 256, alto = (HB.piso + 25 - y0) / 256 / esc;
+        pieza(d.pilar, T[0] + 55, (y0 + HB.piso + 25) / 2, tam, 0, d.c, d.c2, 255 * Math.min(1, k * 2), alto);
+      } else {
       RA(T[0] - ancho / 2, y0, T[0] + ancho / 2, HB.piso, d.c, 170);
       RA(T[0] - ancho / 4, y0, T[0] + ancho / 4, HB.piso, d.c2, 230);
       ELI(T[0], HB.piso, ancho * 2.6, ancho * 0.6, d.c2, 200 * k);
+      }
       if (d.plumas) for (let i = 0; i < d.plumas; i++) { const q = (e * 0.9 + i / d.plumas) % 1; pieza("pluma", T[0] - 160 + i * 45, q * HB.piso, 10, Math.PI / 2 + Math.sin(e * 6 + i) * 0.6, d.c, d.c2, 220 * k); }
     }
   } else if (d.m === "F") {
+    const ondaDib = d.f === "ondas" && dib(d.onda);
     if (d.f === "ondas") for (let i = 0; i < 3; i++) {
       const p = (e - i * 0.12) / 0.35;
       if (p < 0 || p > 1.3) continue;
       const cx = m[0] + (T[0] - m[0]) * Math.min(1, p), r = (25 + 45 * p) * E, op = 230 * Math.max(0, 1 - Math.max(0, p - 1) / 0.3);
+      if (ondaDib) { pieza(d.onda, cx, m[1], r * 0.85, 0, d.c, d.c2, op); continue; }
       for (let k = 0; k < 14; k++) { const a = Math.PI * 2 * k / 14; if (d.hex) EST(cx + Math.cos(a) * r, m[1] + Math.sin(a) * r, 6, 8, 7, 30, d.c, op); else CA(cx + Math.cos(a) * r, m[1] + Math.sin(a) * r, 5, k % 2 ? d.c : d.c2, op); }
     }
     if (d.f === "nube") for (let i = 0; i < n; i++) {
@@ -1367,7 +1414,10 @@ an.hab.forEach(function (h) {
       const x = T[0] + Math.cos(ang) * rad, y = T[1] + Math.sin(ang) * rad * 0.55;
       pieza(d.d, x, y, 12 * E, ang + Math.PI / 2, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.25));
     }
-    if (d.f === "tornado") {
+    if (d.f === "tornado" && dib("tornado")) {
+      const p = Math.min(1, e / 0.45), cx = m[0] + (T[0] - m[0]) * suave(p);
+      const tt = 0.5 + 0.5 * suave(p); pieza("tornado", cx + Math.sin(e * 25) * 8, HB.piso + 5 - 80 * tt, 50 * tt, 0, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.3));
+    } else if (d.f === "tornado") {
       const p = Math.min(1, e / 0.45), cx = m[0] + (T[0] - m[0]) * suave(p);
       for (let k = 0; k < 7; k++) ELI(cx + Math.sin(e * 25 + k) * 10, HB.piso - 20 - k * 26, (40 + k * 16) * E, 18, k % 2 ? d.c : d.c2, 170 * Math.min(1, (h.dur - e) / 0.3));
     }
@@ -1376,8 +1426,10 @@ an.hab.forEach(function (h) {
 // Estallidos de las habilidades: destello, anillo de chispas de su color
 an.estallidos.forEach(function (s) { s.edad += dt; });
 an.estallidos = an.estallidos.filter(function (s) { return s.edad < 0.4; });
+const impactoDib = dib("impacto");
 an.estallidos.forEach(function (s) {
   const k = s.edad / 0.4, apaga = 1 - k;
+  if (impactoDib && s.tam >= 12) { pieza("impacto", s.x, s.y, s.tam * (0.45 + 0.5 * Math.sqrt(k)), s.tam, s.c, s.c2, 255 * Math.min(1, apaga * 1.6)); return; }
   CA(s.x, s.y, s.tam * (0.4 + 0.8 * Math.sqrt(k)), s.c, 140 * apaga * apaga);
   if (k < 0.3) CA(s.x, s.y, s.tam * 0.6 * (1 - k / 0.3), "255;255;245", 240);
   for (let i = 0; i < 10; i++) { const a = i * 0.628 + s.tam, r = s.tam * (0.4 + 1.3 * Math.sqrt(k)); CA(s.x + Math.cos(a) * r, s.y + Math.sin(a) * r, 5 * apaga + 1, s.c2, 255 * apaga); }
@@ -1405,13 +1457,23 @@ an.marcas = an.marcas.filter(function (mk) { return mk.resta > 0; });
   const t = estado.tiempo, cab = HB.cabeza(), ab = HB.abeja, hayBicho = enPelea && !muriendo;
   if (hayBicho && activas.lento) for (let i = 0; i < 3; i++) { const k = (t * 0.8 + i / 3) % 1; CA(HB.bicho[0] - 30 + i * 30, HB.piso - 60 + k * 50, 6 * (1 - k * 0.5), activas.lento.c || "240;160;20", 220 * (1 - k)); }
   if (hayBicho && activas.sangrado) for (let i = 0; i < 3; i++) { const k = (t * 1.2 + i / 3) % 1; CA(HB.bicho[0] - 25 + i * 25, cab + 40 + k * 70, 4, "200;20;30", 230 * (1 - k)); }
-  if (hayBicho && activas.atrapado) for (let i = 0; i < 5; i++) LIN(HB.bicho[0] - 60 + i * 30, HB.piso, HB.bicho[0] - 60 + i * 30 + (i % 2 ? 6 : -6), HB.piso - 34, 8, activas.atrapado.c || "250;205;90", 230);
+  if (hayBicho && activas.atrapado && (activas.atrapado.d === "celdas" || activas.atrapado.d === "raices") && dib(activas.atrapado.d)) {
+    const mk = activas.atrapado, op = 240 * Math.min(1, mk.resta / 0.3);
+    if (mk.d === "celdas") pieza("celdas", HB.bicho[0] + 55, HB.piso - 80, 50, 0, mk.c, mk.c2, op);
+    else pieza("raices", HB.bicho[0] + 55, HB.piso + 15 - 85, 52, 0, mk.c, mk.c2, op);
+  } else if (hayBicho && activas.atrapado) for (let i = 0; i < 5; i++) LIN(HB.bicho[0] - 60 + i * 30, HB.piso, HB.bicho[0] - 60 + i * 30 + (i % 2 ? 6 : -6), HB.piso - 34, 8, activas.atrapado.c || "250;205;90", 230);
   if (hayBicho && activas.aturdido) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.09; EST(HB.bicho[0] + Math.cos(a) * 40, cab - 6 + Math.sin(a) * 10, 5, 10, 4.5, t * 200, "255;230;60", 255); }
   if (hayBicho && (activas.menos || activas.desarmado)) { const y = cab - 22 + Math.sin(t * 5) * 4, x = HB.bicho[0] + 55; RA(x - 4, y - 14, x + 4, y + 4, "230;40;40"); EST(x, y + 8, 3, 12, 6, 90, "230;40;40", 255); }
-  if (activas.escudo) { C(ab[0], ab[1] - 20, 105, "150;220;255", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, "170;230;255", 120 + 60 * Math.sin(t * 4 + i)); } }
+  if (activas.escudo && efectosSpr.length) pieza("escudo", ab[0], ab[1] - 20, 50 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150); // burbuja de panal (dibujo)
+  else if (activas.escudo) { C(ab[0], ab[1] - 20, 105, "150;220;255", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, "170;230;255", 120 + 60 * Math.sin(t * 4 + i)); } }
   if (activas.cura) for (let i = 0; i < 4; i++) { const k = (t * 0.9 + i / 4) % 1, x = ab[0] - 60 + i * 40, y = ab[1] + 20 - k * 120; RA(x - 9, y - 3, x + 9, y + 3, "90;230;90", 230 * (1 - k)); RA(x - 3, y - 9, x + 3, y + 9, "90;230;90", 230 * (1 - k)); }
   if (activas.abejaAtk || activas.abejaVel) ELIabajo(ab[0], HB.piso, 150 + 12 * Math.sin(t * 6), 34, activas.abejaVel && !activas.abejaAtk ? "120;220;255" : "255;110;60", 130);
-  if (activas.invulnerable) C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), "255;220;80", 70);
+  if (activas.invulnerable) { if (dib("burbuja_dorada")) pieza("burbuja_dorada", ab[0], ab[1] - 20, 36 + 2 * Math.sin(t * 8), 0, "255;220;80", "255;255;230", 140); else C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), "255;220;80", 70); }
+  if (j.clon && j.clon.resta > 0 && an.clonPies) { // Abeja Espejo: escudo compartido y vida del clon
+    const P = an.clonPies, ap = an.clonAparece || 1;
+    if (j.clon.escudo > 0) pieza("escudo", P[0], P[1] - 75, 42 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150 * ap);
+    if (j.clon.hpMax > 0) { const k = Math.max(0, j.clon.hp / j.clon.hpMax), y = P[1] - 160; RA(P[0] - 36, y, P[0] + 36, y + 7, "20;20;30", 200 * ap); RA(P[0] - 35, y + 1, P[0] - 35 + 70 * k, y + 6, "120;210;255", 255 * ap); }
+  }
   if (activas.carga) pieza("luna", ab[0], ab[1] - 150, 12, 0, "230;40;60", "255;170;170", 220);
 }
 // lo que no se usó del dibujo de efectos, oculto
