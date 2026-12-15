@@ -1023,7 +1023,7 @@ const HB = { // dónde pasan las cosas en la pelea
   cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },
 };
 const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };
-const FIJO_EF = { llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
+const FIJO_EF = { colmena: 0, llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
 // Pieza de efecto: el dibujo efecto_<d>.png si está (SprEfecto), si no, una forma de su color
 const efectosSpr = U.todos(runtimeScene, "SprEfecto");
 let efectoUsado = 0;
