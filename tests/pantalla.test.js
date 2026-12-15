@@ -457,7 +457,7 @@ console.log("Animación de habilidades y poderes:");
   const lanz = gdjs.abeja.BALANCE.habilidades.map((h, k) => ({ hab: k })).concat(poderes.map((n) => ({ poder: n })));
   let id = 90000, salieron = 0, esperando = 0;
   for (const l of lanz) {
-    jm.descansando = 0; jm.monstruosRestantes = Math.max(1, jm.monstruosRestantes); jm.monstruoHp = 1e30;
+    jm.descansando = 0; jm.monstruosRestantes = Math.max(1, jm.monstruosRestantes); jm.monstruoHp = 1e30; jm.abejaHp = jm.stats.hp; // ahora pegan todos los bichos de la tanda: que la abeja no muera en la prueba
     l.id = ++id; jm.lanzamientos.push(l);
     jm.golpes.push({ dano: 5, tipo: l.poder ? "poder" : "habilidad", lugar: -1, mata: false, lanz: l.id });
     frame();

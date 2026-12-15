@@ -477,7 +477,7 @@ const MOV = {
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
   vsDur: 2.2, vsJunta: 0.35, vsDestello: 0.3, vsRebote: 0.4,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha
-  colaPaso: 52, colaAlto: 16, colaTam: 0.7,                      // oleadas de 3: los que esperan, atrás del primero (separación, altura y tamaño)
+  colaPaso: 62, colaAlto: 4, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
   impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -653,7 +653,13 @@ j.golpes.splice(0).forEach(function (gp) {
     const h = gp.lanz ? habDe(gp.lanz) : null;
     if (h) h.golpes.push(gp); else pegar(gp);
   }
-  if (gp.mata) {
+  if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar
+    const xa = 540 + MOV.colaPaso * gp.atras;
+    for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
+    for (let i = 0; i < MOV.monedas; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "moneda", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8, vy: Math.sin(ang) * v, a: 0, va: 0, edad: 0 }); }
+    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas; an.chispas.push({ x: xa, y: 394 + BAJA, vx: Math.cos(ang) * 220, vy: Math.sin(ang) * 220 - 100, edad: 0 }); }
+    if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
+  } else if (gp.mata) {
     an.muertoNombre = an.frenteNombre || an.muertoNombre; // el que murió (el de adelante en el cuadro anterior)
     // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
     const sale = function (tipo, i, n) {
@@ -914,8 +920,10 @@ an.frenteAntes = frente;
     if (!ver) return;
     const nombre = nombreBicho(j.bicho());
     if (spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
-    const t = 140 * MOV.colaTam, cx = 540 + MOV.colaPaso * (i + 1) + entraCola * MOV.entradaDist;
-    const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (i + 1) * 1.7)) * MOV.saltoMonstruo;
+    // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)
+    const embiste = curva(an.ataque - 0.06 * (i + 1), MOV.ataqueDur) * MOV.ataqueDist;
+    const t = 140 * MOV.colaTam, cx = 540 + MOV.colaPaso * (i + 1) + entraCola * MOV.entradaDist - embiste;
+    const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (i + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
     spr.setScale(t / 280); spr.setX(cx - t / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * (i + 1) - salto);
     if (spr.setOpacity) spr.setOpacity(230);
   });
@@ -1560,7 +1568,7 @@ U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : 
 {
   estado.numeros = estado.numeros || [];
   llegadas.forEach(function (gp) {
-    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 480 + Math.random() * 90, y: 340 + BAJA + Math.random() * 50, vx: (Math.random() - 0.3) * 120, vy: -MOV.numVel });
+    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 480 + (gp.atras ? MOV.colaPaso * gp.atras : 0) + Math.random() * 90, y: 340 + BAJA + Math.random() * 50, vx: (Math.random() - 0.3) * 120, vy: -MOV.numVel });
   });
   estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });
   estado.numeros = estado.numeros.filter(function (n) { return n.edad < MOV.numDur; }).slice(-8);
