@@ -572,7 +572,7 @@ const ESP_T = {
   sol: [[0.55, 0.7, 0.85], 1.3],
   perforante: [[0.62], 1.15],
   remolino: [[0.55, 0.65, 0.75, 0.85, 0.95, 1.05], 1.4],
-  espejo: [[0.6, 0.7, 0.8], 1.25],
+  espejo: [[], 0.7],
   petalos: [[0.7, 0.8, 0.9, 1.0, 1.15], 1.55],
   dragon: [[0.65, 0.78, 0.91, 1.04], 1.45],
   luna: [[0.7, 0.85, 1.0], 1.45],
@@ -644,6 +644,9 @@ j.golpes.splice(0).forEach(function (gp) {
     if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0; // el brazo hace el movimiento completo y vuelve a su lugar
     // el tiro sale recién cuando termina el impulso (edad negativa = todavía no salió)
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });
+  } else if (gp.tipo === "clon") { // Abeja Espejo: el clon dispara como la abeja
+    an.clonDisparo = 0;
+    if (lleno) pegar(gp); else an.balas.push({ lugar: -2, edad: -MOV.anticipo, dur: MOV.tiroDur, gp: gp });
   } else { // habilidades y poderes: pegan cuando llega su animación
     const h = gp.lanz ? habDe(gp.lanz) : null;
     if (h) h.golpes.push(gp); else pegar(gp);
@@ -859,6 +862,28 @@ if (sprAbeja) {
   R(110, 290 + BAJA, 270, 450 + BAJA, "255;209;26");
   R(150, 290 + BAJA, 175, 450 + BAJA, "0;0;0"); R(205, 290 + BAJA, 230, 450 + BAJA, "0;0;0");
 }
+// Abeja Espejo: el clon (copia brillante de la abeja, atrás y un poco arriba) flota y dispara mientras dura
+{
+  const sprClon = obj("SprClon"), resta = j.clon ? j.clon.resta : 0;
+  if (an.clonDisparo === undefined) an.clonDisparo = 9;
+  an.clonDisparo += dt;
+  const ver = !!sprClon && resta > 0;
+  U.mostrar(sprClon, ver);
+  if (ver) {
+    const skin = j.skinAbeja(), probar = skin === "base" ? ["base"] : j.skinsAlternativas();
+    if (sprClon.__skin !== skin) { sprClon.__skin = skin; for (let k = 0; k < probar.length; k++) { sprClon.setAnimationName(probar[k]); if (sprClon.getAnimationName() === probar[k]) break; } }
+    const aparece = Math.min(1, (10 - resta) / 0.3, resta / 0.4), pd = pose(an.clonDisparo, CLAVES_DISPARO);
+    const e = 0.45 * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);
+    const pies = [118 + pd[2], 454 + BAJA - 62 - Math.sin(estado.tiempo * 2.6) * 6]; // atrás de la abeja, flotando
+    sprClon.setScaleX(sx); sprClon.setScaleY(sy); sprClon.setX(pies[0] - 160 * sx); sprClon.setY(pies[1] - 318 * sy);
+    if (sprClon.setAngle) sprClon.setAngle(pd[1]);
+    if (sprClon.setOpacity) sprClon.setOpacity(170 * aparece);
+    U.ponerColor(sprClon, "170;225;255"); // tinte celeste de reflejo
+    an.manoClon = [pies[0] + (MOV.manoX - 160) * sx, pies[1] + (MOV.manoY - 318) * sy];
+    C(pies[0], pies[1] - 75, 85 + 6 * Math.sin(estado.tiempo * 5), "200;240;255", 60 * aparece); // brillo detrás
+    if (Math.random() < dt * 10) an.estallidos.push({ x: pies[0] + (Math.random() - 0.5) * 90, y: pies[1] - Math.random() * 150, edad: 0.2, tam: 8, c: "220;245;255", c2: "255;255;255" }); // chispitas
+  }
+}
 R(100, 266, 280, 282, "0;0;0", 170);
 R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, "51;217;51");
 if (j.escudo && j.escudo.hp > 0) R(100, 262, 100 + 180 * Math.min(1, j.escudo.hp / s.hp), 267, "190;235;255"); // escudo (franja celeste arriba de la vida)
@@ -937,8 +962,9 @@ an.balas.forEach(function (b) {
   if (b.edad < 0) return; // todavía está en el impulso
   const p = Math.min(1, b.edad / b.dur);
   if (b.lugar < 0) {
-    const m = an.mano || [232, 389 + BAJA], x1 = 515, y1 = 385 + BAJA, critico = b.gp.tipo === "critico";
-    const color = critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);
+    const clon = b.lugar === -2;
+    const m = clon ? (an.manoClon || [150, 340 + BAJA]) : an.mano || [232, 389 + BAJA], x1 = 515, y1 = 385 + BAJA, critico = b.gp.tipo === "critico";
+    const color = clon ? "170;225;255" : critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);
     for (let k = 5; k >= 0; k--) { // estela de fuego: círculos más chicos y transparentes atrás
       const q = Math.max(0, p - k * 0.06), x = m[0] + (x1 - m[0]) * q, y = m[1] + (y1 - m[1]) * q;
       C(x, y, r * (1 - k * 0.13), k > 2 ? "255;120;30" : color, k === 0 ? 255 : 150 - k * 22);
@@ -1102,16 +1128,11 @@ const ESPECIAL = {
       pieza("aguijon", x, y, 14 * E, Math.atan2(T[1] - y0, T[0] - x0), "255;200;40", "255;245;180");
     }
   } },
-  espejo: { dibujo: function (h, e, m, T, E) {
-    const ab = HB.abeja, k = suave(e / 0.3), apaga = Math.min(1, (h.dur - e) / 0.3);
-    [[-95, -60], [-60, 70], [-120, 0]].forEach(function (o, i) { // tres espejos de panal con una abeja fantasma adentro
-      const x = ab[0] + o[0] * k + 40, y = ab[1] - 20 + o[1] * k;
-      EST(x, y, 6, 52 * k, 46 * k, 30, "200;240;255", 120 * apaga); EST(x, y, 6, 44 * k, 39 * k, 30, "120;180;230", 90 * apaga);
-      C(x, y + 6, 22 * k, "255;215;60", 120 * apaga); C(x, y - 18, 16 * k, "255;225;90", 120 * apaga); // la abeja reflejada
-      const sale = 0.4 + i * 0.1, p = (e - sale) / 0.2;
-      if (p > 0 && p < 1) { const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p; LIN(x, y, px, py, 8, "220;245;255", 200); pieza("aguijon", px, py, 15 * E, Math.atan2(T[1] - y, T[0] - x), "200;240;255", "255;255;255"); }
-    });
-    if (e < 0.15) RA(0, 0, 720, 702, "220;245;255", 120 * (1 - e / 0.15)); // destello del espejo
+  espejo: { dibujo: function (h, e, m, T, E) { // aparece el clon: un espejo de panal que brilla y se rompe en chispitas
+    const x = HB.abeja[0] - 95, y = HB.abeja[1] - 45, k = suave(e / 0.25), rompe = Math.max(0, (e - 0.3) / 0.4);
+    if (rompe <= 0) { EST(x, y, 6, 95 * k, 84 * k, 30, "200;240;255", 140); EST(x, y, 6, 80 * k, 71 * k, 30, "235;250;255", 110); }
+    else for (let i = 0; i < 14; i++) { const a = i * 0.45, r = 40 + 120 * rompe; EST(x + Math.cos(a) * r, y + Math.sin(a) * r, 6, 9, 8, 30 + e * 300, "200;240;255", 255 * (1 - rompe)); }
+    if (e < 0.15) RA(0, 0, 720, 702, "220;245;255", 120 * (1 - e / 0.15));
   } },
   petalos: { dibujo: function (h, e, m, T, E) {
     const ab = HB.abeja, n = 16;
@@ -1469,7 +1490,7 @@ U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : 
   estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });
   estado.numeros = estado.numeros.filter(function (n) { return n.edad < MOV.numDur; }).slice(-8);
   const textos = U.todos(runtimeScene, "TxtDano");
-  const COLOR = { abeja: "255;255;255", critico: "255;80;60", companero: "150;230;255", habilidad: "255;220;60", poder: "255;150;30" };
+  const COLOR = { abeja: "255;255;255", critico: "255;80;60", companero: "150;230;255", habilidad: "255;220;60", poder: "255;150;30", clon: "170;225;255" };
   textos.forEach(function (t, i) {
     const n = estado.numeros[i];
     U.mostrar(t, !!n && (enPelea || muriendo));

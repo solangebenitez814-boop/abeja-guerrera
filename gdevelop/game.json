@@ -9223,6 +9223,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprClon",
+          "persistentUuid": "3ce584c8-001f-534c-b75d-a6345b865841",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprAbejaAlas",
           "persistentUuid": "f281bbc9-f986-52bd-a833-2f668b8e51cf",
           "width": 0,
@@ -16465,6 +16480,1519 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprClon",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "base",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_base.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_arquero_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_aventurera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_espadachin_oscuridad_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_luz_despertar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_100.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_150",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_150.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_200",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_200.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_50.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_70.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_oscuridad_despertar",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_mago_oscuridad_despertar.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -52949,6 +54477,9 @@
             "objectName": "SprAbeja"
           },
           {
+            "objectName": "SprClon"
+          },
+          {
             "objectName": "SprAbejaAlas"
           },
           {
@@ -53928,6 +55459,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -53975,6 +55507,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -54162,6 +55695,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -54296,6 +55839,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -55946,7 +57494,7 @@
             "  sol: [[0.55, 0.7, 0.85], 1.3],",
             "  perforante: [[0.62], 1.15],",
             "  remolino: [[0.55, 0.65, 0.75, 0.85, 0.95, 1.05], 1.4],",
-            "  espejo: [[0.6, 0.7, 0.8], 1.25],",
+            "  espejo: [[], 0.7],",
             "  petalos: [[0.7, 0.8, 0.9, 1.0, 1.15], 1.55],",
             "  dragon: [[0.65, 0.78, 0.91, 1.04], 1.45],",
             "  luna: [[0.7, 0.85, 1.0], 1.45],",
@@ -56018,6 +57566,9 @@
             "    if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0; // el brazo hace el movimiento completo y vuelve a su lugar",
             "    // el tiro sale recién cuando termina el impulso (edad negativa = todavía no salió)",
             "    if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });",
+            "  } else if (gp.tipo === \"clon\") { // Abeja Espejo: el clon dispara como la abeja",
+            "    an.clonDisparo = 0;",
+            "    if (lleno) pegar(gp); else an.balas.push({ lugar: -2, edad: -MOV.anticipo, dur: MOV.tiroDur, gp: gp });",
             "  } else { // habilidades y poderes: pegan cuando llega su animación",
             "    const h = gp.lanz ? habDe(gp.lanz) : null;",
             "    if (h) h.golpes.push(gp); else pegar(gp);",
@@ -56233,6 +57784,28 @@
             "  R(110, 290 + BAJA, 270, 450 + BAJA, \"255;209;26\");",
             "  R(150, 290 + BAJA, 175, 450 + BAJA, \"0;0;0\"); R(205, 290 + BAJA, 230, 450 + BAJA, \"0;0;0\");",
             "}",
+            "// Abeja Espejo: el clon (copia brillante de la abeja, atrás y un poco arriba) flota y dispara mientras dura",
+            "{",
+            "  const sprClon = obj(\"SprClon\"), resta = j.clon ? j.clon.resta : 0;",
+            "  if (an.clonDisparo === undefined) an.clonDisparo = 9;",
+            "  an.clonDisparo += dt;",
+            "  const ver = !!sprClon && resta > 0;",
+            "  U.mostrar(sprClon, ver);",
+            "  if (ver) {",
+            "    const skin = j.skinAbeja(), probar = skin === \"base\" ? [\"base\"] : j.skinsAlternativas();",
+            "    if (sprClon.__skin !== skin) { sprClon.__skin = skin; for (let k = 0; k < probar.length; k++) { sprClon.setAnimationName(probar[k]); if (sprClon.getAnimationName() === probar[k]) break; } }",
+            "    const aparece = Math.min(1, (10 - resta) / 0.3, resta / 0.4), pd = pose(an.clonDisparo, CLAVES_DISPARO);",
+            "    const e = 0.45 * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);",
+            "    const pies = [118 + pd[2], 454 + BAJA - 62 - Math.sin(estado.tiempo * 2.6) * 6]; // atrás de la abeja, flotando",
+            "    sprClon.setScaleX(sx); sprClon.setScaleY(sy); sprClon.setX(pies[0] - 160 * sx); sprClon.setY(pies[1] - 318 * sy);",
+            "    if (sprClon.setAngle) sprClon.setAngle(pd[1]);",
+            "    if (sprClon.setOpacity) sprClon.setOpacity(170 * aparece);",
+            "    U.ponerColor(sprClon, \"170;225;255\"); // tinte celeste de reflejo",
+            "    an.manoClon = [pies[0] + (MOV.manoX - 160) * sx, pies[1] + (MOV.manoY - 318) * sy];",
+            "    C(pies[0], pies[1] - 75, 85 + 6 * Math.sin(estado.tiempo * 5), \"200;240;255\", 60 * aparece); // brillo detrás",
+            "    if (Math.random() < dt * 10) an.estallidos.push({ x: pies[0] + (Math.random() - 0.5) * 90, y: pies[1] - Math.random() * 150, edad: 0.2, tam: 8, c: \"220;245;255\", c2: \"255;255;255\" }); // chispitas",
+            "  }",
+            "}",
             "R(100, 266, 280, 282, \"0;0;0\", 170);",
             "R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, \"51;217;51\");",
             "if (j.escudo && j.escudo.hp > 0) R(100, 262, 100 + 180 * Math.min(1, j.escudo.hp / s.hp), 267, \"190;235;255\"); // escudo (franja celeste arriba de la vida)",
@@ -56311,8 +57884,9 @@
             "  if (b.edad < 0) return; // todavía está en el impulso",
             "  const p = Math.min(1, b.edad / b.dur);",
             "  if (b.lugar < 0) {",
-            "    const m = an.mano || [232, 389 + BAJA], x1 = 515, y1 = 385 + BAJA, critico = b.gp.tipo === \"critico\";",
-            "    const color = critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);",
+            "    const clon = b.lugar === -2;",
+            "    const m = clon ? (an.manoClon || [150, 340 + BAJA]) : an.mano || [232, 389 + BAJA], x1 = 515, y1 = 385 + BAJA, critico = b.gp.tipo === \"critico\";",
+            "    const color = clon ? \"170;225;255\" : critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);",
             "    for (let k = 5; k >= 0; k--) { // estela de fuego: círculos más chicos y transparentes atrás",
             "      const q = Math.max(0, p - k * 0.06), x = m[0] + (x1 - m[0]) * q, y = m[1] + (y1 - m[1]) * q;",
             "      C(x, y, r * (1 - k * 0.13), k > 2 ? \"255;120;30\" : color, k === 0 ? 255 : 150 - k * 22);",
@@ -56476,16 +58050,11 @@
             "      pieza(\"aguijon\", x, y, 14 * E, Math.atan2(T[1] - y0, T[0] - x0), \"255;200;40\", \"255;245;180\");",
             "    }",
             "  } },",
-            "  espejo: { dibujo: function (h, e, m, T, E) {",
-            "    const ab = HB.abeja, k = suave(e / 0.3), apaga = Math.min(1, (h.dur - e) / 0.3);",
-            "    [[-95, -60], [-60, 70], [-120, 0]].forEach(function (o, i) { // tres espejos de panal con una abeja fantasma adentro",
-            "      const x = ab[0] + o[0] * k + 40, y = ab[1] - 20 + o[1] * k;",
-            "      EST(x, y, 6, 52 * k, 46 * k, 30, \"200;240;255\", 120 * apaga); EST(x, y, 6, 44 * k, 39 * k, 30, \"120;180;230\", 90 * apaga);",
-            "      C(x, y + 6, 22 * k, \"255;215;60\", 120 * apaga); C(x, y - 18, 16 * k, \"255;225;90\", 120 * apaga); // la abeja reflejada",
-            "      const sale = 0.4 + i * 0.1, p = (e - sale) / 0.2;",
-            "      if (p > 0 && p < 1) { const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p; LIN(x, y, px, py, 8, \"220;245;255\", 200); pieza(\"aguijon\", px, py, 15 * E, Math.atan2(T[1] - y, T[0] - x), \"200;240;255\", \"255;255;255\"); }",
-            "    });",
-            "    if (e < 0.15) RA(0, 0, 720, 702, \"220;245;255\", 120 * (1 - e / 0.15)); // destello del espejo",
+            "  espejo: { dibujo: function (h, e, m, T, E) { // aparece el clon: un espejo de panal que brilla y se rompe en chispitas",
+            "    const x = HB.abeja[0] - 95, y = HB.abeja[1] - 45, k = suave(e / 0.25), rompe = Math.max(0, (e - 0.3) / 0.4);",
+            "    if (rompe <= 0) { EST(x, y, 6, 95 * k, 84 * k, 30, \"200;240;255\", 140); EST(x, y, 6, 80 * k, 71 * k, 30, \"235;250;255\", 110); }",
+            "    else for (let i = 0; i < 14; i++) { const a = i * 0.45, r = 40 + 120 * rompe; EST(x + Math.cos(a) * r, y + Math.sin(a) * r, 6, 9, 8, 30 + e * 300, \"200;240;255\", 255 * (1 - rompe)); }",
+            "    if (e < 0.15) RA(0, 0, 720, 702, \"220;245;255\", 120 * (1 - e / 0.15));",
             "  } },",
             "  petalos: { dibujo: function (h, e, m, T, E) {",
             "    const ab = HB.abeja, n = 16;",
@@ -56843,7 +58412,7 @@
             "  estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });",
             "  estado.numeros = estado.numeros.filter(function (n) { return n.edad < MOV.numDur; }).slice(-8);",
             "  const textos = U.todos(runtimeScene, \"TxtDano\");",
-            "  const COLOR = { abeja: \"255;255;255\", critico: \"255;80;60\", companero: \"150;230;255\", habilidad: \"255;220;60\", poder: \"255;150;30\" };",
+            "  const COLOR = { abeja: \"255;255;255\", critico: \"255;80;60\", companero: \"150;230;255\", habilidad: \"255;220;60\", poder: \"255;150;30\", clon: \"170;225;255\" };",
             "  textos.forEach(function (t, i) {",
             "    const n = estado.numeros[i];",
             "    U.mostrar(t, !!n && (enPelea || muriendo));",
@@ -78322,6 +79891,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -78369,6 +79939,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -78556,6 +80127,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -78690,6 +80271,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -91479,6 +93065,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -91526,6 +93113,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -91713,6 +93301,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -91847,6 +93445,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -100920,6 +102523,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -100967,6 +102571,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -101154,6 +102759,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -101288,6 +102903,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -109638,6 +111258,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -109685,6 +111306,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -109872,6 +111494,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -110006,6 +111638,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -116464,6 +118101,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -116511,6 +118149,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -116698,6 +118337,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -116832,6 +118481,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",
@@ -121168,6 +122822,7 @@
             "    if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;",
             "    const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM",
             "    const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas \"cada N habilidades\" (como LoM)",
+            "    const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM \"Ataque Clon\"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)",
             "    const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)",
             "    const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto",
             "    const TOPE_PUNTOS = 0.5;           // ... hasta 50 %",
@@ -121215,6 +122870,7 @@
             "      _timerAutoColmena: 0,",
             "      golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla",
             "      lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima",
+            "      clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el \"Ataque Clon\" de LoM)",
             "      _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación",
             "    };",
             "    const g = j.guardado;",
@@ -121402,6 +123058,16 @@
             "        if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo",
             "      }",
             "",
+            "      // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)",
+            "      if (j.clon && j.clon.resta > 0) {",
+            "        j.clon.resta -= dt; j.clon.timer += dt;",
+            "        while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {",
+            "          j.clon.timer -= intervaloAbeja;",
+            "          const cc = sale(s.critico - M.ignorarCritico);",
+            "          pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), \"hab\", \"clon\");",
+            "        }",
+            "      }",
+            "",
             "      // Cada compañero pega solo, con su velocidad de ataque",
             "      const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos(\"companeros\");",
             "      for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {",
@@ -121536,6 +123202,11 @@
             "      const k = g.equipados.habilidades[i];",
             "      j._timerHabilidades[i] -= H[k].enfriamiento;",
             "      lanzar({ hab: k });",
+            "      if (H[k].nombre === \"Abeja Espejo\") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG",
+            "        j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };",
+            "        j._lanzActual = 0;",
+            "        return habilidadLanzada();",
+            "      }",
             "      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad",
             "      pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), \"hab\", \"habilidad\");",
             "      if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, \"comp\", \"companero\"); // Luciérnaga: explota el enemigo",

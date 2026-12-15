@@ -467,6 +467,16 @@ console.log("Animación de habilidades y poderes:");
     if (!an.hab.some((x) => x.id === l.id)) salieron++;
   }
   check(esperando === lanz.length, "el número de cada habilidad espera a que llegue su animación (" + esperando + "/" + lanz.length + ")");
+  { // Abeja Espejo: aparece el clon y pega con ataques básicos
+    const g = jm.guardado, k = gdjs.abeja.BALANCE.habilidades.findIndex((h) => h.nombre === "Abeja Espejo");
+    g.equipados.habilidades[0] = k; g.misHabilidades[k] = { nivel: 1, copias: 0 }; jm._timerHabilidades[0] = 999; g.autoHabilidades = false;
+    jm.descansando = 0; jm.monstruoHp = 1e30; jm.monstruosRestantes = Math.max(1, jm.monstruosRestantes);
+    const uso = jm.usarHabilidad(0);
+    let vio = false, clonPega = 0;
+    for (let f = 0; f < 240; f++) { jm.monstruoHp = 1e30; jm.abejaHp = jm.stats.hp; frame(); if (!actual.objetos.SprClon[0].oculto) vio = true; clonPega += (est.numeros || []).filter((n) => n.tipo === "clon" && n.edad < 0.02).length; }
+    check(uso && vio && clonPega > 0, "Abeja Espejo: aparece el clon y dispara (" + clonPega + " tiros en 4 s)");
+    g.equipados.habilidades[0] = -1; g.autoHabilidades = true; jm.clon.resta = 0;
+  }
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }
 tocar("BtnReiniciar"); frame();
