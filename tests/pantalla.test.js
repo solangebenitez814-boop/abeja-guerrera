@@ -86,20 +86,35 @@ for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/
 check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 const vis = (n) => (actual.objetos[n] || []).filter((o) => !o.oculto).length;
+const eq = (k) => actual.objetos.SprEquipo[k];
 tocar("BtnColmena"); frame();
-check(oculto("BtnEquipar") && vis("SprHumoMiel") >= 1 && vis("SprHumoIcono") === 1 && (actual.objetos.SprColmena[0].sx !== actual.objetos.SprColmena[0].sy),
+check(oculto("BtnEquipar") && vis("SprHumoMiel") >= 1 && !eq(12).oculto && /^(arma_aguijon|[a-z]+)_\d\d_[a-d]$/.test(eq(12).anim) && (actual.objetos.SprColmena[0].sx !== actual.objetos.SprColmena[0].sy),
   "tocar la colmena: se sacude y sale humo de miel con el ítem (todavía sin ventana)");
 for (let i = 0; i < 40; i++) frame();
-check(vis("SprHumoMiel") === 14 && vis("SprBrilloMiel") > 0 && vis("SprGotaMiel") === 4 && actual.objetos.SprHumoIcono[0].y < 1000, "el ítem queda flotando sobre la nube de miel: " + Math.round(actual.objetos.SprHumoIcono[0].y));
+check(vis("SprHumoMiel") === 14 && vis("SprBrilloMiel") > 0 && vis("SprGotaMiel") === 4 && eq(12).y > 850 && eq(12).y < 1000, "el ítem (con su dibujo " + eq(12).anim + ") queda flotando sobre la nube de miel: " + Math.round(eq(12).y));
 check(!oculto("BtnEquipar"), "después se abre Comparar");
 tocarEn(360, 1240);
-check(oculto("BtnEquipar") && vis("SprHumoIcono") === 1, "tocar afuera cierra Comparar y el ítem sigue en el humo");
+check(oculto("BtnEquipar") && !eq(12).oculto, "tocar afuera cierra Comparar y el ítem sigue en el humo");
 tocarEn(360, 975);
 check(!oculto("BtnEquipar") && !oculto("TxtCmpCinta", 1) && txt("TxtCmpCinta", 1) === "NUEVO" && /\[.+\]$/.test(txt("TxtCmpNombre", 1)) && /^Nv \d+$/.test(txt("TxtCmpNivel", 1)) && txt("TxtCmpEtiqueta", 0) === "Vida",
   "tocar la colmena abre Comparar equipo (actual arriba, nuevo abajo): " + txt("TxtCmpNombre", 1) + " | " + txt("TxtCmpPoder"));
 check(txt("BtnDescartar").startsWith("Vender") && txt("BtnEquipar") === "Equipar", "botones Vender y Equipar");
 tocar("BtnEquipar");
 check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.startsWith("Nv ")) && vis("SprHumoIcono") === 0, "equipar lo pone en el panel de equipo (y se va el humo)");
+{
+  const jm = global.gdjs.abeja.estado.juego, B = global.gdjs.abeja.BALANCE;
+  const iArma = B.equipo.findIndex((e) => e.nombre === "Arma"), iAnt = B.equipo.findIndex((e) => e.nombre === "Antifaz"), iCasco = B.equipo.findIndex((e) => e.nombre === "Casco");
+  const ponerItem = (esp, rareza, diseno) => { jm.guardado.equipo[esp] = Object.assign({}, jm.guardado.equipo.find((x) => x) || {}, { espacio: esp, rareza: rareza, diseno: diseno, nivel: 1 }); };
+  ponerItem(iArma, 4, 1); ponerItem(iAnt, 11, 5); ponerItem(iCasco, 2, 3); frame();
+  check(!eq(iArma).oculto && eq(iArma).anim === "arma_aguijon_05_b" && eq(iAnt).anim === "antifaz_12_c" && eq(iCasco).anim === "casco_03_d", "el panel muestra el dibujo de cada pieza (rareza y diseño): " + [eq(iArma).anim, eq(iAnt).anim, eq(iCasco).anim].join(", "));
+  check(!eq(13).oculto && eq(13).anim === "arma_aguijon_05_b" && !eq(14).oculto && eq(14).anim === "antifaz_12_c", "la abeja lleva el arma en la mano y el antifaz puesto (el casco no)");
+  const abeja = actual.objetos.SprAbeja[0];
+  check(eq(13).x > abeja.x + 40 && eq(14).y < abeja.y + 120 && eq(14).y > abeja.y - 20, "arma a la derecha, antifaz a la altura de la cara: arma " + Math.round(eq(13).x) + " antifaz y " + Math.round(eq(14).y) + " abeja " + Math.round(abeja.x) + "," + Math.round(abeja.y));
+  jm.guardado.clase = 1; jm.guardado.camino = 2; frame();
+  check(eq(13).anim === "arma_mago_oscuridad_05_b", "con clase y camino el arma es de su familia: " + eq(13).anim);
+  jm.guardado.clase = 0; jm.guardado.camino = 0; jm.guardado.equipo[iArma] = null; jm.guardado.equipo[iAnt] = null; jm.guardado.equipo[iCasco] = null; frame();
+  check(eq(13).oculto && eq(14).oculto, "sin arma ni antifaz no se dibuja nada");
+}
 tocar("BtnColmena"); for (let i = 0; i < 40; i++) frame(); tocar("BtnDescartar");
 check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");

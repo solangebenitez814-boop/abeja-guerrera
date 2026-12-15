@@ -657,8 +657,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       it.extras.push({ codigo: x.codigo, valor: j.extraMaximo(x.codigo, rareza) * (minimo + (1 - minimo) * azar()) });
     }
     it.valor = j.poderItem(it);
+    it.diseno = Math.floor(azar() * 12); // dibujo al azar (la pantalla usa diseno % cantidad de dibujos de esa pieza)
     return it;
   }
+  // Familia de armas del personaje (hilo de arte): aguijon hasta elegir clase; después clase y camino
+  j.familiaArma = function () {
+    if (!g.clase) return "aguijon";
+    return ["", "mago", "arquero", "espadachin"][g.clase] + (g.camino ? ["", "_luz", "_oscuridad"][g.camino] : "");
+  };
   // Partidas viejas: ítems con un solo stat → se recalculan con Vida + ATK + DEF (sin extras)
   function arreglarItem(it) {
     if (it && it.hp !== undefined && !it.nombre && B.equipo[it.espacio]) it.nombre = j.nombreItem(it.espacio, it.rareza); // ítems sin nombre

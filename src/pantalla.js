@@ -40,6 +40,73 @@ const CASILLAS = [
 const centroCasilla = function (c) { return { x: PANEL.x + c[1] * PANEL.escX, y: PANEL.y + c[2] * PANEL.esc }; };
 const LADO = 150 * PANEL.esc; // lado de un casillero en pantalla
 const sinTilde = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+// Dibujos del equipo (hilo de arte, 15-dic): cuántos diseños (letras) tiene cada pieza y cada familia de armas
+const DISENOS = {"antifaz": ["a", "b", "c"], "brazalete": ["a", "b", "c"], "casco": ["a", "b", "c", "d"], "cinturon": ["a", "b", "c"], "guantes": ["a", "b", "c"], "hombreras": ["a", "b"], "pantalones": ["a", "b"], "pechera": ["a", "b"], "zapatos": ["a", "b"]};
+const DISENOS_ARMA = {"aguijon": ["a", "b", "c", "d"], "arquero": ["a", "b", "c"], "arquero_luz": ["a", "b", "c"], "arquero_oscuridad": ["a", "b", "c", "d"], "espadachin": ["a", "b", "c"], "espadachin_luz": ["a", "b", "c", "d"], "espadachin_oscuridad": ["a", "b", "c", "d"], "mago": ["a", "b", "c", "d"], "mago_luz": ["a", "b", "c", "d"], "mago_oscuridad": ["a", "b", "c", "d"]};
+// Anclajes sobre la skin de 320 (hilo de arte): [arma x, y, tam, antifaz x, y, tam]. El agarre del arma es el punto
+// AGARRE del ícono (fracción) y va en el puño; el antifaz va centrado. El casco NO se dibuja en el personaje (Macarena).
+const AGARRE = [0.22, 0.78];
+const ANCLAJES = {
+  base: [252, 200, 188, 198, 120, 104],
+  aventurera: [240, 213, 169, 195, 142, 93],
+  mago: [238, 212, 169, 191, 142, 90],
+  arquero: [247, 203, 156, 191, 128, 90],
+  espadachin: [252, 197, 188, 198, 121, 104],
+  mago_luz_50: [238, 215, 153, 186, 163, 81],
+  mago_luz_70: [252, 190, 162, 182, 142, 85],
+  mago_luz_100: [245, 152, 156, 166, 112, 65],
+  mago_luz_150: [225, 198, 130, 162, 154, 70],
+  mago_luz_200: [245, 166, 143, 165, 130, 93],
+  mago_luz_despertar: [250, 168, 140, 165, 101, 93],
+  mago_oscuridad_50: [240, 206, 156, 185, 155, 78],
+  mago_oscuridad_70: [240, 178, 166, 172, 131, 101],
+  mago_oscuridad_100: [245, 158, 134, 176, 121, 74],
+  mago_oscuridad_150: [237, 181, 150, 172, 121, 85],
+  mago_oscuridad_200: [245, 168, 136, 172, 130, 70],
+  mago_oscuridad_despertar: [255, 156, 143, 167, 111, 108],
+  arquero_luz_50: [237, 213, 150, 188, 153, 85],
+  arquero_luz_70: [250, 191, 162, 188, 130, 88],
+  arquero_luz_100: [250, 158, 156, 176, 107, 81],
+  arquero_luz_150: [242, 183, 143, 170, 145, 70],
+  arquero_luz_200: [237, 161, 124, 164, 125, 82],
+  arquero_luz_despertar: [260, 146, 143, 172, 101, 70],
+  arquero_oscuridad_50: [237, 211, 162, 190, 153, 78],
+  arquero_oscuridad_70: [255, 186, 176, 181, 128, 90],
+  arquero_oscuridad_100: [255, 156, 169, 168, 105, 98],
+  arquero_oscuridad_150: [242, 173, 147, 167, 130, 78],
+  arquero_oscuridad_200: [250, 148, 136, 171, 105, 65],
+  arquero_oscuridad_despertar: [260, 140, 147, 174, 88, 81],
+  espadachin_luz_50: [245, 203, 156, 186, 157, 81],
+  espadachin_luz_70: [250, 181, 153, 181, 141, 81],
+  espadachin_luz_100: [250, 156, 160, 171, 118, 81],
+  espadachin_luz_150: [245, 181, 134, 168, 139, 67],
+  espadachin_luz_200: [247, 166, 136, 171, 126, 74],
+  espadachin_luz_despertar: [265, 141, 136, 181, 101, 81],
+  espadachin_oscuridad_50: [237, 216, 156, 190, 152, 85],
+  espadachin_oscuridad_70: [252, 183, 160, 181, 130, 96],
+  espadachin_oscuridad_100: [250, 166, 130, 180, 113, 85],
+  espadachin_oscuridad_150: [247, 178, 140, 170, 133, 78],
+  espadachin_oscuridad_200: [250, 158, 150, 164, 124, 82],
+  espadachin_oscuridad_despertar: [255, 146, 162, 171, 95, 90],
+};
+// nombre de la animación de SprEquipo para un ítem (null si no hay dibujo)
+const animEquipo = function (it) {
+  if (!it || !A.BALANCE.equipo[it.espacio]) return null;
+  const pieza = sinTilde(A.BALANCE.equipo[it.espacio].nombre), rr = String(it.rareza + 1).padStart(2, "0");
+  if (pieza === "arma") { const fam = j.familiaArma(), l = DISENOS_ARMA[fam]; return l ? "arma_" + fam + "_" + rr + "_" + l[(it.diseno || 0) % l.length] : null; }
+  const l = DISENOS[pieza]; return l ? pieza + "_" + rr + "_" + l[(it.diseno || 0) % l.length] : null;
+};
+// pone un SprEquipo (índice k) con su dibujo centrado en (cx, cy) y de "lado" px; null/undefined lo esconde
+const equipos = runtimeScene.getObjects("SprEquipo") || [];
+const ponerEquipo = function (k, it, cx, cy, lado) {
+  const o = equipos[k], an = it ? animEquipo(it) : null;
+  if (!o) return false;
+  if (!an) { U.mostrar(o, false); return false; }
+  if (o.__anim !== an) { o.__anim = an; o.setAnimationName(an); }
+  U.mostrar(o, true); if (o.setAngle) o.setAngle(0);
+  const e = lado / 128; o.setScale(e); o.setX(cx - 64 * e); o.setY(cy - 64 * e);
+  return true;
+};
 const COLMENA = { x1: 270, y1: 1058, x2: 450, y2: 1178 };
 // Barra de abajo: Compañeros (1), Habilidades (2) y Tienda (3). La pelea es la pantalla base: no tiene botón (pedido de Macarena).
 const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
@@ -636,8 +703,9 @@ if (sprAbeja) {
       if (sprCara.setOpacity) sprCara.setOpacity(op);
     }
   }
+  let brazoAng = 0;
   if (enPiezas) {
-    const brazo = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original
+    const brazo = brazoAng = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original
     const aleteo = (1 - Math.cos(estado.tiempo * MOV.aleteoVel * (1 + w * 0.5))) / 2 * MOV.aleteoGiro; // de 0 (su lugar) hacia arriba y vuelve (más rápido al caminar)
     ponerPieza(sprAlas, aleteo, MOV.alaX, MOV.alaY);
     // piernas: quietas peleando; al caminar, una va para adelante mientras la otra va para atrás
@@ -650,6 +718,28 @@ if (sprAbeja) {
     const H = punto(MOV.hombroX, MOV.hombroY), v = rot((MOV.manoPiezaX - MOV.hombroX) * sx, (MOV.manoPiezaY - MOV.hombroY) * sy, g0 + brazo * Math.PI / 180);
     an.mano = [H[0] + v[0], H[1] + v[1]];
   } else an.mano = punto(MOV.manoX, MOV.manoY); // de acá sale el disparo
+  // Equipo puesto (hilo de arte, aprobado por Macarena): arma en el puño y antifaz en la cara, con los anclajes de cada
+  // skin. El casco NO se dibuja en el personaje (pedido de ella). En piezas, el arma gira con el brazo.
+  {
+    const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === "cuerpo" ? "base" : real;
+    const ac = ANCLAJES[clave] || ANCLAJES[(clave.match(/^(mago|arquero|espadachin)/) || ["base"])[0]] || ANCLAJES.base;
+    const espacioDe = function (n) { return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === n; }); };
+    const ponerSobreAbeja = function (k, it, ax, ay, tam, frac, ang, pv) {
+      const o = equipos[k], nm = it ? animEquipo(it) : null;
+      if (!o) return;
+      if (!nm) return U.mostrar(o, false);
+      if (o.__anim !== nm) { o.__anim = nm; o.setAnimationName(nm); }
+      U.mostrar(o, true);
+      const a = g0 + ang * Math.PI / 180, P = punto(pv[0], pv[1]);
+      const va = rot((ax - pv[0]) * sx, (ay - pv[1]) * sy, a), vc = rot((0.5 - frac[0]) * tam * sx, (0.5 - frac[1]) * tam * sy, a);
+      const ex = tam / 128 * sx, ey = tam / 128 * sy;
+      o.setScaleX(ex); o.setScaleY(ey); o.setX(P[0] + va[0] + vc[0] - 64 * ex); o.setY(P[1] + va[1] + vc[1] - 64 * ey);
+      if (o.setAngle) o.setAngle(giro + ang);
+      if (o.setOpacity) o.setOpacity(op);
+    };
+    ponerSobreAbeja(13, g.equipo[espacioDe("arma")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? [MOV.hombroX, MOV.hombroY] : PIES);
+    ponerSobreAbeja(14, g.equipo[espacioDe("antifaz")], ac[3], ac[4], ac[5], [0.5, 0.5], 0, PIES);
+  }
 } else {
   R(110, 290 + BAJA, 270, 450 + BAJA, "255;209;26");
   R(150, 290 + BAJA, 175, 450 + BAJA, "0;0;0"); R(205, 290 + BAJA, 230, 450 + BAJA, "0;0;0");
@@ -993,7 +1083,9 @@ if (sprPoder) {
     const cas = casillas[k], ico = iconos[k];
     if (cas) { cas.setScale(PANEL.esc); cas.setX(x1); cas.setY(y1); U.ponerColor(cas, color); }
     else R(x1, y1, x1 + LADO, y1 + LADO, it ? color : "215;200;170");
-    if (ico) {
+    const conDibujo = esp >= 0 && ponerEquipo(esp, it, centro.x, centro.y - 5, LADO * 0.86); // dibujo del ítem puesto
+    if (ico) U.mostrar(ico, !conDibujo);
+    if (ico && !conDibujo) {
       if (ico.__icono !== c[0]) { ico.__icono = c[0]; ico.setAnimationName(c[0]); }
       const e = PANEL.esc * 0.8;
       ico.setScale(e); ico.setX(centro.x - 72 * e); ico.setY(centro.y - 72 * e - (it ? 8 : 0));
@@ -1027,6 +1119,7 @@ const nombreAtrCmp = function (cod) {
   [ventana, obj("SprCmpNuevo"), obj("SprCmpEspadas"), obj("TxtCmpPoder")].concat(cintas, nombres).forEach(function (o) { U.mostrar(o, ver); });
   etqs.concat(vals, casillas, iconos, flechas, niveles).forEach(function (o) { U.mostrar(o, false); });
   if (ventana && !ver) [obj("TxtItemNuevo"), obj("TxtItemActual"), btnEquipar, btnDescartar].forEach(function (o) { U.mostrar(o, false); });
+  if (!ver) { ponerEquipo(10, null); ponerEquipo(11, null); }
   if (ver) {
     const n = g.itemNuevo, actual = g.equipo[n.espacio], d = A.BALANCE.equipo[n.espacio];
     U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 140); // oscurece lo de atrás
@@ -1060,7 +1153,8 @@ const nombreAtrCmp = function (cod) {
         if (cas) { U.mostrar(cas, true); cas.setScale(lado2 / 150); cas.setX(cx - lado2 / 2); cas.setY(cyI - lado2 / 2); U.ponerColor(cas, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]); }
         else U.rect(obj("DibujoFicha") || pintorArriba, cx - lado2 / 2, cyI - lado2 / 2, cx + lado2 / 2, cyI + lado2 / 2, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]);
       }
-      if (ico) {
+      const conDibujo = ponerEquipo(10 + lado, it, cx, cyI - 4, lado2 * 0.92);
+      if (ico && !conDibujo) {
         U.mostrar(ico, true);
         const nom = sinTilde(d.nombre); if (ico.__icono !== nom) { ico.__icono = nom; ico.setAnimationName(nom); }
         const e = lado2 * 0.8 / 144; ico.setScale(e); ico.setX(cx - 72 * e); ico.setY(cyI - 72 * e);
@@ -1188,11 +1282,13 @@ function dibujarHumoMiel() {
   if (conItem) {
     const d = A.BALANCE.equipo[it.espacio], color = U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length];
     if (cas) { cas.setScale(lado / 150); cas.setX(ix - lado / 2); cas.setY(iy - lado / 2); U.ponerColor(cas, color); }
-    if (ico) {
+    const conDibujo = ponerEquipo(12, it, ix, iy - 3, lado * 0.92);
+    U.mostrar(ico, !conDibujo);
+    if (ico && !conDibujo) {
       const nom = sinTilde(d.nombre); if (ico.__icono !== nom) { ico.__icono = nom; ico.setAnimationName(nom); }
       const e = lado * 0.8 / 144; ico.setScale(e); ico.setX(ix - 72 * e); ico.setY(iy - 72 * e);
     }
-  }
+  } else ponerEquipo(12, null);
   // brillitos que aparecen y se apagan alrededor de la nube
   brillos.forEach(function (b, i) {
     const per = 1.1 + i * 0.13, fase = (tt + i * 0.37) / per, ciclo = Math.floor(fase), p = fase - ciclo;
