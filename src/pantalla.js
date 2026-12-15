@@ -85,6 +85,7 @@ const CMP = {
   caja: [av(197, 266, 677, 584), av(188, 716, 677, 1032)],
   vender: av(105, 1078, 355, 1158),
   equipar: av(400, 1078, 652, 1158),
+  ventana: av(28, 165, 730, 1215),
 };
 const AUTO_BOTON = { x1: 566, y1: 1062, x2: 666, y2: 1162 }; // botón redondo del Auto de la colmena (dibujo de Macarena)
 
@@ -96,6 +97,18 @@ const btnCompaneros = obj("BtnCompaneros"), btnHabilidades = obj("BtnHabilidades
 const botonesClase = [null, obj("BtnMago"), obj("BtnArquero"), obj("BtnEspadachin")];
 const botonesCamino = [null, obj("BtnLuz"), obj("BtnOscuridad")];
 const hayItem = function () { return !!g.itemNuevo; };
+// Colmena como la lámpara de LoM (video de Macarena): al salir un ítem la colmena se sacude, larga humo de miel que
+// sube y queda flotando con el ítem encima, moviéndose. Después de LAMP.espera se abre Comparar; si tocás afuera se
+// cierra y el ítem queda sobre el humo hasta que lo tocás de nuevo (o la colmena).
+const LAMP = { espera: 0.55, sacude: 0.5, cx: 360, boca: 1066, nube: 972, ancho: 165, pof: 0.7, zona: [215, 905, 505, 1150] };
+const L = estado.lampara = estado.lampara || { t: 99, sacude: 99, pof: 99, cerrada: false, item: null, taps: g.taps };
+const mirarLampara = function () {
+  if (g.itemNuevo !== L.item) { L.item = g.itemNuevo || null; if (L.item) { L.t = 0; L.sacude = 0; L.cerrada = false; } }
+  if (g.taps < L.taps && !g.itemNuevo) { L.sacude = 0; L.pof = 0; } // el Auto abrió y vendió solo: igual se sacude y larga un poquito de humo
+  L.taps = g.taps;
+};
+mirarLampara();
+const comparando = function () { return hayItem() && !!obj("SprVentanaComparar") && L.t >= LAMP.espera && !L.cerrada; };
 
 // Mapa del mundo: al pasar el X-10 (cambia el grupo de 10 etapas) se abre el mapa y la abeja corre a la zona siguiente
 {
@@ -144,13 +157,17 @@ if (j.necesitaElegirClase()) {
   else {
     for (let fi = 0; fi < 2; fi++) for (let k = 0; k < 2; k++) if (dentroZ(AV.filtro[fi][k])) estado.autoLista = { tipo: "filtro", fi: fi, k: k };
   }
-} else if (toque && hayItem() && obj("SprVentanaComparar")) {
-  // Ventana Comparar equipo: solo Vender o Equipar
+} else if (toque && comparando()) {
+  // Ventana Comparar equipo: Vender o Equipar; tocar afuera la cierra y el ítem queda flotando en el humo de miel
   if (dentroZ(CMP.equipar) || tocado(btnEquipar)) j.equipar();
   else if (dentroZ(CMP.vender) || tocado(btnDescartar)) j.descartar();
+  else if (!dentroZ(CMP.ventana)) L.cerrada = true;
+} else if (toque && hayItem() && obj("SprVentanaComparar") && L.t < LAMP.espera) {
+  // el ítem todavía está saliendo de la colmena: el toque no hace nada
 } else if (toque) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
+  else if (hayItem() && L.cerrada && dentro.apply(null, LAMP.zona)) L.cerrada = false; // tocar el ítem en el humo (o la colmena) vuelve a abrir Comparar
   else if (tocado(btnMejorar) || dentro(CARTEL_ZONA.x1, CARTEL_ZONA.y1, CARTEL_ZONA.x2, CARTEL_ZONA.y2)) estado.verMejora = true;
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena) || (obj("SprAutoColmena") && dentroZ(AUTO_BOTON))) { if (g.autoColmena) g.autoColmena = false; else { estado.verAuto = true; estado.autoLista = null; } } // prendido: lo apaga; apagado: abre los ajustes
@@ -405,12 +422,13 @@ const MOV = {
   numVel: 230, numGravedad: 420, numDur: 0.9, numPop: 0.7,      // números de daño: saltan, caen y empiezan grandes
   // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
   //     las monedas rebotan y después vuelan al contador de oro
-  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, rebote: 0.45, piso: 456 + 85, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena) monedaVuela: 0.55,
+  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, rebote: 0.45, piso: 456 + 85, monedaVuela: 0.55, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena)
   // colmenitas que suelta la oleada: tamaño en px, cuándo vuelan a la colmena grande y cuánto tarda el viaje
   colmenitaTam: 46, colmenitaVuela: 1.0, colmenitaViaje: 0.6,
 };
 const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
 estado.tiempo = (estado.tiempo || 0) + dt;
+L.t += dt; L.sacude += dt; L.pof += dt;
 const an = estado.anim = estado.anim || { disparo: 9, golpe: 9, muerte: 9, ataque: 9, balas: [], chispas: [], saltos: [0, 0, 0, 0, 0], ataques: 0 };
 // partidas abiertas antes de estos cambios
 for (const c of ["disparo", "brazo", "impacto", "entrada"]) if (an[c] === undefined) an[c] = 9;
@@ -894,7 +912,7 @@ if (sprPoder) {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
-  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || (hayItem() && !!obj("SprVentanaComparar")) || j.eligiendo();
+  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
     const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
     const vacia = r === undefined || r < 0;
@@ -993,6 +1011,7 @@ if (sprPoder) {
 }
 
 // Ítem nuevo de la colmena: ventana Comparar equipo (como LoM), o la ventanita vieja si no está el dibujo
+mirarLampara(); // por si el ítem salió con un toque de este mismo cuadro
 const item = hayItem();
 const nombreAtrCmp = function (cod) {
   if (cod === "velItem") return "Vel. ATK";
@@ -1000,7 +1019,7 @@ const nombreAtrCmp = function (cod) {
   return at ? at.nombre : cod;
 };
 {
-  const ventana = obj("SprVentanaComparar"), ver = !!ventana && item && !eligiendo && !estado.verAuto;
+  const ventana = obj("SprVentanaComparar"), ver = !!ventana && comparando() && !eligiendo && !estado.verAuto;
   const cintas = runtimeScene.getObjects("TxtCmpCinta") || [], nombres = runtimeScene.getObjects("TxtCmpNombre") || [];
   const etqs = runtimeScene.getObjects("TxtCmpEtiqueta") || [], vals = runtimeScene.getObjects("TxtCmpValor") || [];
   const casillas = runtimeScene.getObjects("SprCmpCasilla") || [], iconos = runtimeScene.getObjects("SprCmpIcono") || [];
@@ -1128,21 +1147,97 @@ U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar\ncolm
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
 if (obj("SprPanel")) R(26, 1130, 160, 1176, "0;0;0", 130);
 U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
+// Humo de miel sobre la colmena (como el humo de la lámpara de LoM): una columna que sale de la boca de la colmena y
+// una nube ancha arriba donde flota el ítem; brillitos y gotas de miel que caen. Todo se mece mientras el ítem espera.
+function dibujarHumoMiel() {
+  const humos = runtimeScene.getObjects("SprHumoMiel") || [], brillos = runtimeScene.getObjects("SprBrilloMiel") || [];
+  const gotas = runtimeScene.getObjects("SprGotaMiel") || [], cas = obj("SprHumoCasilla"), ico = obj("SprHumoIcono");
+  const tt = estado.tiempo || 0, it = g.itemNuevo, conItem = !!it;
+  const suave = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const pof = conItem ? 0 : L.pof / LAMP.pof; // sin ítem: solo la bocanada corta del Auto
+  const visible = conItem || pof < 1;
+  const crece = conItem ? suave(L.t / 0.35) : 1, abre = conItem ? suave((L.t - 0.2) / 0.35) : 0;
+  const alfa = conItem ? 1 : 1 - pof;
+  const nCol = 5;
+  humos.forEach(function (h, i) {
+    if (!visible || (!conItem && i >= nCol)) return U.mostrar(h, false);
+    let x, y, e, a;
+    if (i < nCol) { // columna: de la boca de la colmena hasta la nube, ondulando
+      const s = i / (nCol - 1);
+      if (s > crece + 0.01) return U.mostrar(h, false);
+      const sube = conItem ? s : s * suave(pof * 1.6); // la bocanada del Auto sube y se desarma
+      x = LAMP.cx + Math.sin(tt * 3 + i * 1.3) * 9 * sube;
+      y = LAMP.boca - (LAMP.boca - LAMP.nube) * sube - (conItem ? 0 : 30 * pof);
+      e = (0.3 + 0.14 * s) * (1 + 0.08 * Math.sin(tt * 4 + i)); a = 210 + 40 * s;
+    } else { // nube de arriba: se abre a los costados y se ondula
+      const k = i - nCol, n = humos.length - nCol, u = n > 1 ? k / (n - 1) * 2 - 1 : 0;
+      if (abre <= 0) return U.mostrar(h, false);
+      x = LAMP.cx + u * LAMP.ancho * abre + Math.sin(tt * 1.7 + k * 1.1) * 10;
+      y = LAMP.nube - 10 * Math.cos(u * Math.PI / 2) + Math.sin(tt * 2.2 + k * 0.9) * 6 + 10 * Math.abs(u);
+      e = (0.55 - 0.2 * Math.abs(u)) * (0.6 + 0.4 * abre) * (1 + 0.08 * Math.sin(tt * 2.6 + k));
+      a = 250 - 70 * Math.abs(u);
+    }
+    const ex = i < nCol ? e : e * 1.35; U.mostrar(h, true); if (h.setScaleX) { h.setScaleX(ex); h.setScaleY(e); } else h.setScale(e); h.setX(x - 128 * ex); h.setY(y - 128 * e);
+    if (h.setOpacity) h.setOpacity(Math.round(a * alfa));
+  });
+  // el ítem: sale de la colmena, sube con el humo y queda flotando arriba de la nube
+  const sube = suave(L.t / 0.45), pop = L.t < 0.45 ? 0.6 + 0.4 * sube + 0.25 * Math.sin(sube * Math.PI) : 1;
+  const ix = LAMP.cx + Math.sin(tt * 1.3) * 4, iy = LAMP.boca - (LAMP.boca - (LAMP.nube - 22)) * sube + (sube >= 1 ? Math.sin(tt * 2.4) * 5 : 0);
+  const lado = 74 * pop;
+  [cas, ico].forEach(function (o) { U.mostrar(o, conItem); });
+  if (conItem) {
+    const d = A.BALANCE.equipo[it.espacio], color = U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length];
+    if (cas) { cas.setScale(lado / 150); cas.setX(ix - lado / 2); cas.setY(iy - lado / 2); U.ponerColor(cas, color); }
+    if (ico) {
+      const nom = sinTilde(d.nombre); if (ico.__icono !== nom) { ico.__icono = nom; ico.setAnimationName(nom); }
+      const e = lado * 0.8 / 144; ico.setScale(e); ico.setX(ix - 72 * e); ico.setY(iy - 72 * e);
+    }
+  }
+  // brillitos que aparecen y se apagan alrededor de la nube
+  brillos.forEach(function (b, i) {
+    const per = 1.1 + i * 0.13, fase = (tt + i * 0.37) / per, ciclo = Math.floor(fase), p = fase - ciclo;
+    if (!conItem || abre < 1) return U.mostrar(b, false);
+    const azar = Math.abs(Math.sin(ciclo * 12.9898 + i * 78.233) * 43758.5453) % 1, azar2 = Math.abs(Math.sin(ciclo * 4.1 + i * 9.7) * 9631.7) % 1;
+    const bx = LAMP.cx + (azar * 2 - 1) * (LAMP.ancho + 20), by = LAMP.nube - 40 + azar2 * 60, e = 0.42 * Math.sin(p * Math.PI);
+    U.mostrar(b, true); b.setScale(Math.max(0.01, e)); b.setX(bx - 32 * e); b.setY(by - 32 * e);
+    if (b.setAngle) b.setAngle(p * 90);
+  });
+  // gotas de miel que se escurren de la nube y caen hacia la colmena
+  gotas.forEach(function (gt, i) {
+    const per = 1.6, fase = (tt / per + i / gotas.length), p = fase - Math.floor(fase);
+    if (!conItem || abre < 1) return U.mostrar(gt, false);
+    const gx = LAMP.cx + [-70, 55, -25, 85][i % 4], gy = LAMP.nube + 18 + 70 * p * p, e = 0.36 * (p < 0.15 ? p / 0.15 : 1);
+    U.mostrar(gt, true); gt.setScale(e); gt.setX(gx - 24 * e); gt.setY(gy - 32 * e);
+    if (gt.setOpacity) gt.setOpacity(Math.round(255 * (p > 0.75 ? (1 - p) / 0.25 : 1)));
+  });
+}
 // Colmena grande (el dibujo, o un rectángulo provisorio si falta)
 {
-  const activa = j.puedeTocarColmena(), sprColmena = obj("SprColmena");
+  const activa = j.puedeTocarColmena(), conTaps = g.taps > 0 || hayItem(), sprColmena = obj("SprColmena");
   const base = obj("SprColmenaBase"), cartel = obj("SprColmenaCartel");
   // Pedestal con almohadón (581x274 a escala 0,26); la placa oscura lleva SOLO el número de taps
   const BASE = { x: 284, y: 1109, esc: 0.26 };
   if (base) { base.setScale(BASE.esc); base.setX(BASE.x); base.setY(BASE.y); }
   if (sprColmena) {
     // la colmena apoyada sobre el almohadón (late un poco cuando se puede tocar)
-    const latido = activa ? 1 + 0.03 * Math.sin((estado.tiempo || 0) * 5) : 1, esc = 0.24 * latido;
+    const tt = estado.tiempo || 0, latido = activa ? 1 + 0.03 * Math.sin(tt * 5) : 1, esc = 0.24 * latido;
     const apoyo = base ? BASE.y + 26 : 1176;
-    sprColmena.setScale(esc); sprColmena.setX(360 - 220 * esc); sprColmena.setY(apoyo - 360 * esc);
-    U.ponerColor(sprColmena, activa ? "255;255;255" : "150;150;150");
+    // sacudida al salir un ítem (se aplasta, se estira y se bambolea) y, mientras el ítem espera, se mece despacito
+    let ex = esc, ey = esc, giro = 0;
+    if (L.sacude < LAMP.sacude) {
+      const k = L.sacude / LAMP.sacude, amp = 1 - k;
+      ex = esc * (1 + 0.14 * amp * Math.sin(k * Math.PI * 4)); ey = esc * (1 - 0.14 * amp * Math.sin(k * Math.PI * 4));
+      giro = 9 * amp * Math.sin(k * Math.PI * 6);
+    } else if (hayItem()) {
+      giro = 3.5 * Math.sin(tt * 3.2); ey = esc * (1 + 0.025 * Math.sin(tt * 6.4)); ex = esc * (1 - 0.02 * Math.sin(tt * 6.4));
+    }
+    if (sprColmena.setScaleX) { sprColmena.setScaleX(ex); sprColmena.setScaleY(ey); } else sprColmena.setScale(esc);
+    if (sprColmena.setAngle) sprColmena.setAngle(giro);
+    sprColmena.setX(360 - 220 * ex); sprColmena.setY(apoyo - 360 * ey);
+    U.ponerColor(sprColmena, conTaps ? "255;255;255" : "150;150;150");
   } else R(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2, activa ? "255;176;0" : "150;120;70");
   if (!base) R(310, 1144, 410, 1174, "0;0;0", 170);
+  dibujarHumoMiel();
   U.texto(btnColmena, String(g.taps));
   U.ponerColor(btnColmena, "255;255;255");
   U.centrarEn(btnColmena, undefined, BASE.x + 290 * BASE.esc, BASE.y + 190 * BASE.esc); // centro de la placa

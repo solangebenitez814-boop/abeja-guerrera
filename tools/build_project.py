@@ -373,7 +373,13 @@ def main():
                  ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)], -500, -500, 4, 2),  # oleadas de 3: los que esperan
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
-                 ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),  # pedestal: el número de taps va en su placa
+                 ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),
+                 # humo de miel de la colmena (como el humo de la lámpara de LoM): columna + nube, brillitos, gotas y el ítem encima
+                 ("SprHumoMiel", [("humo", "humo_miel.png")], -500, -500, 8, 14),
+                 ("SprGotaMiel", [("gota", "gota_miel.png")], -500, -500, 8, 4),
+                 ("SprBrilloMiel", [("brillo", "brillo_miel.png")], -500, -500, 11, 6),
+                 ("SprHumoCasilla", [("casilla", "casilla.png")], -500, -500, 9),
+                 ("SprHumoIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], -500, -500, 10),  # pedestal: el número de taps va en su placa
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
                  # Ventana "Auto de la colmena" (arte de Macarena, 15-dic): ventana, tildes, lista desplegable y fila marcada
                  ("SprVentanaAuto", [("ventana", "ventana_auto.png")], -500, -500, 52),
