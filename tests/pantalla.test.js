@@ -85,13 +85,22 @@ check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + tx
 for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
 check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
-tocar("BtnColmena");
+const vis = (n) => (actual.objetos[n] || []).filter((o) => !o.oculto).length;
+tocar("BtnColmena"); frame();
+check(oculto("BtnEquipar") && vis("SprHumoMiel") >= 1 && vis("SprHumoIcono") === 1 && (actual.objetos.SprColmena[0].sx !== actual.objetos.SprColmena[0].sy),
+  "tocar la colmena: se sacude y sale humo de miel con el ítem (todavía sin ventana)");
+for (let i = 0; i < 40; i++) frame();
+check(vis("SprHumoMiel") === 14 && vis("SprBrilloMiel") > 0 && vis("SprGotaMiel") === 4 && actual.objetos.SprHumoIcono[0].y < 1000, "el ítem queda flotando sobre la nube de miel: " + Math.round(actual.objetos.SprHumoIcono[0].y));
+check(!oculto("BtnEquipar"), "después se abre Comparar");
+tocarEn(360, 1240);
+check(oculto("BtnEquipar") && vis("SprHumoIcono") === 1, "tocar afuera cierra Comparar y el ítem sigue en el humo");
+tocarEn(360, 975);
 check(!oculto("BtnEquipar") && !oculto("TxtCmpCinta", 1) && txt("TxtCmpCinta", 1) === "NUEVO" && /\[.+\]$/.test(txt("TxtCmpNombre", 1)) && /^Nv \d+$/.test(txt("TxtCmpNivel", 1)) && txt("TxtCmpEtiqueta", 0) === "Vida",
   "tocar la colmena abre Comparar equipo (actual arriba, nuevo abajo): " + txt("TxtCmpNombre", 1) + " | " + txt("TxtCmpPoder"));
 check(txt("BtnDescartar").startsWith("Vender") && txt("BtnEquipar") === "Equipar", "botones Vender y Equipar");
 tocar("BtnEquipar");
-check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.startsWith("Nv ")), "equipar lo pone en el panel de equipo");
-tocar("BtnColmena"); tocar("BtnDescartar");
+check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.startsWith("Nv ")) && vis("SprHumoIcono") === 0, "equipar lo pone en el panel de equipo (y se va el humo)");
+tocar("BtnColmena"); for (let i = 0; i < 40; i++) frame(); tocar("BtnDescartar");
 check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
 check(!oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("OFF") && txt("TxtAutoValor", 0).includes("Normal o mejor") && txt("TxtAutoValor", 1).includes("Cualquiera"),
