@@ -893,10 +893,44 @@ if (sprAbeja) {
     if (Math.random() < dt * 10) an.estallidos.push({ x: pies[0] + (Math.random() - 0.5) * 90, y: pies[1] - Math.random() * 150, edad: 0.2, tam: 8, c: "220;245;255", c2: "255;255;255" }); // chispitas
   }
 }
-R(100, 266, 280, 282, "0;0;0", 170);
-R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, "51;217;51");
-if (j.escudo && j.escudo.hp > 0) R(100, 262, 100 + 180 * Math.min(1, j.escudo.hp / s.hp), 267, "190;235;255"); // escudo (franja celeste arriba de la vida)
-U.centrarEn(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp), 190, 254);
+// Barras de vida estilo Legend of Mushroom (pedido de Macarena): borde oscuro redondeado, fondo negro, relleno de color
+// con un brillito arriba, y una franja dorada del daño recién recibido que se queda un ratito y después se vacía detrás.
+// Van en DibujoArriba (encima de los dibujos) y flotan sobre la cabeza de cada uno.
+const BARRA = {
+  borde: "45;26;14", fondo: "22;14;12", dorado: "255;196;45",
+  verde: "88;206;58", verdeClaro: "170;240;120", rojo: "222;48;48", rojoClaro: "255;135;120", celeste: "110;200;255", celesteClaro: "200;240;255",
+  espera: 0.3, vaciaMin: 0.6, vaciaVel: 4, // la franja dorada espera espera s y después baja (rápido si falta mucho, como mínimo vaciaMin por s)
+};
+const redondo = function (x1, y1, x2, y2, r, color, op) {
+  if (!pintorArriba || x2 - x1 <= 0.5) return;
+  r = Math.min(r, (x2 - x1) / 2, (y2 - y1) / 2);
+  if (pintorArriba.drawRoundedRectangle) { pintorArriba.setFillColor(color); pintorArriba.setFillOpacity(op === undefined ? 255 : op); pintorArriba.drawRoundedRectangle(x1, y1, x2, y2, r); }
+  else U.rect(pintorArriba, x1, y1, x2, y2, color, op);
+};
+const barraVida = function (clave, cx, y, ancho, alto, frac, color, claro, op) {
+  frac = Math.max(0, Math.min(1, frac || 0));
+  an.barras = an.barras || {};
+  let b = an.barras[clave];
+  if (!b || frac > b.lento + 1e-6) b = an.barras[clave] = { lento: frac, antes: frac, espera: 0 }; // se curó o es otro bicho: sin franja
+  if (frac < b.antes - 1e-6 && b.lento <= b.antes + 1e-6) b.espera = BARRA.espera; // golpe con la franja al día: espera un ratito y después baja (si ya bajaba, sigue bajando)
+  b.antes = frac; b.visto = estado.tiempo;
+  if (b.espera > 0) b.espera -= dt;
+  else b.lento = Math.max(frac, b.lento - Math.max(BARRA.vaciaMin, (b.lento - frac) * BARRA.vaciaVel) * dt);
+  const x1 = cx - ancho / 2, x2 = cx + ancho / 2, y2 = y + alto, g = 2.5, r = alto / 2;
+  redondo(x1 - g, y - g, x2 + g, y2 + g, r + g, BARRA.borde, op);                 // borde
+  redondo(x1, y, x2, y2, r, BARRA.fondo, op);                                     // fondo negro
+  if (b.lento > frac) redondo(x1, y, x1 + ancho * b.lento, y2, r, BARRA.dorado, op); // daño reciente
+  if (frac > 0) {
+    redondo(x1, y, x1 + ancho * frac, y2, r, color, op);                           // vida
+    redondo(x1 + 2, y + 2, x1 + Math.max(4, ancho * frac - 2), y + alto * 0.42, alto * 0.2, claro, op === undefined ? 150 : op * 0.6); // brillito
+  }
+};
+{ // vida de la abeja: barra verde sobre la cabeza (sin números, como LoM)
+  const yb = 454 + BAJA - 182;
+  barraVida("abeja", 190, yb, 112, 15, j.abejaHp / s.hp, BARRA.verde, BARRA.verdeClaro);
+  if (j.escudo && j.escudo.hp > 0) redondo(190 - 56, yb - 9, 190 - 56 + 112 * Math.min(1, j.escudo.hp / s.hp), yb - 3, 3, BARRA.celeste); // escudo (franja celeste arriba de la vida)
+}
+U.mostrar(obj("TxtAbeja"), false);
 // Monstruo: entra caminando, salta mientras espera, se sacude y se va para atrás al recibir, muere con chispas y aparece el siguiente
 const sprMonstruo = obj("SprMonstruo");
 const nombreBicho = function (b) { return (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0"); };
@@ -926,6 +960,9 @@ an.frenteAntes = frente;
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (i + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
     spr.setScale(t / 280); spr.setX(cx - t / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * (i + 1) - salto);
     if (spr.setOpacity) spr.setOpacity(230);
+    // su barra de vida (llena hasta que le pegue algo en área)
+    const hpAtras = j.hpAtras && j.hpAtras[i] !== undefined ? j.hpAtras[i] / o.hp : 1;
+    barraVida("cola" + i + "-" + frente, cx, 454 + BAJA - t - MOV.colaAlto * (i + 1) - 22, 78, 12, hpAtras, BARRA.rojo, BARRA.rojoClaro);
   });
 }
 const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && an.muerte < MOV.muerteDur + MOV.apareceDur;
@@ -963,9 +1000,9 @@ if (enPelea || muriendo) {
     if (sprMonstruo.setOpacity) sprMonstruo.setOpacity(golpe > 0.5 && !muriendo ? MOV.parpadeo : op); // parpadea al recibir
     U.ponerColor(sprMonstruo, o.jefe && !conDibujoPropio ? "255;140;140" : "255;255;255"); // rojizo solo si el jefe no tiene dibujo
   } else R(cx - t / 2, 450 + BAJA - t, cx + t / 2, 450 + BAJA, o.jefe ? "140;13;26" : "128;51;153");
-  if (enPelea) {
-    R(450, 266, 630, 282, "0;0;0", 170);
-    R(450, 266, 450 + 180 * Math.max(0, j.monstruoHp / o.hp), 282, "230;51;51");
+  if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
+    const xm = cx + entra * MOV.entradaDist;
+    barraVida("frente" + frente, xm, 454 + BAJA - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
 // Disparos: los de la abeja (bola de energía con estela, recta) y bolitas de miel de los compañeros (en arco)
@@ -1480,7 +1517,7 @@ an.marcas = an.marcas.filter(function (mk) { return mk.resta > 0; });
   if (j.clon && j.clon.resta > 0 && an.clonPies) { // Abeja Espejo: escudo compartido y vida del clon
     const P = an.clonPies, ap = an.clonAparece || 1;
     if (j.clon.escudo > 0) pieza("escudo", P[0], P[1] - 75, 42 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150 * ap);
-    if (j.clon.hpMax > 0) { const k = Math.max(0, j.clon.hp / j.clon.hpMax), y = P[1] - 160; RA(P[0] - 36, y, P[0] + 36, y + 7, "20;20;30", 200 * ap); RA(P[0] - 35, y + 1, P[0] - 35 + 70 * k, y + 6, "120;210;255", 255 * ap); }
+    if (j.clon.hpMax > 0) { const k = Math.max(0, j.clon.hp / j.clon.hpMax), y = P[1] - 160; barraVida("clon", P[0], y, 80, 11, k, BARRA.celeste, BARRA.celesteClaro, 255 * ap); }
   }
   if (activas.carga) pieza("luna", ab[0], ab[1] - 150, 12, 0, "230;40;60", "255;170;170", 220);
 }
@@ -1563,7 +1600,7 @@ an.restos.forEach(function (r) {
     });
   });
 });
-U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : "Monstruos " + j.monstruosRestantes + "  ") + f(Math.max(0, j.monstruoHp)), 540, 254);
+U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada uno (estilo LoM)
 // Números de daño: saltan del monstruo, empiezan grandes y caen
 {
   estado.numeros = estado.numeros || [];
