@@ -245,8 +245,8 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     { // perdiste con el jefe: botón Desafiar en lugar de los puntos
       jm.guardado.farmeo = true; ver(3, 2);
       const conBoton = !oculto("TxtDesafiar") && txt("TxtDesafiar") === "Desafiar" && !oculto("SprDesafiar") && oculto("SprOlaBarra");
-      const conCartel = !oculto("SprDerrotaCartel") && !oculto("SprDerrotaFranja") && actual.objetos.SprDesafiar[0].y > 450;
-      tocarEn(360, 535);
+      const conCartel = !oculto("SprDerrotaCartel") && !oculto("SprDerrotaFranja") && actual.objetos.SprDesafiar[0].y > 380;
+      tocarEn(360, 470);
       check(conBoton && conCartel && !jm.guardado.farmeo && jm.oleada.jefe && jm.guardado.ola === 5, "al perder con el jefe sale el cartel DERROTA con Desafiar abajo, y al tocarlo vuelve el jefe");
       frame(); check(oculto("TxtDesafiar") && oculto("SprDesafiar") && !oculto("SprOlaBarra") && oculto("SprDerrotaCartel"), "y el botón y el cartel se van");
       jm.guardado.farmeo = true; frame(); const salio = !oculto("SprDerrotaCartel"); for (let k = 0; k < 400 && !oculto("SprDerrotaCartel"); k++) frame();

@@ -177,7 +177,7 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
   anD.farmeoAntes = !!g.farmeo;
   if (anD.derrota === undefined || !g.farmeo) anD.derrota = 99;
   anD.derrota += Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
-  const DD = { dur: 3.2, cae: 0.6, franja: [300, 640], y: 400, esc: 0.62, boton: [360, 535], escBoton: 0.42 };
+  const DD = { dur: 3.2, cae: 0.6, franja: [0, 702], y: 330, esc: 0.62, boton: [360, 470], escBoton: 0.42 }; // sombra sobre toda la pelea (pedido de Macarena)
   const enDerrota = !!g.farmeo && anD.derrota < DD.dur;
   {
     const franja = obj("SprDerrotaFranja"), cartel = obj("SprDerrotaCartel"), t = anD.derrota;
