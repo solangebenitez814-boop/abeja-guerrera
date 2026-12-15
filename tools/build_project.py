@@ -163,6 +163,15 @@ def efectos_habilidades():
     return [(f[len("efecto_"):-4], f) for f in sorted(os.listdir(ARTE)) if f.startswith("efecto_") and f.endswith(".png")]
 
 
+# Dibujos que dispara el ataque básico cuando no es el arma: mago (esfera/sol/luna), arquero (flechas), y de repuesto
+# sin arma equipada el aguijón o la espada. Animación = nombre del archivo sin .png (efecto_flecha).
+TIROS_BASICOS = ["esfera", "sol", "luna", "flecha", "flecha_dorada", "virote", "aguijon", "espada"]
+
+
+def tiros_basicos():
+    return [(f"efecto_{n}", f"efecto_{n}.png") for n in TIROS_BASICOS if os.path.exists(os.path.join(ARTE, f"efecto_{n}.png"))]
+
+
 # Casilleros del panel de inventario, en el orden del dibujo (igual que CASILLAS en src/pantalla.js)
 ICONOS = ["arma", "casco", "antifaz", "hombreras", "extra_1", "extra_2",
           "pechera", "brazalete", "guantes", "cinturon", "extra_3", "extra_4",
@@ -405,6 +414,8 @@ def main():
                  ("SprHumoIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], -500, -500, 10),
                  # dibujos del equipo (un objeto, varias copias): 0-9 panel, 10-11 Comparar, 12 humo, 13 arma y 14 antifaz puestos en la abeja
                  ("SprEquipo", iconos_equipo(), -500, -500, [4] * 10 + [57, 57, 10, 6, 7]),  # pedestal: el número de taps va en su placa
+                 # proyectil del ataque básico (pedido de Macarena 15-dic): el arma equipada en chiquito, o el dibujo de su clase
+                 ("SprTiro", iconos_equipo() + tiros_basicos(), -500, -500, 8, 12),
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
                  # Ventana "Auto de la colmena" (arte de Macarena, 15-dic): ventana, tildes, lista desplegable y fila marcada
                  ("SprVentanaAuto", [("ventana", "ventana_auto.png")], -500, -500, 52),

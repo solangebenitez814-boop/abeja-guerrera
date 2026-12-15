@@ -472,6 +472,7 @@ const MOV = {
   aleteoVel: 24, aleteoGiro: 12, alaX: 139, alaY: 186,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)
   piernaGiro: 24, caderaAtrasX: 123, caderaAdelanteX: 188, caderaY: 262, // abeja en piezas: al caminar cada pierna va y viene desde la cadera (una adelante, la otra atrás)
   tiroDur: 0.22, tiroTam: 13, tiroColor: "255;225;70", tiroCritico: "255;100;50", // disparo de la abeja: duración del viaje, tamaño y colores
+  tiroArma: 64, tiroEfecto: 110, tiroEstela: 0.07, tiroGira: 0, // proyectil dibujado (SprTiro): lado del arma en chiquito, de los dibujos de clase, separación de la estela
   respiraVel: 3, respiraTam: 0.035, flotaAlto: 4, flotaVel: 2.2, // abeja: respira (se estira y aplasta suave) y flota un poquito
   // --- caminata entre oleadas: el fondo se mueve, la abeja da pasitos (rebota e inclina) y pasan rayas de velocidad
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
@@ -1025,13 +1026,48 @@ if (enPelea || muriendo) {
     barraVida("frente" + frente, xm, 454 + BAJA - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
-// Disparos: los de la abeja (bola de energía con estela, recta) y bolitas de miel de los compañeros (en arco)
+// Proyectil del ataque básico (pedido de Macarena 15-dic): una versión chiquita del arma. Abeja y Abeja Aventurera tiran
+// el arma que tengan puesta (aguijón), el Espadachín su espada; el Mago una esfera (luz: sol, oscuridad: luna) y el Arquero
+// flechas (luz: flecha dorada, oscuridad: virote de ballesta). Sin arma: el aguijón o la espada dibujados. SprTiro ×12
+// (proyectil + 2 copias transparentes de estela); si no está el objeto, queda la bola de energía de antes.
+const sprTiros = runtimeScene.getObjects("SprTiro") || [];
+let tiroUsado = 0;
+const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
+const dibujoTiro = function () {
+  const fam = j.familiaArma();
+  if (TIRO_CLASE[fam]) return { anim: "efecto_" + TIRO_CLASE[fam], px: 256, ang: 0, lado: MOV.tiroEfecto };
+  const esp = A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === "arma"; });
+  const nm = esp >= 0 && g.equipo[esp] ? animEquipo(g.equipo[esp]) : null;
+  if (nm) return { anim: nm, px: 128, ang: 45, lado: MOV.tiroArma }; // los íconos apuntan en diagonal: girado 45° apunta al bicho
+  return fam.indexOf("espadachin") === 0 ? { anim: "efecto_espada", px: 256, ang: 90, lado: MOV.tiroEfecto } : { anim: "efecto_aguijon", px: 256, ang: 0, lado: MOV.tiroEfecto };
+};
+const ponerTiro = function (d, x, y, lado, ang, color, op) {
+  const o = sprTiros[tiroUsado++];
+  if (!o) return;
+  if (o.__anim !== d.anim) { o.__anim = d.anim; o.setAnimationName(d.anim); }
+  U.mostrar(o, true);
+  const e = lado / d.px; o.setScale(e); o.setX(x - d.px / 2 * e); o.setY(y - d.px / 2 * e);
+  if (o.setAngle) o.setAngle(ang);
+  if (o.setOpacity) o.setOpacity(op);
+  U.ponerColor(o, color);
+};
+// Disparos: los de la abeja (su arma en chiquito, recta) y bolitas de miel de los compañeros (en arco)
 an.balas.forEach(function (b) {
   if (b.edad < 0) return; // todavía está en el impulso
   const p = Math.min(1, b.edad / b.dur);
   if (b.lugar < 0) {
     const clon = b.lugar === -2;
     const m = clon ? (an.manoClon || [150, 340 + BAJA]) : an.mano || [232, 389 + BAJA], x1 = 515, y1 = 385 + BAJA, critico = b.gp.tipo === "critico";
+    if (sprTiros.length) {
+      const d = dibujoTiro(), lado = d.lado * (critico ? 1.35 : 1), color = clon ? "170;225;255" : critico ? "255;190;170" : "255;255;255";
+      const ang = d.ang + Math.atan2(y1 - m[1], x1 - m[0]) * 180 / Math.PI;
+      for (let k = 2; k >= 0; k--) { // estela: dos copias transparentes atrás y el proyectil adelante
+        const q = Math.max(0, p - k * MOV.tiroEstela);
+        if (k > 0 && q <= 0) continue;
+        ponerTiro(d, m[0] + (x1 - m[0]) * q, m[1] + (y1 - m[1]) * q, lado * (1 - k * 0.12), ang, color, k === 0 ? 255 : 110 - k * 40);
+      }
+      return;
+    }
     const color = clon ? "170;225;255" : critico ? MOV.tiroCritico : MOV.tiroColor, r = MOV.tiroTam * (critico ? 1.4 : 1);
     for (let k = 5; k >= 0; k--) { // estela de fuego: círculos más chicos y transparentes atrás
       const q = Math.max(0, p - k * 0.06), x = m[0] + (x1 - m[0]) * q, y = m[1] + (y1 - m[1]) * q;
@@ -1050,6 +1086,7 @@ an.balas.forEach(function (b) {
   C(x, y, r - 2, MOV.balaColor);
   C(x - r / 3, y - r / 3, r / 3, "255;250;220"); // brillito
 });
+for (let i = tiroUsado; i < sprTiros.length; i++) U.mostrar(sprTiros[i], false);
 // Fogonazo en la mano de la abeja cuando suelta el tiro
 { const k = an.disparo - MOV.anticipo; if (k >= 0 && k < 0.1 && an.mano) CA(an.mano[0], an.mano[1], 18 * (1 - k / 0.1) + 5, "255;245;180", 210); }
 // Impactos del tiro: destello que crece, chispas que salen disparadas y polvo
