@@ -36,6 +36,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     "Charco de Miel": { seg: 5 }, "Granizo de Cera": { seg: 5 }, "Enjambre de Obreras": { seg: 5 }, "Avispas Aliadas": { seg: 5 },
     "Guardia de Zánganos": { seg: 10, porSeg: 3 }, // fantasmas con velocidad de ataque 3, 148 % por golpe, 10 s (44,4 = 1,48 × 30)
   };
+  // Habilidades de ÁREA (como LoM: "en área", "a los objetivos a su alcance"; decidido con Macarena 15-dic):
+  // pegan a todos los bichos de la tanda que están en pantalla (2 y después 3; el jefe va solo)
+  const AREA_HAB = ["Gota de Miel Gigante", "Charco de Miel", "Granizo de Cera", "Trampa de Cera", "Enjambre de Obreras", "Lluvia de Panales",
+    "Raíces de Flor", "Néctar Pegajoso", "Avispas Aliadas", "Estrellas de Miel", "Llamado de la Colmena", "Castañas Espinosas", "Cardo Punzante",
+    "Zumbido Ensordecedor", "Moneda de Miel", "Chorro de Rocío", "Polen Dormilón", "Humo del Apicultor", "Tornado de Alas"];
+  const TANDAS = [2, 3]; // los 5 menores salen de a 2 y después 3 (igual que la pantalla)
   const DURAN_PRIMERO = 0.6; // el primer golpe de las que duran sale cuando llega la animación
   const CLON_SEG = 10, CLON_BASICO = 0.1, CLON_VIDA = 0.3; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
@@ -167,6 +173,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.oleada = j.datosOla(g.etapa, g.ola);
     j.monstruosRestantes = j.oleada.monstruos;
     j.monstruoHp = j.oleada.hp;
+    j.hpAtras = []; // vida de los que esperan atrás en la tanda (los golpea el daño en área)
     j.tiempoJefe = TIEMPO_JEFE;
     j.abejaHp = j.stats.hp;
     if (j._tramoVida) { j._tramoVida = 0; j.calcularStats(); j.abejaHp = j.stats.hp; }
@@ -281,7 +288,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       while (d.timer >= d.cada && d.resta > 0 && j.monstruosRestantes > 0) {
         d.timer -= d.cada; d.resta--;
         const cr = sale(s.criticoHab - M.ignorarCriticoHab);
+        j._area = d.area;
         pegarAlMonstruo(d.dano * (cr ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+        j._area = false;
       }
       return d.resta > 0;
     });
@@ -336,7 +345,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     while (j._timerMonstruo >= intervaloMonstruo && j.monstruosRestantes > 0) {
       j._timerMonstruo -= intervaloMonstruo;
       j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
-      ataqueBasicoMonstruo();
+      // los menores no hacen fila (pedido de Macarena 15-dic): todos los de la tanda en pantalla pegan a la vez
+      for (let a = 0, n = 1 + j.atrasEnTanda(); a < n && j.abejaHp > 0 && j.monstruosRestantes > 0; a++) ataqueBasicoMonstruo();
       if (j.abejaHp <= 0) return perderOleada();
     }
     if (j.monstruosRestantes <= 0) return ganarOleada(); // lo mató un contraataque
@@ -444,10 +454,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const forma = FORMA_HAB[H[k].nombre] || {};
     if (forma.seg) { // como LoM: el daño total se reparte en golpes durante unos segundos (el primero cuando cae la animación)
       const n = Math.round(forma.seg * (forma.porSeg || 1));
-      j._duran.push({ resta: n, cada: 1 / (forma.porSeg || 1), timer: 1 / (forma.porSeg || 1) - DURAN_PRIMERO, dano: j.danoHabilidad(k) / n });
+      j._duran.push({ resta: n, cada: 1 / (forma.porSeg || 1), timer: 1 / (forma.porSeg || 1) - DURAN_PRIMERO, dano: j.danoHabilidad(k) / n, area: AREA_HAB.indexOf(H[k].nombre) >= 0 });
     } else for (let g2 = 0, n = forma.golpes || 1; g2 < n && j.monstruosRestantes > 0; g2++) { // varios golpes seguidos (2 aguijones, 5 esporas...)
       const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
+      j._area = AREA_HAB.indexOf(H[k].nombre) >= 0;
       pegarAlMonstruo(j.danoHabilidad(k) / n * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+      j._area = false;
     }
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
     j._lanzActual = 0;
@@ -558,10 +570,33 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return true;
   };
 
+  // Cuántos esperan atrás del de adelante en su tanda (los que se ven en pantalla)
+  j.atrasEnTanda = function () {
+    const o = j.oleada, frente = j.frente();
+    if (!o || o.jefe || j.monstruosRestantes <= 1) return 0;
+    if (o.monstruos !== 5) return j.monstruosRestantes - 1;
+    let fin = 0;
+    for (let k = 0; k < TANDAS.length && fin <= frente; k++) fin += TANDAS[k];
+    return Math.max(0, Math.min(j.monstruosRestantes, fin - frente) - 1);
+  };
+  // Daño en área a los de atrás (antes de pegarle al de adelante); el que muere sale de la fila
+  function golpearAtras(dano, tipo, lugar) {
+    const n = j.atrasEnTanda();
+    j.hpAtras = (j.hpAtras || []).slice(0, n);
+    while (j.hpAtras.length < n) j.hpAtras.push(j.oleada.hp); // tanda nueva: entran con la vida llena
+    for (let i = j.hpAtras.length - 1; i >= 0; i--) {
+      const golpe = { dano: dano, tipo: tipo || "habilidad", lugar: lugar === undefined ? -1 : lugar, mata: false, atras: i + 1, lanz: j._lanzActual || 0 };
+      j.golpes.push(golpe);
+      j.hpAtras[i] -= dano;
+      if (j.hpAtras[i] <= 0) { golpe.mata = true; j.hpAtras.splice(i, 1); j.monstruosRestantes--; }
+    }
+    if (j.golpes.length > 30) j.golpes.splice(0, j.golpes.length - 30);
+  }
   // Daño al monstruo de adelante (si muere, pasa el siguiente; el daño de más se pierde)
   function golpear(dano, tipo, lugar) {
     if (j.monstruosRestantes <= 0) return;
     if (dano <= 0) return;
+    if (j._area) golpearAtras(dano, tipo, lugar);
     const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false, lanz: j._lanzActual || 0 };
     j.golpes.push(golpe);
     if (j.golpes.length > 30) j.golpes.shift();
@@ -569,7 +604,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruoHp <= 0) {
       golpe.mata = true; // para la animación de muerte del monstruo
       j.monstruosRestantes--;
-      j.monstruoHp = j.oleada.hp;
+      j.monstruoHp = j.hpAtras && j.hpAtras.length ? j.hpAtras.shift() : j.oleada.hp; // pasa el que esperaba (con el daño de área que ya recibió)
       j._timerMonstruo = 0;
     }
   }
