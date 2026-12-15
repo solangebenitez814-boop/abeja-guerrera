@@ -28,7 +28,7 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
+CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
              "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
@@ -552,7 +552,19 @@ def main():
                  ("SprClasePoder", [(k, f"poder_{k}.png") for k in ("abeja", "mago", "arquero", "espadachin")], *fuera, 4),
                  ("SprClasePasiva", skins_abeja(), *fuera, 4, 5)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase]
+    # Mapa del mundo (dibujo de Macarena): 10 zonas = grupos X de "Normal X-Y"; la abeja corre a la siguiente al pasar el X-10
+    mapa = scene("Mapa", [
+        ("TxtZona", "1-1", 22, W, True, "left", [fuera] * 10),
+        ("TxtMapaTitulo", "Mapa", 30, W, True, "left", [fuera]),
+        ("BtnVolver", "X", 34, "0;0;0", True, "center", [(670, 14)]),
+    ], set(), "mapa.js",
+        "MAPA DEL MUNDO: 10 zonas (1-1 … 10-1) con candado en las que faltan; la abeja corre a la zona siguiente al pasar el X-10.\n"
+        "Se arrastra para arriba y abajo. Se abre tocando el cartel Normal X-Y de la pelea.",
+        sprites=[("SprMapaFondo", [("mapa", "mapa_mundo.jpg")], 0, 0, 0),
+                 ("SprMapaCandado", [("candado", "evo_candado.png")], *fuera, 3, 10),
+                 ("SprMapaAbeja", skins_abeja(), *fuera, 4)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa]
 
     project = {
         "firstLayout": "Juego",
