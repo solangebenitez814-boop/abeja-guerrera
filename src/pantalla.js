@@ -489,7 +489,7 @@ const MOV = {
   numVel: 230, numGravedad: 420, numDur: 0.9, numPop: 0.7,      // números de daño: saltan, caen y empiezan grandes
   // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
   //     las monedas rebotan y después vuelan al contador de oro
-  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, rebote: 0.45, piso: 456 + 85, monedaVuela: 0.55, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena)
+  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, reboteRestos: 0.45, piso: 456 + 85, monedaVuela: 0.55, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena)
   // colmenitas que suelta la oleada: tamaño en px, cuándo vuelan a la colmena grande y cuánto tarda el viaje
   colmenitaTam: 46, colmenitaVuela: 1.0, colmenitaViaje: 0.6,
 };
@@ -522,6 +522,117 @@ const pegar = function (gp) {
     if (an.efectos.length > 6) an.efectos.shift();
   }
 };
+// ---------- Habilidades y poderes: animación de cada una (propuesta "Animación de habilidades y poderes") ----------
+// 7 moldes: A disparo grande, B lluvia, C enjambre, D piso, E rayo, F onda/remolino, G aura propia.
+// Las 11 Exóticas (m: "X") tienen su propia animación (ESPECIAL, más abajo).
+// Cada habilidad elige molde, dibujo (d), colores (c, c2), cantidad (n) y la marca que deja (marca, seg).
+// Mientras no estén los dibujos de efecto (efecto_<d>.png → SprEfecto), las piezas se dibujan con formas.
+const HAB_ANIM = [
+  { m: "A", d: "aguijon", c: "255;200;40", c2: "255;245;180", n: 2 },                       // 1 Doble Aguijón
+  { m: "F", f: "nube", d: "polen", c: "255;225;70", c2: "255;250;200", n: 9 },              // 2 Ráfaga de Polen
+  { m: "A", d: "gota", c: "255;170;20", c2: "255;230;140", n: 1, arco: 90, grande: 1.6 },   // 3 Gota de Miel Gigante
+  { m: "D", d: "charco", c: "240;160;20", c2: "255;215;110", marca: "lento", seg: 5 },       // 4 Charco de Miel
+  { m: "F", f: "ondas", c: "255;80;50", c2: "255;190;150", aura: "255;90;60", marca: "abejaAtk", seg: 5 }, // 5 Grito de Guerra
+  { m: "B", d: "cristal", c: "200;235;255", c2: "255;255;255", n: 5 },                     // 6 Granizo de Cera
+  { m: "D", d: "celdas", c: "250;205;90", c2: "255;240;190", marca: "atrapado", seg: 1.5 },  // 7 Trampa de Cera
+  { m: "A", d: "aguijon", c: "120;220;255", c2: "230;250;255", n: 3, aura: "120;220;255", rayas: true, marca: "abejaVel", seg: 5 }, // 8 Vuelo Veloz
+  { m: "C", d: "obrera", c: "255;205;40", c2: "60;40;20", n: 5 },                          // 9 Enjambre de Obreras
+  { m: "B", d: "panal", c: "255;185;30", c2: "255;235;150", n: 4 },                        // 10 Lluvia de Panales
+  { m: "D", d: "raices", c: "110;170;60", c2: "255;130;190", marca: "atrapado", seg: 1.5 },  // 11 Raíces de Flor
+  { m: "A", d: "gota", c: "255;120;180", c2: "255;210;235", n: 1, piso: true, marca: "lento", seg: 5 }, // 12 Néctar Pegajoso
+  { m: "A", d: "esfera", c: "255;230;120", c2: "255;255;235", n: 1, aura: "120;240;120", marca: "cura", seg: 3 }, // 13 Jalea Real
+  { m: "C", d: "avispa", c: "255;150;20", c2: "40;30;20", n: 3 },                          // 14 Avispas Aliadas
+  { m: "A", d: "panal", c: "255;190;40", c2: "255;240;170", n: 1, aura: "150;220;255", marca: "escudo", seg: 10 }, // 15 Escudo de Panal
+  { m: "B", d: "estrella", c: "255;215;50", c2: "255;255;210", n: 5 },                     // 16 Estrellas de Miel
+  { m: "C", d: "obrera", c: "255;205;40", c2: "60;40;20", n: 6, desdeColmena: true },      // 17 Llamado de la Colmena
+  { m: "B", d: "castana", c: "140;90;40", c2: "200;150;80", n: 3, rebota: true, marca: "lento", seg: 5 }, // 18 Castañas Espinosas
+  { m: "D", d: "cardo", c: "170;90;200", c2: "120;180;80", marca: "menos", seg: 5 },         // 19 Cardo Punzante
+  { m: "F", f: "ondas", c: "200;200;255", c2: "255;255;255", marca: "lento", seg: 5 },      // 20 Zumbido Ensordecedor
+  { m: "A", d: "moneda", c: "255;200;40", c2: "255;245;170", n: 1, gira: true, aura: "255;210;60", marca: "abejaAtk", seg: 5 }, // 21 Moneda de Miel
+  { m: "A", d: "gota", c: "140;220;255", c2: "235;250;255", n: 8, chorro: true, marca: "desarmado", seg: 3 }, // 22 Chorro de Rocío
+  { m: "F", f: "nube", d: "polen", c: "190;140;255", c2: "240;220;255", n: 10, envuelve: true, marca: "aturdido", seg: 1.5 }, // 23 Polen Dormilón
+  { m: "A", d: "aguijon_rojo", c: "255;60;50", c2: "255;210;200", n: 1, rapido: true, corte: true }, // 24 Aguijón Final
+  { m: "F", f: "nube", d: "humo", c: "170;165;160", c2: "230;225;220", n: 10, envuelve: true, marca: "menos", seg: 5 }, // 25 Humo del Apicultor
+  { m: "C", d: "zangano", c: "200;150;60", c2: "150;210;255", n: 3, guardia: true, marca: "escudo", seg: 3 }, // 26 Guardia de Zánganos
+  { m: "F", f: "tornado", c: "200;240;255", c2: "255;255;255", aura: "255;120;80", marca: "abejaAtk", seg: 5 }, // 27 Tornado de Alas
+  { m: "X", u: "sol", c: "255;220;80", c2: "255;255;230", marca: "invulnerable", seg: 3 },            // 28 Rayo de Sol Dorado
+  { m: "X", u: "perforante", c: "210;220;235", c2: "255;255;255", marca: "sangrado", seg: 5 },        // 29 Aguijón Perforante
+  { m: "X", u: "remolino", c: "255;200;40", c2: "255;245;180" },                              // 30 Remolino de Aguijones
+  { m: "X", u: "espejo", c: "200;240;255", c2: "255;255;255" },                                            // 31 Abeja Espejo
+  { m: "X", u: "petalos", c: "255;140;190", c2: "255;220;235" },                                     // 32 Flechas de Pétalo
+  { m: "X", u: "dragon", c: "255;140;30", c2: "255;230;120" },                               // 33 Rugido del Dragón de Miel
+  { m: "X", u: "luna", c: "230;40;60", c2: "255;170;170", marca: "carga", seg: 8 },                // 34 Luna de Miel Roja
+  { m: "X", u: "cartas", c: "240;60;80", c2: "255;255;255" },                                      // 35 Cartas de la Reina
+  { m: "X", u: "mariposas", c: "190;120;255", c2: "255;190;240" },                                // 36 Mariposas Soñadoras
+  { m: "X", u: "reina", c: "180;230;255", c2: "255;255;255" },                             // 37 Espíritu de la Reina Antigua
+  { m: "X", u: "constelacion", c: "130;200;255", c2: "255;255;255" },                            // 38 Constelación de Panal
+];
+// Tiempos de las Exóticas: [segundos en que pega], duración (el dibujo de cada una está en ESPECIAL)
+const ESP_T = {
+  sol: [[0.55, 0.7, 0.85], 1.3],
+  perforante: [[0.62], 1.15],
+  remolino: [[0.55, 0.65, 0.75, 0.85, 0.95, 1.05], 1.4],
+  espejo: [[0.6, 0.7, 0.8], 1.25],
+  petalos: [[0.7, 0.8, 0.9, 1.0, 1.15], 1.55],
+  dragon: [[0.65, 0.78, 0.91, 1.04], 1.45],
+  luna: [[0.7, 0.85, 1.0], 1.45],
+  cartas: [[0.6, 0.72, 0.84, 0.96, 1.15], 1.55],
+  mariposas: [[0.8, 0.9, 1.0, 1.1], 1.6],
+  reina: [[0.75, 0.9, 1.05, 1.2], 1.65],
+  constelacion: [[0.85, 0.95, 1.05, 1.15, 1.25, 1.35], 1.75],
+};
+// Poderes de clase (nombre del poder → animación). Todos más grandes, con destello y la abeja brillando.
+// Las marcas de los poderes salen del estado real de la pelea (escudo, lento, vulnerable, mejoras).
+const PODER_ANIM = {
+  "Aguijón de Miel": { m: "A", d: "aguijon", c: "255;200;30", c2: "255;250;200", n: 1 },
+  "Ráfaga Exploradora": { m: "A", d: "aguijon", c: "255;200;30", c2: "255;250;200", n: 3 },
+  "Esfera de Miel": { m: "A", d: "esfera", c: "170;90;230", c2: "240;210;255", n: 1, grande: 1.5 },
+  "Rayo de Jalea Real": { m: "E", c: "255;225;110", c2: "255;255;235", aura: "130;240;130" },
+  "Juicio Alado": { m: "E", d: "pluma", c: "255;245;200", c2: "255;255;255", aura: "255;240;170", alas: true, plumas: 8 },
+  "Meteoro de Polen Negro": { m: "B", d: "meteoro", c: "90;50;120", c2: "200;120;255", n: 1, diagonal: true, grande: 2.2 },
+  "Estrella Caída": { m: "B", d: "estrella", c: "120;40;160", c2: "255;150;255", n: 1, diagonal: true, grande: 2.8, onda: true },
+  "Flecha de Hoja": { m: "A", d: "flecha", c: "110;200;70", c2: "220;255;190", n: 4 },
+  "Lluvia Dorada": { m: "B", d: "flecha_dorada", c: "255;210;60", c2: "255;250;210", n: 6 },
+  "Flecha del Sol": { m: "B", d: "flecha_dorada", c: "255;170;40", c2: "255;250;200", n: 10, rayo: true },
+  "Virote Perforante": { m: "A", d: "virote", c: "120;60;160", c2: "220;170;255", n: 1, atraviesa: true, grande: 1.5 },
+  "Enjambre Sombrío": { m: "C", d: "avispa_sombra", c: "90;50;120", c2: "20;10;30", n: 8 },
+  "Onda de Panal": { m: "F", f: "ondas", hex: true, c: "255;200;60", c2: "255;245;190", aura: "150;220;255" },
+  "Martillo de Cera": { m: "B", d: "martillo", c: "250;215;120", c2: "255;245;210", n: 1, grande: 2.4, onda: true, aura: "150;220;255" },
+  "Espada Celestial": { m: "E", d: "espada", c: "200;235;255", c2: "255;255;255", espada: true, aura: "150;220;255" },
+  "Torbellino de Aguijones": { m: "F", f: "remolino", d: "aguijon_oscuro", c: "160;60;80", c2: "255;150;150", n: 10, aura: "255;80;60" },
+  "Furia del Abismo": { m: "F", f: "remolino", d: "llama", c: "120;20;40", c2: "255;90;60", n: 12, aura: "255;40;40" },
+};
+// Animaciones en curso: an.hab = [{ def, edad, esc, poder, impactos: [seg], golpes: [esperando], ... }]
+if (!an.hab) { an.hab = []; an.estallidos = []; an.marcas = []; an.destello = 9; an.temblor = 0; }
+const salidaHab = function (h, i) { const d = h.def; return 0.08 + i * (d.chorro ? 0.05 : 0.13); };
+const viajeHab = function (h) { const d = h.def; return d.rapido ? 0.16 : d.arco ? 0.45 : d.atraviesa ? 0.5 : 0.3; };
+const nuevaHab = function (l) {
+  const poder = l.hab === undefined;
+  const def = poder ? (PODER_ANIM[l.poder] || PODER_ANIM["Aguijón de Miel"]) : HAB_ANIM[l.hab] || HAB_ANIM[0];
+  const rareza = poder ? 7 : A.BALANCE.habilidades[l.hab].rareza;
+  // tamaño: poderes 1,5 (o su "grande"); habilidades crecen con la rareza
+  const esc = poder ? Math.max(1.5, def.grande || 0) : (1 + rareza * 0.06) * (def.grande || 1);
+  const h = { id: l.id, def: def, edad: 0, poder: poder, rareza: rareza, esc: esc, golpes: [], hechos: 0, impactos: [] };
+  const n = def.n || 1, I = h.impactos;
+  if (def.m === "A") for (let i = 0; i < n; i++) I.push(salidaHab(h, i) + viajeHab(h) * (def.atraviesa ? 0.55 : 1));
+  else if (def.m === "B") for (let i = 0; i < n; i++) I.push(0.05 + i * (n > 6 ? 0.06 : 0.1) + (def.diagonal ? 0.5 : 0.35));
+  else if (def.m === "C") for (let i = 0; i < n; i++) I.push(i * 0.09 + 0.55);
+  else if (def.m === "D") I.push(0.35);
+  else if (def.m === "X") ESP_T[def.u][0].forEach(function (t) { I.push(t); });
+  else if (def.m === "E") I.push(0.2, 0.35, 0.5);
+  else if (def.f === "ondas") I.push(0.35, 0.47, 0.59);
+  else if (def.f === "remolino") I.push(0.3, 0.5, 0.7);
+  else I.push(0.45);
+  h.dur = def.m === "X" ? ESP_T[def.u][1] : I[I.length - 1] + (def.m === "E" ? 0.35 : def.m === "D" ? 0.55 : def.guardia ? 1.2 : 0.4);
+  // la abeja lanza: impulso, brazo y cara enojada (como el golpe normal)
+  if (an.disparo > PREPARA) an.disparo = 0;
+  if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0;
+  an.cara = { tipo: "enojada", edad: 0 };
+  return h;
+};
+j.lanzamientos.splice(0).slice(-3).forEach(function (l) { an.hab.push(nuevaHab(l)); }); // al volver de otra pantalla, solo las últimas
+if (an.hab.length > 6) an.hab.splice(0, an.hab.length - 6).forEach(function (h) { h.golpes.forEach(pegar); });
+const habDe = function (id) { for (let i = 0; i < an.hab.length; i++) if (an.hab[i].id === id) return an.hab[i]; return null; };
 j.golpes.splice(0).forEach(function (gp) {
   const lleno = an.balas.length >= MOV.balasMax;
   if (gp.tipo === "companero" && gp.lugar >= 0) {
@@ -533,7 +644,10 @@ j.golpes.splice(0).forEach(function (gp) {
     if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0; // el brazo hace el movimiento completo y vuelve a su lugar
     // el tiro sale recién cuando termina el impulso (edad negativa = todavía no salió)
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, MOV.anticipo - an.disparo), dur: MOV.tiroDur, gp: gp });
-  } else pegar(gp); // habilidades: pegan enseguida
+  } else { // habilidades y poderes: pegan cuando llega su animación
+    const h = gp.lanz ? habDe(gp.lanz) : null;
+    if (h) h.golpes.push(gp); else pegar(gp);
+  }
   if (gp.mata) {
     an.muertoNombre = an.frenteNombre || an.muertoNombre; // el que murió (el de adelante en el cuadro anterior)
     // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
@@ -546,6 +660,7 @@ j.golpes.splice(0).forEach(function (gp) {
     for (let i = 0; i < MOV.monedas; i++) sale("moneda", i, MOV.monedas);
     if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
     an.muerte = 0;
+    an.marcas = (an.marcas || []).filter(function (mk) { return ["lento", "atrapado", "aturdido", "menos", "desarmado", "sangrado"].indexOf(mk.tipo) < 0; }); // las marcas del bicho se van con él
     for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: 540, y: 384 + BAJA, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
 });
@@ -856,6 +971,417 @@ an.efectos.forEach(function (e) {
   });
   for (let s = 0; s < 3; s++) CA(e.x + 10 - s * 14, e.y + 26 - k * 30, 8 + 16 * k, "230;220;205", 140 * apaga); // polvo
 });
+// Dibujos sobre la pelea (arriba de los bichos): estrella, elipse, línea y rectángulo, con lo que tenga el pintor
+const EST = function (x, y, puntas, r, ri, giro, color, op) {
+  if (pintorArriba && pintorArriba.drawStar) { pintorArriba.setFillColor(color); pintorArriba.setFillOpacity(op === undefined ? 255 : op); pintorArriba.drawStar(x, y, puntas, r, ri, giro); }
+  else CA(x, y, (r + ri) / 2, color, op);
+};
+const ELI = function (x, y, an_, al, color, op) {
+  if (pintorArriba && pintorArriba.drawEllipse) { pintorArriba.setFillColor(color); pintorArriba.setFillOpacity(op === undefined ? 255 : op); pintorArriba.drawEllipse(x, y, an_, al); }
+  else CA(x, y, Math.min(an_, al) / 2, color, op);
+};
+const ELIabajo = function (x, y, an_, al, color, op) { // en el piso, detrás de los bichos
+  if (pintor && pintor.drawEllipse) { pintor.setFillColor(color); pintor.setFillOpacity(op === undefined ? 255 : op); pintor.drawEllipse(x, y, an_, al); }
+  else C(x, y, Math.min(an_, al) / 2, color, op);
+};
+const LIN = function (x1, y1, x2, y2, grosor, color, op) {
+  if (pintorArriba && pintorArriba.drawLineV2 && pintorArriba.setOutlineColor) {
+    pintorArriba.setOutlineColor(color); if (pintorArriba.setOutlineOpacity) pintorArriba.setOutlineOpacity(op === undefined ? 255 : op);
+    pintorArriba.drawLineV2(x1, y1, x2, y2, grosor);
+  } else { const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / Math.max(3, grosor * 0.7))); for (let i = 0; i <= n; i++) CA(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n, grosor / 2, color, op); }
+};
+const RA = function (x1, y1, x2, y2, c, op) { U.rect(pintorArriba, x1, y1, x2, y2, c, op); };
+const HB = { // dónde pasan las cosas en la pelea
+  bicho: [530, 385 + BAJA], piso: 454 + BAJA, abeja: [190, 380 + BAJA],
+  cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },
+};
+// Pieza de efecto: el dibujo efecto_<d>.png si está (SprEfecto), si no, una forma de su color
+const efectosSpr = U.todos(runtimeScene, "SprEfecto");
+let efectoUsado = 0;
+const pieza = function (d, x, y, tam, ang, c, c2, op) {
+  op = op === undefined ? 255 : op;
+  const spr = efectosSpr[efectoUsado];
+  if (spr && d) {
+    if (spr.__anim !== d) { spr.__anim = d; spr.setAnimationName(d); }
+    if (spr.getAnimationName && spr.getAnimationName() === d) { // hay dibujo (256 px, centrado)
+      efectoUsado++;
+      const e = tam * 2.4 / 256;
+      U.mostrar(spr, true); spr.setScale(e); spr.setX(x - 128 * e); spr.setY(y - 128 * e);
+      if (spr.setAngle) spr.setAngle(ang * 180 / Math.PI);
+      if (spr.setOpacity) spr.setOpacity(op);
+      return;
+    }
+  }
+  d = d === "virote" ? "flecha" : String(d).split("_")[0]; // variantes de color (aguijon_rojo, flecha_dorada...): sin su dibujo, la forma de la base
+  const cs = Math.cos(ang), sn = Math.sin(ang);
+  const at = function (k) { return [x - cs * tam * k, y - sn * tam * k]; }; // punto "k tamaños" para atrás
+  const OSC = "70;42;25";
+  if (d === "aguijon" || d === "flecha" || d === "espada" || d === "pluma") {
+    const cola = at(d === "espada" ? 2.6 : 1.5);
+    LIN(cola[0], cola[1], x, y, tam * 0.55 + 2, OSC, op);
+    LIN(cola[0], cola[1], x, y, tam * 0.4, c, op);
+    if (d === "flecha") { const p = at(1.3); EST(p[0], p[1], 3, tam * 0.55, tam * 0.3, ang * 180 / Math.PI, c2, op); }
+    if (d === "espada") { const p = at(2.0); LIN(p[0] - sn * tam * 0.7, p[1] + cs * tam * 0.7, p[0] + sn * tam * 0.7, p[1] - cs * tam * 0.7, tam * 0.3, "255;215;90", op); }
+    CA(x, y, tam * 0.22, c2, op); // la punta brilla
+    return;
+  }
+  if (d === "cristal" || d === "panal" || d === "celdas") {
+    EST(x, y, 6, tam + 2, (tam + 2) * 0.88, ang * 57 + 30, OSC, op);
+    EST(x, y, 6, tam, tam * 0.88, ang * 57 + 30, c, op);
+    EST(x, y, 6, tam * 0.5, tam * 0.44, ang * 57 + 30, c2, op);
+    return;
+  }
+  if (d === "estrella") { EST(x, y, 5, tam + 3, tam * 0.45 + 2, ang * 57, OSC, op); EST(x, y, 5, tam, tam * 0.45, ang * 57, c, op); CA(x, y, tam * 0.25, c2, op); return; }
+  if (d === "castana") { EST(x, y, 12, tam * 1.25, tam * 0.8, ang * 57, OSC, op); CA(x, y, tam * 0.85, c, op); CA(x - tam * 0.25, y - tam * 0.25, tam * 0.3, c2, op); return; }
+  if (d === "petalo") { ELI(x, y, tam * 2.2, tam * 1.2, c, op); ELI(x - tam * 0.2, y - tam * 0.1, tam * 1.1, tam * 0.5, c2, op); return; }
+  if (d === "moneda") { const w = Math.abs(Math.cos(ang * 3)) * tam * 2 + 4; ELI(x, y, w + 4, tam * 2 + 4, OSC, op); ELI(x, y, w, tam * 2, c, op); ELI(x, y, w * 0.5, tam, c2, op); return; }
+  if (d === "carta") { RA(x - tam * 0.7, y - tam, x + tam * 0.7, y + tam, OSC, op); RA(x - tam * 0.6, y - tam * 0.9, x + tam * 0.6, y + tam * 0.9, c2, op); EST(x, y, 4, tam * 0.45, tam * 0.2, 0, c, op); return; }
+  if (d === "martillo") { RA(x - tam * 0.18, y - tam * 2.2, x + tam * 0.18, y, "150;95;50", op); RA(x - tam, y - tam * 0.2, x + tam, y + tam * 0.7, OSC, op); RA(x - tam + 4, y - tam * 0.2 + 4, x + tam - 4, y + tam * 0.7 - 4, c, op); return; }
+  if (d === "obrera" || d === "avispa" || d === "zangano") {
+    const ala = Math.abs(Math.sin(estado.tiempo * 40 + x)) * tam * 0.5;
+    ELI(x - tam * 0.2, y - tam * 0.6 - ala * 0.3, tam * 1.1, tam * 0.6 + ala, "235;250;255", op * 0.8); // ala
+    ELI(x, y, tam * 2 + 4, tam * 1.2 + 4, OSC, op); ELI(x, y, tam * 2, tam * 1.2, c, op);
+    for (let k = -1; k <= 1; k += 2) ELI(x + k * tam * 0.3, y, tam * 0.22, tam * 1.1, c2, op); // rayas
+    CA(x + tam * 0.75, y - tam * 0.1, tam * 0.4, d === "zangano" ? "120;80;40" : c, op); // cabeza
+    if (d === "zangano") EST(x + tam * 1.1, y + tam * 0.1, 6, tam * 0.7, tam * 0.6, 30, c2, op * 0.85); // escudito
+    return;
+  }
+  if (d === "mariposa") {
+    const ala = 0.4 + Math.abs(Math.sin(estado.tiempo * 18 + x)) * 0.6;
+    CA(x - tam * 0.5 * ala, y - tam * 0.4, tam * 0.7, c, op); CA(x + tam * 0.5 * ala, y - tam * 0.4, tam * 0.7, c, op);
+    CA(x - tam * 0.4 * ala, y + tam * 0.4, tam * 0.5, c2, op); CA(x + tam * 0.4 * ala, y + tam * 0.4, tam * 0.5, c2, op);
+    ELI(x, y, tam * 0.3, tam * 1.4, OSC, op);
+    return;
+  }
+  if (d === "llama") { CA(x, y, tam, c, op * 0.8); CA(x, y - tam * 0.4, tam * 0.6, c2, op * 0.8); return; }
+  if (d === "polen" || d === "humo") { CA(x, y, tam, c, op * 0.75); CA(x - tam * 0.3, y - tam * 0.3, tam * 0.45, c2, op * 0.6); return; }
+  if (d === "meteoro" || d === "esfera" || d === "gota" || d === "luna") {
+    CA(x, y, tam + 3, OSC, op); CA(x, y, tam, c, op); CA(x - tam * 0.3, y - tam * 0.3, tam * 0.35, c2, op);
+    if (d === "gota") EST(x - cs * tam * 0.8, y - sn * tam * 0.8, 3, tam * 0.7, tam * 0.4, ang * 57 + 180, c, op);
+    return;
+  }
+  CA(x, y, tam, c, op); CA(x, y, tam * 0.5, c2, op);
+};
+// Habilidades Exóticas (rareza máxima): cada una con su propia animación (pedido de Macarena, como en LoM)
+// dibujo(h, e, m, T, E): e = edad, m = mano, T = bicho, E = tamaño
+const NOCHE = function (e, dur, op) { const k = Math.min(1, e / 0.2, (dur - e) / 0.25); if (k > 0) RA(0, 0, 720, 702, "15;10;40", op * k); };
+const ESPECIAL = {
+  sol: { dibujo: function (h, e, m, T, E) {
+    const sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3), sy = 330 - 60 * sube;
+    for (let i = 0; i < 3; i++) C(T[0], sy, (120 - i * 30) * sube, "255;230;120", 60 * apaga);
+    EST(T[0], sy, 16, 90 * sube, 55 * sube, e * 60, "255;200;60", 220 * apaga);
+    CA(T[0], sy, 50 * sube, "255;240;160", 255 * apaga); CA(T[0], sy, 30 * sube, "255;255;235", 255 * apaga);
+    [0.5, 0.65, 0.8].forEach(function (t0, i) {
+      const k = e - t0; if (k < 0 || k > 0.35) return;
+      const w = 50 * E * curva(k, 0.35), x = T[0] + (i - 1) * 30;
+      RA(x - w / 2, sy, x + w / 2, HB.piso, "255;210;60", 190); RA(x - w / 5, sy, x + w / 5, HB.piso, "255;255;230", 240);
+    });
+    if (e > 0.5) C(HB.abeja[0], HB.abeja[1] - 20, 110, "255;220;80", 70 * apaga); // burbuja dorada: invulnerable
+  } },
+  perforante: { dibujo: function (h, e, m, T, E) {
+    if (e < 0.4) for (let i = 0; i < 10; i++) { const a = i * 0.63 + e * 4, r = 90 * (1 - e / 0.4); CA(m[0] + Math.cos(a) * r, m[1] + Math.sin(a) * r, 4, "220;230;255", 230); } // junta energía
+    if (e < 0.45) CA(m[0], m[1], 8 + 22 * e / 0.4, "230;240;255", 200);
+    const p = (e - 0.45) / 0.3;
+    if (p > 0 && p < 1.2) {
+      const x = m[0] + (800 - m[0]) * Math.min(1, p), y = m[1] + (T[1] - m[1]) * Math.min(1, p) * 0.6;
+      LIN(m[0], m[1], x, y, 14 * (1.2 - p), "200;215;240", 150); // estela recta
+      pieza("aguijon_plata", x, y, 30 * E, Math.atan2(T[1] - m[1], 800 - m[0]), "210;220;235", "255;255;255");
+      for (let i = 0; i < 3; i++) { const q = Math.min(1, p) - i * 0.18; if (q > 0) { const rx = m[0] + (800 - m[0]) * q; for (let k = 0; k < 10; k++) { const a = k * 0.63; CA(rx, y + Math.sin(a) * 30 * (1 + i * 0.4), 3, "255;255;255", 200 - i * 50); } } }
+    }
+    const k = e - 0.62; if (k > 0 && k < 0.25) { LIN(T[0] - 110, T[1] + 10, T[0] + 110, T[1] - 10, 16 * (1 - k / 0.25) + 1, "255;255;255", 255); }
+  } },
+  remolino: { dibujo: function (h, e, m, T, E) {
+    const n = 12, ab = HB.abeja;
+    for (let i = 0; i < n; i++) {
+      const sale = 0.45 + i * 0.05, a = i * Math.PI * 2 / n + e * 7;
+      const aparece = suave(e / 0.25);
+      if (e < sale) { const r = 95 * aparece; pieza("aguijon", ab[0] + Math.cos(a) * r, ab[1] - 30 + Math.sin(a) * r * 0.8, 13 * E, a + Math.PI / 2, "255;200;40", "255;245;180", 255 * aparece); continue; }
+      const p = (e - sale) / 0.22; if (p > 1) continue;
+      const x0 = ab[0] + Math.cos(a) * 95, y0 = ab[1] - 30 + Math.sin(a) * 76, x = x0 + (T[0] - x0) * p, y = y0 + (T[1] - y0) * p;
+      for (let k = 3; k >= 1; k--) CA(x - (T[0] - x0) * 0.05 * k, y - (T[1] - y0) * 0.05 * k, 9 - k * 2, "255;220;90", 160 - k * 40);
+      pieza("aguijon", x, y, 14 * E, Math.atan2(T[1] - y0, T[0] - x0), "255;200;40", "255;245;180");
+    }
+  } },
+  espejo: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, k = suave(e / 0.3), apaga = Math.min(1, (h.dur - e) / 0.3);
+    [[-95, -60], [-60, 70], [-120, 0]].forEach(function (o, i) { // tres espejos de panal con una abeja fantasma adentro
+      const x = ab[0] + o[0] * k + 40, y = ab[1] - 20 + o[1] * k;
+      EST(x, y, 6, 52 * k, 46 * k, 30, "200;240;255", 120 * apaga); EST(x, y, 6, 44 * k, 39 * k, 30, "120;180;230", 90 * apaga);
+      C(x, y + 6, 22 * k, "255;215;60", 120 * apaga); C(x, y - 18, 16 * k, "255;225;90", 120 * apaga); // la abeja reflejada
+      const sale = 0.4 + i * 0.1, p = (e - sale) / 0.2;
+      if (p > 0 && p < 1) { const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p; LIN(x, y, px, py, 8, "220;245;255", 200); pieza("aguijon", px, py, 15 * E, Math.atan2(T[1] - y, T[0] - x), "200;240;255", "255;255;255"); }
+    });
+    if (e < 0.15) RA(0, 0, 720, 702, "220;245;255", 120 * (1 - e / 0.15)); // destello del espejo
+  } },
+  petalos: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, n = 16;
+    for (let i = 0; i < n; i++) {
+      const sale = 0.35 + i * 0.04, a = i * 0.9 + e * 9;
+      if (e < sale) { const r = 40 + (i % 4) * 18; pieza("petalo", ab[0] + Math.cos(a) * r, ab[1] + 20 - e * 120 * (0.5 + (i % 3) * 0.25), 10, a, "255;140;190", "255;220;235", 230 * Math.min(1, e / 0.15)); continue; }
+      const p = (e - sale) / 0.35; if (p > 1) continue;
+      const x0 = ab[0], y0 = ab[1] - 80, x = x0 + (T[0] - x0) * p, y = y0 + (T[1] - y0) * p - Math.sin(Math.PI * p) * (60 + (i % 3) * 40);
+      pieza("petalo", x, y, 11, a, "255;140;190", "255;220;235");
+    }
+    const k = (e - 1.1) / 0.4; if (k > 0 && k < 1) { EST(T[0], T[1], 8, 110 * suave(k * 2), 50 * suave(k * 2), e * 40, "255;120;180", 220 * (1 - k)); EST(T[0], T[1], 8, 60 * suave(k * 2), 25 * suave(k * 2), -e * 40, "255;230;240", 240 * (1 - k)); CA(T[0], T[1], 18, "255;240;120", 255 * (1 - k)); } // flor que se abre
+  } },
+  dragon: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3);
+    const hx = ab[0] + 30, hy = ab[1] - 150 + 60 * (1 - sube), boca = [hx + 75, hy + 25];
+    // cabeza de dragón de miel (detrás, arriba de la abeja)
+    ELI(hx - 40, hy + 40, 120, 70, "200;110;20", 200 * apaga);
+    ELI(hx, hy, 150 * sube, 100 * sube, "240;150;30", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, "250;175;50", 255 * apaga);
+    EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, "255;220;120", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, "255;220;120", 255 * apaga); // cuernos
+    CA(hx + 10, hy - 15, 10 * sube, "255;255;220", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, "120;20;0", 255 * apaga); // ojo
+    if (e > 0.35 && e < 0.6) for (let i = 0; i < 3; i++) { const r = 30 + ((e - 0.35) / 0.25 + i * 0.33) % 1 * 90; for (let k = 0; k < 12; k++) { const a = k * 0.52; CA(boca[0] + Math.cos(a) * r, boca[1] + Math.sin(a) * r, 3, "255;230;150", 180); } } // rugido
+    if (e > 0.55 && e < h.dur - 0.15) for (let i = 0; i < 26; i++) { // aliento de fuego de miel (cono)
+      const q = ((e * 2.2 + i / 26) % 1), x = boca[0] + (T[0] + 40 - boca[0]) * q, y = boca[1] + (T[1] - boca[1]) * q + Math.sin(i * 7.3 + e * 20) * 40 * q;
+      CA(x, y, (8 + 30 * q) * E / 1.4, i % 3 ? "255;150;30" : "255;230;120", 220 * (1 - q * 0.6) * apaga);
+    }
+  } },
+  luna: { dibujo: function (h, e, m, T, E) {
+    NOCHE(e, h.dur, 130);
+    const sube = suave(e / 0.45), lx = T[0] - 40, ly = 340 - 90 * sube;
+    C(lx, ly, 80 * sube, "230;40;60", 60); CA(lx, ly, 52 * sube, "235;50;70", 255); CA(lx + 18, ly - 12, 44 * sube, "120;20;40", 160); // luna roja
+    [0.6, 0.75, 0.9].forEach(function (t0, i) { // tres medialunas que cortan
+      const k = (e - t0) / 0.25; if (k < 0 || k > 1) return;
+      const a = -0.8 + i * 0.8, x = T[0] - 120 + 240 * k, y = T[1] - 60 + i * 40;
+      for (let s = 0; s < 8; s++) { const q = s / 7 - 0.5; CA(x + Math.sin(a) * q * 90, y + q * 90 * Math.cos(a) - Math.abs(q) * 30, 9 - Math.abs(q) * 10, "255;80;90", 240 * (1 - k * 0.5)); }
+    });
+    if (e > 0.55) { const k = curva(e - 0.55, 0.6); RA(lx - 25 * k, ly, lx + 25 * k, HB.piso, "230;40;60", 150); }
+  } },
+  cartas: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, n = 5, abre = suave(e / 0.35);
+    for (let i = 0; i < n; i++) {
+      const a = (i - 2) * 0.35 * abre, x0 = ab[0] + 40 + Math.sin(a) * 110, y0 = ab[1] - 120 - Math.cos(a) * 40;
+      const sale = 0.42 + i * 0.12, p = (e - sale) / 0.2;
+      if (p < 0) { pieza("carta", x0, y0, 22, a, i % 2 ? "230;40;60" : "40;40;60", "255;255;255", 255 * abre); continue; }
+      if (p > 1) continue;
+      pieza("carta", x0 + (T[0] - x0) * p, y0 + (T[1] - y0) * p, 22, e * 25, i % 2 ? "230;40;60" : "40;40;60", "255;255;255");
+    }
+    const k = (e - 1.0) / 0.45; // carta gigante: la reina
+    if (k > 0 && k < 1) { const w = Math.abs(Math.cos(k * Math.PI * 1.5)); RA(T[0] - 60 * w, T[1] - 85, T[0] + 60 * w, T[1] + 85, "255;215;90", 255 * (1 - k * 0.6)); RA(T[0] - 50 * w, T[1] - 75, T[0] + 50 * w, T[1] + 75, "255;255;255", 255 * (1 - k * 0.6)); EST(T[0], T[1], 5, 40 * w, 18 * w, 0, "230;40;60", 255 * (1 - k * 0.6)); }
+  } },
+  mariposas: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, n = 8;
+    for (let i = 0; i < 16; i++) { const k = (e * 0.8 + i / 16) % 1; CA(ab[0] - 80 + (i * 53) % 160, ab[1] + 40 - k * 160, 3, "255;230;255", 200 * (1 - k) * Math.min(1, (h.dur - e) / 0.3)); } // brillitos de sueño
+    for (let i = 0; i < n; i++) {
+      const nace = i * 0.05, a = i * 0.785;
+      if (e < nace) continue;
+      let x, y;
+      if (e < 0.6) { const r = 60 + 30 * Math.sin(e * 6 + i); x = ab[0] + Math.cos(a + e * 3) * r; y = ab[1] - 40 + Math.sin(a + e * 3) * r * 0.6; }
+      else { const p = Math.min(1, (e - 0.6) / 0.3), r = 90 * (1 - p * 0.5), xs = ab[0] + Math.cos(a + 1.8) * 70, ys = ab[1] - 40 + Math.sin(a + 1.8) * 42;
+        const xt = T[0] + Math.cos(a + e * 8) * r, yt = T[1] + Math.sin(a + e * 8) * r * 0.6; x = xs + (xt - xs) * suave(p); y = ys + (yt - ys) * suave(p); }
+      const op = e > 1.15 ? 255 * Math.max(0, 1 - (e - 1.15) / 0.3) : 255;
+      if (op > 0) pieza(i % 2 ? "mariposa" : "mariposa_celeste", x, y, 13 * E, 0, i % 2 ? "190;120;255" : "255;150;220", "255;220;250", op);
+    }
+    const k = (e - 1.1) / 0.4; if (k > 0 && k < 1) for (let s = 0; s < 14; s++) { const a = s * 0.45, r = 30 + 110 * k; EST(T[0] + Math.cos(a) * r, T[1] + Math.sin(a) * r, 4, 8, 3, 45, "255;220;255", 255 * (1 - k)); }
+  } },
+  reina: { dibujo: function (h, e, m, T, E) {
+    const ab = HB.abeja, sube = suave(e / 0.5), op = 150 * Math.min(1, (h.dur - e) / 0.35), x = ab[0] + 20, y = ab[1] - 120 - 50 * sube;
+    C(x, y + 30, 120 * sube, "180;230;255", op * 0.35); // halo
+    ELI(x - 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); // alas
+    ELI(x, y + 60, 70 * sube, 110 * sube, "200;235;255", op); CA(x, y, 40 * sube, "215;240;255", op); // cuerpo y cabeza
+    EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, "255;220;80", 255 * Math.min(1, (h.dur - e) / 0.35)); // corona
+    [0.55, 0.7, 0.85, 1.0].forEach(function (t0, i) { // orbes de espíritu
+      const p = (e - t0) / 0.22; if (p < 0 || p > 1) return;
+      const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p - Math.sin(Math.PI * p) * 50;
+      CA(px, py, 18, "180;230;255", 160); CA(px, py, 9, "255;255;255", 240);
+    });
+    if (e > 0.5) LUGAR.forEach(function (l) { CA(l[0], l[1] - 50, 30, "180;230;255", 60 * Math.min(1, (h.dur - e) / 0.35)); }); // bendice a los compañeros
+  } },
+  constelacion: { dibujo: function (h, e, m, T, E) {
+    NOCHE(e, h.dur, 140);
+    const cx = T[0] - 80, cy = 310, P = [];
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + 0.52; P.push([cx + Math.cos(a) * 110, cy + Math.sin(a) * 70]); }
+    P.push([cx, cy]);
+    P.forEach(function (p, i) {
+      const k = (e - 0.1 - i * 0.07) / 0.15; if (k < 0) return;
+      const op = 255 * Math.min(1, k) * Math.min(1, (h.dur - e) / 0.3);
+      if (i > 0 && i < 6) LIN(P[i - 1][0], P[i - 1][1], p[0], p[1], 3, "170;210;255", op * 0.8);
+      if (i === 5) LIN(p[0], p[1], P[0][0], P[0][1], 3, "170;210;255", op * 0.8);
+      if (i === 6) for (let s = 0; s < 6; s++) LIN(p[0], p[1], P[s][0], P[s][1], 2, "170;210;255", op * 0.5);
+      pieza("estrella_panal", p[0], p[1], 16 + 4 * Math.sin(e * 10 + i), e * 0.9, "255;255;255", "150;210;255", op);
+    });
+    for (let i = 0; i < 6; i++) { const k = (e - 0.75 - i * 0.1) / 0.25; if (k < 0 || k > 1) continue; const p = P[i]; // cada estrella dispara un rayo
+      const x = p[0] + (T[0] - p[0]) * Math.min(1, k * 1.5), y = p[1] + (T[1] - p[1]) * Math.min(1, k * 1.5); LIN(p[0], p[1], x, y, 10 * (1 - k) + 2, "200;230;255", 230); }
+  } },
+};
+// Avanzan las animaciones de habilidades: en cada impacto salen sus golpes (número y sacudón), estallido y marca
+an.hab.forEach(function (h) {
+  h.edad += dt;
+  while (h.hechos < h.impactos.length && h.edad >= h.impactos[h.hechos]) {
+    const quedan = h.impactos.length - h.hechos;
+    h.golpes.splice(0, Math.ceil(h.golpes.length / quedan)).forEach(pegar);
+    const d = h.def;
+    let x = HB.bicho[0] + (Math.random() - 0.5) * 40, y = HB.bicho[1] + (Math.random() - 0.5) * 40;
+    if (d.m === "B") { y = HB.piso - 30; }
+    an.estallidos.push({ x: x, y: y, edad: 0, tam: 46 * h.esc, c: d.c, c2: d.c2 });
+    if (an.estallidos.length > 14) an.estallidos.shift();
+    an.golpe = 0; an.impacto = 0; // el bicho se sacude y se va para atrás
+    if (h.hechos === 0) {
+      if (h.poder || h.rareza >= 5) an.destello = 0;
+      if (h.poder || h.rareza >= 6) an.temblor = h.poder ? 0.3 : 0.2;
+      if (d.marca && !h.poder) {
+        an.marcas = an.marcas.filter(function (m) { return m.tipo !== d.marca; });
+        an.marcas.push({ tipo: d.marca, resta: d.seg || 3, c: d.c, c2: d.c2 });
+      }
+    }
+    h.hechos++;
+  }
+});
+an.hab = an.hab.filter(function (h) { if (h.edad < h.dur) return true; h.golpes.forEach(pegar); return false; });
+// Dibujo de cada molde
+an.hab.forEach(function (h) {
+  const d = h.def, e = h.edad, E = h.esc, T = HB.bicho, n = d.n || 1;
+  const m = an.mano || [232, 389 + BAJA];
+  // G: aura propia (círculo en los pies, chispas que suben) y brillo de la abeja en los poderes
+  if (d.aura || h.poder) {
+    const k = Math.min(1, e / 0.6), col = d.aura || d.c, apaga = 1 - k;
+    ELIabajo(HB.abeja[0], HB.piso, 120 + 120 * k, 30 + 26 * k, col, 170 * apaga);
+    for (let i = 0; i < 7; i++) { const px = HB.abeja[0] - 60 + i * 20, py = HB.piso - 20 - k * (80 + (i % 3) * 40); CA(px, py, 5 * apaga + 1, col, 230 * apaga); }
+    if (h.poder) C(HB.abeja[0], HB.abeja[1] - 10, 95 + 20 * curva(e, 0.6), d.c2, 110 * apaga);
+  }
+  if (d.rayas) for (let i = 0; i < 5; i++) { const k = (e * 3 + i * 0.2) % 1; RA(250 - k * 260, HB.abeja[1] - 70 + i * 30, 330 - k * 260, HB.abeja[1] - 67 + i * 30, "255;255;255", 200 * (1 - e / h.dur)); }
+  if (d.alas) { const k = curva(e, h.dur); ELI(HB.abeja[0] - 70, HB.abeja[1] - 70, 160 * k, 260 * k, "255;250;220", 120 * k); ELI(HB.abeja[0] + 30, HB.abeja[1] - 80, 130 * k, 220 * k, "255;250;220", 90 * k); }
+  if (d.m === "X") ESPECIAL[d.u].dibujo(h, e, m, T, E);
+  else if (d.m === "A") {
+    if (d.espejo) { const k = curva(e, h.dur); C(HB.abeja[0] - 70, HB.abeja[1] - 40, 70 * k, d.c, 90 * k); C(HB.abeja[0] - 70, HB.abeja[1] - 40, 45 * k, d.c2, 120 * k); }
+    for (let i = 0; i < n; i++) {
+      const p = (e - salidaHab(h, i)) / viajeHab(h);
+      if (p < 0 || p > 1) continue;
+      const x1 = d.atraviesa ? 780 : T[0], y1 = T[1] + (d.abanico ? (i - (n - 1) / 2) * 45 : 0);
+      const pos = function (q) { return [m[0] + (x1 - m[0]) * q, m[1] + (y1 - m[1]) * q - (d.arco ? Math.sin(Math.PI * q) * d.arco : 0) - (d.abanico ? Math.sin(Math.PI * q) * (i - (n - 1) / 2) * 30 : 0)]; };
+      const P = pos(p), Q = pos(Math.max(0, p - 0.05)), ang = Math.atan2(P[1] - Q[1], P[0] - Q[0]) + (d.gira ? e * 20 : 0);
+      const tam = (d.chorro ? 11 : 22) * E;
+      for (let k = 5; k >= 1; k--) { const S = pos(Math.max(0, p - k * 0.05)); CA(S[0], S[1], tam * (1 - k * 0.14), k > 2 ? d.c : d.c2, 140 - k * 22); } // estela gruesa
+      pieza(d.d, P[0], P[1], tam, ang, d.c, d.c2);
+    }
+    if (d.corte && e > h.impactos[0] && e < h.impactos[0] + 0.2) { const k = (e - h.impactos[0]) / 0.2; LIN(T[0] - 90, T[1] + 70, T[0] + 90, T[1] - 70, 10 * (1 - k) + 1, "255;255;255", 255 * (1 - k)); }
+    if (d.piso && e > h.impactos[0]) { const k = Math.min(1, (e - h.impactos[0]) / 0.2); ELIabajo(T[0], HB.piso, 200 * k, 40 * k, d.c, 200 * (1 - Math.max(0, (e - h.dur + 0.2) / 0.2))); }
+  } else if (d.m === "B") {
+    for (let i = 0; i < n; i++) {
+      const st = 0.05 + i * (n > 6 ? 0.06 : 0.1), cae = d.diagonal ? 0.5 : 0.35, p = (e - st) / cae;
+      if (p < 0) continue;
+      const tx = T[0] + (n > 1 ? ((i * 37) % 7 - 3) * 22 : 0), ty = HB.piso - 30 * E;
+      if (p > 1) { // ya cayó: se queda un ratito y se apaga
+        const k = (e - st - cae) / 0.3;
+        if (k < 1 && String(d.d).indexOf("flecha") !== 0) pieza(d.d, tx, ty, 14 * E, 0, d.c, d.c2, 255 * (1 - k));
+        if (d.onda && k < 1) ELIabajo(tx, HB.piso, 300 * k, 60 * k, d.c2, 180 * (1 - k));
+        if (d.lineas && i > 0) LIN(tx, ty, T[0] + (((i - 1) * 37) % 7 - 3) * 22, ty - ((i % 2) * 40), 3, d.c2, 160 * Math.max(0, 1 - k));
+        continue;
+      }
+      const q = p * p, x0 = d.diagonal ? tx - 360 : tx + (String(d.d).indexOf("flecha") === 0 ? -60 : 0), y0 = -60;
+      const x = x0 + (tx - x0) * q, y = y0 + (ty - y0) * q, ang = Math.atan2(ty - y0, tx - x0) + (d.d === "estrella" || d.d === "cristal" || d.d === "panal" ? e * 6 : 0);
+      if (d.diagonal) for (let k = 4; k >= 1; k--) CA(x - (tx - x0) * 0.04 * k, y - (ty - y0) * 0.04 * k, 14 * E * (1 - k * 0.15), d.c2, 150 - k * 30); // cola de fuego
+      pieza(d.d, x, y, 18 * E, ang, d.c, d.c2);
+    }
+    if (d.rayo) { const k = curva(e, h.dur); RA(T[0] - 40 * k, 0, T[0] + 40 * k, HB.piso, d.c2, 90 * k); }
+  } else if (d.m === "C") {
+    for (let i = 0; i < n; i++) {
+      const st = i * 0.09, p = (e - st) / 0.55;
+      if (p < 0) continue;
+      const x0 = d.desdeColmena ? 360 : 110 - (i % 3) * 25, y0 = d.desdeColmena ? 1000 : HB.abeja[1] - 50 + ((i % 3) - 1) * 50;
+      const x1 = d.guardia ? 300 : T[0] - 20, y1 = d.guardia ? HB.abeja[1] - 60 + ((i % 3) - 1) * 60 : T[1] + ((i % 3) - 1) * 30;
+      const q = suave(Math.min(1, p)), x = x0 + (x1 - x0) * q, y = y0 + (y1 - y0) * q + Math.sin(p * Math.PI * 3 + i) * 30 * (1 - q);
+      const op = d.guardia ? 255 * Math.min(1, (h.dur - e) / 0.3) : p > 1 ? 255 * Math.max(0, 1 - (p - 1) * 4) : 255;
+      if (op > 0) pieza(d.d, x, y, 16 * E, 0, d.c, d.c2, op);
+      if (d.guardia && p >= 1) LIN(x + 20, y, T[0] - 40, T[1], 4, "255;240;180", 200 * curva((e - st - 0.55) % 0.3, 0.3));
+    }
+  } else if (d.m === "D") {
+    const crece = Math.min(1, e / 0.25), apaga = Math.max(0, Math.min(1, (h.dur - e) / 0.3));
+    ELIabajo(T[0], HB.piso, 230 * crece * E, 50 * crece * E, d.c, 200 * apaga);
+    ELIabajo(T[0], HB.piso, 150 * crece * E, 30 * crece * E, d.c2, 170 * apaga);
+    const sube = suave((e - 0.2) / 0.2);
+    if (d.d !== "charco") for (let i = 0; i < 6; i++) {
+      const px = T[0] - 75 + i * 30, alto = (40 + (i % 2) * 25) * sube * E;
+      if (alto <= 1) continue;
+      if (d.d === "celdas") { pieza("celdas", px, HB.piso - alto * 0.7, 15 * sube, 0, d.c, d.c2, 255 * apaga); continue; }
+      LIN(px, HB.piso, px + (i % 2 ? 8 : -8), HB.piso - alto, 9, d.d === "cardo" ? d.c2 : d.c, 255 * apaga);
+      if (d.d === "raices") CA(px + (i % 2 ? 8 : -8), HB.piso - alto, 7, d.c2, 255 * apaga);
+      if (d.d === "cardo") EST(px + (i % 2 ? 8 : -8), HB.piso - alto, 10, 13, 7, 0, d.c, 255 * apaga);
+    }
+    else for (let i = 0; i < 4; i++) { const k = (e * 2 + i * 0.25) % 1; CA(T[0] - 60 + i * 40, HB.piso - 6 - k * 14, 7 * (1 - k) + 2, d.c2, 220 * apaga); } // burbujas
+  } else if (d.m === "E") {
+    const k = curva(e, h.dur), ancho = 70 * E * Math.min(1, e / 0.15) * (e > h.dur - 0.25 ? (h.dur - e) / 0.25 : 1);
+    if (d.horizontal) {
+      pieza(d.d, m[0] + 20, m[1], 30 * E * k, 0, d.c, d.c2);
+      if (e > 0.12) { RA(m[0] + 20, T[1] - ancho * 0.45, 720, T[1] + ancho * 0.45, d.c, 200); RA(m[0] + 20, T[1] - ancho * 0.2, 720, T[1] + ancho * 0.2, d.c2, 235); }
+    } else {
+      if (d.luna) pieza("luna", T[0], 260, 40 * k, 0, d.c, d.c2);
+      if (d.espiritu) { C(T[0] - 20, 320, 90 * k, d.c2, 70 * k); EST(T[0] - 20, 250, 5, 30 * k, 14 * k, 0, "255;220;80", 220 * k); }
+      if (d.espada) { const caida = suave(Math.min(1, e / 0.2)); pieza("espada", T[0], -120 + (HB.piso - 20 + 120) * caida, 40 * E, Math.PI / 2, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.3)); }
+      const y0 = d.luna ? 260 : 230; // el cielo de la pelea empieza abajo del perfil
+      RA(T[0] - ancho / 2, y0, T[0] + ancho / 2, HB.piso, d.c, 170);
+      RA(T[0] - ancho / 4, y0, T[0] + ancho / 4, HB.piso, d.c2, 230);
+      ELI(T[0], HB.piso, ancho * 2.6, ancho * 0.6, d.c2, 200 * k);
+      if (d.plumas) for (let i = 0; i < d.plumas; i++) { const q = (e * 0.9 + i / d.plumas) % 1; pieza("pluma", T[0] - 160 + i * 45, q * HB.piso, 10, Math.PI / 2 + Math.sin(e * 6 + i) * 0.6, d.c, d.c2, 220 * k); }
+    }
+  } else if (d.m === "F") {
+    if (d.f === "ondas") for (let i = 0; i < 3; i++) {
+      const p = (e - i * 0.12) / 0.35;
+      if (p < 0 || p > 1.3) continue;
+      const cx = m[0] + (T[0] - m[0]) * Math.min(1, p), r = (25 + 45 * p) * E, op = 230 * Math.max(0, 1 - Math.max(0, p - 1) / 0.3);
+      for (let k = 0; k < 14; k++) { const a = Math.PI * 2 * k / 14; if (d.hex) EST(cx + Math.cos(a) * r, m[1] + Math.sin(a) * r, 6, 8, 7, 30, d.c, op); else CA(cx + Math.cos(a) * r, m[1] + Math.sin(a) * r, 5, k % 2 ? d.c : d.c2, op); }
+    }
+    if (d.f === "nube") for (let i = 0; i < n; i++) {
+      const p = Math.min(1, e / 0.45), ang = i * 2.4 + e * (d.envuelve ? 4 : 0), rad = (20 + (i % 4) * 14) * (d.envuelve && p >= 1 ? 1.6 : p) * E;
+      const cx = m[0] + (T[0] - m[0]) * suave(p), cy = m[1] + (T[1] - m[1]) * suave(p);
+      pieza(d.d, cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.7, (14 + (i % 3) * 5) * E, 0, d.c, d.c2, 230 * Math.min(1, (h.dur - e) / 0.3));
+    }
+    if (d.f === "remolino") for (let i = 0; i < n; i++) {
+      const p = Math.min(1, e / 0.2), ang = e * 12 + i * Math.PI * 2 / n, rad = (110 - 50 * Math.min(1, e / h.dur)) * p * E / 1.3;
+      const x = T[0] + Math.cos(ang) * rad, y = T[1] + Math.sin(ang) * rad * 0.55;
+      pieza(d.d, x, y, 12 * E, ang + Math.PI / 2, d.c, d.c2, 255 * Math.min(1, (h.dur - e) / 0.25));
+    }
+    if (d.f === "tornado") {
+      const p = Math.min(1, e / 0.45), cx = m[0] + (T[0] - m[0]) * suave(p);
+      for (let k = 0; k < 7; k++) ELI(cx + Math.sin(e * 25 + k) * 10, HB.piso - 20 - k * 26, (40 + k * 16) * E, 18, k % 2 ? d.c : d.c2, 170 * Math.min(1, (h.dur - e) / 0.3));
+    }
+  }
+});
+// Estallidos de las habilidades: destello, anillo de chispas de su color
+an.estallidos.forEach(function (s) { s.edad += dt; });
+an.estallidos = an.estallidos.filter(function (s) { return s.edad < 0.4; });
+an.estallidos.forEach(function (s) {
+  const k = s.edad / 0.4, apaga = 1 - k;
+  CA(s.x, s.y, s.tam * (0.4 + 0.8 * Math.sqrt(k)), s.c, 140 * apaga * apaga);
+  if (k < 0.3) CA(s.x, s.y, s.tam * 0.6 * (1 - k / 0.3), "255;255;245", 240);
+  for (let i = 0; i < 10; i++) { const a = i * 0.628 + s.tam, r = s.tam * (0.4 + 1.3 * Math.sqrt(k)); CA(s.x + Math.cos(a) * r, s.y + Math.sin(a) * r, 5 * apaga + 1, s.c2, 255 * apaga); }
+});
+// Destello de pantalla y temblor (poderes y habilidades de rareza alta)
+an.destello += dt;
+if (an.destello < 0.18) RA(0, 0, 720, 702, "255;255;240", 110 * (1 - an.destello / 0.18));
+{
+  const capa = runtimeScene.getLayer && runtimeScene.getLayer("");
+  if (capa && capa.setCameraX) {
+    if (an.temblor > 0) { an.temblor -= dt; capa.setCameraX(360 + (Math.random() - 0.5) * 12); capa.setCameraY(640 + (Math.random() - 0.5) * 12); }
+    else if (an.temblor > -1) { an.temblor = -9; capa.setCameraX(360); capa.setCameraY(640); }
+  }
+}
+// Marcas que quedan: las de las habilidades (por tiempo) y las de los poderes (estado real de la pelea)
+an.marcas.forEach(function (mk) { mk.resta -= dt; });
+an.marcas = an.marcas.filter(function (mk) { return mk.resta > 0; });
+{
+  const activas = {};
+  an.marcas.forEach(function (mk) { activas[mk.tipo] = mk; });
+  if (j._lento && j._lento.resta > 0) activas.lento = activas.lento || { c: "240;160;20" };
+  if (j._vulnerable && j._vulnerable.resta > 0) activas.menos = activas.menos || {};
+  if (j.escudo && j.escudo.hp > 0) activas.escudo = activas.escudo || {};
+  (j._buffs || []).forEach(function (b) { if (b.resta > 0) activas[b.codigo === "bonusVelocidad" ? "abejaVel" : "abejaAtk"] = activas.abejaAtk || {}; });
+  const t = estado.tiempo, cab = HB.cabeza(), ab = HB.abeja, hayBicho = enPelea && !muriendo;
+  if (hayBicho && activas.lento) for (let i = 0; i < 3; i++) { const k = (t * 0.8 + i / 3) % 1; CA(HB.bicho[0] - 30 + i * 30, HB.piso - 60 + k * 50, 6 * (1 - k * 0.5), activas.lento.c || "240;160;20", 220 * (1 - k)); }
+  if (hayBicho && activas.sangrado) for (let i = 0; i < 3; i++) { const k = (t * 1.2 + i / 3) % 1; CA(HB.bicho[0] - 25 + i * 25, cab + 40 + k * 70, 4, "200;20;30", 230 * (1 - k)); }
+  if (hayBicho && activas.atrapado) for (let i = 0; i < 5; i++) LIN(HB.bicho[0] - 60 + i * 30, HB.piso, HB.bicho[0] - 60 + i * 30 + (i % 2 ? 6 : -6), HB.piso - 34, 8, activas.atrapado.c || "250;205;90", 230);
+  if (hayBicho && activas.aturdido) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.09; EST(HB.bicho[0] + Math.cos(a) * 40, cab - 6 + Math.sin(a) * 10, 5, 10, 4.5, t * 200, "255;230;60", 255); }
+  if (hayBicho && (activas.menos || activas.desarmado)) { const y = cab - 22 + Math.sin(t * 5) * 4, x = HB.bicho[0] + 55; RA(x - 4, y - 14, x + 4, y + 4, "230;40;40"); EST(x, y + 8, 3, 12, 6, 90, "230;40;40", 255); }
+  if (activas.escudo) { C(ab[0], ab[1] - 20, 105, "150;220;255", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, "170;230;255", 120 + 60 * Math.sin(t * 4 + i)); } }
+  if (activas.cura) for (let i = 0; i < 4; i++) { const k = (t * 0.9 + i / 4) % 1, x = ab[0] - 60 + i * 40, y = ab[1] + 20 - k * 120; RA(x - 9, y - 3, x + 9, y + 3, "90;230;90", 230 * (1 - k)); RA(x - 3, y - 9, x + 3, y + 9, "90;230;90", 230 * (1 - k)); }
+  if (activas.abejaAtk || activas.abejaVel) ELIabajo(ab[0], HB.piso, 150 + 12 * Math.sin(t * 6), 34, activas.abejaVel && !activas.abejaAtk ? "120;220;255" : "255;110;60", 130);
+  if (activas.invulnerable) C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), "255;220;80", 70);
+  if (activas.carga) pieza("luna", ab[0], ab[1] - 150, 12, 0, "230;40;60", "255;170;170", 220);
+}
+// lo que no se usó del dibujo de efectos, oculto
+for (let i = efectoUsado; i < efectosSpr.length; i++) U.mostrar(efectosSpr[i], false);
 // Chispas de la muerte del monstruo
 an.chispas.forEach(function (c) { c.edad += dt; c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 600 * dt; });
 an.chispas = an.chispas.filter(function (c) { return c.edad < 0.5; });
@@ -871,7 +1397,7 @@ an.restos.forEach(function (r) {
     return;
   }
   r.x += r.vx * dt; r.y += r.vy * dt; r.vy += MOV.restosGravedad * dt; r.a += r.va * dt;
-  if (r.y > MOV.piso && r.vy > 0) { r.y = MOV.piso; r.vy *= -MOV.rebote; r.vx *= 0.6; r.va *= 0.5; } // rebota en el piso
+  if (r.y > MOV.piso && r.vy > 0) { r.y = MOV.piso; r.vy *= -MOV.reboteRestos; r.vx *= 0.6; r.va *= 0.5; } // rebota en el piso
 });
 // Colmenitas (pedido de Macarena): las colmenas que suelta la oleada caen donde murió el bicho, rebotan en el piso
 // y después vuelan a la colmena grande de abajo (se suman a los taps). Dibujo = la colmena grande en chiquito.
@@ -899,7 +1425,7 @@ an.restos.forEach(function (r) {
       return;
     }
     c.x += c.vx * dt; c.y += c.vy * dt; c.vy += MOV.restosGravedad * dt;
-    if (c.y > MOV.piso - 18 && c.vy > 0) { c.y = MOV.piso - 18; c.vy *= -MOV.rebote; c.vx *= 0.5; }
+    if (c.y > MOV.piso - 18 && c.vy > 0) { c.y = MOV.piso - 18; c.vy *= -MOV.reboteRestos; c.vx *= 0.5; }
   });
   an.colmenitas = an.colmenitas.filter(function (c) { return !c.listo; }).slice(-sprs.length || undefined);
   sprs.forEach(function (sp, i) {

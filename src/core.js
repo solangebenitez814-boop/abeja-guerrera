@@ -75,6 +75,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _tramoVida: 0,        // tramos de 10 % de vida perdida (para las pasivas "por cada 10 % de vida perdida")
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
+    lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima
+    _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación
   };
   const g = j.guardado;
   const H = B.habilidades;
@@ -394,10 +396,19 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function usarHabilidad(i) {
     const k = g.equipados.habilidades[i];
     j._timerHabilidades[i] -= H[k].enfriamiento;
+    lanzar({ hab: k });
     const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
     pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
+    j._lanzActual = 0;
     habilidadLanzada();
+  }
+  // Avisa a la pantalla qué se lanzó; los golpes que siguen llevan su id hasta que se ponga _lanzActual = 0
+  function lanzar(l) {
+    l.id = ++j._idLanz;
+    j.lanzamientos.push(l);
+    if (j.lanzamientos.length > 10) j.lanzamientos.shift();
+    j._lanzActual = l.id;
   }
   function multVulnerable() { return 1 + (j._vulnerable.resta > 0 ? j._vulnerable.valor : 0); }
   function tramoVida() { return Math.max(0, Math.min(9, Math.floor((1 - j.abejaHp / j.stats.hp) * 10 + 1e-9))); }
@@ -423,10 +434,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const p = j.poder(), s = j.stats;
     j._timerPoder = Math.max(0, j._timerPoder - p.espera);
     const ign = p.efectos.reduce(function (a, e) { return e.efecto === "ignorarDef" ? a + e.valor : a; }, 0);
+    lanzar({ poder: p.nombre, golpes: p.golpes });
     for (let i = 0; i < p.golpes && j.monstruosRestantes > 0; i++) {
       const critico = sale(s.criticoHab - MONSTRUO.ignorarCriticoHab);
       pegarAlMonstruo(p.dano * s.atk * (s.danoHab || 1) * (critico ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "poder", -1, ign);
     }
+    j._lanzActual = 0;
     let recalcular = false;
     p.efectos.forEach(function (e) {
       if (e.efecto === "cura") curar(e.valor);
@@ -498,7 +511,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function golpear(dano, tipo, lugar) {
     if (j.monstruosRestantes <= 0) return;
     if (dano <= 0) return;
-    const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false };
+    const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false, lanz: j._lanzActual || 0 };
     j.golpes.push(golpe);
     if (j.golpes.length > 30) j.golpes.shift();
     j.monstruoHp -= dano;

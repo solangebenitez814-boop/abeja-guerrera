@@ -450,6 +450,25 @@ console.log("Mapa del mundo:");
   check(actual.nombre === "Juego" && !est.viaje, "al llegar vuelve sola a la pelea");
   jm.skinAbeja = skinAntes;
 }
+console.log("Animación de habilidades y poderes:");
+{
+  const est = gdjs.abeja.estado, jm = est.juego;
+  const poderes = [...new Set(gdjs.abeja.BALANCE.personajes.map((f) => f.poder && f.poder.nombre).filter(Boolean))];
+  const lanz = gdjs.abeja.BALANCE.habilidades.map((h, k) => ({ hab: k })).concat(poderes.map((n) => ({ poder: n })));
+  let id = 90000, salieron = 0, esperando = 0;
+  for (const l of lanz) {
+    jm.descansando = 0; jm.monstruosRestantes = Math.max(1, jm.monstruosRestantes); jm.monstruoHp = 1e30;
+    l.id = ++id; jm.lanzamientos.push(l);
+    jm.golpes.push({ dano: 5, tipo: l.poder ? "poder" : "habilidad", lugar: -1, mata: false, lanz: l.id });
+    frame();
+    const an = est.anim, h = an.hab.find((x) => x.id === l.id);
+    if (h && h.golpes.length) esperando++;
+    for (let k = 0; k < 130; k++) frame();
+    if (!an.hab.some((x) => x.id === l.id)) salieron++;
+  }
+  check(esperando === lanz.length, "el número de cada habilidad espera a que llegue su animación (" + esperando + "/" + lanz.length + ")");
+  check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
