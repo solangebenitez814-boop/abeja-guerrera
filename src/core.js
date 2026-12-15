@@ -212,12 +212,18 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.avanzar = function (dt) {
     if (j.eligiendo()) return; // pausa hasta elegir clase o camino
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
-    // Auto de la colmena: abre un ítem cada 0,3 s, equipa si es mejor y si no lo descarta
+    // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
+    // los filtros se vende solo; si cumple y es mejor, se frena y espera que equipes o descartes
     if (g.autoColmena) {
       j._timerAutoColmena += dt;
       while (j._timerAutoColmena >= 0.3) {
         j._timerAutoColmena -= 0.3;
-        if (g.itemNuevo || j.tocarColmena()) { if (j.itemNuevoEsMejor()) j.equipar(); else j.descartar(); }
+        if (g.itemNuevo) { j._timerAutoColmena = 0; break; } // esperando que decidas
+        for (let k = 0; k < j.colmenasALaVez() && j.puedeTocarColmena(); k++) {
+          j.tocarColmena();
+          if (j.cumpleFiltros(g.itemNuevo) && j.itemNuevoEsMejor()) break; // se frena y te lo muestra
+          j.descartar();
+        }
         if (!j.puedeTocarColmena()) { j._timerAutoColmena = 0; break; }
       }
     }
@@ -678,6 +684,51 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const nivel = j.nivelItem();
     g.itemNuevo = crearItem(espacio, rareza, nivel);
     return g.itemNuevo;
+  };
+
+  // ---- Ajustes del auto de la colmena (como "Iluminación automática" de la lámpara de LoM) ----
+  j.CUALQUIERA = "";
+  j.ajustesAuto = function () {
+    const a = g.autoAjustes = g.autoAjustes || {};
+    if (a.rarezaMinima === undefined) a.rarezaMinima = 0;
+    if (!a.filtros) a.filtros = [{ activo: true, extras: ["", ""] }, { activo: true, extras: ["", ""] }];
+    if (!a.cantidad) a.cantidad = 1;
+    if (a.afk === undefined) a.afk = false;
+    a.cantidad = Math.max(1, Math.min(a.cantidad, j.colmenasALaVezMaximo()));
+    return a;
+  };
+  // Opciones de los filtros: "Cualquiera" y los extras que pueden salir en el equipo
+  j.opcionesFiltro = function () { return [""].concat((B.extrasEquipo || []).map(function (x) { return x.codigo; })); };
+  // 1 al principio y 1 más cada 10 niveles de colmena (supuesto mío)
+  j.colmenasALaVezMaximo = function () { return 1 + Math.floor(g.colmena / 10); };
+  j.colmenasALaVez = function () { return j.ajustesAuto().cantidad; };
+  // ¿El ítem cumple? Rareza mínima y, si hay filtros prendidos, alguno de ellos (cada filtro pide sus 2 extras)
+  j.cumpleFiltros = function (it) {
+    if (!it) return false;
+    const a = j.ajustesAuto();
+    if (it.rareza < a.rarezaMinima) return false;
+    const activos = a.filtros.filter(function (f) { return f.activo; });
+    if (!activos.length) return true;
+    const tiene = function (c) { return c === "" || (it.extras || []).some(function (x) { return x.codigo === c; }); };
+    return activos.some(function (f) { return tiene(f.extras[0]) && tiene(f.extras[1]); });
+  };
+  // Modo AFK: mientras no jugás abre 1 cada 120 s (empieza 5 min después de salir) y se apaga al volver.
+  // Como no estás para decidir, lo que cumple y es mejor se equipa solo (supuesto mío); el resto se vende.
+  j.AFK_CADA = 120; j.AFK_ESPERA = 300;
+  j.procesarAfk = function (segundosFuera) {
+    const a = j.ajustesAuto();
+    if (!a.afk) return null;
+    a.afk = false;
+    const r = { abiertos: 0, equipados: 0, vendidos: 0, oro: 0 };
+    let n = Math.floor(Math.max(0, segundosFuera - j.AFK_ESPERA) / j.AFK_CADA);
+    if (g.itemNuevo) return r;
+    while (n-- > 0 && j.puedeTocarColmena()) {
+      j.tocarColmena(); r.abiertos++;
+      if (j.cumpleFiltros(g.itemNuevo) && j.itemNuevoEsMejor()) { j.equipar(); r.equipados++; }
+      else { r.oro += j.oroAlDescartar(g.itemNuevo); j.descartar(); r.vendidos++; }
+    }
+    if (r.abiertos) anotar("Mientras no estabas la colmena abrió " + r.abiertos + ": equipó " + r.equipados + " y vendió " + r.vendidos + " (+" + r.oro + " oro)");
+    return r;
   };
 
   j.oroAlDescartar = function (item) { return item ? B.rarezas[item.rareza].oroDescartar : 0; };

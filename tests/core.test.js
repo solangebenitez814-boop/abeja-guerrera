@@ -300,6 +300,37 @@ check(Math.abs(jf.golpes[0].dano - 2 * jf0.golpes[0].dano) < 1e-9, "daño a jefe
 const rp = conAtr({ resPenetracion: 2000 }), rp0 = nuevo(3);
 check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistencia a la penetración no cambia la defensa");
 
+// ---- Auto de la colmena con filtros (como la lámpara de LoM) ----
+{
+  const au = nuevo(5), aj = au.ajustesAuto();
+  const item = function (rareza, codigos) { return { rareza: rareza, extras: codigos.map(function (c) { return { codigo: c, valor: 0.01 }; }) }; };
+  check(au.cumpleFiltros(item(0, [])) && aj.cantidad === 1 && !aj.afk, "sin cambiar nada, todo cumple (Cualquiera) y abre 1 a la vez");
+  aj.rarezaMinima = 6;
+  check(!au.cumpleFiltros(item(5, ["critico"])) && au.cumpleFiltros(item(6, [])), "rareza mínima: Excelente no cumple con 'Épico o mejor'");
+  aj.filtros[0].extras = ["critico", "combo"]; aj.filtros[1].extras = ["evasion", ""];
+  check(au.cumpleFiltros(item(7, ["combo", "critico"])) && au.cumpleFiltros(item(7, ["evasion"])) && !au.cumpleFiltros(item(7, ["critico"])), "filtros: cumple si tiene los 2 extras de un filtro");
+  aj.filtros[1].activo = false;
+  check(!au.cumpleFiltros(item(7, ["evasion"])), "un filtro apagado no cuenta");
+  aj.filtros[0].activo = false;
+  check(au.cumpleFiltros(item(7, [])), "con los 2 filtros apagados solo mira la rareza");
+  au.guardado.colmena = 25;
+  check(au.colmenasALaVezMaximo() === 3, "colmenas a la vez: 1 + 1 cada 10 niveles de colmena (nivel 25 → 3)");
+  // El auto vende lo que no cumple y se frena con lo que cumple y es mejor
+  const at = nuevo(5); at.guardado.taps = 50; at.ajustesAuto().rarezaMinima = 11; at.guardado.autoColmena = true;
+  const oro0 = at.guardado.oro; at.avanzar(0.31);
+  check(at.guardado.taps === 49 && !at.guardado.itemNuevo && at.guardado.oro > oro0, "el auto vende solo lo que no cumple");
+  const af = nuevo(5); af.guardado.taps = 50; af.guardado.autoColmena = true; af.avanzar(0.31);
+  check(af.guardado.taps === 49 && !!af.guardado.itemNuevo, "si cumple y es mejor, el auto se frena y te lo muestra");
+  af.avanzar(1);
+  check(af.guardado.taps === 49, "frenado no abre más hasta que decidís");
+  af.equipar(); af.avanzar(0.31);
+  check(af.guardado.taps < 49, "al decidir, sigue");
+  // Modo AFK
+  const ak = nuevo(5); ak.guardado.taps = 20; ak.ajustesAuto().afk = true;
+  const r = ak.procesarAfk(300 + 120 * 5 + 30);
+  check(r.abiertos === 5 && ak.guardado.taps === 15 && !ak.guardado.itemNuevo && !ak.ajustesAuto().afk, "AFK: 1 cada 120 s después de 5 min, y se apaga al volver");
+  check(ak.procesarAfk(9999) === null, "AFK apagado no hace nada");
+}
 // ---- Equipo como LoM ----
 const eq = nuevo(5);
 check([0, 1, 2, 4, 5, 8, 11].map(eq.cantidadExtras).join() === "0,0,1,1,2,3,4", "extras por rareza: 0 hasta Útil, 1 desde Calidad superior … 4 en Exótico");

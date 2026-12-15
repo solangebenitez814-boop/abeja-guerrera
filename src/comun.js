@@ -23,16 +23,31 @@ gdjs.abeja.ui = {
         juego: A.crearJuego(A.BALANCE, guardado), velocidad: 0, timerGuardar: 0,
         tienda: "habilidades", verResultados: false, mensaje: "",
       };
+      U.volverAfk(); // Modo AFK de la colmena: lo que abrió mientras no estabas
       if (!U._escuchando) {
         U._escuchando = true;
-        try { document.addEventListener("visibilitychange", U.guardar); window.addEventListener("pagehide", U.guardar); } catch (e) {}
+        try {
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") U.volverAfk(); else U.guardar();
+          });
+          window.addEventListener("pagehide", U.guardar);
+        } catch (e) {}
       }
     }
     return A.estado;
   },
+  // Al volver al juego: si el modo AFK estaba prendido, abre la colmena por el tiempo que estuviste afuera
+  volverAfk: function () {
+    const A = gdjs.abeja, j = A.estado && A.estado.juego;
+    if (!j || !j.guardado.ultimaVez || !j.procesarAfk) return;
+    const r = j.procesarAfk((Date.now() - j.guardado.ultimaVez) / 1000);
+    if (r && r.abiertos) A.estado.mensaje = "Modo AFK: la colmena abrió " + r.abiertos + " ítems, equipó " + r.equipados + " y vendió " + r.vendidos + ".";
+    j.guardado.ultimaVez = Date.now();
+  },
   guardar: function () {
     const A = gdjs.abeja;
     if (!A.estado) return;
+    A.estado.juego.guardado.ultimaVez = Date.now(); // para el modo AFK
     try { window.localStorage.setItem(A.ui.CLAVE_GUARDADO, JSON.stringify(A.estado.juego.guardado)); } catch (e) {}
   },
   reiniciar: function () {
