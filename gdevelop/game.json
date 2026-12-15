@@ -641,6 +641,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/cinta_nuevo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/cinta_nuevo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/cinta_titulo.png",
         "kind": "image",
         "metadata": "",
@@ -1665,6 +1673,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/espadas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/espadas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/evo_candado.png",
         "kind": "image",
         "metadata": "",
@@ -1729,10 +1745,26 @@
         "userAdded": true
       },
       {
+        "file": "arte/flecha_baja.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/flecha_baja.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/flecha_mejora.png",
         "kind": "image",
         "metadata": "",
         "name": "arte/flecha_mejora.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/flecha_sube.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/flecha_sube.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -3121,6 +3153,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/ventana_comparar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/ventana_comparar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/ventana_probabilidades.png",
         "kind": "image",
         "metadata": "",
@@ -4224,6 +4264,186 @@
           "x": 566,
           "y": 1062,
           "zOrder": 7,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprVentanaComparar",
+          "persistentUuid": "625d8a23-052c-51ac-8f6b-0e10d04f3693",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 52,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpCasilla",
+          "persistentUuid": "d51a7fc8-1c42-5ae9-9c4a-2988c284d9a4",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpCasilla",
+          "persistentUuid": "fd7937da-e767-594b-96a3-3ea2e81cc418",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpIcono",
+          "persistentUuid": "b23b596c-cf11-5aea-959d-40c3ba6b424e",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpIcono",
+          "persistentUuid": "aee4b927-e5af-59c0-9448-af0dc93a0334",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpNuevo",
+          "persistentUuid": "cbadc061-8474-5b11-8984-e014a5aed327",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpFlecha",
+          "persistentUuid": "3ccefd5b-703d-5215-b5c3-447a34c19a18",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpFlecha",
+          "persistentUuid": "6fb62331-2caf-51dd-8ddb-f9ecfd14fff2",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpFlecha",
+          "persistentUuid": "395d3bf7-e44f-56f6-9f12-ba0db4eb2ee9",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpFlecha",
+          "persistentUuid": "5d1531c2-7524-550d-94e7-ada8760e2a29",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpFlecha",
+          "persistentUuid": "9d2dcbbd-5178-5ef7-b788-18e2060074ca",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCmpEspadas",
+          "persistentUuid": "34cdc2ad-1f03-5db2-8a0a-be71fd78b530",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 56,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -6308,6 +6528,651 @@
           "width": 0,
           "x": -500,
           "y": -260,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpCinta",
+          "persistentUuid": "22f54024-3eeb-572d-9925-f71865156b94",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpCinta",
+          "persistentUuid": "f6ccd321-67a6-59ee-8d4a-a8eca2b1bf18",
+          "width": 0,
+          "x": -500,
+          "y": -540,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpNombre",
+          "persistentUuid": "b133d81a-3cae-57a2-abb1-7635b589ec89",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpNombre",
+          "persistentUuid": "a958220c-26a8-584f-b5fd-16974d303eb1",
+          "width": 0,
+          "x": -500,
+          "y": -540,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "a8a182cf-e338-5a6c-9368-391121cb96a0",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "6455d342-457e-5877-bcaf-cfc8a4bfbe02",
+          "width": 0,
+          "x": -500,
+          "y": -540,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "aa59cfbd-59e7-5fc1-9d0b-e76e63c3fb5f",
+          "width": 0,
+          "x": -500,
+          "y": -580,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "05b9d518-1024-5869-89d5-456e7d66cd95",
+          "width": 0,
+          "x": -500,
+          "y": -620,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "a5259781-8b99-5ee7-91fa-b73080a25304",
+          "width": 0,
+          "x": -500,
+          "y": -660,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "0faf60b1-6b8e-5302-a5b9-c91ba2397430",
+          "width": 0,
+          "x": -500,
+          "y": -700,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "253534be-5383-5b83-8c0b-631b51bf62e2",
+          "width": 0,
+          "x": -500,
+          "y": -740,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "0423731d-02a4-5390-ad96-a9a9bd5cecb2",
+          "width": 0,
+          "x": -500,
+          "y": -780,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "c07a6f8e-e2eb-5292-9227-21a949cdb4a0",
+          "width": 0,
+          "x": -500,
+          "y": -820,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "55c92ea9-47e6-5784-940d-f84a32cd9f3c",
+          "width": 0,
+          "x": -500,
+          "y": -860,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "0096eab5-6a8c-5c6f-b5b3-5833f5677707",
+          "width": 0,
+          "x": -500,
+          "y": -900,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "1b03936c-6d2d-5e8e-8fe5-2bf05d2f8d95",
+          "width": 0,
+          "x": -500,
+          "y": -940,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "5c5ba5d6-2b73-503b-a2fa-3622c5a83119",
+          "width": 0,
+          "x": -500,
+          "y": -980,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "1300c6bb-d459-5775-b19c-75943da3697e",
+          "width": 0,
+          "x": -500,
+          "y": -1020,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "d8a9a06e-819a-5a77-b6c1-d79dac185eb7",
+          "width": 0,
+          "x": -500,
+          "y": -1060,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "b3bf0e5e-9a06-5be2-9181-5322e7ad04a9",
+          "width": 0,
+          "x": -500,
+          "y": -1100,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "5e35fc92-29dd-5475-a8d7-62f275e39a50",
+          "width": 0,
+          "x": -500,
+          "y": -1140,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpEtiqueta",
+          "persistentUuid": "c6c7030d-e21b-50f3-82f6-93283ff9d4d7",
+          "width": 0,
+          "x": -500,
+          "y": -1180,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "b4a48070-ee0f-5297-a4c3-8cdaa8d40b5b",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "3ccc9ffe-b006-51d1-ad68-fa29da668b9e",
+          "width": 0,
+          "x": -500,
+          "y": -540,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "d2a3a150-5f3b-517d-a4c0-08eae8d2a0ff",
+          "width": 0,
+          "x": -500,
+          "y": -580,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "eda62fd7-dec1-51ad-a95f-44307722e7f6",
+          "width": 0,
+          "x": -500,
+          "y": -620,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "22a808dc-35a8-541d-88b9-713114b187b9",
+          "width": 0,
+          "x": -500,
+          "y": -660,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "2627ebfb-ef25-53c3-b356-3841a231a201",
+          "width": 0,
+          "x": -500,
+          "y": -700,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "916f6f12-14e2-5ac7-a31d-0ce12cdd330e",
+          "width": 0,
+          "x": -500,
+          "y": -740,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "b4c51700-a086-5981-8a33-9d192131a342",
+          "width": 0,
+          "x": -500,
+          "y": -780,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "fe4ce4c3-7033-5f5c-bc81-bc835cfc4af9",
+          "width": 0,
+          "x": -500,
+          "y": -820,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "4b1446b8-e0e3-5504-b54b-ef85c4bbbf9c",
+          "width": 0,
+          "x": -500,
+          "y": -860,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "e2418805-cd60-566e-b3c9-cef36f7c89a1",
+          "width": 0,
+          "x": -500,
+          "y": -900,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "ff7fd33a-9d0f-5285-ba4b-3e74712976de",
+          "width": 0,
+          "x": -500,
+          "y": -940,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "311b828f-edc2-5399-9502-a96b79016a71",
+          "width": 0,
+          "x": -500,
+          "y": -980,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "251b4b39-194e-52a6-99e6-da0aefb6ed6b",
+          "width": 0,
+          "x": -500,
+          "y": -1020,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "3b4d9ed9-8ed7-5869-a24b-a3d1999ee17a",
+          "width": 0,
+          "x": -500,
+          "y": -1060,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "866e1003-e5b8-5a5d-af00-21ef547d09ac",
+          "width": 0,
+          "x": -500,
+          "y": -1100,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "d9addd5e-8130-54ad-bc81-cdf0c05533d8",
+          "width": 0,
+          "x": -500,
+          "y": -1140,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpValor",
+          "persistentUuid": "afb6c2e9-3053-5128-a241-a249d9b54e0c",
+          "width": 0,
+          "x": -500,
+          "y": -1180,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpPoder",
+          "persistentUuid": "2892937a-1a19-5746-9cd1-bac75a9a5c43",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpNivel",
+          "persistentUuid": "8026b8c2-4fe6-5490-bd29-0c1545b4d525",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCmpNivel",
+          "persistentUuid": "bdc2d3ac-daa0-51dd-8b66-9c6f219d14da",
+          "width": 0,
+          "x": -500,
+          "y": -540,
           "zOrder": 60,
           "numberProperties": [],
           "stringProperties": [],
@@ -16943,6 +17808,774 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprVentanaComparar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "ventana",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/ventana_comparar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCmpCasilla",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "casilla",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/casilla.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCmpIcono",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "arma",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_arma.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "casco",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_casco.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "antifaz",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_antifaz.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "hombreras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_hombreras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_1",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_1.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_2",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_2.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pechera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_pechera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "brazalete",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_brazalete.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "guantes",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_guantes.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cinturon",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_cinturon.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_3",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_3.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extra_4",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_extra_4.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pantalones",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_pantalones.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "zapatos",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_zapatos.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "montura",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_montura.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "artefacto",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_artefacto.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "alas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/icono_vacio_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCmpNuevo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "nuevo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/cinta_nuevo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCmpFlecha",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "sube",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/flecha_sube.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "baja",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/flecha_baja.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCmpEspadas",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "espadas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/espadas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprMejMoneda",
           "tags": "",
           "type": "Sprite",
@@ -20847,6 +22480,264 @@
           "assetStoreId": "",
           "bold": true,
           "italic": false,
+          "name": "TxtCmpCinta",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "Equipamiento actual",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 22,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "Equipamiento actual",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 22,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCmpNombre",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 20,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 20,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCmpEtiqueta",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 19,
+          "color": {
+            "b": 25,
+            "g": 55,
+            "r": 90
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 19,
+            "lineHeight": 0,
+            "color": "90;55;25"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCmpValor",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 19,
+          "color": {
+            "b": 20,
+            "g": 120,
+            "r": 200
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 19,
+            "lineHeight": 0,
+            "color": "200;120;20"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCmpPoder",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 26,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 26,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCmpNivel",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
           "name": "TxtMejTitulo",
           "smoothed": true,
           "type": "TextObject::Text",
@@ -22030,6 +23921,24 @@
             "objectName": "SprAutoColmena"
           },
           {
+            "objectName": "SprVentanaComparar"
+          },
+          {
+            "objectName": "SprCmpCasilla"
+          },
+          {
+            "objectName": "SprCmpIcono"
+          },
+          {
+            "objectName": "SprCmpNuevo"
+          },
+          {
+            "objectName": "SprCmpFlecha"
+          },
+          {
+            "objectName": "SprCmpEspadas"
+          },
+          {
             "objectName": "SprMejMoneda"
           },
           {
@@ -22181,6 +24090,24 @@
           },
           {
             "objectName": "TxtAutoLista"
+          },
+          {
+            "objectName": "TxtCmpCinta"
+          },
+          {
+            "objectName": "TxtCmpNombre"
+          },
+          {
+            "objectName": "TxtCmpEtiqueta"
+          },
+          {
+            "objectName": "TxtCmpValor"
+          },
+          {
+            "objectName": "TxtCmpPoder"
+          },
+          {
+            "objectName": "TxtCmpNivel"
           },
           {
             "objectName": "TxtMejTitulo"
@@ -24325,6 +26252,14 @@
             "  const fila = function (i) { const cy = y + (AL.fila0 + AL.paso * i) * AL.esc; return { x1: x + AL.x1 * AL.esc, y1: cy - AL.alto * AL.esc / 2, x2: x + AL.x2 * AL.esc, y2: cy + AL.alto * AL.esc / 2 }; };",
             "  return { n: n, x: x, y: y, ancho: ancho, alto: alto, fila: fila };",
             "};",
+            "// Ventana \"Comparar equipo\" (arte de Macarena: ventana_comparar.png 756x1344, misma escala que la del Auto)",
+            "const CMP = {",
+            "  cinta: [av(45, 205, 362, 252), av(45, 655, 362, 702)],",
+            "  icono: [av(77, 267, 173, 363), av(77, 716, 173, 812)],",
+            "  caja: [av(197, 266, 677, 584), av(188, 716, 677, 1032)],",
+            "  vender: av(105, 1078, 355, 1158),",
+            "  equipar: av(400, 1078, 652, 1158),",
+            "};",
             "const AUTO_BOTON = { x1: 566, y1: 1062, x2: 666, y2: 1162 }; // botón redondo del Auto de la colmena (dibujo de Macarena)",
             "",
             "// ---------- Botones ----------",
@@ -24383,6 +26318,10 @@
             "  else {",
             "    for (let fi = 0; fi < 2; fi++) for (let k = 0; k < 2; k++) if (dentroZ(AV.filtro[fi][k])) estado.autoLista = { tipo: \"filtro\", fi: fi, k: k };",
             "  }",
+            "} else if (toque && hayItem() && obj(\"SprVentanaComparar\")) {",
+            "  // Ventana Comparar equipo: solo Vender o Equipar",
+            "  if (dentroZ(CMP.equipar) || tocado(btnEquipar)) j.equipar();",
+            "  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) j.descartar();",
             "} else if (toque) {",
             "  if (hayItem() && tocado(btnEquipar)) j.equipar();",
             "  else if (hayItem() && tocado(btnDescartar)) j.descartar();",
@@ -25129,7 +27068,7 @@
             "  const textos = U.todos(runtimeScene, \"TxtHabilidad\"), marcos = runtimeScene.getObjects(\"SprHabilidad\") || [];",
             "  const iconosFila = runtimeScene.getObjects(\"SprHabFila\") || [];",
             "  const tapa = obj(\"DibujoFicha\") || pintorArriba; // encima de los íconos",
-            "  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || j.eligiendo();",
+            "  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || (hayItem() && !!obj(\"SprVentanaComparar\")) || j.eligiendo();",
             "  for (let i = 0; i < j.lugares(\"habilidades\"); i++) {",
             "    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];",
             "    const vacia = r === undefined || r < 0;",
@@ -25227,8 +27166,96 @@
             "  });",
             "}",
             "",
-            "// Ítem nuevo de la colmena: ventana encima del panel de equipo",
+            "// Ítem nuevo de la colmena: ventana Comparar equipo (como LoM), o la ventanita vieja si no está el dibujo",
             "const item = hayItem();",
+            "const nombreAtrCmp = function (cod) {",
+            "  if (cod === \"velItem\") return \"Vel. ATK\";",
+            "  const at = (A.BALANCE.atributos || []).find(function (x) { return x.codigo === cod; });",
+            "  return at ? at.nombre : cod;",
+            "};",
+            "{",
+            "  const ventana = obj(\"SprVentanaComparar\"), ver = !!ventana && item && !eligiendo && !estado.verAuto;",
+            "  const cintas = runtimeScene.getObjects(\"TxtCmpCinta\") || [], nombres = runtimeScene.getObjects(\"TxtCmpNombre\") || [];",
+            "  const etqs = runtimeScene.getObjects(\"TxtCmpEtiqueta\") || [], vals = runtimeScene.getObjects(\"TxtCmpValor\") || [];",
+            "  const casillas = runtimeScene.getObjects(\"SprCmpCasilla\") || [], iconos = runtimeScene.getObjects(\"SprCmpIcono\") || [];",
+            "  const flechas = runtimeScene.getObjects(\"SprCmpFlecha\") || []; const niveles = runtimeScene.getObjects(\"TxtCmpNivel\") || [];",
+            "  [ventana, obj(\"SprCmpNuevo\"), obj(\"SprCmpEspadas\"), obj(\"TxtCmpPoder\")].concat(cintas, nombres).forEach(function (o) { U.mostrar(o, ver); });",
+            "  etqs.concat(vals, casillas, iconos, flechas, niveles).forEach(function (o) { U.mostrar(o, false); });",
+            "  if (ventana && !ver) [obj(\"TxtItemNuevo\"), obj(\"TxtItemActual\"), btnEquipar, btnDescartar].forEach(function (o) { U.mostrar(o, false); });",
+            "  if (ver) {",
+            "    const n = g.itemNuevo, actual = g.equipo[n.espacio], d = A.BALANCE.equipo[n.espacio];",
+            "    U.rect(pintorArriba, 0, 0, 720, 1280, \"0;0;0\", 140); // oscurece lo de atrás",
+            "    ventana.setScale(AVE.esc); ventana.setX(AVE.x); ventana.setY(AVE.y);",
+            "    const fmtExtra = function (x) { return x.codigo === \"velItem\" ? String(Math.round(x.valor * 100) / 100).replace(\".\", \",\") : String(Math.round(x.valor * 1000) / 10).replace(\".\", \",\") + \"%\"; };",
+            "    const filas = function (it) { // [etiqueta, texto, número para comparar o null]",
+            "      if (!it) return [];",
+            "      return [[\"Vida\", f(it.hp || 0), it.hp || 0], [\"ATK\", f(it.atk || 0), it.atk || 0], [\"Defensa\", f(it.def || 0), it.def || 0]]",
+            "        .concat((it.extras || []).map(function (x) { return [nombreAtrCmp(x.codigo), fmtExtra(x), x.codigo === \"velItem\" ? x.valor : null]; }));",
+            "    };",
+            "    let fe = 0, fv = 0, ff = 0;",
+            "    [actual, n].forEach(function (it, lado) {",
+            "      const caja = CMP.caja[lado], ic = CMP.icono[lado], ci = CMP.cinta[lado];",
+            "      // cinta: \"Equipamiento actual\" arriba; abajo la cinta roja NUEVO con la diferencia de poder",
+            "      if (lado === 0) U.centrarEn(cintas[0], \"Equipamiento actual\", (ci.x1 + ci.x2) / 2 - 10, (ci.y1 + ci.y2) / 2);",
+            "      else {",
+            "        const nuevo = obj(\"SprCmpNuevo\");",
+            "        if (nuevo) { nuevo.setScale(1); nuevo.setX(ci.x1 - 6); nuevo.setY((ci.y1 + ci.y2) / 2 - 47); }",
+            "        U.centrarEn(cintas[1], \"NUEVO\", (ci.x1 + ci.x2) / 2 - 30, (ci.y1 + ci.y2) / 2);",
+            "        if (cintas[1]) U.ponerColor(cintas[1], \"255;230;90\");",
+            "        const dif = (n.valor || 0) - (actual ? actual.valor || 0 : 0), sube = dif >= 0;",
+            "        const fl = flechas[ff++], pod = obj(\"TxtCmpPoder\"), esp = obj(\"SprCmpEspadas\");",
+            "        const x0 = ci.x2 + 10, cy = (ci.y1 + ci.y2) / 2;",
+            "        if (fl) { U.mostrar(fl, true); const an = sube ? \"sube\" : \"baja\"; if (fl.__anim !== an) { fl.__anim = an; fl.setAnimationName(an); } fl.setScale(0.45); fl.setX(x0); fl.setY(cy - 18); }",
+            "        U.texto(pod, (sube ? \"+\" : \"−\") + f(Math.abs(dif)));",
+            "        if (pod) { U.ponerColor(pod, sube ? \"90;200;40\" : \"220;50;40\"); const a = pod.getAABB(); pod.setX(x0 + 34); pod.setY(cy - (a.max[1] - a.min[1]) / 2); if (esp) { esp.setScale(0.45); esp.setX(a.max[0] + (x0 + 34 - a.min[0]) + 6); esp.setY(cy - 18); } }",
+            "      }",
+            "      // ícono: casilla del color de la rareza + silueta de la pieza",
+            "      const cas = casillas[lado], ico = iconos[lado], cx = (ic.x1 + ic.x2) / 2, cyI = (ic.y1 + ic.y2) / 2, lado2 = ic.x2 - ic.x1 - 10;",
+            "      if (it) {",
+            "        if (cas) { U.mostrar(cas, true); cas.setScale(lado2 / 150); cas.setX(cx - lado2 / 2); cas.setY(cyI - lado2 / 2); U.ponerColor(cas, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]); }",
+            "        else U.rect(obj(\"DibujoFicha\") || pintorArriba, cx - lado2 / 2, cyI - lado2 / 2, cx + lado2 / 2, cyI + lado2 / 2, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]);",
+            "      }",
+            "      if (ico) {",
+            "        U.mostrar(ico, true);",
+            "        const nom = sinTilde(d.nombre); if (ico.__icono !== nom) { ico.__icono = nom; ico.setAnimationName(nom); }",
+            "        const e = lado2 * 0.8 / 144; ico.setScale(e); ico.setX(cx - 72 * e); ico.setY(cyI - 72 * e);",
+            "        if (ico.setOpacity) ico.setOpacity(it ? 255 : 120);",
+            "      }",
+            "      if (it && niveles[lado]) { // \"Nv N\" abajo del ícono, como el Lv de LoM",
+            "        U.mostrar(niveles[lado], true);",
+            "        U.centrarEn(niveles[lado], \"Nv \" + it.nivel, cx, ic.y2 - 12);",
+            "        U.rect(obj(\"DibujoFicha\") || pintorArriba, cx - 30, ic.y2 - 24, cx + 30, ic.y2 - 2, \"40;25;15\", 170);",
+            "      }",
+            "      // nombre: [Rareza] Nombre  Nv N, del color de la rareza",
+            "      const nom = nombres[lado], x1 = caja.x1 + 16, x2 = caja.x2 - 50;",
+            "      U.texto(nom, it ? (it.nombre || d.nombre) + \" [\" + A.BALANCE.rarezas[it.rareza].nombre + \"]\" : d.nombre + \" (vacío)\");",
+            "      if (nom) { nom.setX(x1); nom.setY(caja.y1 + 12); const c = it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : \"150;130;110\"; U.ponerColor(nom, c.split(\";\").map(function (v) { return Math.round(v * 0.75); }).join(\";\")); }",
+            "      // filas: etiqueta a la izquierda, valor a la derecha; en el nuevo, flecha si sube o baja contra el actual",
+            "      const fa = filas(actual);",
+            "      filas(it).forEach(function (fl, k) {",
+            "        const y = caja.y1 + 56 + k * 30, te = etqs[fe++], tv = vals[fv++];",
+            "        if (te) { U.mostrar(te, true); U.texto(te, fl[0]); te.setX(x1); te.setY(y); }",
+            "        if (tv) { U.mostrar(tv, true); U.texto(tv, fl[1]); const a = tv.getAABB(); tv.setX(x2 - (a.max[0] - a.min[0])); tv.setY(y); }",
+            "        if (lado === 1 && fl[2] !== null) {",
+            "          const otra = fa.find(function (q) { return q[0] === fl[0]; }), antes = otra ? otra[2] || 0 : 0;",
+            "          const ar = flechas[ff++];",
+            "          if (ar && fl[2] !== antes) {",
+            "            U.mostrar(ar, true); const an = fl[2] > antes ? \"sube\" : \"baja\";",
+            "            if (ar.__anim !== an) { ar.__anim = an; ar.setAnimationName(an); }",
+            "            ar.setScale(0.36); ar.setX(x2 + 8); ar.setY(y - 1);",
+            "          }",
+            "        }",
+            "      });",
+            "    });",
+            "    // botones del dibujo: Vender (rojo, con el oro) y Equipar (verde)",
+            "    U.centrarEn(btnDescartar, \"Vender  +\" + f(j.oroAlDescartar(n)), (CMP.vender.x1 + CMP.vender.x2) / 2, (CMP.vender.y1 + CMP.vender.y2) / 2 - 3);",
+            "    U.centrarEn(btnEquipar, \"Equipar\", (CMP.equipar.x1 + CMP.equipar.x2) / 2, (CMP.equipar.y1 + CMP.equipar.y2) / 2 - 3);",
+            "    U.ponerColor(btnDescartar, \"255;255;255\"); U.ponerColor(btnEquipar, \"255;255;255\");",
+            "    U.mostrar(btnDescartar, true); U.mostrar(btnEquipar, true);",
+            "    U.mostrar(obj(\"TxtItemNuevo\"), false); U.mostrar(obj(\"TxtItemActual\"), false);",
+            "  }",
+            "}",
+            "if (!obj(\"SprVentanaComparar\")) {",
             "[obj(\"TxtItemNuevo\"), obj(\"TxtItemActual\"), btnEquipar, btnDescartar].forEach(function (x) { U.mostrar(x, item && !eligiendo && !estado.verAuto); });",
             "if (item && !eligiendo && !estado.verAuto) {",
             "  const n = g.itemNuevo, actual = g.equipo[n.espacio];",
@@ -25264,6 +27291,7 @@
             "    U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, b[1]);",
             "    U.ponerColor(b[0], \"0;0;0\");",
             "  });",
+            "}",
             "}",
             "",
             "// =====================================================================",

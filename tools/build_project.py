@@ -284,6 +284,13 @@ def main():
         ("TxtAutoIniciar", "Iniciar", 32, W, True, "left", [(-500, -500)]),
         ("TxtAutoAviso", "", 17, "200;40;30", True, "center", [(-500, -500)]),
         ("TxtAutoLista", "", 20, W, True, "left", [(-500, -900 + 40 * i) for i in range(17)]),
+        # Ventana Comparar equipo: cintas, nombres, filas (etiqueta y valor) de los 2 ítems y diferencia de poder
+        ("TxtCmpCinta", "Equipamiento actual", 22, W, True, "left", [(-500, -500 - 40 * i) for i in range(2)]),
+        ("TxtCmpNombre", "", 20, W, True, "left", [(-500, -500 - 40 * i) for i in range(2)]),
+        ("TxtCmpEtiqueta", "", 19, "90;55;25", True, "left", [(-500, -500 - 40 * i) for i in range(18)]),
+        ("TxtCmpValor", "", 19, "200;120;20", True, "left", [(-500, -500 - 40 * i) for i in range(18)]),
+        ("TxtCmpPoder", "", 26, W, True, "left", [(-500, -500)]),
+        ("TxtCmpNivel", "", 16, W, True, "left", [(-500, -500 - 40 * i) for i in range(2)]),
         # Ventana "Mejora de Colmena" (se abre tocando el cartelito del nivel o "Mejorar colmena")
         ("TxtMejTitulo", "Mejora de Colmena", 30, W, True, "left", [(-500, -500)]),
         ("TxtMejOro", "0", 20, W, True, "left", [(-500, -500)]),
@@ -316,7 +323,8 @@ def main():
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar",
-        "TxtAutoTitulo", "TxtAutoEtiqueta", "TxtAutoValor", "TxtAutoCheck", "TxtAutoIniciar", "TxtAutoAviso", "TxtAutoLista"}, "pantalla.js",
+        "TxtAutoTitulo", "TxtAutoEtiqueta", "TxtAutoValor", "TxtAutoCheck", "TxtAutoIniciar", "TxtAutoAviso", "TxtAutoLista",
+        "TxtCmpCinta", "TxtCmpNombre", "TxtCmpEtiqueta", "TxtCmpValor", "TxtCmpPoder", "TxtCmpNivel"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
@@ -373,6 +381,13 @@ def main():
                  ("SprAutoLista", [("r12", "auto_lista_12.png"), ("r17", "auto_lista_17.png")], -500, -500, 56),
                  ("SprAutoMarca", [("marca", "auto_fila_marcada.png")], -500, -500, 57),
                  ("SprAutoColmena", [("on", "auto_colmena_on.png"), ("off", "auto_colmena_off.png")], 566, 1062, 7),  # botón Auto de la colmena
+                 # Comparar equipo (arte de Macarena, 15-dic): actual arriba, nuevo abajo, Vender / Equipar
+                 ("SprVentanaComparar", [("ventana", "ventana_comparar.png")], -500, -500, 52),
+                 ("SprCmpCasilla", [("casilla", "casilla.png")], -500, -500, 55, 2),
+                 ("SprCmpIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], -500, -500, 56, 2),
+                 ("SprCmpNuevo", [("nuevo", "cinta_nuevo.png")], -500, -500, 55),
+                 ("SprCmpFlecha", [("sube", "flecha_sube.png"), ("baja", "flecha_baja.png")], -500, -500, 56, 5),
+                 ("SprCmpEspadas", [("espadas", "espadas.png")], -500, -500, 56),
                  ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),
                  ("SprMejDiamante", [("diamante", "diamante.png")], -500, -500, 56),  # oro de la ventana (contador y botón)
                  ("SprMejTicket", [("tiempo", "ticket_tiempo.png")], -500, -500, 56),  # ticket de tiempo de la ventana

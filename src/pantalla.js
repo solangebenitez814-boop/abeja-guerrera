@@ -78,6 +78,14 @@ const listaAuto = function (lista) { // dónde va la lista abierta y cuántas fi
   const fila = function (i) { const cy = y + (AL.fila0 + AL.paso * i) * AL.esc; return { x1: x + AL.x1 * AL.esc, y1: cy - AL.alto * AL.esc / 2, x2: x + AL.x2 * AL.esc, y2: cy + AL.alto * AL.esc / 2 }; };
   return { n: n, x: x, y: y, ancho: ancho, alto: alto, fila: fila };
 };
+// Ventana "Comparar equipo" (arte de Macarena: ventana_comparar.png 756x1344, misma escala que la del Auto)
+const CMP = {
+  cinta: [av(45, 205, 362, 252), av(45, 655, 362, 702)],
+  icono: [av(77, 267, 173, 363), av(77, 716, 173, 812)],
+  caja: [av(197, 266, 677, 584), av(188, 716, 677, 1032)],
+  vender: av(105, 1078, 355, 1158),
+  equipar: av(400, 1078, 652, 1158),
+};
 const AUTO_BOTON = { x1: 566, y1: 1062, x2: 666, y2: 1162 }; // botón redondo del Auto de la colmena (dibujo de Macarena)
 
 // ---------- Botones ----------
@@ -136,6 +144,10 @@ if (j.necesitaElegirClase()) {
   else {
     for (let fi = 0; fi < 2; fi++) for (let k = 0; k < 2; k++) if (dentroZ(AV.filtro[fi][k])) estado.autoLista = { tipo: "filtro", fi: fi, k: k };
   }
+} else if (toque && hayItem() && obj("SprVentanaComparar")) {
+  // Ventana Comparar equipo: solo Vender o Equipar
+  if (dentroZ(CMP.equipar) || tocado(btnEquipar)) j.equipar();
+  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) j.descartar();
 } else if (toque) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
@@ -882,7 +894,7 @@ if (sprPoder) {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
-  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || j.eligiendo();
+  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || (hayItem() && !!obj("SprVentanaComparar")) || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
     const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
     const vacia = r === undefined || r < 0;
@@ -980,8 +992,96 @@ if (sprPoder) {
   });
 }
 
-// Ítem nuevo de la colmena: ventana encima del panel de equipo
+// Ítem nuevo de la colmena: ventana Comparar equipo (como LoM), o la ventanita vieja si no está el dibujo
 const item = hayItem();
+const nombreAtrCmp = function (cod) {
+  if (cod === "velItem") return "Vel. ATK";
+  const at = (A.BALANCE.atributos || []).find(function (x) { return x.codigo === cod; });
+  return at ? at.nombre : cod;
+};
+{
+  const ventana = obj("SprVentanaComparar"), ver = !!ventana && item && !eligiendo && !estado.verAuto;
+  const cintas = runtimeScene.getObjects("TxtCmpCinta") || [], nombres = runtimeScene.getObjects("TxtCmpNombre") || [];
+  const etqs = runtimeScene.getObjects("TxtCmpEtiqueta") || [], vals = runtimeScene.getObjects("TxtCmpValor") || [];
+  const casillas = runtimeScene.getObjects("SprCmpCasilla") || [], iconos = runtimeScene.getObjects("SprCmpIcono") || [];
+  const flechas = runtimeScene.getObjects("SprCmpFlecha") || []; const niveles = runtimeScene.getObjects("TxtCmpNivel") || [];
+  [ventana, obj("SprCmpNuevo"), obj("SprCmpEspadas"), obj("TxtCmpPoder")].concat(cintas, nombres).forEach(function (o) { U.mostrar(o, ver); });
+  etqs.concat(vals, casillas, iconos, flechas, niveles).forEach(function (o) { U.mostrar(o, false); });
+  if (ventana && !ver) [obj("TxtItemNuevo"), obj("TxtItemActual"), btnEquipar, btnDescartar].forEach(function (o) { U.mostrar(o, false); });
+  if (ver) {
+    const n = g.itemNuevo, actual = g.equipo[n.espacio], d = A.BALANCE.equipo[n.espacio];
+    U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 140); // oscurece lo de atrás
+    ventana.setScale(AVE.esc); ventana.setX(AVE.x); ventana.setY(AVE.y);
+    const fmtExtra = function (x) { return x.codigo === "velItem" ? String(Math.round(x.valor * 100) / 100).replace(".", ",") : String(Math.round(x.valor * 1000) / 10).replace(".", ",") + "%"; };
+    const filas = function (it) { // [etiqueta, texto, número para comparar o null]
+      if (!it) return [];
+      return [["Vida", f(it.hp || 0), it.hp || 0], ["ATK", f(it.atk || 0), it.atk || 0], ["Defensa", f(it.def || 0), it.def || 0]]
+        .concat((it.extras || []).map(function (x) { return [nombreAtrCmp(x.codigo), fmtExtra(x), x.codigo === "velItem" ? x.valor : null]; }));
+    };
+    let fe = 0, fv = 0, ff = 0;
+    [actual, n].forEach(function (it, lado) {
+      const caja = CMP.caja[lado], ic = CMP.icono[lado], ci = CMP.cinta[lado];
+      // cinta: "Equipamiento actual" arriba; abajo la cinta roja NUEVO con la diferencia de poder
+      if (lado === 0) U.centrarEn(cintas[0], "Equipamiento actual", (ci.x1 + ci.x2) / 2 - 10, (ci.y1 + ci.y2) / 2);
+      else {
+        const nuevo = obj("SprCmpNuevo");
+        if (nuevo) { nuevo.setScale(1); nuevo.setX(ci.x1 - 6); nuevo.setY((ci.y1 + ci.y2) / 2 - 47); }
+        U.centrarEn(cintas[1], "NUEVO", (ci.x1 + ci.x2) / 2 - 30, (ci.y1 + ci.y2) / 2);
+        if (cintas[1]) U.ponerColor(cintas[1], "255;230;90");
+        const dif = (n.valor || 0) - (actual ? actual.valor || 0 : 0), sube = dif >= 0;
+        const fl = flechas[ff++], pod = obj("TxtCmpPoder"), esp = obj("SprCmpEspadas");
+        const x0 = ci.x2 + 10, cy = (ci.y1 + ci.y2) / 2;
+        if (fl) { U.mostrar(fl, true); const an = sube ? "sube" : "baja"; if (fl.__anim !== an) { fl.__anim = an; fl.setAnimationName(an); } fl.setScale(0.45); fl.setX(x0); fl.setY(cy - 18); }
+        U.texto(pod, (sube ? "+" : "−") + f(Math.abs(dif)));
+        if (pod) { U.ponerColor(pod, sube ? "90;200;40" : "220;50;40"); const a = pod.getAABB(); pod.setX(x0 + 34); pod.setY(cy - (a.max[1] - a.min[1]) / 2); if (esp) { esp.setScale(0.45); esp.setX(a.max[0] + (x0 + 34 - a.min[0]) + 6); esp.setY(cy - 18); } }
+      }
+      // ícono: casilla del color de la rareza + silueta de la pieza
+      const cas = casillas[lado], ico = iconos[lado], cx = (ic.x1 + ic.x2) / 2, cyI = (ic.y1 + ic.y2) / 2, lado2 = ic.x2 - ic.x1 - 10;
+      if (it) {
+        if (cas) { U.mostrar(cas, true); cas.setScale(lado2 / 150); cas.setX(cx - lado2 / 2); cas.setY(cyI - lado2 / 2); U.ponerColor(cas, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]); }
+        else U.rect(obj("DibujoFicha") || pintorArriba, cx - lado2 / 2, cyI - lado2 / 2, cx + lado2 / 2, cyI + lado2 / 2, U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length]);
+      }
+      if (ico) {
+        U.mostrar(ico, true);
+        const nom = sinTilde(d.nombre); if (ico.__icono !== nom) { ico.__icono = nom; ico.setAnimationName(nom); }
+        const e = lado2 * 0.8 / 144; ico.setScale(e); ico.setX(cx - 72 * e); ico.setY(cyI - 72 * e);
+        if (ico.setOpacity) ico.setOpacity(it ? 255 : 120);
+      }
+      if (it && niveles[lado]) { // "Nv N" abajo del ícono, como el Lv de LoM
+        U.mostrar(niveles[lado], true);
+        U.centrarEn(niveles[lado], "Nv " + it.nivel, cx, ic.y2 - 12);
+        U.rect(obj("DibujoFicha") || pintorArriba, cx - 30, ic.y2 - 24, cx + 30, ic.y2 - 2, "40;25;15", 170);
+      }
+      // nombre: [Rareza] Nombre  Nv N, del color de la rareza
+      const nom = nombres[lado], x1 = caja.x1 + 16, x2 = caja.x2 - 50;
+      U.texto(nom, it ? (it.nombre || d.nombre) + " [" + A.BALANCE.rarezas[it.rareza].nombre + "]" : d.nombre + " (vacío)");
+      if (nom) { nom.setX(x1); nom.setY(caja.y1 + 12); const c = it ? U.COLORES_RAREZA[it.rareza % U.COLORES_RAREZA.length] : "150;130;110"; U.ponerColor(nom, c.split(";").map(function (v) { return Math.round(v * 0.75); }).join(";")); }
+      // filas: etiqueta a la izquierda, valor a la derecha; en el nuevo, flecha si sube o baja contra el actual
+      const fa = filas(actual);
+      filas(it).forEach(function (fl, k) {
+        const y = caja.y1 + 56 + k * 30, te = etqs[fe++], tv = vals[fv++];
+        if (te) { U.mostrar(te, true); U.texto(te, fl[0]); te.setX(x1); te.setY(y); }
+        if (tv) { U.mostrar(tv, true); U.texto(tv, fl[1]); const a = tv.getAABB(); tv.setX(x2 - (a.max[0] - a.min[0])); tv.setY(y); }
+        if (lado === 1 && fl[2] !== null) {
+          const otra = fa.find(function (q) { return q[0] === fl[0]; }), antes = otra ? otra[2] || 0 : 0;
+          const ar = flechas[ff++];
+          if (ar && fl[2] !== antes) {
+            U.mostrar(ar, true); const an = fl[2] > antes ? "sube" : "baja";
+            if (ar.__anim !== an) { ar.__anim = an; ar.setAnimationName(an); }
+            ar.setScale(0.36); ar.setX(x2 + 8); ar.setY(y - 1);
+          }
+        }
+      });
+    });
+    // botones del dibujo: Vender (rojo, con el oro) y Equipar (verde)
+    U.centrarEn(btnDescartar, "Vender  +" + f(j.oroAlDescartar(n)), (CMP.vender.x1 + CMP.vender.x2) / 2, (CMP.vender.y1 + CMP.vender.y2) / 2 - 3);
+    U.centrarEn(btnEquipar, "Equipar", (CMP.equipar.x1 + CMP.equipar.x2) / 2, (CMP.equipar.y1 + CMP.equipar.y2) / 2 - 3);
+    U.ponerColor(btnDescartar, "255;255;255"); U.ponerColor(btnEquipar, "255;255;255");
+    U.mostrar(btnDescartar, true); U.mostrar(btnEquipar, true);
+    U.mostrar(obj("TxtItemNuevo"), false); U.mostrar(obj("TxtItemActual"), false);
+  }
+}
+if (!obj("SprVentanaComparar")) {
 [obj("TxtItemNuevo"), obj("TxtItemActual"), btnEquipar, btnDescartar].forEach(function (x) { U.mostrar(x, item && !eligiendo && !estado.verAuto); });
 if (item && !eligiendo && !estado.verAuto) {
   const n = g.itemNuevo, actual = g.equipo[n.espacio];
@@ -1017,6 +1117,7 @@ if (item && !eligiendo && !estado.verAuto) {
     U.rect(pintorArriba, c.x1, c.y1, c.x2, c.y2, b[1]);
     U.ponerColor(b[0], "0;0;0");
   });
+}
 }
 
 // =====================================================================

@@ -86,7 +86,9 @@ for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/
 check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 tocar("BtnColmena");
-check(!oculto("BtnEquipar") && txt("TxtItemNuevo").startsWith("NUEVO"), "tocar la colmena muestra el ítem nuevo");
+check(!oculto("BtnEquipar") && !oculto("TxtCmpCinta", 1) && txt("TxtCmpCinta", 1) === "NUEVO" && /\[.+\]$/.test(txt("TxtCmpNombre", 1)) && /^Nv \d+$/.test(txt("TxtCmpNivel", 1)) && txt("TxtCmpEtiqueta", 0) === "Vida",
+  "tocar la colmena abre Comparar equipo (actual arriba, nuevo abajo): " + txt("TxtCmpNombre", 1) + " | " + txt("TxtCmpPoder"));
+check(txt("BtnDescartar").startsWith("Vender") && txt("BtnEquipar") === "Equipar", "botones Vender y Equipar");
 tocar("BtnEquipar");
 check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.startsWith("Nv ")), "equipar lo pone en el panel de equipo");
 tocar("BtnColmena"); tocar("BtnDescartar");
