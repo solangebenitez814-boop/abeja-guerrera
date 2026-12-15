@@ -29,6 +29,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;
   const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM
   const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas "cada N habilidades" (como LoM)
+  // Cómo pega cada habilidad según su ficha de LoM (tabla habilidades_legend_of_mushroom.xlsx): golpes = varios seguidos;
+  // seg = dura esos segundos y pega porSeg veces por segundo (el daño de la planilla es el total)
+  const FORMA_HAB = {
+    "Doble Aguijón": { golpes: 2 }, "Ráfaga de Polen": { golpes: 5 }, "Lluvia de Panales": { golpes: 5 }, "Castañas Espinosas": { golpes: 3 },
+    "Charco de Miel": { seg: 5 }, "Granizo de Cera": { seg: 5 }, "Enjambre de Obreras": { seg: 5 }, "Avispas Aliadas": { seg: 5 },
+    "Guardia de Zánganos": { seg: 10, porSeg: 3 }, // fantasmas con velocidad de ataque 3, 148 % por golpe, 10 s (44,4 = 1,48 × 30)
+  };
+  const DURAN_PRIMERO = 0.6; // el primer golpe de las que duran sale cuando llega la animación
   const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
   const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto
@@ -77,7 +85,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
     lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima
-    clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el "Ataque Clon" de LoM)
+    clon: { resta: 0, timer: 0, dano: 0 },
+    _duran: [], // habilidades que pegan durante unos segundos (trampas, rocas, invocaciones): { resta, cada, timer, dano } // Abeja Espejo: clon que pega con ataques básicos (como el "Ataque Clon" de LoM)
     _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación
   };
   const g = j.guardado;
@@ -265,6 +274,16 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo
     }
 
+    // Habilidades que duran (trampas, rocas, avispas, zánganos): pegan cada tanto hasta terminar
+    j._duran = j._duran.filter(function (d) {
+      d.timer += dt;
+      while (d.timer >= d.cada && d.resta > 0 && j.monstruosRestantes > 0) {
+        d.timer -= d.cada; d.resta--;
+        const cr = sale(s.criticoHab - M.ignorarCriticoHab);
+        pegarAlMonstruo(d.dano * (cr ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+      }
+      return d.resta > 0;
+    });
     // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)
     if (j.clon && j.clon.resta > 0) {
       j.clon.resta -= dt; j.clon.timer += dt;
@@ -414,8 +433,14 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       j._lanzActual = 0;
       return habilidadLanzada();
     }
-    const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
-    pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+    const forma = FORMA_HAB[H[k].nombre] || {};
+    if (forma.seg) { // como LoM: el daño total se reparte en golpes durante unos segundos (el primero cuando cae la animación)
+      const n = Math.round(forma.seg * (forma.porSeg || 1));
+      j._duran.push({ resta: n, cada: 1 / (forma.porSeg || 1), timer: 1 / (forma.porSeg || 1) - DURAN_PRIMERO, dano: j.danoHabilidad(k) / n });
+    } else for (let g2 = 0, n = forma.golpes || 1; g2 < n && j.monstruosRestantes > 0; g2++) { // varios golpes seguidos (2 aguijones, 5 esporas...)
+      const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
+      pegarAlMonstruo(j.danoHabilidad(k) / n * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+    }
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
     j._lanzActual = 0;
     habilidadLanzada();
