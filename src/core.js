@@ -29,6 +29,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   if (MONSTRUO.danoCritico === undefined) MONSTRUO.danoCritico = 2;
   const DURACION_DERRIBO = 0.5;      // dato del Consejo de LoM
   const ESCUDO_PASIVA = 5;           // segundos que dura el escudo de las pasivas "cada N habilidades" (como LoM)
+  const CLON_SEG = 10, CLON_BASICO = 0.1; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
   const POR_PUNTO = 0.0001;          // perforar, bloqueo, inspiración y resistencia de compañero: 0,01 % por punto
   const TOPE_PUNTOS = 0.5;           // ... hasta 50 %
@@ -76,6 +77,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     _timerAutoColmena: 0,
     golpes: [], // últimos golpes { dano, tipo } para los números de daño de la pantalla
     lanzamientos: [], // habilidades y poderes recién lanzados { id, hab (n° de B.habilidades) o poder (nombre) }: la pantalla los anima
+    clon: { resta: 0, timer: 0, dano: 0 }, // Abeja Espejo: clon que pega con ataques básicos (como el "Ataque Clon" de LoM)
     _idLanz: 0, _lanzActual: 0, // los golpes de un lanzamiento llevan su id (golpe.lanz) para salir cuando llega la animación
   };
   const g = j.guardado;
@@ -263,6 +265,16 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       if (j.abejaHp <= 0) return perderOleada(); // contraataque del monstruo
     }
 
+    // Abeja Espejo: el clon pega con ataques básicos a la misma velocidad que la abeja (hereda crítico)
+    if (j.clon && j.clon.resta > 0) {
+      j.clon.resta -= dt; j.clon.timer += dt;
+      while (j.clon.timer >= intervaloAbeja && j.monstruosRestantes > 0) {
+        j.clon.timer -= intervaloAbeja;
+        const cc = sale(s.critico - M.ignorarCritico);
+        pegarAlMonstruo(j.clon.dano * (cc ? multCritico(s, M) : 1) * multVulnerable(), "hab", "clon");
+      }
+    }
+
     // Cada compañero pega solo, con su velocidad de ataque
     const comp = g.equipados.companeros, abiertos = j.lugaresAbiertos("companeros");
     for (let i = 0; i < abiertos && j.monstruosRestantes > 0; i++) {
@@ -397,6 +409,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const k = g.equipados.habilidades[i];
     j._timerHabilidades[i] -= H[k].enfriamiento;
     lanzar({ hab: k });
+    if (H[k].nombre === "Abeja Espejo") { // no pega de una: aparece un clon que pega con ataques básicos durante CLON_SEG
+      j.clon = { resta: CLON_SEG, timer: 0, dano: j.danoHabilidad(k) * CLON_BASICO };
+      j._lanzActual = 0;
+      return habilidadLanzada();
+    }
     const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
     pegarAlMonstruo(j.danoHabilidad(k) * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
