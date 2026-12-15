@@ -110,8 +110,12 @@ def image_resources():
     """Cada PNG (o JPG, los fondos) de gdevelop/arte/ es un recurso de imagen del proyecto."""
     if not os.path.isdir(ARTE):
         return []
+    archivos = []
+    for raiz, _, nombres in os.walk(ARTE):  # incluye subcarpetas (arte/equipo/...): si un dibujo no está acá, GDevelop muestra el cuadrado de la G
+        rel = os.path.relpath(raiz, ARTE)
+        archivos += [f if rel == "." else rel.replace(os.sep, "/") + "/" + f for f in nombres if f.endswith((".png", ".jpg"))]
     return [{"file": "arte/" + f, "kind": "image", "metadata": "", "name": "arte/" + f, "smoothed": True, "userAdded": True}
-            for f in sorted(os.listdir(ARTE)) if f.endswith((".png", ".jpg"))]
+            for f in sorted(archivos)]
 
 
 def sprite_object(name, animations):

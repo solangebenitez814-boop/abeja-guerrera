@@ -77,6 +77,13 @@ const oculto = (n, i) => actual.objetos[n][i || 0].oculto;
 let fallas = 0;
 const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); if (!ok) fallas++; };
 
+{ // cada imagen que usa un sprite tiene que estar en la lista de recursos (si no, GDevelop muestra el cuadrado de la G)
+  const recursos = new Set(proyecto.resources.resources.map((r) => r.name)), faltan = new Set();
+  proyecto.layouts.forEach((l) => l.objects.forEach((o) => (o.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => { if (!recursos.has(sp.image)) faltan.add(sp.image); })))));
+  const ok = faltan.size === 0;
+  console.log((ok ? "  OK    " : "  FALLA ") + "todas las imágenes de los sprites están en los recursos del proyecto" + (ok ? "" : ": " + [...faltan].slice(0, 3).join(", ")));
+  if (!ok) process.exitCode = 1;
+}
 console.log("Pantalla Juego:");
 frame();
 check(txt("TxtEtapa") === "Normal 1-1" && oculto("TxtRelojJefe"), "arranca en Normal 1-1 (sin reloj): " + txt("TxtEtapa"));
