@@ -276,6 +276,13 @@ def main():
         ("TxtColmenaNivel", "1", 26, W, True, "left", [(482, 1066)]),
         ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1088)]),
         ("TxtRegistro", "", 18, "255;230;150", False, "left", [(16, 1185)]),
+        # Ventana "Auto de la colmena" (se abre tocando Auto cuando está apagado)
+        ("TxtAutoTitulo", "Auto de la colmena", 30, W, True, "left", [(-500, -500)]),
+        ("TxtAutoEtiqueta", "Filtro", 24, "60;35;20", True, "left", [(-500, -900 + 40 * i) for i in range(5)]),
+        ("TxtAutoValor", "Cualquiera", 20, W, True, "left", [(-500, -900 + 40 * i) for i in range(6)]),
+        ("TxtAutoCheck", "✓", 40, "140;230;60", True, "left", [(-500, -900 + 40 * i) for i in range(3)]),
+        ("TxtAutoIniciar", "Iniciar", 32, W, True, "left", [(-500, -500)]),
+        ("TxtAutoAviso", "", 17, "200;40;30", True, "center", [(-500, -500)]),
         # Ventana "Mejora de Colmena" (se abre tocando el cartelito del nivel o "Mejorar colmena")
         ("TxtMejTitulo", "Mejora de Colmena", 30, W, True, "left", [(-500, -500)]),
         ("TxtMejOro", "0", 20, W, True, "left", [(-500, -500)]),
@@ -307,7 +314,8 @@ def main():
     ], {"TxtVs", "TxtDesafiar", "TxtHabilidad", "TxtPoderCarga", "TxtElegirClase", "BtnMago", "BtnArquero", "BtnEspadachin", "TxtElegirCamino", "BtnLuz", "BtnOscuridad",
         "TxtMejTitulo", "TxtMejOro", "TxtMejItems", "TxtMejTicketIcono", "TxtMejNivel", "TxtMejNombre", "TxtMejAhora", "TxtMejSig",
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
-        "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar"}, "pantalla.js",
+        "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar",
+        "TxtAutoTitulo", "TxtAutoEtiqueta", "TxtAutoValor", "TxtAutoCheck", "TxtAutoIniciar", "TxtAutoAviso"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",

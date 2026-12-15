@@ -50,6 +50,15 @@ const vc = function (x, y) { return [VC.x + x * VC.esc, VC.y + y * VC.esc]; };
 const zona = function (x1, y1, x2, y2) { const a = vc(x1, y1), b = vc(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
 const MEJ_VENTANA = zona(30, 50, 726, 1250), MEJ_COMPRAR = zona(437, 875, 667, 965), MEJ_BOTON = zona(257, 1030, 505, 1105), MEJ_CERRAR = zona(325, 1220, 430, 1320), MEJ_TICKET = zona(285, 160, 460, 215);
 const dentroZ = function (z) { return dentro(z.x1, z.y1, z.x2, z.y2); };
+// Ventana "Auto de la colmena" (como "Iluminación automática" de la lámpara de LoM)
+const AV = {
+  ventana: { x1: 50, y1: 230, x2: 670, y2: 1030 },
+  rareza: { x1: 290, y1: 330, x2: 640, y2: 390 },
+  check: [{ x1: 580, y1: 420, x2: 636, y2: 476 }, { x1: 580, y1: 570, x2: 636, y2: 626 }, { x1: 80, y1: 780, x2: 136, y2: 836 }],
+  filtro: [[{ x1: 80, y1: 490, x2: 350, y2: 550 }, { x1: 370, y1: 490, x2: 640, y2: 550 }], [{ x1: 80, y1: 640, x2: 350, y2: 700 }, { x1: 370, y1: 640, x2: 640, y2: 700 }]],
+  cantidad: { x1: 420, y1: 715, x2: 640, y2: 770 },
+  iniciar: { x1: 240, y1: 870, x2: 480, y2: 950 },
+};
 
 // ---------- Botones ----------
 const btnColmena = obj("BtnColmena"), btnMejorar = obj("BtnMejorar"), btnAutoColmena = obj("BtnAutoColmena");
@@ -86,12 +95,29 @@ if (j.necesitaElegirClase()) {
   else if (dentroZ(MEJ_TICKET)) { if (j.esperaColmena() > 0 && !j.usarTicketTiempo()) estado.mensaje = "No tenés tickets de tiempo."; }
   else if (dentroZ(MEJ_BOTON)) j.terminarMejoraColmena();
   else if (dentroZ(MEJ_CERRAR) || !dentroZ(MEJ_VENTANA)) estado.verMejora = false;
+} else if (toque && estado.verAuto) {
+  // Ventana del Auto: tocar la mitad izquierda de un valor lo baja, la derecha lo sube; afuera cierra
+  const aj = j.ajustesAuto(), ops = j.opcionesFiltro(), R2 = A.BALANCE.rarezas.length;
+  const paso = function (z) { return toque.x < (z.x1 + z.x2) / 2 ? -1 : 1; };
+  if (dentroZ(AV.rareza)) aj.rarezaMinima = (aj.rarezaMinima + paso(AV.rareza) + R2) % R2;
+  else if (dentroZ(AV.check[0])) aj.filtros[0].activo = !aj.filtros[0].activo;
+  else if (dentroZ(AV.check[1])) aj.filtros[1].activo = !aj.filtros[1].activo;
+  else if (dentroZ(AV.check[2])) aj.afk = !aj.afk;
+  else if (dentroZ(AV.cantidad)) aj.cantidad = Math.max(1, Math.min(j.colmenasALaVezMaximo(), aj.cantidad + paso(AV.cantidad)));
+  else if (dentroZ(AV.iniciar)) { g.autoColmena = true; estado.verAuto = false; }
+  else if (!dentroZ(AV.ventana)) estado.verAuto = false;
+  else {
+    for (let fi = 0; fi < 2; fi++) for (let k = 0; k < 2; k++) {
+      const z = AV.filtro[fi][k];
+      if (dentroZ(z)) { const i = ops.indexOf(aj.filtros[fi].extras[k]); aj.filtros[fi].extras[k] = ops[(i + paso(z) + ops.length) % ops.length]; }
+    }
+  }
 } else if (toque) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
   else if (tocado(btnMejorar) || dentro(CARTEL_ZONA.x1, CARTEL_ZONA.y1, CARTEL_ZONA.x2, CARTEL_ZONA.y2)) estado.verMejora = true;
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
-  else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
+  else if (tocado(btnAutoColmena)) { if (g.autoColmena) g.autoColmena = false; else estado.verAuto = true; } // prendido: lo apaga; apagado: abre los ajustes
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
   else if (dentro(FILA(1).x1, FILA(1).y1, FILA(1).x2, FILA(1).y2)) j.usarPoder(); // poder de la clase (a mano con AUTO apagado)
   else if (g.farmeo && (estado.zonaDesafiar ? dentro.apply(null, estado.zonaDesafiar) : dentro(300, 200, 420, 282))) { j.desafiarJefe(); if (estado.cartelDerrota) estado.cartelDerrota.derrota = 99; } // botón "Desafiar" (volver a pelear con el jefe)
@@ -832,7 +858,7 @@ if (sprPoder) {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
-  const ventanaAbierta = !!estado.verMejora || j.eligiendo();
+  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
     const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
     const vacia = r === undefined || r < 0;
@@ -932,8 +958,8 @@ if (sprPoder) {
 
 // Ítem nuevo de la colmena: ventana encima del panel de equipo
 const item = hayItem();
-[obj("TxtItemNuevo"), obj("TxtItemActual"), btnEquipar, btnDescartar].forEach(function (x) { U.mostrar(x, item && !eligiendo); });
-if (item && !eligiendo) {
+[obj("TxtItemNuevo"), obj("TxtItemActual"), btnEquipar, btnDescartar].forEach(function (x) { U.mostrar(x, item && !eligiendo && !estado.verAuto); });
+if (item && !eligiendo && !estado.verAuto) {
   const n = g.itemNuevo, actual = g.equipo[n.espacio];
   const describir = function (titulo, it, espacio) {
     if (!it) return titulo + "\n" + A.BALANCE.equipo[espacio].nombre + "\n(vacío)";
@@ -1266,5 +1292,58 @@ if (eligiendo) {
       if (txtVs && txtVs.setOpacity) txtVs.setOpacity(op);
     }
     }
+  }
+}
+
+// =====================================================================
+// Ventana "Auto de la colmena" (como "Iluminación automática" de la lámpara de LoM)
+// Rareza mínima, 2 filtros de 2 extras, colmenas a la vez y modo AFK. Lo que no cumple se vende solo.
+// =====================================================================
+{
+  const ver = !!estado.verAuto && !j.eligiendo();
+  const etiquetas = U.todos(runtimeScene, "TxtAutoEtiqueta"), valores = U.todos(runtimeScene, "TxtAutoValor"), checks = U.todos(runtimeScene, "TxtAutoCheck");
+  ["TxtAutoTitulo", "TxtAutoIniciar", "TxtAutoAviso"].forEach(function (n) { U.mostrar(obj(n), ver); });
+  etiquetas.concat(valores, checks).forEach(function (o) { U.mostrar(o, ver); });
+  if (ver) {
+    const aj = j.ajustesAuto(), encima = obj("DibujoFicha") || pintorArriba, V = AV.ventana;
+    const madera = "110;70;35", crema = "245;232;200", oscuro = "70;45;25";
+    const caja = function (z, c) { U.rect(encima, z.x1, z.y1, z.x2, z.y2, c || madera); };
+    const nombreExtra = function (c) {
+      if (!c) return "Cualquiera";
+      const x = (A.BALANCE.extrasEquipo || []).find(function (e) { return e.codigo === c; });
+      return x ? x.nombre : c;
+    };
+    U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 140); // oscurece lo de atrás
+    U.rect(encima, V.x1, V.y1, V.x2, V.y2, oscuro);
+    U.rect(encima, V.x1 + 8, V.y1 + 8, V.x2 - 8, V.y2 - 8, crema);
+    U.rect(encima, V.x1 + 60, V.y1 - 20, V.x2 - 60, V.y1 + 60, madera); // cinta del título
+    U.centrarEn(obj("TxtAutoTitulo"), "Auto de la colmena", 360, V.y1 + 20);
+    const filas = [["Rareza mínima", 300, 360], ["Filtro 1", 90, 448], ["Filtro 2", 90, 598], ["Colmenas a la vez", 90, 742], ["Modo AFK: 1 cada " + j.AFK_CADA + " s", 150, 808]];
+    filas.forEach(function (fl, i) { const t = etiquetas[i]; if (t) { U.texto(t, fl[0]); U.ponerColor(t, "60;35;20"); const a = t.getAABB(); t.setX(i === 0 ? 80 : fl[1]); t.setY(fl[2] - (a.max[1] - a.min[1]) / 2); } });
+    const valor = function (k, z, txt, color) {
+      caja(z);
+      U.centrarEn(valores[k], "<  " + txt + "  >", (z.x1 + z.x2) / 2, (z.y1 + z.y2) / 2);
+      if (valores[k]) U.ponerColor(valores[k], color || "255;255;255");
+    };
+    const r = aj.rarezaMinima;
+    valor(0, AV.rareza, A.BALANCE.rarezas[r].nombre + (r < A.BALANCE.rarezas.length - 1 ? " o mejor" : ""), U.COLORES_RAREZA[r % U.COLORES_RAREZA.length]);
+    for (let fi = 0; fi < 2; fi++) for (let k = 0; k < 2; k++) {
+      valor(1 + fi * 2 + k, AV.filtro[fi][k], nombreExtra(aj.filtros[fi].extras[k]), aj.filtros[fi].activo ? "255;255;255" : "170;150;130");
+    }
+    valor(5, AV.cantidad, aj.cantidad + " de " + j.colmenasALaVezMaximo());
+    [aj.filtros[0].activo, aj.filtros[1].activo, aj.afk].forEach(function (si, i) {
+      const z = AV.check[i];
+      U.rect(encima, z.x1, z.y1, z.x2, z.y2, oscuro);
+      U.rect(encima, z.x1 + 4, z.y1 + 4, z.x2 - 4, z.y2 - 4, "120;90;60");
+      U.centrarEn(checks[i], si ? "✓" : "", (z.x1 + z.x2) / 2, (z.y1 + z.y2) / 2);
+      if (checks[i]) U.ponerColor(checks[i], "140;230;60");
+    });
+    const b = AV.iniciar;
+    U.rect(encima, b.x1, b.y1, b.x2, b.y2, "60;110;20");
+    U.rect(encima, b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 6, "120;190;50");
+    U.centrarEn(obj("TxtAutoIniciar"), "Iniciar", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
+    const av = obj("TxtAutoAviso");
+    U.centrarEn(av, j.puedeTocarColmena() ? "Lo que no cumpla se vende solo.\nSi cumple y es mejor, el auto se frena." : "No tenés taps de colmena: peleá para conseguir más.", 360, 985);
+    if (av) U.ponerColor(av, "200;40;30");
   }
 }

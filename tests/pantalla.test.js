@@ -92,10 +92,24 @@ check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.star
 tocar("BtnColmena"); tocar("BtnDescartar");
 check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
-check(txt("BtnAutoColmena").endsWith("ON"), "Auto de la colmena se prende");
-for (let i = 0; i < 60 * 60; i++) frame();
+check(!oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("OFF") && txt("TxtAutoValor", 0).includes("Normal o mejor") && txt("TxtAutoValor", 1).includes("Cualquiera"),
+  "tocar Auto abre sus ajustes (rareza mínima y filtros): " + txt("TxtAutoValor", 0));
+tocarEn(600, 360); // rareza mínima: sube a Útil
+check(txt("TxtAutoValor", 0).includes("Útil"), "la rareza mínima se cambia tocando: " + txt("TxtAutoValor", 0));
+tocarEn(100, 360); // vuelve a Normal
+tocarEn(600, 520); // filtro 1, segundo extra: pasa al primero de la lista
+check(!txt("TxtAutoValor", 2).includes("Cualquiera"), "el filtro se cambia tocando: " + txt("TxtAutoValor", 2));
+tocarEn(400, 520); // vuelve a Cualquiera
+check(txt("TxtAutoValor", 2).includes("Cualquiera"), "y vuelve a Cualquiera");
+tocarEn(360, 910); // Iniciar
+check(oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("ON"), "Iniciar cierra la ventana y prende el Auto");
+for (let k = 0; k < 200; k++) {
+  for (let i = 0; i < 30; i++) frame();
+  if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem es mejor, el auto se frena hasta que decidís
+}
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
+check(txt("BtnAutoColmena").endsWith("OFF") && oculto("TxtAutoTitulo"), "tocar Auto prendido lo apaga");
 // Ventana "Mejora de Colmena"
 {
   const xy = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
