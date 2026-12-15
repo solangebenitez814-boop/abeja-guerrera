@@ -487,7 +487,6 @@ const MOV = {
   saltoMonstruo: 6, saltoVel: 4,                                // monstruo: saltito mientras espera
   compFlota: 6, compVel: 2.6, compSalto: 12, compSaltoDur: 0.18, // compañeros: flotan y dan un saltito al disparar
   balaDur: 0.28, balaTam: 9, balaColor: "255;205;60", balasMax: 16, // compañeros: bolita de miel que vuela al monstruo
-  numVel: 230, numGravedad: 420, numDur: 0.9, numPop: 0.7,      // números de daño: saltan, caen y empiezan grandes
   // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
   //     las monedas rebotan y después vuelan al contador de oro
   huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, reboteRestos: 0.45, piso: 456 + 85, monedaVuela: 0.55, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena)
@@ -510,6 +509,26 @@ an.cara.edad += dt;
 an.saltos = an.saltos.map(function (v) { return v + dt; });
 const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otro impulso
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
+// Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número
+const NUM = {
+  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
+  repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste
+  estilos: { // color de letra, color del borde, tamaño; palabra = texto (Combo, Esquiva…), cursiva = de habilidad
+    abeja: { color: "255;255;255", borde: "50;28;18", tam: 26 },
+    critico: { color: "255;58;48", borde: "255;242;225", tam: 36 },
+    companero: { color: "150;230;255", borde: "20;40;70", tam: 22 },
+    habilidad: { color: "255;214;70", borde: "70;40;10", tam: 24, cursiva: true },
+    poder: { color: "255;150;30", borde: "70;30;5", tam: 28, cursiva: true },
+    criticoHab: { color: "255;58;48", borde: "255;242;225", tam: 32, cursiva: true },
+    clon: { color: "170;225;255", borde: "20;40;70", tam: 22 },
+    recibido: { color: "255;90;80", borde: "60;8;8", tam: 24 },
+    recibidoCritico: { color: "255;40;40", borde: "255;242;225", tam: 32 },
+    palabra: { color: "222;156;92", borde: "255;246;228", tam: 24, palabra: true },
+    esquiva: { color: "110;200;255", borde: "255;255;255", tam: 24, palabra: true },
+    aturdido: { color: "255;225;70", borde: "70;45;5", tam: 22, palabra: true },
+    cura: { color: "110;235;90", borde: "20;60;10", tam: 24 },
+  },
+};
 const llegadas = []; // golpes que llegan al monstruo en este cuadro
 const pegar = function (gp) {
   llegadas.push(gp);
@@ -1002,6 +1021,7 @@ if (enPelea || muriendo) {
   } else R(cx - t / 2, 450 + BAJA - t, cx + t / 2, 450 + BAJA, o.jefe ? "140;13;26" : "128;51;153");
   if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
     const xm = cx + entra * MOV.entradaDist;
+    an.cabezaBicho = { x: xm, y: 454 + BAJA - t - 24 }; // ahí salen sus números de daño
     barraVida("frente" + frente, xm, 454 + BAJA - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
@@ -1601,26 +1621,87 @@ an.restos.forEach(function (r) {
   });
 });
 U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada uno (estilo LoM)
-// Números de daño: saltan del monstruo, empiezan grandes y caen
+// Números de daño estilo Legend of Mushroom (pedido de Macarena con video de referencia): cada uno tiene su columna
+// sobre la cabeza (abeja, clon, bicho de adelante, los de atrás). Salen grandes, se achican, suben despacio apilándose
+// (el más nuevo abajo) y se desvanecen. Daño a los bichos: blanco; crítico: rojo grande; habilidades: dorado en cursiva.
+// Daño que recibe la abeja: rojo. Sobre el que ataca aparecen las palabras "Combo" y "Contraataque" (marrón dorado con
+// borde claro, como LoM); "Esquiva", "Aturdido" y las curaciones (+verde) salen sobre quien le pasa.
 {
+  const N = NUM;
   estado.numeros = estado.numeros || [];
+  const cabeza = an.cabezaBicho || { x: 540, y: 300 };
+  const col = function (clave, atras) {
+    if (clave === "abeja") return { x: 190, y: 454 + BAJA - 182 - 20 };
+    if (clave === "clon" && an.clonPies) return { x: an.clonPies[0], y: an.clonPies[1] - 180 };
+    if (clave === "clon") return { x: 190, y: 454 + BAJA - 182 - 20 };
+    if (atras) return { x: cabeza.x + MOV.colaPaso * atras + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };
+    return { x: cabeza.x, y: cabeza.y - 14 };
+  };
+  const nuevo = function (clave, atras, texto, estilo, tipo) {
+    const c = clave + (atras ? atras : "");
+    if (estilo.palabra && estado.numeros.some(function (n) { return n.col === c && n.texto === texto && n.edad < N.repetida; })) return; // no repetir la misma palabra encimada
+    const b = col(clave, atras);
+    estado.numeros.push({ col: c, texto: texto, est: estilo, tipo: tipo || "", edad: 0, x: b.x + (Math.random() - 0.5) * N.mezcla, base: b.y, y: b.y });
+  };
+  const palabraDe = { combo: "Combo", contra: "Contraataque" };
   llegadas.forEach(function (gp) {
-    estado.numeros.push({ dano: gp.dano, tipo: gp.tipo, edad: 0, x: 480 + (gp.atras ? MOV.colaPaso * gp.atras : 0) + Math.random() * 90, y: 340 + BAJA + Math.random() * 50, vx: (Math.random() - 0.3) * 120, vy: -MOV.numVel });
+    const hab = gp.tipo === "habilidad" || gp.tipo === "poder";
+    let est = N.estilos[gp.tipo] || N.estilos.abeja;
+    if (gp.crit) est = hab ? N.estilos.criticoHab : N.estilos.critico;
+    nuevo("bicho", gp.atras || 0, f(gp.dano), est, gp.tipo);
+    if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo("abeja", 0, palabraDe[gp.clase], N.estilos.palabra);
   });
-  estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });
-  estado.numeros = estado.numeros.filter(function (n) { return n.edad < MOV.numDur; }).slice(-8);
+  // lo que le pasa a la abeja y a los bichos (core: j.avisos); el daño sale cuando el bicho la embiste
+  an.avisos = an.avisos || [];
+  j.avisos.splice(0).slice(-8).forEach(function (a) { a.espera = a.dano !== undefined ? N.retrasoRecibido : 0; an.avisos.push(a); });
+  an.avisos = an.avisos.filter(function (a) {
+    a.espera -= dt;
+    if (a.espera > 0) return true;
+    if (!enPelea && !muriendo) return false;
+    const quien = a.quien === "bicho" ? "bicho" : a.quien;
+    if (a.esquiva) nuevo(quien, 0, "Esquiva", N.estilos.esquiva);
+    else if (a.aturde) nuevo(quien, 0, "Aturdido", N.estilos.aturdido);
+    else if (a.cura !== undefined) nuevo(quien, 0, "+" + f(a.cura), N.estilos.cura);
+    else {
+      nuevo(quien, 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      if (palabraDe[a.clase]) nuevo("bicho", 0, palabraDe[a.clase], N.estilos.palabra);
+    }
+    return false;
+  });
+  estado.numeros.forEach(function (n) { n.edad += dt; });
+  estado.numeros = estado.numeros.filter(function (n) { return n.edad < N.dur; });
+  // apilar: por columna, el más nuevo abajo y cada uno de los viejos por lo menos "alto" más arriba que el de abajo
+  const porCol = {};
+  estado.numeros.forEach(function (n) { (porCol[n.col] = porCol[n.col] || []).push(n); });
+  const visibles = [];
+  Object.keys(porCol).forEach(function (c) {
+    const lista = porCol[c].sort(function (a, b) { return a.edad - b.edad; }).slice(0, N.porColumna);
+    let techo = Infinity;
+    lista.forEach(function (n) {
+      const media = n.est.tam * N.separa / 2; // media altura (con el borde)
+      const meta = Math.min(n.base - n.edad * N.sube, techo - media);
+      n.y = n.edad < dt * 1.5 ? meta : Math.min(n.y + (meta - n.y) * Math.min(1, dt * N.suave), techo - media * 0.8);
+      techo = n.y - media;
+      visibles.push(n);
+    });
+  });
+  visibles.sort(function (a, b) { return b.edad - a.edad; }); // los más nuevos se dibujan arriba de los viejos
   const textos = U.todos(runtimeScene, "TxtDano");
-  const COLOR = { abeja: "255;255;255", critico: "255;80;60", companero: "150;230;255", habilidad: "255;220;60", poder: "255;150;30", clon: "170;225;255" };
   textos.forEach(function (t, i) {
-    const n = estado.numeros[i];
+    const n = visibles[i];
     U.mostrar(t, !!n && (enPelea || muriendo));
     if (!n) return;
-    U.texto(t, (n.tipo === "critico" ? "¡" : "") + f(n.dano) + (n.tipo === "critico" ? "!" : ""));
-    U.ponerColor(t, COLOR[n.tipo] || COLOR.abeja);
-    const base = n.tipo === "critico" ? 34 : 26, pop = 1 + MOV.numPop * Math.max(0, 1 - n.edad / 0.15);
-    if (t.setCharacterSize) t.setCharacterSize(Math.round(base * pop));
-    if (t.setOpacity) t.setOpacity(n.edad > MOV.numDur * 0.6 ? 255 * (1 - (n.edad - MOV.numDur * 0.6) / (MOV.numDur * 0.4)) : 255);
-    t.setX(n.x); t.setY(n.y);
+    const e = n.est;
+    U.texto(t, n.texto);
+    U.ponerColor(t, e.color);
+    if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }
+    if (t.setItalic && t.__cursiva !== !!e.cursiva) { t.__cursiva = !!e.cursiva; t.setItalic(!!e.cursiva); }
+    const pop = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur), tam = Math.round(e.tam * pop);
+    if (t.setCharacterSize && t.__tam !== tam) { t.__tam = tam; t.setCharacterSize(tam); }
+    const fin = N.dur * N.desvanece;
+    if (t.setOpacity) t.setOpacity(n.edad > fin ? 255 * Math.max(0, 1 - (n.edad - fin) / (N.dur - fin)) : 255);
+    const w = t.getWidth ? t.getWidth() : n.texto.length * tam * 0.55;
+    t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));
   });
 }
 

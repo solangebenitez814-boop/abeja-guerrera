@@ -278,7 +278,7 @@ def main():
         # Centro: la pelea
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
-        ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(8)]),
+        ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(20)]),
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
