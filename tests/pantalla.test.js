@@ -114,9 +114,9 @@ check(oculto("BtnEquipar") && actual.objetos.TxtEspacio.some((t) => t.texto.star
   const ponerItem = (esp, rareza, diseno) => { jm.guardado.equipo[esp] = Object.assign({}, jm.guardado.equipo.find((x) => x) || {}, { espacio: esp, rareza: rareza, diseno: diseno, nivel: 1 }); };
   ponerItem(iArma, 4, 1); ponerItem(iAnt, 11, 5); ponerItem(iCasco, 2, 3); frame();
   check(!eq(iArma).oculto && eq(iArma).anim === "arma_aguijon_05_b" && eq(iAnt).anim === "antifaz_12_c" && eq(iCasco).anim === "casco_03_d", "el panel muestra el dibujo de cada pieza (rareza y diseño): " + [eq(iArma).anim, eq(iAnt).anim, eq(iCasco).anim].join(", "));
-  check(!eq(13).oculto && eq(13).anim === "arma_aguijon_05_b" && !eq(14).oculto && eq(14).anim === "antifaz_12_c", "la abeja lleva el arma en la mano y el antifaz puesto (el casco no)");
+  check(!eq(13).oculto && eq(13).anim === "arma_aguijon_05_b" && eq(14).oculto, "la abeja lleva solo el arma en la mano (ni antifaz ni casco)");
   const abeja = actual.objetos.SprAbeja[0];
-  check(eq(13).x > abeja.x + 40 && eq(14).y < abeja.y + 120 && eq(14).y > abeja.y - 20, "arma a la derecha, antifaz a la altura de la cara: arma " + Math.round(eq(13).x) + " antifaz y " + Math.round(eq(14).y) + " abeja " + Math.round(abeja.x) + "," + Math.round(abeja.y));
+  check(eq(13).x > abeja.x + 40, "el arma va a la derecha (en la mano): arma " + Math.round(eq(13).x) + " abeja " + Math.round(abeja.x));
   jm.guardado.clase = 1; jm.guardado.camino = 2; frame();
   check(eq(13).anim === "arma_mago_oscuridad_05_b", "con clase y camino el arma es de su familia: " + eq(13).anim);
   jm.guardado.clase = 0; jm.guardado.camino = 0; jm.guardado.equipo[iArma] = null; jm.guardado.equipo[iAnt] = null; jm.guardado.equipo[iCasco] = null; frame();
