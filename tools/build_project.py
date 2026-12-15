@@ -562,7 +562,11 @@ def main():
         "Se arrastra para arriba y abajo. Se abre tocando el cartel Normal X-Y de la pelea.",
         sprites=[("SprMapaFondo", [("mapa", "mapa_mundo.jpg")], 0, 0, 0),
                  ("SprMapaCandado", [("candado", "evo_candado.png")], *fuera, 3, 10),
-                 ("SprMapaAbeja", skins_abeja(), *fuera, 4)])
+                 ("SprMapaPiernaAtras", [("pierna", "abeja_pierna_atras.png")], *fuera, 4),
+                 ("SprMapaPiernaAdelante", [("pierna", "abeja_pierna_adelante.png")], *fuera, 4),
+                 ("SprMapaAlas", [("alas", "abeja_alas.png")], *fuera, 5),
+                 ("SprMapaBrazo", [("brazo", "abeja_brazo.png")], *fuera, 6),
+                 ("SprMapaAbeja", skins_abeja() + [("cuerpo", "abeja_cuerpo.png")], *fuera, 7)])
 
     layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa]
 

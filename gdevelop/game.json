@@ -84350,12 +84350,72 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprMapaPiernaAtras",
+          "persistentUuid": "9f3d69ae-1612-542d-94c7-5fc1744dfde9",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMapaPiernaAdelante",
+          "persistentUuid": "87be9fd9-dc30-5709-bedc-946112955a55",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMapaAlas",
+          "persistentUuid": "50d37116-fbc0-5b0a-8217-4d0c14d9155a",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMapaBrazo",
+          "persistentUuid": "6830acdd-9d71-5f4b-ba42-40ec1c1ed7f0",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMapaAbeja",
           "persistentUuid": "6eeda23e-79bb-50dc-ad6b-4fcf4827c49d",
           "width": 0,
           "x": -500,
           "y": -500,
-          "zOrder": 4,
+          "zOrder": 7,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -84654,6 +84714,178 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/evo_candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMapaPiernaAtras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pierna",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMapaPiernaAdelante",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pierna",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMapaAlas",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "alas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMapaBrazo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "brazo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_brazo.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -86184,6 +86416,36 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "cuerpo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/abeja_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -86331,6 +86593,18 @@
           },
           {
             "objectName": "SprMapaCandado"
+          },
+          {
+            "objectName": "SprMapaPiernaAtras"
+          },
+          {
+            "objectName": "SprMapaPiernaAdelante"
+          },
+          {
+            "objectName": "SprMapaAlas"
+          },
+          {
+            "objectName": "SprMapaBrazo"
           },
           {
             "objectName": "SprMapaAbeja"
@@ -88270,17 +88544,17 @@
             "",
             "const ALTO = 1521;",
             "// Dónde está cada zona en el dibujo (pie de la abeja) y por dónde va el camino hasta la siguiente",
-            "const ZONAS = [[270, 1446], [496, 1265], [165, 1126], [470, 992], [207, 739], [455, 640], [548, 398], [207, 413], [455, 181], [240, 88]];",
-            "const CAMINO = [ // puntos intermedios del camino entre la zona k y la k+1",
-            "  [[380, 1360], [460, 1280]],",
-            "  [[340, 1200], [220, 1160]],",
-            "  [[220, 1080], [300, 1000], [400, 990]],",
-            "  [[380, 880], [210, 840], [200, 760]],",
-            "  [[320, 680], [420, 660]],",
-            "  [[440, 560], [480, 480]],",
-            "  [[420, 430], [300, 430]],",
-            "  [[300, 360], [400, 240]],",
-            "  [[360, 140], [280, 100]],",
+            "const ZONAS = [[365, 1470], [470, 1300], [165, 1150], [440, 1010], [215, 775], [440, 690], [500, 420], [220, 440], [440, 230], [265, 115]];",
+            "const CAMINO = [ // puntos del camino de tierra dibujado entre la zona k y la k+1 (medidos sobre el dibujo)",
+            "  [[395, 1440], [370, 1405], [375, 1375], [410, 1335], [440, 1305]],",
+            "  [[400, 1290], [330, 1280], [290, 1235], [265, 1195], [225, 1165]],",
+            "  [[230, 1165], [275, 1185], [300, 1130], [310, 1075], [340, 1030], [395, 1012]],",
+            "  [[380, 990], [335, 955], [285, 920], [240, 895], [195, 880], [150, 850], [150, 810], [185, 785]],",
+            "  [[270, 765], [330, 735], [380, 712]],",
+            "  [[370, 665], [300, 630], [250, 600], [265, 545], [330, 500], [420, 462]],",
+            "  [[430, 430], [330, 445]],",
+            "  [[320, 445], [425, 425], [445, 370], [415, 330], [345, 300], [285, 282], [268, 250], [305, 225], [370, 228]],",
+            "  [[370, 228], [320, 212], [305, 175], [285, 140]],",
             "];",
             "const MAPA = [\"Normal\", \"Medio\", \"Difícil\", \"HARD\", \"Infierno 1\", \"Infierno 2\", \"Infierno 3\", \"Infierno 4\", \"Infierno 5\", \"Infinito\"];",
             "",
@@ -88289,14 +88563,15 @@
             "",
             "// Viaje: la abeja corre de una zona a la siguiente (lo arma la pelea al pasar el X-10)",
             "const V = estado.viaje;",
-            "const QUIETA = 0.5, CORRE = 2.4, LLEGO = 0.9;",
-            "let puntoAbeja = ZONAS[grupoActual - 1], mirandoIzq = false, saltito = 0;",
+            "const QUIETA = 0.5, VELOCIDAD = 170, LLEGO = 0.9; // px por segundo por el camino",
+            "let puntoAbeja = ZONAS[grupoActual - 1], mirandoIzq = false, saltito = 0, corriendo = false;",
             "if (V) {",
             "  V.t += dt;",
             "  const ruta = [ZONAS[V.de - 1]].concat(V.a === V.de + 1 ? CAMINO[V.de - 1] : []).concat([ZONAS[V.a - 1]]);",
             "  const largos = [];",
             "  let total = 0;",
             "  for (let k = 1; k < ruta.length; k++) { const l = Math.hypot(ruta[k][0] - ruta[k - 1][0], ruta[k][1] - ruta[k - 1][1]); largos.push(l); total += l; }",
+            "  const CORRE = Math.max(1.5, total / VELOCIDAD); V.corre = CORRE;",
             "  const avance = Math.max(0, Math.min(1, (V.t - QUIETA) / CORRE));",
             "  const suave = avance * avance * (3 - 2 * avance);",
             "  let d = suave * total, k = 0;",
@@ -88304,7 +88579,7 @@
             "  const f = largos[k] ? d / largos[k] : 1;",
             "  puntoAbeja = [ruta[k][0] + (ruta[k + 1][0] - ruta[k][0]) * f, ruta[k][1] + (ruta[k + 1][1] - ruta[k][1]) * f];",
             "  mirandoIzq = ruta[k + 1][0] < ruta[k][0] - 2;",
-            "  if (avance > 0 && avance < 1) saltito = Math.abs(Math.sin(V.t * 14)) * 10;",
+            "  if (avance > 0 && avance < 1) { corriendo = true; saltito = Math.abs(Math.sin(V.t * 14)) * 6; }",
             "  if (V.t > QUIETA + CORRE + LLEGO) { estado.viaje = null; estado.mapaScroll = undefined; return U.irA(runtimeScene, \"Juego\"); }",
             "}",
             "",
@@ -88339,7 +88614,7 @@
             "const pintor = obj(\"Dibujo\");",
             "const textos = todos(\"TxtZona\"), candados = todos(\"SprMapaCandado\");",
             "// hasta qué zona llegaste en esta dificultad (durante el viaje, la nueva se abre cuando la abeja llega)",
-            "const abiertas = V && V.t < QUIETA + CORRE ? V.de : grupoActual;",
+            "const abiertas = V && V.t < QUIETA + (V.corre || 2) ? V.de : grupoActual;",
             "ZONAS.forEach(function (z, i) {",
             "  const x = z[0], y = z[1] + oy, abierta = i + 1 <= abiertas, actual = i + 1 === abiertas;",
             "  const t = textos[i];",
@@ -88349,27 +88624,52 @@
             "    U.rect(pintor, a.min[0] - 12, a.min[1] - 4, a.max[0] + 12, a.max[1] + 4, actual ? \"200;120;20\" : \"30;25;30\", actual ? 235 : 200);",
             "    U.ponerColor(t, abierta ? \"255;255;255\" : \"150;150;150\");",
             "  }",
-            "  const c = candados[i];",
-            "  if (c) {",
-            "    U.mostrar(c, !abierta);",
-            "    if (!abierta) { const e = 34 / 105; c.setScale(e); c.setX(x - 105 * e / 2); c.setY(y - 60); }",
-            "  }",
+            "  if (candados[i]) U.mostrar(candados[i], false); // sin candados (pedido de Macarena): las que faltan solo con el cartel gris",
             "});",
             "for (let i = ZONAS.length; i < textos.length; i++) U.mostrar(textos[i], false);",
             "",
-            "// la abeja (con la skin actual), parada en su zona o corriendo por el camino",
-            "const abeja = obj(\"SprMapaAbeja\");",
-            "if (abeja) {",
-            "  const nombre = j.skinAbeja();",
-            "  if (abeja.__skin !== nombre) {",
-            "    abeja.__skin = nombre;",
-            "    const probar = [nombre].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat([\"base\"]);",
-            "    for (let k = 0; k < probar.length; k++) { abeja.setAnimationName(probar[k]); if (abeja.getAnimationName() === probar[k]) break; }",
+            "// la abeja (con la skin actual), parada en su zona o corriendo por el camino.",
+            "// La abeja base va en piezas como en la pelea: aletea y mueve las piernas al correr (pedido de Macarena).",
+            "{",
+            "  const abeja = obj(\"SprMapaAbeja\"), alas = obj(\"SprMapaAlas\"), brazo = obj(\"SprMapaBrazo\");",
+            "  const piernas = [obj(\"SprMapaPiernaAtras\"), obj(\"SprMapaPiernaAdelante\")];",
+            "  const skin = j.skinAbeja(), enPiezas = skin === \"base\" && !!alas && !!brazo && !!piernas[0] && !!piernas[1];",
+            "  if (abeja) {",
+            "    const anim = enPiezas ? \"cuerpo\" : skin;",
+            "    if (abeja.__skin !== anim) {",
+            "      abeja.__skin = anim;",
+            "      const probar = enPiezas ? [\"cuerpo\", \"base\"] : [skin].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat([\"base\"]);",
+            "      for (let k = 0; k < probar.length; k++) { abeja.setAnimationName(probar[k]); if (abeja.getAnimationName() === probar[k]) break; }",
+            "    }",
+            "    const tiempo = estado.tiempoMapa = (estado.tiempoMapa || 0) + dt;",
+            "    const TAM = 100, base = TAM / 320, dir = mirandoIzq ? -1 : 1;",
+            "    const paso = tiempo * 15, pisa = corriendo ? Math.abs(Math.sin(paso)) : 0;",
+            "    const aplasta = corriendo ? 0.07 * (1 - pisa) : 0.02 * Math.sin(tiempo * 3);",
+            "    const sx = base * (1 + aplasta), sy = base * (1 - aplasta);",
+            "    const giro = corriendo ? dir * (7 + Math.sin(paso) * 3) : 0, g0 = giro * Math.PI / 180;",
+            "    const fx = puntoAbeja[0], fy = puntoAbeja[1] + oy - saltito;",
+            "    const rot = function (vx, vy, a) { return [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)]; };",
+            "    const punto = function (px, py) { const v = rot(dir * (px - 160) * sx, (py - 318) * sy, g0); return [fx + v[0], fy + v[1]]; };",
+            "    const poner = function (spr, ang, px, py) { // pieza de 320x320 girada \"ang\" grados alrededor de (px, py), espejada si va a la izquierda",
+            "      if (!spr) return;",
+            "      U.mostrar(spr, true);",
+            "      const P = punto(px, py), a2 = g0 + dir * ang * Math.PI / 180, v = rot(dir * (160 - px) * sx, (160 - py) * sy, a2);",
+            "      if (spr.setScaleX) { spr.setScaleX(sx); spr.setScaleY(sy); } else spr.setScale(sx);",
+            "      if (spr.flipX) spr.flipX(dir < 0);",
+            "      spr.setX(P[0] + v[0] - 160 * sx); spr.setY(P[1] + v[1] - 160 * sy);",
+            "      if (spr.setAngle) spr.setAngle(giro + dir * ang);",
+            "    };",
+            "    poner(abeja, 0, 160, 160);",
+            "    [alas, brazo].concat(piernas).forEach(function (p) { U.mostrar(p, enPiezas); });",
+            "    if (enPiezas) {",
+            "      const aleteo = (1 - Math.cos(tiempo * (corriendo ? 36 : 24))) / 2 * 12; // aletea (más rápido corriendo)",
+            "      const zancada = corriendo ? Math.sin(paso) * 26 : 0;                    // una pierna adelante y la otra atrás",
+            "      poner(alas, aleteo, 139, 186);",
+            "      poner(piernas[0], -zancada, 123, 262);",
+            "      poner(piernas[1], zancada, 188, 262);",
+            "      poner(brazo, corriendo ? -Math.sin(paso) * 18 : 0, 196, 198);           // el brazo se balancea al correr",
+            "    }",
             "  }",
-            "  const TAM = 96, e = TAM / 320, respira = V ? 0 : Math.sin((estado.tiempo || 0) * 3) * 2;",
-            "  abeja.setScale(e);",
-            "  if (abeja.flipX) abeja.flipX(mirandoIzq);",
-            "  abeja.setX(puntoAbeja[0] - TAM / 2); abeja.setY(puntoAbeja[1] + oy - TAM + 6 - saltito - respira);",
             "}",
             "",
             "// título con la dificultad, y la X para volver (no durante el viaje)",
