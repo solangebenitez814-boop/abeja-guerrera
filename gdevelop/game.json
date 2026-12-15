@@ -1681,6 +1681,5862 @@
         "userAdded": true
       },
       {
+        "file": "arte/equipo/arma_aguijon_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_aguijon_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_aguijon_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_luz_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_luz_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_arquero_oscuridad_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_arquero_oscuridad_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_luz_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_luz_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_espadachin_oscuridad_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_espadachin_oscuridad_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_luz_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_luz_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/arma_mago_oscuridad_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/arma_mago_oscuridad_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_antifaz_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_antifaz_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_brazalete_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_brazalete_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_01_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_01_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_02_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_02_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_03_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_03_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_04_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_04_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_05_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_05_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_06_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_06_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_07_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_07_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_08_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_08_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_09_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_09_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_10_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_10_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_11_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_11_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_casco_12_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_casco_12_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_cinturon_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_cinturon_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_01_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_01_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_02_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_02_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_03_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_03_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_04_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_04_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_05_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_05_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_06_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_06_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_07_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_07_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_08_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_08_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_09_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_09_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_10_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_10_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_11_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_11_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_guantes_12_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_guantes_12_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_hombreras_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_hombreras_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pantalones_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pantalones_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_pechera_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_pechera_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_01_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_01_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_01_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_01_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_02_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_02_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_02_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_02_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_03_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_03_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_03_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_03_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_04_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_04_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_04_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_04_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_05_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_05_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_05_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_05_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_06_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_06_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_06_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_06_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_07_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_07_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_07_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_07_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_08_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_08_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_08_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_08_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_09_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_09_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_09_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_09_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_10_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_10_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_10_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_10_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_11_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_11_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_11_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_11_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_12_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_12_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/equipo/equipo_zapatos_12_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/equipo/equipo_zapatos_12_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/espadas.png",
         "kind": "image",
         "metadata": "",
