@@ -94,14 +94,18 @@ check(oculto("BtnDescartar"), "descartar cierra el ítem");
 tocar("BtnAutoColmena");
 check(!oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("OFF") && txt("TxtAutoValor", 0).includes("Normal o mejor") && txt("TxtAutoValor", 1).includes("Cualquiera"),
   "tocar Auto abre sus ajustes (rareza mínima y filtros): " + txt("TxtAutoValor", 0));
-tocarEn(600, 360); // rareza mínima: sube a Útil
-check(txt("TxtAutoValor", 0).includes("Útil"), "la rareza mínima se cambia tocando: " + txt("TxtAutoValor", 0));
-tocarEn(100, 360); // vuelve a Normal
-tocarEn(600, 520); // filtro 1, segundo extra: pasa al primero de la lista
-check(!txt("TxtAutoValor", 2).includes("Cualquiera"), "el filtro se cambia tocando: " + txt("TxtAutoValor", 2));
-tocarEn(400, 520); // vuelve a Cualquiera
+tocarEn(437, 331); // caja de rareza mínima: abre la lista de 12
+check(!oculto("TxtAutoLista", 0) && txt("TxtAutoLista", 11) === "Exótico" && oculto("TxtAutoLista", 12), "la caja de rareza abre la lista de las 12 rarezas");
+tocarEn(445, 466); // fila 2: Útil
+check(txt("TxtAutoValor", 0).includes("Útil") && oculto("TxtAutoLista", 0), "elegir en la lista cambia la rareza mínima y la cierra: " + txt("TxtAutoValor", 0));
+tocarEn(437, 331); tocarEn(445, 413); // vuelve a Normal
+tocarEn(494, 501); // filtro 1, segundo extra: lista de 17 (Cualquiera + 16)
+check(!oculto("TxtAutoLista", 16) && txt("TxtAutoLista", 0) === "Cualquiera", "la caja del filtro abre la lista de extras: " + txt("TxtAutoLista", 1));
+tocarEn(494, 264); // fila 2: el primer extra
+check(!txt("TxtAutoValor", 2).includes("Cualquiera"), "el filtro se cambia eligiendo en la lista: " + txt("TxtAutoValor", 2));
+tocarEn(494, 501); tocarEn(494, 211); // vuelve a Cualquiera
 check(txt("TxtAutoValor", 2).includes("Cualquiera"), "y vuelve a Cualquiera");
-tocarEn(360, 910); // Iniciar
+tocarEn(361, 982); // Iniciar
 check(oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("ON"), "Iniciar cierra la ventana y prende el Auto");
 for (let k = 0; k < 200; k++) {
   for (let i = 0; i < 30; i++) frame();
