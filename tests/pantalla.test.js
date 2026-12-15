@@ -377,6 +377,26 @@ check(actual.nombre === "Evolucion", "el botón Progreso de Evolución abre el �
   tocar("BtnVolver"); frame(); tocar("BtnCerrarClase"); frame();
   check(actual.nombre === "Juego", "la X de Clase vuelve a la pelea");
 }
+console.log("Mapa del mundo:");
+{
+  const est = gdjs.abeja.estado, jm = est.juego, vis = (n) => actual.objetos[n].filter((o) => !o.oculto);
+  jm.guardado.itemNuevo = null; jm.guardado.etapa = 25; jm.guardado.ola = 1; jm.empezarOleada(); est.bloqueVisto = 2; frame();
+  tocarEn(360, 189);
+  check(!est.viaje, "abrir el mapa a mano no hace viajar a la abeja");
+  frame();
+  const zonas = vis("TxtZona").length, cand = vis("SprMapaCandado").length;
+  check(actual.nombre === "Mapa" && zonas === 10 && cand === 7 && txt("TxtZona", 0) === "1-1" && !oculto("SprMapaAbeja"), "tocar el cartel Normal X-Y abre el mapa: 10 zonas, 7 con candado en Normal 3-5 (" + zonas + ", " + cand + ")");
+  tocar("BtnVolver");
+  check(actual.nombre === "Juego", "la X del mapa vuelve a la pelea");
+  jm.guardado.etapa = 31; jm.guardado.ola = 1; jm.empezarOleada(); frame();
+  check(actual.nombre === "Mapa" && est.viaje && est.viaje.de === 3 && est.viaje.a === 4, "al pasar el 3-10 se abre el mapa y la abeja viaja de la zona 3 a la 4");
+  frame(); const x0 = actual.objetos.SprMapaAbeja[0].x, y0 = actual.objetos.SprMapaAbeja[0].y;
+  for (let k = 0; k < 100; k++) frame();
+  const x1 = actual.objetos.SprMapaAbeja[0].x, y1 = actual.objetos.SprMapaAbeja[0].y;
+  check(Math.hypot(x1 - x0, y1 - y0) > 50 && oculto("BtnVolver"), "la abeja corre por el camino (sin la X mientras viaja)");
+  for (let k = 0; k < 300 && actual.nombre === "Mapa"; k++) frame();
+  check(actual.nombre === "Juego" && !est.viaje, "al llegar vuelve sola a la pelea");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 

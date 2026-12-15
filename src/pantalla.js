@@ -60,6 +60,19 @@ const botonesClase = [null, obj("BtnMago"), obj("BtnArquero"), obj("BtnEspadachi
 const botonesCamino = [null, obj("BtnLuz"), obj("BtnOscuridad")];
 const hayItem = function () { return !!g.itemNuevo; };
 
+// Mapa del mundo: al pasar el X-10 (cambia el grupo de 10 etapas) se abre el mapa y la abeja corre a la zona siguiente
+{
+  const bloque = Math.floor((g.etapa - 1) / 10);
+  if (estado.bloqueVisto === undefined || bloque < estado.bloqueVisto) estado.bloqueVisto = bloque;
+  if (bloque > estado.bloqueVisto && !j.necesitaElegirClase() && !j.necesitaElegirCamino()) {
+    const de = estado.bloqueVisto % 10 + 1, a = bloque % 10 + 1;
+    estado.bloqueVisto = bloque;
+    estado.viaje = { de: a === de + 1 ? de : a, a: a, t: 0 }; // al pasar a otra dificultad aparece directo en la zona 1
+    estado.mapaScroll = undefined; estado.mensaje = "";
+    return U.irA(runtimeScene, "Mapa");
+  }
+}
+
 if (j.necesitaElegirClase()) {
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
 } else if (j.necesitaElegirCamino()) {
@@ -82,6 +95,7 @@ if (j.necesitaElegirClase()) {
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
   else if (dentro(FILA(1).x1, FILA(1).y1, FILA(1).x2, FILA(1).y2)) j.usarPoder(); // poder de la clase (a mano con AUTO apagado)
   else if (g.farmeo && (estado.zonaDesafiar ? dentro.apply(null, estado.zonaDesafiar) : dentro(300, 200, 420, 282))) { j.desafiarJefe(); if (estado.cartelDerrota) estado.cartelDerrota.derrota = 99; } // botón "Desafiar" (volver a pelear con el jefe)
+  else if (!hayItem() && dentro(250, 172, 470, 206)) { estado.viaje = null; estado.mapaScroll = undefined; return U.irA(runtimeScene, "Mapa"); } // cartel "Normal X-Y": abre el mapa del mundo
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
