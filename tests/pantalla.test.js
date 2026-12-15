@@ -463,7 +463,7 @@ console.log("Animación de habilidades y poderes:");
     frame();
     const an = est.anim, h = an.hab.find((x) => x.id === l.id);
     if (h && h.golpes.length) esperando++;
-    for (let k = 0; k < 130; k++) frame();
+    for (let k = 0; k < 720 && an.hab.some((x) => x.id === l.id); k++) frame();
     if (!an.hab.some((x) => x.id === l.id)) salieron++;
   }
   check(esperando === lanz.length, "el número de cada habilidad espera a que llegue su animación (" + esperando + "/" + lanz.length + ")");
@@ -475,7 +475,19 @@ console.log("Animación de habilidades y poderes:");
     let vio = false, clonPega = 0;
     for (let f = 0; f < 240; f++) { jm.monstruoHp = 1e30; jm.abejaHp = jm.stats.hp; frame(); if (!actual.objetos.SprClon[0].oculto) vio = true; clonPega += (est.numeros || []).filter((n) => n.tipo === "clon" && n.edad < 0.02).length; }
     check(uso && vio && clonPega > 0, "Abeja Espejo: aparece el clon y dispara (" + clonPega + " tiros en 4 s)");
-    g.equipados.habilidades[0] = -1; g.autoHabilidades = true; jm.clon.resta = 0;
+    jm.clon.resta = 0;
+    // golpes como en la ficha de LoM: 2 aguijones seguidos; rocas que pegan 1 vez por segundo durante 5 s
+    const contar = (nombre, frames) => {
+      const kk = gdjs.abeja.BALANCE.habilidades.findIndex((h) => h.nombre === nombre);
+      g.equipados.habilidades[0] = kk; g.misHabilidades[kk] = { nivel: 1, copias: 0 }; jm._timerHabilidades[0] = 999;
+      jm.usarHabilidad(0);
+      let n = 0;
+      for (let f = 0; f < frames; f++) { jm.monstruoHp = 1e30; jm.abejaHp = jm.stats.hp; frame(); n += (est.numeros || []).filter((x) => x.tipo === "habilidad" && x.edad < 0.02).length; }
+      return n;
+    };
+    const dos = contar("Doble Aguijón", 60), rocas = contar("Granizo de Cera", 360);
+    check(dos === 2 && rocas === 5, "Doble Aguijón pega 2 veces y Granizo de Cera 5 veces en 5 s, como en LoM (" + dos + ", " + rocas + ")");
+    g.equipados.habilidades[0] = -1; g.autoHabilidades = true;
   }
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }

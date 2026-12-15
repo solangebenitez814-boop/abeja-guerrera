@@ -529,31 +529,31 @@ const pegar = function (gp) {
 // Mientras no estén los dibujos de efecto (efecto_<d>.png → SprEfecto), las piezas se dibujan con formas.
 const HAB_ANIM = [
   { m: "A", d: "aguijon", c: "255;200;40", c2: "255;245;180", n: 2 },                       // 1 Doble Aguijón
-  { m: "F", f: "nube", d: "polen", c: "255;225;70", c2: "255;250;200", n: 9 },              // 2 Ráfaga de Polen
+  { m: "A", d: "polen", c: "255;225;70", c2: "255;250;200", n: 5 },    // 2 Ráfaga de Polen
   { m: "A", d: "gota", c: "255;170;20", c2: "255;230;140", n: 1, arco: 90, grande: 1.6 },   // 3 Gota de Miel Gigante
-  { m: "D", d: "charco", c: "240;160;20", c2: "255;215;110", marca: "lento", seg: 5 },       // 4 Charco de Miel
+  { m: "D", d: "charco", c: "240;160;20", c2: "255;215;110", durar: 5, marca: "lento", seg: 5 },    // 4 Charco de Miel
   { m: "F", f: "ondas", c: "255;80;50", c2: "255;190;150", aura: "255;90;60", marca: "abejaAtk", seg: 5 }, // 5 Grito de Guerra
-  { m: "B", d: "cristal", c: "200;235;255", c2: "255;255;255", n: 5 },                     // 6 Granizo de Cera
+  { m: "B", d: "cristal", c: "200;235;255", c2: "255;255;255", n: 15, durar: 5 },    // 6 Granizo de Cera
   { m: "D", d: "celdas", c: "250;205;90", c2: "255;240;190", marca: "atrapado", seg: 1.5 },  // 7 Trampa de Cera
   { m: "A", d: "aguijon", c: "120;220;255", c2: "230;250;255", n: 3, aura: "120;220;255", rayas: true, marca: "abejaVel", seg: 5 }, // 8 Vuelo Veloz
-  { m: "C", d: "obrera", c: "255;205;40", c2: "60;40;20", n: 5 },                          // 9 Enjambre de Obreras
-  { m: "B", d: "panal", c: "255;185;30", c2: "255;235;150", n: 4 },                        // 10 Lluvia de Panales
+  { m: "C", d: "obrera", c: "255;205;40", c2: "60;40;20", n: 15, durar: 5 },    // 9 Enjambre de Obreras
+  { m: "B", d: "panal", c: "255;185;30", c2: "255;235;150", n: 5 },    // 10 Lluvia de Panales
   { m: "D", d: "raices", c: "110;170;60", c2: "255;130;190", marca: "atrapado", seg: 1.5 },  // 11 Raíces de Flor
   { m: "A", d: "gota", c: "255;120;180", c2: "255;210;235", n: 1, piso: true, marca: "lento", seg: 5 }, // 12 Néctar Pegajoso
   { m: "A", d: "esfera", c: "255;230;120", c2: "255;255;235", n: 1, aura: "120;240;120", marca: "cura", seg: 3 }, // 13 Jalea Real
-  { m: "C", d: "avispa", c: "255;150;20", c2: "40;30;20", n: 3 },                          // 14 Avispas Aliadas
+  { m: "C", d: "avispa", c: "255;150;20", c2: "40;30;20", n: 3, durar: 5, quedan: true },    // 14 Avispas Aliadas
   { m: "A", d: "panal", c: "255;190;40", c2: "255;240;170", n: 1, aura: "150;220;255", marca: "escudo", seg: 10 }, // 15 Escudo de Panal
   { m: "B", d: "estrella", c: "255;215;50", c2: "255;255;210", n: 5 },                     // 16 Estrellas de Miel
-  { m: "C", d: "obrera", c: "255;205;40", c2: "60;40;20", n: 6, desdeColmena: true },      // 17 Llamado de la Colmena
+  { m: "A", d: "colmena", c: "255;190;40", c2: "255;120;30", n: 1, grande: 1.4 },    // 17 Llamado de la Colmena
   { m: "B", d: "castana", c: "140;90;40", c2: "200;150;80", n: 3, rebota: true, marca: "lento", seg: 5 }, // 18 Castañas Espinosas
-  { m: "D", d: "cardo", c: "170;90;200", c2: "120;180;80", marca: "menos", seg: 5 },         // 19 Cardo Punzante
+  { m: "A", d: "cardo", c: "170;90;200", c2: "120;180;80", n: 1, gira: true, marca: "menos", seg: 5 },    // 19 Cardo Punzante
   { m: "F", f: "ondas", c: "200;200;255", c2: "255;255;255", marca: "lento", seg: 5 },      // 20 Zumbido Ensordecedor
   { m: "A", d: "moneda", c: "255;200;40", c2: "255;245;170", n: 1, gira: true, aura: "255;210;60", marca: "abejaAtk", seg: 5 }, // 21 Moneda de Miel
   { m: "A", d: "gota", c: "140;220;255", c2: "235;250;255", n: 8, chorro: true, marca: "desarmado", seg: 3 }, // 22 Chorro de Rocío
   { m: "F", f: "nube", d: "polen", c: "190;140;255", c2: "240;220;255", n: 10, envuelve: true, marca: "aturdido", seg: 1.5 }, // 23 Polen Dormilón
-  { m: "A", d: "aguijon_rojo", c: "255;60;50", c2: "255;210;200", n: 1, rapido: true, corte: true }, // 24 Aguijón Final
+  { m: "A", d: "aguijon_oscuro", c: "50;35;45", c2: "255;210;60", n: 1, rapido: true, corte: true },    // 24 Aguijón Final
   { m: "F", f: "nube", d: "humo", c: "170;165;160", c2: "230;225;220", n: 10, envuelve: true, marca: "menos", seg: 5 }, // 25 Humo del Apicultor
-  { m: "C", d: "zangano", c: "200;150;60", c2: "150;210;255", n: 3, guardia: true, marca: "escudo", seg: 3 }, // 26 Guardia de Zánganos
+  { m: "C", d: "zangano", c: "200;150;60", c2: "150;210;255", n: 3, guardia: true, durar: 10, porSeg: 3 },    // 26 Guardia de Zánganos
   { m: "F", f: "tornado", c: "200;240;255", c2: "255;255;255", aura: "255;120;80", marca: "abejaAtk", seg: 5 }, // 27 Tornado de Alas
   { m: "X", u: "sol", c: "255;220;80", c2: "255;255;230", marca: "invulnerable", seg: 3 },            // 28 Rayo de Sol Dorado
   { m: "X", u: "perforante", c: "210;220;235", c2: "255;255;255", marca: "sangrado", seg: 5 },        // 29 Aguijón Perforante
@@ -614,7 +614,8 @@ const nuevaHab = function (l) {
   const esc = poder ? Math.max(1.5, def.grande || 0) : (1 + rareza * 0.06) * (def.grande || 1);
   const h = { id: l.id, def: def, edad: 0, poder: poder, rareza: rareza, esc: esc, golpes: [], hechos: 0, impactos: [] };
   const n = def.n || 1, I = h.impactos;
-  if (def.m === "A") for (let i = 0; i < n; i++) I.push(salidaHab(h, i) + viajeHab(h) * (def.atraviesa ? 0.55 : 1));
+  if (def.durar) for (let i = 0, t = Math.round(def.durar * (def.porSeg || 1)); i < t; i++) I.push(0.6 + i / (def.porSeg || 1)); // como core (DURAN_PRIMERO): pega cada segundo
+  else if (def.m === "A") for (let i = 0; i < n; i++) I.push(salidaHab(h, i) + viajeHab(h) * (def.atraviesa ? 0.55 : 1));
   else if (def.m === "B") for (let i = 0; i < n; i++) I.push(0.05 + i * (n > 6 ? 0.06 : 0.1) + (def.diagonal ? 0.5 : 0.35));
   else if (def.m === "C") for (let i = 0; i < n; i++) I.push(i * 0.09 + 0.55);
   else if (def.m === "D") I.push(0.35);
@@ -623,7 +624,7 @@ const nuevaHab = function (l) {
   else if (def.f === "ondas") I.push(0.35, 0.47, 0.59);
   else if (def.f === "remolino") I.push(0.3, 0.5, 0.7);
   else I.push(0.45);
-  h.dur = def.m === "X" ? ESP_T[def.u][1] : I[I.length - 1] + (def.m === "E" ? 0.35 : def.m === "D" ? 0.55 : def.guardia ? 1.2 : 0.4);
+  h.dur = def.durar ? I[I.length - 1] + 0.4 : def.m === "X" ? ESP_T[def.u][1] : I[I.length - 1] + (def.m === "E" ? 0.35 : def.m === "D" ? 0.55 : def.guardia ? 1.2 : 0.4);
   // la abeja lanza: impulso, brazo y cara enojada (como el golpe normal)
   if (an.disparo > PREPARA) an.disparo = 0;
   if (an.brazo > MOV.brazoDur + MOV.brazoPausa) an.brazo = 0;
@@ -1058,6 +1059,13 @@ const pieza = function (d, x, y, tam, ang, c, c2, op) {
     return;
   }
   if (d === "estrella") { EST(x, y, 5, tam + 3, tam * 0.45 + 2, ang * 57, OSC, op); EST(x, y, 5, tam, tam * 0.45, ang * 57, c, op); CA(x, y, tam * 0.25, c2, op); return; }
+  if (d === "cardo") { EST(x, y, 14, tam * 1.3, tam * 0.75, ang * 57, OSC, op); EST(x, y, 14, tam * 1.15, tam * 0.7, ang * 57, c2, op); CA(x, y, tam * 0.7, c, op); CA(x - tam * 0.2, y - tam * 0.25, tam * 0.25, "255;220;255", op); return; }
+  if (d === "colmena") { // colmenita en llamas
+    for (let k = 0; k < 4; k++) CA(x - cs * tam * (0.8 + k * 0.35), y - sn * tam * (0.8 + k * 0.35) + Math.sin(estado.tiempo * 30 + k) * 3, tam * (0.7 - k * 0.13), k % 2 ? "255;220;80" : c2, op * 0.85);
+    EST(x, y, 6, tam + 3, (tam + 3) * 0.88, 30, OSC, op); EST(x, y, 6, tam, tam * 0.88, 30, c, op);
+    RA(x - tam * 0.55, y - tam * 0.1, x + tam * 0.55, y + tam * 0.05, OSC, op * 0.8); CA(x, y + tam * 0.35, tam * 0.18, OSC, op);
+    return;
+  }
   if (d === "castana") { EST(x, y, 12, tam * 1.25, tam * 0.8, ang * 57, OSC, op); CA(x, y, tam * 0.85, c, op); CA(x - tam * 0.25, y - tam * 0.25, tam * 0.3, c2, op); return; }
   if (d === "petalo") { ELI(x, y, tam * 2.2, tam * 1.2, c, op); ELI(x - tam * 0.2, y - tam * 0.1, tam * 1.1, tam * 0.5, c2, op); return; }
   if (d === "moneda") { const w = Math.abs(Math.cos(ang * 3)) * tam * 2 + 4; ELI(x, y, w + 4, tam * 2 + 4, OSC, op); ELI(x, y, w, tam * 2, c, op); ELI(x, y, w * 0.5, tam, c2, op); return; }
@@ -1236,7 +1244,7 @@ an.hab.forEach(function (h) {
     const d = h.def;
     let x = HB.bicho[0] + (Math.random() - 0.5) * 40, y = HB.bicho[1] + (Math.random() - 0.5) * 40;
     if (d.m === "B") { y = HB.piso - 30; }
-    an.estallidos.push({ x: x, y: y, edad: 0, tam: 46 * h.esc, c: d.c, c2: d.c2 });
+    an.estallidos.push({ x: x, y: y, edad: 0, tam: (d.durar ? 24 : 46) * h.esc, c: d.c, c2: d.c2 });
     if (an.estallidos.length > 14) an.estallidos.shift();
     an.golpe = 0; an.impacto = 0; // el bicho se sacude y se va para atrás
     if (h.hechos === 0) {
@@ -1281,7 +1289,7 @@ an.hab.forEach(function (h) {
     if (d.piso && e > h.impactos[0]) { const k = Math.min(1, (e - h.impactos[0]) / 0.2); ELIabajo(T[0], HB.piso, 200 * k, 40 * k, d.c, 200 * (1 - Math.max(0, (e - h.dur + 0.2) / 0.2))); }
   } else if (d.m === "B") {
     for (let i = 0; i < n; i++) {
-      const st = 0.05 + i * (n > 6 ? 0.06 : 0.1), cae = d.diagonal ? 0.5 : 0.35, p = (e - st) / cae;
+      const st = 0.05 + i * (d.durar ? (d.durar - 0.4) / n : n > 6 ? 0.06 : 0.1), cae = d.diagonal ? 0.5 : 0.35, p = (e - st) / cae;
       if (p < 0) continue;
       const tx = T[0] + (n > 1 ? ((i * 37) % 7 - 3) * 22 : 0), ty = HB.piso - 30 * E;
       if (p > 1) { // ya cayó: se queda un ratito y se apaga
@@ -1299,14 +1307,19 @@ an.hab.forEach(function (h) {
     if (d.rayo) { const k = curva(e, h.dur); RA(T[0] - 40 * k, 0, T[0] + 40 * k, HB.piso, d.c2, 90 * k); }
   } else if (d.m === "C") {
     for (let i = 0; i < n; i++) {
-      const st = i * 0.09, p = (e - st) / 0.55;
+      const st = d.durar && !d.guardia && !d.quedan ? i * (d.durar - 0.4) / n : i * 0.09, p = (e - st) / 0.55;
       if (p < 0) continue;
       const x0 = d.desdeColmena ? 360 : 110 - (i % 3) * 25, y0 = d.desdeColmena ? 1000 : HB.abeja[1] - 50 + ((i % 3) - 1) * 50;
       const x1 = d.guardia ? 300 : T[0] - 20, y1 = d.guardia ? HB.abeja[1] - 60 + ((i % 3) - 1) * 60 : T[1] + ((i % 3) - 1) * 30;
       const q = suave(Math.min(1, p)), x = x0 + (x1 - x0) * q, y = y0 + (y1 - y0) * q + Math.sin(p * Math.PI * 3 + i) * 30 * (1 - q);
-      const op = d.guardia ? 255 * Math.min(1, (h.dur - e) / 0.3) : p > 1 ? 255 * Math.max(0, 1 - (p - 1) * 4) : 255;
+      const op = d.guardia || d.quedan ? 255 * Math.min(1, (h.dur - e) / 0.3) : p > 1 ? 255 * Math.max(0, 1 - (p - 1) * 4) : 255;
+      if (d.quedan && p >= 1) { // las avispas se quedan zumbando alrededor del bicho y pican
+        const a = e * 4 + i * 2.1, pica = Math.max(0, Math.sin(e * 6 + i * 2)) ;
+        pieza(d.d, T[0] + Math.cos(a) * (75 - 40 * pica), T[1] - 30 + Math.sin(a) * 40, 16 * E, 0, d.c, d.c2, op);
+        continue;
+      }
       if (op > 0) pieza(d.d, x, y, 16 * E, 0, d.c, d.c2, op);
-      if (d.guardia && p >= 1) LIN(x + 20, y, T[0] - 40, T[1], 4, "255;240;180", 200 * curva((e - st - 0.55) % 0.3, 0.3));
+      if (d.guardia && p >= 1) { const q = ((e - st - 0.55) * 3 + i / 3) % 1; CA(x + 20 + (T[0] - 40 - x - 20) * q, y + (T[1] - y) * q, 6, "200;235;255", 230); CA(x + 20 + (T[0] - 40 - x - 20) * q, y + (T[1] - y) * q, 3, "255;255;255", 255); } // tiros de espíritu (3 por segundo)
     }
   } else if (d.m === "D") {
     const crece = Math.min(1, e / 0.25), apaga = Math.max(0, Math.min(1, (h.dur - e) / 0.3));
