@@ -718,8 +718,8 @@ if (sprAbeja) {
     const H = punto(MOV.hombroX, MOV.hombroY), v = rot((MOV.manoPiezaX - MOV.hombroX) * sx, (MOV.manoPiezaY - MOV.hombroY) * sy, g0 + brazo * Math.PI / 180);
     an.mano = [H[0] + v[0], H[1] + v[1]];
   } else an.mano = punto(MOV.manoX, MOV.manoY); // de acá sale el disparo
-  // Equipo puesto (hilo de arte, aprobado por Macarena): arma en el puño y antifaz en la cara, con los anclajes de cada
-  // skin. El casco NO se dibuja en el personaje (pedido de ella). En piezas, el arma gira con el brazo.
+  // Equipo puesto (hilo de arte): SOLO el arma en el puño, con los anclajes de cada skin (Macarena: ni casco ni antifaz
+  // en el personaje). En piezas, el arma gira con el brazo.
   {
     const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === "cuerpo" ? "base" : real;
     const ac = ANCLAJES[clave] || ANCLAJES[(clave.match(/^(mago|arquero|espadachin)/) || ["base"])[0]] || ANCLAJES.base;
@@ -738,7 +738,7 @@ if (sprAbeja) {
       if (o.setOpacity) o.setOpacity(op);
     };
     ponerSobreAbeja(13, g.equipo[espacioDe("arma")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? [MOV.hombroX, MOV.hombroY] : PIES);
-    ponerSobreAbeja(14, g.equipo[espacioDe("antifaz")], ac[3], ac[4], ac[5], [0.5, 0.5], 0, PIES);
+    ponerSobreAbeja(14, null); // antifaz: sacado del personaje (Macarena 15-dic: en el personaje solo se ve el arma); anclajes en ac[3..5] por si vuelve
   }
 } else {
   R(110, 290 + BAJA, 270, 450 + BAJA, "255;209;26");
