@@ -380,7 +380,7 @@ def main():
                  ("SprDerrotaCartel", [("derrota", "cartel_derrota.png")], -500, -500, 41),
                  ("SprMiniColmena", [("colmena", "colmena.png")], -500, -500, 30, 6),  # colmenitas que caen de las oleadas
                  # dibujos de efecto de las habilidades y poderes (efecto_<nombre>.png, 256 px centrados); si faltan, se dibujan formas
-                 *([("SprEfecto", efectos_habilidades(), -500, -500, 30, 24)] if efectos_habilidades() else []),
+                 *([("SprEfecto", efectos_habilidades(), -500, -500, 51, 24)] if efectos_habilidades() else []),
                  # reloj del jefe (40 s): reloj de arena + barra de madera + relleno celeste/rojo en 20 pasos
                  ("SprRelojJefe", [("reloj", "reloj_jefe.png")], -500, -500, 9),
                  ("SprRelojBarra", [("vacia", "reloj_barra_vacia.png")], -500, -500, 8),

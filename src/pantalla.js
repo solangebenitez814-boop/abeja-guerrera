@@ -1022,6 +1022,8 @@ const HB = { // dónde pasan las cosas en la pelea
   bicho: [530, 385 + BAJA], piso: 454 + BAJA, abeja: [190, 380 + BAJA],
   cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },
 };
+const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };
+const FIJO_EF = { llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
 // Pieza de efecto: el dibujo efecto_<d>.png si está (SprEfecto), si no, una forma de su color
 const efectosSpr = U.todos(runtimeScene, "SprEfecto");
 let efectoUsado = 0;
@@ -1032,9 +1034,11 @@ const pieza = function (d, x, y, tam, ang, c, c2, op) {
     if (spr.__anim !== d) { spr.__anim = d; spr.setAnimationName(d); }
     if (spr.getAnimationName && spr.getAnimationName() === d) { // hay dibujo (256 px, centrado)
       efectoUsado++;
-      const e = tam * 2.4 / 256;
+      const e = tam * 3.4 / 256; // el dibujo trae su brillo alrededor: un poco más grande que la forma
       U.mostrar(spr, true); spr.setScale(e); spr.setX(x - 128 * e); spr.setY(y - 128 * e);
-      if (spr.setAngle) spr.setAngle(ang * 180 / Math.PI);
+      // los dibujos miran a la derecha; estos están parados (espada, martillo...) o no tienen que girar con el viaje
+      const rot = FIJO_EF[d] ? 0 : ang + (ORIENT_EF[d] || 0);
+      if (spr.setAngle) spr.setAngle(rot * 180 / Math.PI);
       if (spr.setOpacity) spr.setOpacity(op);
       return;
     }
@@ -1157,10 +1161,13 @@ const ESPECIAL = {
     const ab = HB.abeja, sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3);
     const hx = ab[0] + 30, hy = ab[1] - 150 + 60 * (1 - sube), boca = [hx + 75, hy + 25];
     // cabeza de dragón de miel (detrás, arriba de la abeja)
-    ELI(hx - 40, hy + 40, 120, 70, "200;110;20", 200 * apaga);
-    ELI(hx, hy, 150 * sube, 100 * sube, "240;150;30", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, "250;175;50", 255 * apaga);
-    EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, "255;220;120", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, "255;220;120", 255 * apaga); // cuernos
-    CA(hx + 10, hy - 15, 10 * sube, "255;255;220", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, "120;20;0", 255 * apaga); // ojo
+    if (efectosSpr.length) pieza("dragon", hx + 10, hy + 10, 75 * sube, 0, "240;150;30", "255;220;120", 255 * apaga); // dibujo de la cabeza
+    else {
+      ELI(hx - 40, hy + 40, 120, 70, "200;110;20", 200 * apaga);
+      ELI(hx, hy, 150 * sube, 100 * sube, "240;150;30", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, "250;175;50", 255 * apaga);
+      EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, "255;220;120", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, "255;220;120", 255 * apaga);
+      CA(hx + 10, hy - 15, 10 * sube, "255;255;220", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, "120;20;0", 255 * apaga);
+    }
     if (e > 0.35 && e < 0.6) for (let i = 0; i < 3; i++) { const r = 30 + ((e - 0.35) / 0.25 + i * 0.33) % 1 * 90; for (let k = 0; k < 12; k++) { const a = k * 0.52; CA(boca[0] + Math.cos(a) * r, boca[1] + Math.sin(a) * r, 3, "255;230;150", 180); } } // rugido
     if (e > 0.55 && e < h.dur - 0.15) for (let i = 0; i < 26; i++) { // aliento de fuego de miel (cono)
       const q = ((e * 2.2 + i / 26) % 1), x = boca[0] + (T[0] + 40 - boca[0]) * q, y = boca[1] + (T[1] - boca[1]) * q + Math.sin(i * 7.3 + e * 20) * 40 * q;
@@ -1170,7 +1177,8 @@ const ESPECIAL = {
   luna: { dibujo: function (h, e, m, T, E) {
     NOCHE(e, h.dur, 130);
     const sube = suave(e / 0.45), lx = T[0] - 40, ly = 340 - 90 * sube;
-    C(lx, ly, 80 * sube, "230;40;60", 60); CA(lx, ly, 52 * sube, "235;50;70", 255); CA(lx + 18, ly - 12, 44 * sube, "120;20;40", 160); // luna roja
+    C(lx, ly, 80 * sube, "230;40;60", 60);
+    if (efectosSpr.length) pieza("luna", lx, ly, 45 * sube, 0, "230;40;60", "255;170;170"); else { CA(lx, ly, 52 * sube, "235;50;70", 255); CA(lx + 18, ly - 12, 44 * sube, "120;20;40", 160); } // luna roja
     [0.6, 0.75, 0.9].forEach(function (t0, i) { // tres medialunas que cortan
       const k = (e - t0) / 0.25; if (k < 0 || k > 1) return;
       const a = -0.8 + i * 0.8, x = T[0] - 120 + 240 * k, y = T[1] - 60 + i * 40;
@@ -1208,9 +1216,12 @@ const ESPECIAL = {
   reina: { dibujo: function (h, e, m, T, E) {
     const ab = HB.abeja, sube = suave(e / 0.5), op = 150 * Math.min(1, (h.dur - e) / 0.35), x = ab[0] + 20, y = ab[1] - 120 - 50 * sube;
     C(x, y + 30, 120 * sube, "180;230;255", op * 0.35); // halo
-    ELI(x - 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); // alas
-    ELI(x, y + 60, 70 * sube, 110 * sube, "200;235;255", op); CA(x, y, 40 * sube, "215;240;255", op); // cuerpo y cabeza
-    EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, "255;220;80", 255 * Math.min(1, (h.dur - e) / 0.35)); // corona
+    if (efectosSpr.length) pieza("reina", x, y + 20, 75 * sube, 0, "200;235;255", "255;255;255", Math.min(255, op * 1.5)); // la reina fantasma (dibujo)
+    else {
+      ELI(x - 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, "220;245;255", op * 0.8);
+      ELI(x, y + 60, 70 * sube, 110 * sube, "200;235;255", op); CA(x, y, 40 * sube, "215;240;255", op);
+      EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, "255;220;80", 255 * Math.min(1, (h.dur - e) / 0.35));
+    }
     [0.55, 0.7, 0.85, 1.0].forEach(function (t0, i) { // orbes de espíritu
       const p = (e - t0) / 0.22; if (p < 0 || p > 1) return;
       const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p - Math.sin(Math.PI * p) * 50;
@@ -1408,7 +1419,8 @@ an.marcas = an.marcas.filter(function (mk) { return mk.resta > 0; });
   if (hayBicho && activas.atrapado) for (let i = 0; i < 5; i++) LIN(HB.bicho[0] - 60 + i * 30, HB.piso, HB.bicho[0] - 60 + i * 30 + (i % 2 ? 6 : -6), HB.piso - 34, 8, activas.atrapado.c || "250;205;90", 230);
   if (hayBicho && activas.aturdido) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.09; EST(HB.bicho[0] + Math.cos(a) * 40, cab - 6 + Math.sin(a) * 10, 5, 10, 4.5, t * 200, "255;230;60", 255); }
   if (hayBicho && (activas.menos || activas.desarmado)) { const y = cab - 22 + Math.sin(t * 5) * 4, x = HB.bicho[0] + 55; RA(x - 4, y - 14, x + 4, y + 4, "230;40;40"); EST(x, y + 8, 3, 12, 6, 90, "230;40;40", 255); }
-  if (activas.escudo) { C(ab[0], ab[1] - 20, 105, "150;220;255", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, "170;230;255", 120 + 60 * Math.sin(t * 4 + i)); } }
+  if (activas.escudo && efectosSpr.length) pieza("escudo", ab[0], ab[1] - 20, 50 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150); // burbuja de panal (dibujo)
+  else if (activas.escudo) { C(ab[0], ab[1] - 20, 105, "150;220;255", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, "170;230;255", 120 + 60 * Math.sin(t * 4 + i)); } }
   if (activas.cura) for (let i = 0; i < 4; i++) { const k = (t * 0.9 + i / 4) % 1, x = ab[0] - 60 + i * 40, y = ab[1] + 20 - k * 120; RA(x - 9, y - 3, x + 9, y + 3, "90;230;90", 230 * (1 - k)); RA(x - 3, y - 9, x + 3, y + 9, "90;230;90", 230 * (1 - k)); }
   if (activas.abejaAtk || activas.abejaVel) ELIabajo(ab[0], HB.piso, 150 + 12 * Math.sin(t * 6), 34, activas.abejaVel && !activas.abejaAtk ? "120;220;255" : "255;110;60", 130);
   if (activas.invulnerable) C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), "255;220;80", 70);

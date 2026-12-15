@@ -1681,6 +1681,286 @@
         "userAdded": true
       },
       {
+        "file": "arte/efecto_aguijon.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_aguijon.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_aguijon_oscuro.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_aguijon_oscuro.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_aguijon_plata.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_aguijon_plata.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_aguijon_rojo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_aguijon_rojo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_avispa.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_avispa.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_avispa_sombra.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_avispa_sombra.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_carta.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_carta.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_castana.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_castana.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_celdas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_celdas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_cristal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_cristal.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_dragon.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_dragon.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_escudo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_escudo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_esfera.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_esfera.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_espada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_espada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_estrella.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_estrella.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_estrella_panal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_estrella_panal.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_flecha.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_flecha.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_flecha_dorada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_flecha_dorada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_gota.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_gota.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_humo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_humo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_llama.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_llama.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_luna.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_luna.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_mariposa.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_mariposa.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_mariposa_celeste.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_mariposa_celeste.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_martillo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_martillo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_meteoro.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_meteoro.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_moneda.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_moneda.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_obrera.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_obrera.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_panal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_panal.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_petalo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_petalo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_pluma.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_pluma.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_polen.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_polen.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_reina.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_reina.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_virote.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_virote.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/efecto_zangano.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/efecto_zangano.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/equipo/arma_aguijon_01_a.png",
         "kind": "image",
         "metadata": "",
@@ -9739,6 +10019,366 @@
           "x": -495,
           "y": -500,
           "zOrder": 30,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "42cda65f-ff4d-5d81-8ef2-53ab2b152d18",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "dffc036b-b616-59c6-9040-a48eaccc2ae1",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "bf355a12-49aa-5d38-87c6-536ae8ebc621",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "1d523598-9f86-5381-ad90-6495cfabe5de",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "22d9151b-15ba-5eb9-9b81-30ec2a963aa9",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "1d771dbb-66ed-5cc9-8836-6b15dca52f37",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "7a621737-c22c-5fe3-a4fc-559ebb64a3d6",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "96ada151-581e-520b-96ac-36df753fd5b6",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "d8dd6475-8733-5732-b818-9d9d23071616",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "ce2d09ab-db8d-5f75-a870-a26990e0a150",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "c6f47126-bb3c-5e7a-a67d-441b3693cebf",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "78dab41b-06a6-54fb-b135-e6b5af2a7918",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "6c77342d-cc0c-577d-a17e-99a24b3614cf",
+          "width": 0,
+          "x": -488,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "f2ce71e3-4ab0-56a4-8806-097225d9476e",
+          "width": 0,
+          "x": -487,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "e164c6be-8ea1-5735-a5dd-8b19c85aa8fa",
+          "width": 0,
+          "x": -486,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "61667ec6-7b1c-58b6-b29e-cdac06a47a36",
+          "width": 0,
+          "x": -485,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "c6aabb56-ecf1-5076-b042-c6e18170cdeb",
+          "width": 0,
+          "x": -484,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "0a0abdbe-74f3-5802-918a-d295cd288fdc",
+          "width": 0,
+          "x": -483,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "a70b4ed4-3270-5cba-a6f1-d6e676b21879",
+          "width": 0,
+          "x": -482,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "57889bba-b3b3-5ffb-8ef7-9a9580791725",
+          "width": 0,
+          "x": -481,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "8b1ec317-7bce-5bb7-b148-f19cc15d25ce",
+          "width": 0,
+          "x": -480,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "6617301f-ed92-5315-9e61-8c41640e4214",
+          "width": 0,
+          "x": -479,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "4a922979-82db-5c0a-bef6-769ea58fc8c9",
+          "width": 0,
+          "x": -478,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprEfecto",
+          "persistentUuid": "9ca812c2-51fb-5878-ba8b-ba888a39c3f1",
+          "width": 0,
+          "x": -477,
+          "y": -500,
+          "zOrder": 51,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -19865,6 +20505,1069 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/colmena.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprEfecto",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "aguijon",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_aguijon.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aguijon_oscuro",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_aguijon_oscuro.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aguijon_plata",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_aguijon_plata.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aguijon_rojo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_aguijon_rojo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "avispa",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_avispa.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "avispa_sombra",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_avispa_sombra.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "carta",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_carta.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "castana",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_castana.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "celdas",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_celdas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cristal",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_cristal.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "dragon",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_dragon.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "escudo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_escudo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "esfera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_esfera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espada",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_espada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "estrella",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_estrella.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "estrella_panal",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_estrella_panal.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "flecha",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_flecha.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "flecha_dorada",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_flecha_dorada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "gota",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_gota.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "humo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_humo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "llama",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_llama.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "luna",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_luna.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mariposa",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_mariposa.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mariposa_celeste",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_mariposa_celeste.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "martillo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_martillo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "meteoro",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_meteoro.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "moneda",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_moneda.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "obrera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_obrera.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "panal",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_panal.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "petalo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_petalo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pluma",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_pluma.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "polen",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_polen.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "reina",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_reina.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "virote",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_virote.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "zangano",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/efecto_zangano.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -54552,6 +56255,9 @@
             "objectName": "SprMiniColmena"
           },
           {
+            "objectName": "SprEfecto"
+          },
+          {
             "objectName": "SprRelojJefe"
           },
           {
@@ -57969,6 +59675,8 @@
             "  bicho: [530, 385 + BAJA], piso: 454 + BAJA, abeja: [190, 380 + BAJA],",
             "  cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },",
             "};",
+            "const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };",
+            "const FIJO_EF = { llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };",
             "// Pieza de efecto: el dibujo efecto_<d>.png si está (SprEfecto), si no, una forma de su color",
             "const efectosSpr = U.todos(runtimeScene, \"SprEfecto\");",
             "let efectoUsado = 0;",
@@ -57979,9 +59687,11 @@
             "    if (spr.__anim !== d) { spr.__anim = d; spr.setAnimationName(d); }",
             "    if (spr.getAnimationName && spr.getAnimationName() === d) { // hay dibujo (256 px, centrado)",
             "      efectoUsado++;",
-            "      const e = tam * 2.4 / 256;",
+            "      const e = tam * 3.4 / 256; // el dibujo trae su brillo alrededor: un poco más grande que la forma",
             "      U.mostrar(spr, true); spr.setScale(e); spr.setX(x - 128 * e); spr.setY(y - 128 * e);",
-            "      if (spr.setAngle) spr.setAngle(ang * 180 / Math.PI);",
+            "      // los dibujos miran a la derecha; estos están parados (espada, martillo...) o no tienen que girar con el viaje",
+            "      const rot = FIJO_EF[d] ? 0 : ang + (ORIENT_EF[d] || 0);",
+            "      if (spr.setAngle) spr.setAngle(rot * 180 / Math.PI);",
             "      if (spr.setOpacity) spr.setOpacity(op);",
             "      return;",
             "    }",
@@ -58104,10 +59814,13 @@
             "    const ab = HB.abeja, sube = suave(e / 0.4), apaga = Math.min(1, (h.dur - e) / 0.3);",
             "    const hx = ab[0] + 30, hy = ab[1] - 150 + 60 * (1 - sube), boca = [hx + 75, hy + 25];",
             "    // cabeza de dragón de miel (detrás, arriba de la abeja)",
-            "    ELI(hx - 40, hy + 40, 120, 70, \"200;110;20\", 200 * apaga);",
-            "    ELI(hx, hy, 150 * sube, 100 * sube, \"240;150;30\", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, \"250;175;50\", 255 * apaga);",
-            "    EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, \"255;220;120\", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, \"255;220;120\", 255 * apaga); // cuernos",
-            "    CA(hx + 10, hy - 15, 10 * sube, \"255;255;220\", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, \"120;20;0\", 255 * apaga); // ojo",
+            "    if (efectosSpr.length) pieza(\"dragon\", hx + 10, hy + 10, 75 * sube, 0, \"240;150;30\", \"255;220;120\", 255 * apaga); // dibujo de la cabeza",
+            "    else {",
+            "      ELI(hx - 40, hy + 40, 120, 70, \"200;110;20\", 200 * apaga);",
+            "      ELI(hx, hy, 150 * sube, 100 * sube, \"240;150;30\", 255 * apaga); ELI(hx + 55, hy + 20, 80 * sube, 50 * sube, \"250;175;50\", 255 * apaga);",
+            "      EST(hx - 50, hy - 45, 3, 30 * sube, 12 * sube, -30, \"255;220;120\", 255 * apaga); EST(hx - 15, hy - 55, 3, 30 * sube, 12 * sube, -10, \"255;220;120\", 255 * apaga);",
+            "      CA(hx + 10, hy - 15, 10 * sube, \"255;255;220\", 255 * apaga); CA(hx + 13, hy - 15, 5 * sube, \"120;20;0\", 255 * apaga);",
+            "    }",
             "    if (e > 0.35 && e < 0.6) for (let i = 0; i < 3; i++) { const r = 30 + ((e - 0.35) / 0.25 + i * 0.33) % 1 * 90; for (let k = 0; k < 12; k++) { const a = k * 0.52; CA(boca[0] + Math.cos(a) * r, boca[1] + Math.sin(a) * r, 3, \"255;230;150\", 180); } } // rugido",
             "    if (e > 0.55 && e < h.dur - 0.15) for (let i = 0; i < 26; i++) { // aliento de fuego de miel (cono)",
             "      const q = ((e * 2.2 + i / 26) % 1), x = boca[0] + (T[0] + 40 - boca[0]) * q, y = boca[1] + (T[1] - boca[1]) * q + Math.sin(i * 7.3 + e * 20) * 40 * q;",
@@ -58117,7 +59830,8 @@
             "  luna: { dibujo: function (h, e, m, T, E) {",
             "    NOCHE(e, h.dur, 130);",
             "    const sube = suave(e / 0.45), lx = T[0] - 40, ly = 340 - 90 * sube;",
-            "    C(lx, ly, 80 * sube, \"230;40;60\", 60); CA(lx, ly, 52 * sube, \"235;50;70\", 255); CA(lx + 18, ly - 12, 44 * sube, \"120;20;40\", 160); // luna roja",
+            "    C(lx, ly, 80 * sube, \"230;40;60\", 60);",
+            "    if (efectosSpr.length) pieza(\"luna\", lx, ly, 45 * sube, 0, \"230;40;60\", \"255;170;170\"); else { CA(lx, ly, 52 * sube, \"235;50;70\", 255); CA(lx + 18, ly - 12, 44 * sube, \"120;20;40\", 160); } // luna roja",
             "    [0.6, 0.75, 0.9].forEach(function (t0, i) { // tres medialunas que cortan",
             "      const k = (e - t0) / 0.25; if (k < 0 || k > 1) return;",
             "      const a = -0.8 + i * 0.8, x = T[0] - 120 + 240 * k, y = T[1] - 60 + i * 40;",
@@ -58155,9 +59869,12 @@
             "  reina: { dibujo: function (h, e, m, T, E) {",
             "    const ab = HB.abeja, sube = suave(e / 0.5), op = 150 * Math.min(1, (h.dur - e) / 0.35), x = ab[0] + 20, y = ab[1] - 120 - 50 * sube;",
             "    C(x, y + 30, 120 * sube, \"180;230;255\", op * 0.35); // halo",
-            "    ELI(x - 60, y - 10, 110 * sube, 150 * sube, \"220;245;255\", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, \"220;245;255\", op * 0.8); // alas",
-            "    ELI(x, y + 60, 70 * sube, 110 * sube, \"200;235;255\", op); CA(x, y, 40 * sube, \"215;240;255\", op); // cuerpo y cabeza",
-            "    EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, \"255;220;80\", 255 * Math.min(1, (h.dur - e) / 0.35)); // corona",
+            "    if (efectosSpr.length) pieza(\"reina\", x, y + 20, 75 * sube, 0, \"200;235;255\", \"255;255;255\", Math.min(255, op * 1.5)); // la reina fantasma (dibujo)",
+            "    else {",
+            "      ELI(x - 60, y - 10, 110 * sube, 150 * sube, \"220;245;255\", op * 0.8); ELI(x + 60, y - 10, 110 * sube, 150 * sube, \"220;245;255\", op * 0.8);",
+            "      ELI(x, y + 60, 70 * sube, 110 * sube, \"200;235;255\", op); CA(x, y, 40 * sube, \"215;240;255\", op);",
+            "      EST(x, y - 42 * sube, 5, 26 * sube, 12 * sube, 0, \"255;220;80\", 255 * Math.min(1, (h.dur - e) / 0.35));",
+            "    }",
             "    [0.55, 0.7, 0.85, 1.0].forEach(function (t0, i) { // orbes de espíritu",
             "      const p = (e - t0) / 0.22; if (p < 0 || p > 1) return;",
             "      const px = x + (T[0] - x) * p, py = y + (T[1] - y) * p - Math.sin(Math.PI * p) * 50;",
@@ -58355,7 +60072,8 @@
             "  if (hayBicho && activas.atrapado) for (let i = 0; i < 5; i++) LIN(HB.bicho[0] - 60 + i * 30, HB.piso, HB.bicho[0] - 60 + i * 30 + (i % 2 ? 6 : -6), HB.piso - 34, 8, activas.atrapado.c || \"250;205;90\", 230);",
             "  if (hayBicho && activas.aturdido) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.09; EST(HB.bicho[0] + Math.cos(a) * 40, cab - 6 + Math.sin(a) * 10, 5, 10, 4.5, t * 200, \"255;230;60\", 255); }",
             "  if (hayBicho && (activas.menos || activas.desarmado)) { const y = cab - 22 + Math.sin(t * 5) * 4, x = HB.bicho[0] + 55; RA(x - 4, y - 14, x + 4, y + 4, \"230;40;40\"); EST(x, y + 8, 3, 12, 6, 90, \"230;40;40\", 255); }",
-            "  if (activas.escudo) { C(ab[0], ab[1] - 20, 105, \"150;220;255\", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, \"170;230;255\", 120 + 60 * Math.sin(t * 4 + i)); } }",
+            "  if (activas.escudo && efectosSpr.length) pieza(\"escudo\", ab[0], ab[1] - 20, 50 + 2 * Math.sin(t * 4), 0, \"150;220;255\", \"255;255;255\", 150); // burbuja de panal (dibujo)",
+            "  else if (activas.escudo) { C(ab[0], ab[1] - 20, 105, \"150;220;255\", 45); for (let i = 0; i < 16; i++) { const a = i * 0.3927 + t * 0.6; EST(ab[0] + Math.cos(a) * 105, ab[1] - 20 + Math.sin(a) * 105, 6, 9, 8, 30, \"170;230;255\", 120 + 60 * Math.sin(t * 4 + i)); } }",
             "  if (activas.cura) for (let i = 0; i < 4; i++) { const k = (t * 0.9 + i / 4) % 1, x = ab[0] - 60 + i * 40, y = ab[1] + 20 - k * 120; RA(x - 9, y - 3, x + 9, y + 3, \"90;230;90\", 230 * (1 - k)); RA(x - 3, y - 9, x + 3, y + 9, \"90;230;90\", 230 * (1 - k)); }",
             "  if (activas.abejaAtk || activas.abejaVel) ELIabajo(ab[0], HB.piso, 150 + 12 * Math.sin(t * 6), 34, activas.abejaVel && !activas.abejaAtk ? \"120;220;255\" : \"255;110;60\", 130);",
             "  if (activas.invulnerable) C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), \"255;220;80\", 70);",
