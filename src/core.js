@@ -625,22 +625,39 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.valorItem = function (espacio, rareza, nivel) { // poder de un ítem sin extras (para planilla y pruebas)
     return j.poderItem(j.statsItem(espacio, rareza, nivel));
   };
+  // Nombre del ítem: 4 nombres por pieza (Normal–Calidad superior, Bien–Excelente, Épico–Misterioso, Ancestral–Exótico)
+  j.nombreItem = function (espacio, rareza) {
+    const e = B.equipo[espacio], n = e.nombres || [];
+    return n.length ? n[Math.min(n.length - 1, Math.floor(rareza / 3))] : e.nombre;
+  };
+  // Extras que puede traer cada pieza (hoja Equipamiento); si no hay lista, cualquiera
+  j.extrasPosibles = function (espacio) {
+    const p = B.equipo[espacio].extrasPosibles || [], todos = B.extrasEquipo || [];
+    const lista = p.length ? todos.filter(function (x) { return p.indexOf(x.codigo) >= 0; }) : todos;
+    return lista.length ? lista : todos;
+  };
+  j.extraMaximo = function (codigo, rareza) {
+    const x = (B.extrasEquipo || []).find(function (e) { return e.codigo === codigo; });
+    return x ? x.valor * Math.pow(x.mult, rareza - RAREZA_EXTRAS) : 0;
+  };
   function crearItem(espacio, rareza, nivel) {
-    const it = Object.assign({ espacio: espacio, rareza: rareza, nivel: nivel, extras: [] }, j.statsItem(espacio, rareza, nivel));
+    const it = Object.assign({ espacio: espacio, rareza: rareza, nivel: nivel, nombre: j.nombreItem(espacio, rareza), extras: [] }, j.statsItem(espacio, rareza, nivel));
     const e = B.equipo[espacio];
     if (e.extra) it.extras.push({ codigo: e.extra, valor: e.extraValor * (1 + 0.1 * rareza) }); // Arma: Vel. ATK (LoM: Normal 0,1, Superior 0,11)
-    const lista = (B.extrasEquipo || []).slice();
+    const lista = j.extrasPosibles(espacio).slice();
+    const minimo = P.extraMinimo === undefined ? 1 : P.extraMinimo; // cada extra sale entre el mínimo y el 100 % de su valor
     for (let k = 0; k < j.cantidadExtras(rareza) && lista.length > 0; k++) {
       const x = lista.splice(Math.floor(azar() * lista.length), 1)[0];
-      it.extras.push({ codigo: x.codigo, valor: x.valor * Math.pow(x.mult, rareza - RAREZA_EXTRAS) });
+      it.extras.push({ codigo: x.codigo, valor: j.extraMaximo(x.codigo, rareza) * (minimo + (1 - minimo) * azar()) });
     }
     it.valor = j.poderItem(it);
     return it;
   }
   // Partidas viejas: ítems con un solo stat → se recalculan con Vida + ATK + DEF (sin extras)
   function arreglarItem(it) {
+    if (it && it.hp !== undefined && !it.nombre && B.equipo[it.espacio]) it.nombre = j.nombreItem(it.espacio, it.rareza); // ítems sin nombre
     if (!it || it.hp !== undefined) return it;
-    const nuevo = Object.assign({ espacio: it.espacio, rareza: it.rareza, nivel: it.nivel, extras: [] }, j.statsItem(it.espacio, it.rareza, it.nivel));
+    const nuevo = Object.assign({ espacio: it.espacio, rareza: it.rareza, nivel: it.nivel, nombre: j.nombreItem(it.espacio, it.rareza), extras: [] }, j.statsItem(it.espacio, it.rareza, it.nivel));
     nuevo.valor = j.poderItem(nuevo);
     return nuevo;
   }

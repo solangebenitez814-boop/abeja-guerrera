@@ -947,9 +947,13 @@ if (item && !eligiendo) {
     const extras = (it.extras || []).map(function (x) {
       return nombreAtr(x.codigo) + " +" + (x.codigo === "velItem" ? String(Math.round(x.valor * 100) / 100).replace(".", ",") : String(Math.round(x.valor * 1000) / 10).replace(".", ",") + "%");
     });
-    return titulo + "\n" + e.nombre + " · " + A.BALANCE.rarezas[it.rareza].nombre + "  Nv " + it.nivel +
+    // Como LoM: [rareza] nombre, Vida/ATK/DEF (+ Vel. ATK del arma) y los extras al azar debajo de una línea
+    const fijos = extras.filter(function (t, k) { return it.extras[k].codigo === "velItem"; });
+    const azarosos = extras.filter(function (t, k) { return it.extras[k].codigo !== "velItem"; });
+    return titulo + "\n[" + A.BALANCE.rarezas[it.rareza].nombre + "] " + (it.nombre || e.nombre) + "  Nv " + it.nivel +
       "\nVida +" + f(it.hp || 0) + "  ATK +" + f(it.atk || 0) + "  DEF +" + f(it.def || 0) +
-      (extras.length ? "\n" + extras.join("\n") : "") + "\nPoder " + f(it.valor);
+      (fijos.length ? "\n" + fijos.join("\n") : "") +
+      (azarosos.length ? "\n────────\n" + azarosos.join("\n") : "") + "\nPoder " + f(it.valor);
   };
   U.rect(pintorArriba, 0, 702, 720, 1057, "40;30;20");
   U.rect(pintorArriba, 32, 714, 352, 930, U.COLORES_RAREZA[n.rareza % U.COLORES_RAREZA.length], 90);

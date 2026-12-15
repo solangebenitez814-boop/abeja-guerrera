@@ -44,6 +44,7 @@ PARAMS = [
     ("Crecimiento costo colmena por nivel", "colmenaCostoCrecimiento", "0.3 = cada nivel cuesta 30 % más"),
     ("Niveles de ítem por nivel de colmena", "nivelItemPorColmena", "Nivel del ítem = nivel de colmena × esto"),
     ("Crecimiento stat de ítem por nivel de ítem", "itemCrecimiento", ""),
+    ("Valor mínimo de un extra al azar", "extraMinimo", "Cada extra sale entre esto y el 100 % de su valor"),
     ("Compañeros equipados a la vez", "companerosEquipados", ""),
     ("Daño de compañero Normal (× ATK abeja)", "companeroDano", "Daño por golpe de un compañero Normal, × ATK de la abeja"),
     ("Golpes por segundo de un compañero", "companeroGolpesPorSeg", ""),
@@ -200,10 +201,17 @@ def main(xlsx_path):
     for r in wb["Equipamiento"].iter_rows(min_row=2, values_only=True):
         if not isinstance(r[1], (int, float)):
             break
-        slots.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "extra": r[4] or "", "extraValor": num(r[5] or 0)})
-    table("equipo", "Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM)", "Equipamiento",
-          "nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal", slots)
+        posibles = [x.strip() for x in str(r[12] or "").split(",") if x.strip()] if len(r) > 12 else []
+        slots.append({"nombre": r[0], "hp": num(r[1]), "atk": num(r[2]), "def": num(r[3]), "extra": r[4] or "", "extraValor": num(r[5] or 0),
+                      "tipo": (r[7] if len(r) > 7 else "") or "", "nombres": [n for n in (r[8:12] if len(r) > 11 else []) if n],
+                      "extrasPosibles": posibles})
     codigos = [a["codigo"] for a in atrs]
+    for sl in slots:
+        for c in sl["extrasPosibles"]:
+            if c not in codigos:
+                sys.exit(f"Equipamiento: el extra '{c}' de {sl['nombre']} no está en la hoja Atributos")
+    table("equipo", "Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM; cada pieza con su personalidad)", "Equipamiento",
+          "nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal, tipo, nombres del ítem (Normal–Cal. sup / Bien–Excelente / Épico–Misterioso / Ancestral–Exótico), extras que pueden salir", slots)
     extras = []
     for r in wb["Extras de equipo"].iter_rows(min_row=2, values_only=True):
         if not r[0] or not isinstance(r[2], (int, float)):

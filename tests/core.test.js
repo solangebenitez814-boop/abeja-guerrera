@@ -18,7 +18,7 @@ check(Math.abs(w1000.hp / 26722562023850.5 - 1) < 1e-9 && w1000.oro === 55979550
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
-check(Math.abs(j.statsItem(0, 0, 5).hp - 76.13 * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
+check(Math.abs(j.statsItem(0, 0, 5).hp - B.equipo[0].hp * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
 check(j.costoMejora() === 2000, "mejorar colmena 1→2 cuesta 2000 (dato de Macarena)");
 
 check(!j.puedeTocarColmena(), "sin taps no se toca la colmena");
@@ -311,6 +311,25 @@ for (let i = 0; i < 200; i++) {
   eq.descartar();
 }
 check(vistos === 200 && okItems, "cada ítem da Vida + ATK + DEF y la cantidad de extras que corresponde");
+// Personalidad de cada pieza, extras por pieza, valor al azar y nombres (v1.7)
+const sumaEq = function (k) { return B.equipo.reduce(function (a, e) { return a + e[k]; }, 0); };
+check(Math.abs(sumaEq("hp") - 810) < 0.01 && Math.abs(sumaEq("atk") - 78) < 0.01 && Math.abs(sumaEq("def") - 32) < 0.01, "el equipo completo suma lo mismo que antes (Vida 810, ATK 78, DEF 32)");
+check(B.equipo[0].atk > B.equipo[3].atk && B.equipo[3].hp > B.equipo[0].hp && B.equipo[3].def > B.equipo[0].def, "el Arma da más ATK y la Pechera más Vida y DEF");
+check(eq.nombreItem(0, 0) === "Aguijón de Hoja" && eq.nombreItem(0, 3) === "Aguijón de Cera" && eq.nombreItem(4, 6) === "Hombreras de Ámbar" && eq.nombreItem(4, 11) === "Hombreras Reales", "nombres según la rareza (Hoja, Cera, Ámbar, Real)");
+const exq = nuevo(5); exq.guardado.colmena = 30; exq.guardado.taps = 400; let okPool = true, okRango = true, conNombre = true;
+for (let i = 0; i < 400; i++) {
+  const it = exq.tocarColmena(); if (!it) break;
+  if (!it.nombre) conNombre = false;
+  const pos = B.equipo[it.espacio].extrasPosibles;
+  it.extras.forEach(function (x) {
+    if (x.codigo === "velItem") return;
+    if (pos.indexOf(x.codigo) < 0) okPool = false;
+    const max = exq.extraMaximo(x.codigo, it.rareza);
+    if (x.valor > max + 1e-12 || x.valor < max * B.parametros.extraMinimo - 1e-12) okRango = false;
+  });
+  exq.descartar();
+}
+check(okPool && okRango && conNombre, "cada pieza solo trae sus extras, con valor entre 60 % y 100 %, y tiene nombre");
 const ev2 = nuevo(5); ev2.guardado.equipo[0] = { espacio: 0, rareza: 1, nivel: 1, hp: 0, atk: 0, def: 0, extras: [{ codigo: "velItem", valor: 0.11 }], valor: 0 };
 ev2.calcularStats();
 check(Math.abs(ev2.stats.velocidad - 1.011) < 1e-9, "Arma con Vel. ATK 0,11 → velocidad 1,01 (como la captura de LoM)");

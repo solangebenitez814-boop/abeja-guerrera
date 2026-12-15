@@ -31,6 +31,7 @@ gdjs.abeja.BALANCE = {
     colmenaCostoCrecimiento: 0.5,  // 0.3 = cada nivel cuesta 30 % más
     nivelItemPorColmena: 5,  // Nivel del ítem = nivel de colmena × esto
     itemCrecimiento: 0.06,
+    extraMinimo: 0.6,  // Cada extra sale entre esto y el 100 % de su valor
     companerosEquipados: 5,
     companeroDano: 0.2,  // Daño por golpe de un compañero Normal, × ATK de la abeja
     companeroGolpesPorSeg: 1,
@@ -239,19 +240,19 @@ gdjs.abeja.BALANCE = {
     {"nombre": "Arquero", "hp": 0.9, "atk": 1.3, "def": 0.8, "velocidad": 1.4, "critico": 0.1, "danoCritico": 0.3, "rol": "Ataca rápido, mucho crítico."},
     {"nombre": "Espadachín", "hp": 1.5, "atk": 1.1, "def": 1.5, "velocidad": 1, "critico": 0.03, "danoCritico": 0.2, "rol": "Tanque, aguanta jefes."},
   ],
-  // ---- Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM) (hoja Equipamiento) ----
-  // nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal
+  // ---- Espacios de equipo (cada ítem da Vida + ATK + DEF, como LoM; cada pieza con su personalidad) (hoja Equipamiento) ----
+  // nombre, vida, ataque y defensa base, extra fijo (código) y su valor en Normal, tipo, nombres del ítem (Normal–Cal. sup / Bien–Excelente / Épico–Misterioso / Ancestral–Exótico), extras que pueden salir
   equipo: [
-    {"nombre": "Arma", "hp": 76.13, "atk": 5.2, "def": 5.12, "extra": "velItem", "extraValor": 0.1},
-    {"nombre": "Antifaz", "hp": 95.62, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
-    {"nombre": "Casco", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
-    {"nombre": "Pechera", "hp": 75.2, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
-    {"nombre": "Hombreras", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
-    {"nombre": "Cinturón", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
-    {"nombre": "Guantes", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
-    {"nombre": "Brazalete", "hp": 77.05, "atk": 8.67, "def": 2.56, "extra": "", "extraValor": 0},
-    {"nombre": "Pantalones", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
-    {"nombre": "Zapatos", "hp": 81, "atk": 7.8, "def": 3.2, "extra": "", "extraValor": 0},
+    {"nombre": "Arma", "hp": 56.7, "atk": 12.48, "def": 2.24, "extra": "velItem", "extraValor": 0.1, "tipo": "Ataque", "nombres": ["Aguijón de Hoja", "Aguijón de Cera", "Aguijón de Ámbar", "Aguijón Real"], "extrasPosibles": ["critico", "danoCritico", "combo", "danoJefe", "bonusAtk"]},
+    {"nombre": "Antifaz", "hp": 72.9, "atk": 9.36, "def": 2.88, "extra": "", "extraValor": 0, "tipo": "Ataque", "nombres": ["Antifaz de Hoja", "Antifaz de Cera", "Antifaz de Ámbar", "Antifaz Real"], "extrasPosibles": ["critico", "evasion", "danoHab", "aturdimiento"]},
+    {"nombre": "Casco", "hp": 93.15, "atk": 5.85, "def": 3.84, "extra": "", "extraValor": 0, "tipo": "Defensa", "nombres": ["Casco de Hoja", "Casco de Cera", "Casco de Ámbar", "Casco Real"], "extrasPosibles": ["reduccion", "bonusHp", "bonusDef", "recuperacion"]},
+    {"nombre": "Pechera", "hp": 105.3, "atk": 4.68, "def": 4.16, "extra": "", "extraValor": 0, "tipo": "Defensa", "nombres": ["Pechera de Hoja", "Pechera de Cera", "Pechera de Ámbar", "Pechera Real"], "extrasPosibles": ["bonusHp", "bonusDef", "reduccion", "tasaCuracion"]},
+    {"nombre": "Hombreras", "hp": 93.15, "atk": 5.85, "def": 3.84, "extra": "", "extraValor": 0, "tipo": "Defensa", "nombres": ["Hombreras de Hoja", "Hombreras de Cera", "Hombreras de Ámbar", "Hombreras Reales"], "extrasPosibles": ["contraataque", "bonusDef", "reduccion", "recuperacion"]},
+    {"nombre": "Cinturón", "hp": 81, "atk": 7.02, "def": 3.2, "extra": "", "extraValor": 0, "tipo": "Parejo", "nombres": ["Cinturón de Hoja", "Cinturón de Cera", "Cinturón de Ámbar", "Cinturón Real"], "extrasPosibles": ["bonusHp", "recuperacion", "tasaCuracion", "atributo"]},
+    {"nombre": "Guantes", "hp": 68.85, "atk": 10.14, "def": 2.72, "extra": "", "extraValor": 0, "tipo": "Ataque", "nombres": ["Guantes de Hoja", "Guantes de Cera", "Guantes de Ámbar", "Guantes Reales"], "extrasPosibles": ["combo", "critico", "derribo", "bonusAtk"]},
+    {"nombre": "Brazalete", "hp": 68.85, "atk": 10.14, "def": 2.72, "extra": "", "extraValor": 0, "tipo": "Ataque", "nombres": ["Brazalete de Hoja", "Brazalete de Cera", "Brazalete de Ámbar", "Brazalete Real"], "extrasPosibles": ["danoHab", "atributo", "aturdimiento", "danoJefe"]},
+    {"nombre": "Pantalones", "hp": 97.2, "atk": 5.46, "def": 3.68, "extra": "", "extraValor": 0, "tipo": "Defensa", "nombres": ["Pantalones de Hoja", "Pantalones de Cera", "Pantalones de Ámbar", "Pantalones Reales"], "extrasPosibles": ["evasion", "bonusHp", "contraataque", "reduccion"]},
+    {"nombre": "Zapatos", "hp": 72.9, "atk": 7.02, "def": 2.72, "extra": "", "extraValor": 0, "tipo": "Parejo", "nombres": ["Zapatos de Hoja", "Zapatos de Cera", "Zapatos de Ámbar", "Zapatos Reales"], "extrasPosibles": ["evasion", "combo", "derribo", "atributo"]},
   ],
   // ---- Extras al azar del equipo (desde Calidad superior) (hoja Extras de equipo) ----
   // código del atributo, nombre, valor en Calidad superior, multiplicador por cada rareza más
