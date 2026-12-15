@@ -144,6 +144,16 @@ def skins_abeja():
     return skins
 
 
+def iconos_equipo():
+    """Íconos del equipo del hilo de arte (gdevelop/arte/equipo, 128 px): equipo_<pieza>_<rareza 01-12>_<letra>.png y
+    arma_<familia>_<rareza>_<letra>.png. Animación = nombre sin 'equipo_' ni '.png' (casco_03_b, arma_mago_luz_05_c)."""
+    carpeta = os.path.join(ARTE, "equipo")
+    if not os.path.isdir(carpeta):
+        return []
+    return [(f[len("equipo_"):-4] if f.startswith("equipo_") else f[:-4], "equipo/" + f)
+            for f in sorted(os.listdir(carpeta)) if f.endswith(".png")]
+
+
 # Casilleros del panel de inventario, en el orden del dibujo (igual que CASILLAS en src/pantalla.js)
 ICONOS = ["arma", "casco", "antifaz", "hombreras", "extra_1", "extra_2",
           "pechera", "brazalete", "guantes", "cinturon", "extra_3", "extra_4",
@@ -190,10 +200,11 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
         copias = spr[5] if len(spr) > 5 else 1
-        if all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
+        zs = z if isinstance(z, list) else [z] * copias  # z puede ser una lista: una copia por cada z
+        if animations and all(os.path.exists(os.path.join(ARTE, f)) for _, f in animations):
             objects.append(sprite_object(spr_name, animations))
-            for k in range(copias):
-                instances.append(instance(spr_name, x + k, y, z))
+            for k, zk in enumerate(zs):
+                instances.append(instance(spr_name, x + k, y, zk))
     for obj_name, text, size, color, bold, align, positions in texts:
         objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
@@ -379,7 +390,9 @@ def main():
                  ("SprGotaMiel", [("gota", "gota_miel.png")], -500, -500, 8, 4),
                  ("SprBrilloMiel", [("brillo", "brillo_miel.png")], -500, -500, 11, 6),
                  ("SprHumoCasilla", [("casilla", "casilla.png")], -500, -500, 9),
-                 ("SprHumoIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], -500, -500, 10),  # pedestal: el número de taps va en su placa
+                 ("SprHumoIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], -500, -500, 10),
+                 # dibujos del equipo (un objeto, varias copias): 0-9 panel, 10-11 Comparar, 12 humo, 13 arma y 14 antifaz puestos en la abeja
+                 ("SprEquipo", iconos_equipo(), -500, -500, [4] * 10 + [57, 57, 10, 6, 7]),  # pedestal: el número de taps va en su placa
                  ("SprVentanaColmena", [("ventana", "ventana_colmena.png")], -500, -500, 52),  # plantilla de Macarena
                  # Ventana "Auto de la colmena" (arte de Macarena, 15-dic): ventana, tildes, lista desplegable y fila marcada
                  ("SprVentanaAuto", [("ventana", "ventana_auto.png")], -500, -500, 52),
