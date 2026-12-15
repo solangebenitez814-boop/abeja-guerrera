@@ -80,6 +80,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena)) g.autoColmena = !g.autoColmena;
   else if (tocado(btnAuto) || dentro(FILA(0).x1, FILA(0).y1, FILA(0).x2, FILA(0).y2)) g.autoHabilidades = !g.autoHabilidades;
+  else if (dentro(FILA(1).x1, FILA(1).y1, FILA(1).x2, FILA(1).y2)) j.usarPoder(); // poder de la clase (a mano con AUTO apagado)
   else if (g.farmeo && (estado.zonaDesafiar ? dentro.apply(null, estado.zonaDesafiar) : dentro(300, 200, 420, 282))) { j.desafiarJefe(); if (estado.cartelDerrota) estado.cartelDerrota.derrota = 99; } // botón "Desafiar" (volver a pelear con el jefe)
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
@@ -561,6 +562,7 @@ if (sprAbeja) {
 }
 R(100, 266, 280, 282, "0;0;0", 170);
 R(100, 266, 100 + 180 * Math.max(0, j.abejaHp / s.hp), 282, "51;217;51");
+if (j.escudo && j.escudo.hp > 0) R(100, 262, 100 + 180 * Math.min(1, j.escudo.hp / s.hp), 267, "190;235;255"); // escudo (franja celeste arriba de la vida)
 U.centrarEn(obj("TxtAbeja"), f(Math.max(0, j.abejaHp)) + " / " + f(s.hp), 190, 254);
 // Monstruo: entra caminando, salta mientras espera, se sacude y se va para atrás al recibir, muere con chispas y aparece el siguiente
 const sprMonstruo = obj("SprMonstruo");
@@ -757,7 +759,7 @@ U.centrarEn(obj("TxtMonstruo"), !enPelea ? "Avanzando..." : (o.jefe ? "JEFE " : 
   estado.numeros.forEach(function (n) { n.edad += dt; n.x += n.vx * dt; n.y += n.vy * dt; n.vy += MOV.numGravedad * dt; });
   estado.numeros = estado.numeros.filter(function (n) { return n.edad < MOV.numDur; }).slice(-8);
   const textos = U.todos(runtimeScene, "TxtDano");
-  const COLOR = { abeja: "255;255;255", critico: "255;80;60", companero: "150;230;255", habilidad: "255;220;60" };
+  const COLOR = { abeja: "255;255;255", critico: "255;80;60", companero: "150;230;255", habilidad: "255;220;60", poder: "255;150;30" };
   textos.forEach(function (t, i) {
     const n = estado.numeros[i];
     U.mostrar(t, !!n && (enPelea || muriendo));
@@ -794,6 +796,20 @@ if (sprPoder) {
   const c = FILA(1), poder = ["abeja", "mago", "arquero", "espadachin"][g.clase] || "abeja";
   if (sprPoder.__poder !== poder) { sprPoder.__poder = poder; sprPoder.setAnimationName(poder); }
   sprPoder.setScale(0.5); sprPoder.setX(c.x1); sprPoder.setY(c.y1);
+}
+// Carga del poder: sombra redonda que se despeja y los segundos que faltan (igual que las habilidades)
+{
+  const c = FILA(1), carga = j.cargaPoder(), pod = j.poder(), tp = obj("TxtPoderCarga");
+  const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40;
+  if (pod && carga < 1 && !estado.verMejora && !j.eligiendo()) {
+    const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
+    for (let y = cy - rad; y < hasta; y += 4) {
+      const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+      if (mitad > 0) U.rect(tapa, c.cx - mitad, y, c.cx + mitad, yy, "0;0;0", 150);
+    }
+    if (tp) { U.centrarEn(tp, String(Math.ceil(pod.espera * (1 - carga) / (j.stats.energia || 1))), c.cx, cy); U.ponerColor(tp, "255;255;255"); }
+  } else if (tp) U.texto(tp, "");
+  if (pod && carga >= 1 && !g.autoHabilidades) R(c.x1 - 4, c.y2 + 2, c.x2 + 4, c.y2 + 10, "255;235;90"); // listo: tocalo
 }
 // Habilidades: "+" si el lugar está vacío (tocalo para equipar); si no, el ícono de la habilidad.
 // La carga se ve sobre el mismo ícono (pedido de Macarena): una sombra que se va despejando y los segundos que faltan.

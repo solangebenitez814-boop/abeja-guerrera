@@ -320,6 +320,38 @@ check(Math.abs(ev3.stats.critico - 0.05) < 1e-12 && Math.abs(ev3.stats.recuperac
 const vieja = nuevo(5); vieja.guardado.equipo[0] = { espacio: 0, rareza: 3, nivel: 10, valor: 50 }; vieja.calcularStats();
 check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vieja.stats.hp > 1080, "partida vieja: el ítem de un solo stat pasa a Vida + ATK + DEF");
 
+// Poderes y pasivas (estilo "Rey demonio" de LoM, con OK de Macarena)
+{
+  const pz = nuevo(77);
+  check(pz.poder().nombre === "Aguijón de Miel" && pz.poder().dano === 3, "la Abeja empieza con Aguijón de Miel (300 %)");
+  pz.guardado.nivel = 30; pz.elegirClase(1); pz.guardado.nivel = 70; pz.elegirCamino(2); pz.calcularStats();
+  check(pz.poder().nombre === "Meteoro de Polen Negro" && Math.abs(pz.poder().dano - 21) < 1e-9, "Hechicero Arcano (70): el poder de 50 × 1,5 = 2100 %");
+  const ganadas = pz.pasivasGanadas().map((f) => f.nombre).join(",");
+  check(ganadas === "Abeja,Abeja Aventurera,Mago,Mago Arcano,Hechicero Arcano", "pasivas ganadas = todas las fases alcanzadas: " + ganadas);
+  const sinP = pz.fase().atributos.criticoHab;
+  check(Math.abs(pz.stats.criticoHab - (sinP + 0.1 + 0.15)) < 1e-9 && Math.abs(pz.stats.bonusAtk - (0.05 + 0.12)) < 1e-9, "las pasivas se suman (crítico de habilidad +10 % +15 %, ataque +5 % +12 %)");
+  // El poder se lanza solo con AUTO y deja al enemigo vulnerable
+  pz.guardado.equipados.habilidades = pz.guardado.equipados.habilidades.map(() => -1);
+  pz.descansando = 0; pz._timerPoder = pz.poder().espera - 0.01; pz.golpes.length = 0;
+  pz.avanzar(0.05);
+  check(pz.golpes.some((gp) => gp.tipo === "poder") && pz._vulnerable.resta > 7 && pz._lanzadas === 1, "con AUTO el poder se lanza solo y deja al enemigo vulnerable 8 s");
+  pz.guardado.autoHabilidades = false; pz._timerPoder = 0;
+  check(!pz.usarPoder(), "sin carga no se puede usar a mano");
+  // Escudo: absorbe daño antes que la vida
+  pz.escudo = { hp: 1e12, resta: 5 }; const vida = pz.abejaHp;
+  for (let i = 0; i < 50; i++) pz.avanzar(0.1);
+  check(pz.abejaHp >= vida - 1e-6 && pz.escudo.hp < 1e12, "el escudo absorbe los golpes del monstruo");
+  // Pasiva por vida perdida (Sed del abismo, Nigromante 200)
+  const pv = nuevo(78); pv.guardado.nivel = 30; pv.elegirClase(1); pv.guardado.nivel = 200; pv.elegirCamino(2); pv.calcularStats();
+  const danoLleno = pv.stats.danoHab; pv.abejaHp = pv.stats.hp * 0.55; pv.descansando = 0; pv.avanzar(0.001);
+  check(Math.abs(pv.stats.danoHab - danoLleno - 0.03 * 4) < 1e-9, "con 45 % de vida perdida, +3 % × 4 de daño de habilidad");
+  // Cada 6 habilidades: escudo del 20 % (Lucifer)
+  const lu = nuevo(79); lu.guardado.nivel = 30; lu.elegirClase(1); lu.guardado.nivel = 250; lu.elegirCamino(2); lu.calcularStats();
+  check(lu.stats.cadaN.length === 1 && lu.stats.cadaN[0].cada === 6, "Lucifer tiene la pasiva de escudo cada 6 habilidades");
+  check(B.personajes.every((p) => p.poder && p.poder.golpes > 0 && p.poder.espera > 0), "los 41 personajes tienen poder");
+  check(B.personajes.filter((p) => p.nivel > 1).every((p) => Object.keys(p.efectosPasiva).length > 0), "las 40 fases tienen pasiva con efecto");
+}
+
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");
   const s = nuevo(42);

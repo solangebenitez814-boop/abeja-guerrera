@@ -347,7 +347,7 @@ tocar("BtnHabilidades"); frame();
 check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");
 console.log("Pantalla Clase:");
 check(txt("TxtClaseNivel") === "100" && txt("TxtClaseValor", 0).replace("\n", " ") === "Ballestero Nocturno" && txt("TxtClaseValor", 1) === "Proyectil" && txt("TxtClaseValor", 2) === "Oscuridad", "nivel y filas Clase / Armamento / Loc.: " + [0, 1, 2].map((i) => txt("TxtClaseValor", i).replace("\n", " ")).join(" · "));
-check(actual.objetos.SprClaseSkin[0].anim === "arquero_oscuridad_100" && actual.objetos.SprClasePoder[0].anim === "arquero" && txt("TxtClaseActNombre") === "Flecha de Hoja", "retrato con la skin actual y la habilidad activa de la clase");
+check(actual.objetos.SprClaseSkin[0].anim === "arquero_oscuridad_100" && actual.objetos.SprClasePoder[0].anim === "arquero" && txt("TxtClaseActNombre") === "Virote Perforante  (espera 15 s)" && txt("TxtClaseActTexto").includes("3300 %"), "retrato con la skin actual y el poder de la fase (Virote Perforante × 2,2): " + txt("TxtClaseActTexto").replace(/\n/g, " "));
 check(/^\d.*\/\d/.test(txt("TxtClaseExp")) && txt("TxtClaseAviso") === "Alcanza Nv.150 de abeja para evolucionar (100/150)", "experiencia " + txt("TxtClaseExp") + " · " + txt("TxtClaseAviso"));
 const pasivasVis = actual.objetos.SprClasePasiva.filter((o) => !o.oculto).map((o) => o.anim);
 check(pasivasVis.join() === "arquero,arquero_oscuridad_50,arquero_oscuridad_70,arquero_oscuridad_100" && txt("TxtClasePasivaNivel", 4) === "Nv.150", "pasivas: las 4 ya ganadas con su dibujo y la de Nv.150 todavía con \"?\": " + pasivasVis.join(" "));
