@@ -182,6 +182,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j._escudoUsado = false;
     j.monstruoQuieto = 0; // segundos que el monstruo no puede actuar (aturdido o derribado)
     j.abejaQuieta = 0;
+    // Al entrar a la oleada del jefe se reinician las esperas (pedido de Macarena, como LoM): habilidades y poder
+    // quedan listos para usar (con AUTO salen enseguida)
+    if (j.oleada.jefe) {
+      (g.equipados.habilidades || []).forEach(function (k, i) { if (k >= 0 && H[k]) j._timerHabilidades[i] = H[k].enfriamiento; });
+      const pod = j.poder();
+      if (pod) j._timerPoder = pod.espera;
+    }
   }
 
   j.empezarOleada = empezarOleada; // vuelve a empezar la oleada de la etapa actual
@@ -289,7 +296,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         d.timer -= d.cada; d.resta--;
         const cr = sale(s.criticoHab - M.ignorarCriticoHab);
         j._area = d.area;
-        pegarAlMonstruo(d.dano * (cr ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+        pegarAlMonstruo(d.dano * (cr ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad", undefined, 0, cr);
         j._area = false;
       }
       return d.resta > 0;
@@ -381,20 +388,28 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
   function multCritico(atacante, defensor) { return Math.max(1, atacante.danoCritico - ((defensor.resCritica || 1) - 1)); }
   // Golpe de la abeja al monstruo (aplica atributos del monstruo y daño a jefe)
-  function pegarAlMonstruo(base, clase, tipo, lugar, ignorarDef) {
+  function pegarAlMonstruo(base, clase, tipo, lugar, ignorarDef, crit) {
     const def = (MONSTRUO.def || 0) * (1 - (ignorarDef || 0));
+    marcaGolpe = { clase: clase, crit: !!crit || tipo === "critico" }; // para los números de la pantalla (combo, contraataque, crítico)
     golpear(danoContra(base, clase, j.stats, MONSTRUO, j.oleada.jefe) * CONSTANTE_DEFENSA / (CONSTANTE_DEFENSA + def), tipo, lugar);
+    marcaGolpe = null;
   }
+  let marcaGolpe = null;
+  // Lo que le pasa a la abeja (y avisos) para los números de la pantalla: {quien: "abeja"|"bicho"|"clon", dano, clase, crit, esquiva, cura, aturde}
+  j.avisos = [];
+  function avisar(a) { a.atras = 0; j.avisos.push(a); if (j.avisos.length > 30) j.avisos.shift(); }
   // Golpe del monstruo a la abeja (defensa, reducciones, jefe, escudo del Bicho Bolita)
   function ataqueClon() { // básico del clon (hereda el crítico de la abeja)
     const cc = sale(j.stats.critico - MONSTRUO.ignorarCritico);
-    pegarAlMonstruo(j.clon.dano * (cc ? multCritico(j.stats, MONSTRUO) : 1) * multVulnerable(), "hab", "clon");
+    pegarAlMonstruo(j.clon.dano * (cc ? multCritico(j.stats, MONSTRUO) : 1) * multVulnerable(), "hab", "clon", undefined, 0, cc);
   }
-  function pegarALaAbeja(base, clase) {
+  function pegarALaAbeja(base, clase, crit) {
     const s = j.stats;
     let d = danoContra(j.danoRecibido(base), clase, MONSTRUO, s, false);
     if (j.oleada.jefe) d *= Math.max(0, 1 - (s.reducJefe || 0));
-    if (j.clon && j.clon.resta > 0 && j.clon.hp > 0) { // el clon está adelante: los bichos le pegan primero a él
+    const enClon = !!(j.clon && j.clon.resta > 0 && j.clon.hp > 0);
+    avisar({ quien: enClon ? "clon" : "abeja", dano: d, clase: clase, crit: !!crit });
+    if (enClon) { // el clon está adelante: los bichos le pegan primero a él
       if (j.clon.escudo > 0) { const a = Math.min(j.clon.escudo, d); j.clon.escudo -= a; d -= a; }
       j.clon.hp -= d;
       if (j.clon.hp <= 0) { j.clon.hp = 0; j.clon.resta = 0; } // se rompe el clon
@@ -405,16 +420,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (s.escudo && !j._escudoUsado && j.abejaHp > 0 && j.abejaHp < s.hp * s.escudo.limite) {
       j._escudoUsado = true;
       j.abejaHp += s.hp * s.escudo.valor;
+      avisar({ quien: "abeja", cura: s.hp * s.escudo.valor });
     }
   }
   function ataqueBasicoAbeja() {
     const s = j.stats, M = MONSTRUO;
     const critico = azar() < Math.max(0, s.critico - M.ignorarCritico);
-    if (sale(M.evasion - s.ignorarEvasion)) return; // el monstruo esquivó
+    if (sale(M.evasion - s.ignorarEvasion)) { avisar({ quien: "bicho", esquiva: true }); return; } // el monstruo esquivó
     pegarAlMonstruo(s.atk * s.basico * (critico ? multCritico(s, M) : 1), "basico", critico ? "critico" : "abeja");
-    if (sale(s.aturdimiento - M.ignorarAturdimiento)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento);
+    if (sale(s.aturdimiento - M.ignorarAturdimiento)) { j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento); avisar({ quien: "bicho", aturde: true }); }
     if (sale(s.derribo - M.ignorarDerribo)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_DERRIBO);
-    if (sale(s.tasaCuracion)) j.abejaHp = Math.min(s.hp, j.abejaHp + s.hp * s.cantidadCuracion);
+    if (sale(s.tasaCuracion)) { j.abejaHp = Math.min(s.hp, j.abejaHp + s.hp * s.cantidadCuracion); avisar({ quien: "abeja", cura: s.hp * s.cantidadCuracion }); }
     // Combo: un ataque extra
     if (j.monstruosRestantes > 0 && sale(s.combo - M.ignorarCombo)) {
       const c2 = sale(s.critico - M.ignorarCritico);
@@ -427,17 +443,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
   function ataqueBasicoMonstruo() {
     const s = j.stats, M = MONSTRUO;
-    if (sale(s.evasion - M.ignorarEvasion)) return; // la abeja esquivó
+    if (sale(s.evasion - M.ignorarEvasion)) { avisar({ quien: "abeja", esquiva: true }); return; } // la abeja esquivó
     const critico = sale(M.critico - s.ignorarCritico);
-    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico");
-    if (sale(M.aturdimiento - s.ignorarAturdimiento)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO);
+    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico", critico);
+    if (sale(M.aturdimiento - s.ignorarAturdimiento)) { j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO); avisar({ quien: "abeja", aturde: true }); }
     if (sale(M.derribo - s.ignorarDerribo)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_DERRIBO);
     if (sale(M.combo - s.ignorarCombo)) pegarALaAbeja(j.oleada.atk * M.coefCombo, "combo");
     // Contraataque de la abeja (Grillo: además recupera un % de la vida perdida)
     if (j.abejaHp > 0 && sale(s.contraataque - M.ignorarContraataque)) {
       const c2 = sale(s.critico - M.ignorarCritico);
       pegarAlMonstruo(s.atk * s.coefContraataque * (c2 ? multCritico(s, M) : 1), "contra", c2 ? "critico" : "abeja");
-      if (s.curaContraataque > 0) j.abejaHp = Math.min(s.hp, j.abejaHp + (s.hp - j.abejaHp) * s.curaContraataque);
+      if (s.curaContraataque > 0 && j.abejaHp < s.hp) { const c = (s.hp - j.abejaHp) * s.curaContraataque; j.abejaHp = Math.min(s.hp, j.abejaHp + c); avisar({ quien: "abeja", cura: c }); }
     }
   }
 
@@ -458,7 +474,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     } else for (let g2 = 0, n = forma.golpes || 1; g2 < n && j.monstruosRestantes > 0; g2++) { // varios golpes seguidos (2 aguijones, 5 esporas...)
       const critico = sale(j.stats.criticoHab - MONSTRUO.ignorarCriticoHab); // crítico de habilidad
       j._area = AREA_HAB.indexOf(H[k].nombre) >= 0;
-      pegarAlMonstruo(j.danoHabilidad(k) / n * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad");
+      pegarAlMonstruo(j.danoHabilidad(k) / n * (critico ? 1 + j.stats.danoCriticoHab : 1) * multVulnerable(), "hab", "habilidad", undefined, 0, critico);
       j._area = false;
     }
     if (j.stats.explosion > 0) pegarAlMonstruo(j.stats.atk * j.stats.explosion, "comp", "companero"); // Luciérnaga: explota el enemigo
@@ -500,7 +516,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     lanzar({ poder: p.nombre, golpes: p.golpes });
     for (let i = 0; i < p.golpes && j.monstruosRestantes > 0; i++) {
       const critico = sale(s.criticoHab - MONSTRUO.ignorarCriticoHab);
-      pegarAlMonstruo(p.dano * s.atk * (s.danoHab || 1) * (critico ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "poder", -1, ign);
+      pegarAlMonstruo(p.dano * s.atk * (s.danoHab || 1) * (critico ? 1 + s.danoCriticoHab : 1) * multVulnerable(), "hab", "poder", -1, ign, critico);
     }
     j._lanzActual = 0;
     let recalcular = false;
@@ -585,7 +601,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.hpAtras = (j.hpAtras || []).slice(0, n);
     while (j.hpAtras.length < n) j.hpAtras.push(j.oleada.hp); // tanda nueva: entran con la vida llena
     for (let i = j.hpAtras.length - 1; i >= 0; i--) {
-      const golpe = { dano: dano, tipo: tipo || "habilidad", lugar: lugar === undefined ? -1 : lugar, mata: false, atras: i + 1, lanz: j._lanzActual || 0 };
+      const golpe = { dano: dano, tipo: tipo || "habilidad", lugar: lugar === undefined ? -1 : lugar, mata: false, atras: i + 1, lanz: j._lanzActual || 0, clase: marcaGolpe ? marcaGolpe.clase : "", crit: !!(marcaGolpe && marcaGolpe.crit) };
       j.golpes.push(golpe);
       j.hpAtras[i] -= dano;
       if (j.hpAtras[i] <= 0) { golpe.mata = true; j.hpAtras.splice(i, 1); j.monstruosRestantes--; }
@@ -597,7 +613,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return;
     if (dano <= 0) return;
     if (j._area) golpearAtras(dano, tipo, lugar);
-    const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false, lanz: j._lanzActual || 0 };
+    const golpe = { dano: dano, tipo: tipo || "abeja", lugar: lugar === undefined ? -1 : lugar, mata: false, lanz: j._lanzActual || 0, clase: marcaGolpe ? marcaGolpe.clase : "", crit: !!(marcaGolpe && marcaGolpe.crit) };
     j.golpes.push(golpe);
     if (j.golpes.length > 30) j.golpes.shift();
     j.monstruoHp -= dano;

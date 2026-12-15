@@ -253,6 +253,18 @@ check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardad
   check(tj.guardado.etapa === 5 && tj.guardado.farmeo && Math.max(...olasVistas) === 4 && olasVistas.filter((x) => x === 1).length > 1 && tj.guardado.oro > oro0, "juntando oro se repiten las oleadas 1-4 (" + olasVistas.slice(0, 9).join(",") + "…) y suma oro");
   check(tj.desafiarJefe() && !tj.guardado.farmeo && tj.oleada.jefe && tj.tiempoJefe === 40, "Desafiar vuelve a pelear con el jefe, con 40 s");
 }
+{ // al entrar a la oleada del jefe se reinician las esperas de las habilidades (pedido de Macarena, como LoM)
+  const e = nuevo(31); e.guardado.equipados.habilidades[0] = 0; e.guardado.etapa = 3; e.guardado.ola = 4; e.empezarOleada();
+  e._timerHabilidades[0] = 0.1; e.guardado.ola = 5; e.empezarOleada();
+  check(e.oleada.jefe && e._timerHabilidades[0] >= B.habilidades[0].enfriamiento, "en la oleada del jefe las habilidades arrancan listas");
+  e._timerHabilidades[0] = 0.1; e.guardado.ola = 2; e.empezarOleada();
+  check(!e.oleada.jefe && e._timerHabilidades[0] === 0.1, "en las oleadas de bichos menores la espera sigue igual");
+}
+{ // avisos para los números: daño que recibe la abeja, con su clase (básico, combo, contraataque)
+  const e = nuevo(32); e.guardado.etapa = 50; e.guardado.ola = 1; e.empezarOleada(); e.abejaHp = e.stats.hp = 1e300;
+  for (let t = 0; t < 20; t += 0.1) e.avanzar(0.1);
+  check(e.avisos.some((a) => a.quien === "abeja" && a.dano > 0 && a.clase === "basico"), "la abeja avisa el daño que recibe (" + e.avisos.length + " avisos)");
+}
 { // colmenas que caen: cada oleada de bichos 1 a 3 (1 seguro), el jefe 3 siempre
   const c = nuevo(9); c.guardado.equipo = c.guardado.equipo.map(() => ({ espacio: 0, rareza: 11, nivel: 150, valor: 1e9 })); c.calcularStats(); c.guardado.etapa = 1; c.guardado.ola = 1; c.empezarOleada();
   const cuenta = [0, 0, 0, 0], jefes = []; let antes = c.guardado.taps, ola = c.guardado.ola, vez = c.colmenasCaidas.vez;
