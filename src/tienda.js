@@ -76,7 +76,7 @@ if (toque) {
     const fl = FLECHA.filter(dentro)[0];
     if (fl) estado.nivelProb = Math.max(1, Math.min(total, (estado.nivelProb || 1) + fl.paso));
     else if (dentro(CERRAR_PROB) || !dentro(PROB)) estado.verProb = false; // la X o tocar afuera cierra
-  } else if (estado.verResultados && !dentro(NAV(1)) && !dentro(NAV(2)) && !dentro(NAV(3)) && !U.tocoMazmorras(toque)) {
+  } else if (estado.verResultados && !dentro(NAV(1)) && !dentro(NAV(2)) && !dentro(NAV(3)) && !U.tocoMazmorras(toque) && !U.tocoPueblo(toque)) {
     // ventana "Enhorabuena": los botones verdes vuelven a invocar; la X o tocar afuera cierra
     const t = estado.tienda;
     if (dentro(BTN_RES[0])) sortearDeNuevo(t, P.tiradaChica, false);
@@ -89,6 +89,7 @@ if (toque) {
   } else if (dentro(BTN.quince)) sortearDeNuevo(estado.tienda, P.tiradaChica, false, "tickets");
   else if (dentro(BTN.quinceD)) sortearDeNuevo(estado.tienda, P.tiradaChica, false, "diamantes");
   else if (dentro(BTN.treinta)) sortearDeNuevo(estado.tienda, P.tiradaGrande, false);
+  else if (U.tocoPueblo(toque)) { estado.verResultados = false; estado.verProb = false; estado.mensaje = ""; return U.irA(runtimeScene, "Pueblo"); }
   else if (dentro(NAV(3))) { estado.verResultados = false; estado.verProb = false; return U.irA(runtimeScene, "Juego"); } // tocar de nuevo Tienda vuelve a la pelea
   else if (U.tocoMazmorras(toque)) { estado.verResultados = false; estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); }
   else if (dentro(NAV(1))) { estado.verResultados = false; estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -186,6 +187,7 @@ TAB.forEach(function (c, i) {
     [obj("BtnHabilidades"), "Clase", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   U.botonMazmorras(runtimeScene, pintor, false);
+  U.botonPueblo(runtimeScene, pintor, false);
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea

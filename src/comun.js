@@ -127,6 +127,27 @@ gdjs.abeja.ui = {
     U.rect(pintor, cx - 4, cy + 13, cx + 10, cy + 17, "255;205;50"); U.rect(pintor, cx - 4, cy + 17, cx, cy + 21, "255;205;50");
   },
 
+  // ---------- Botón del Pueblo (barra de abajo) ----------
+  // Va entre Clase y Tienda (lugar que marcó Agustin). Si existe gdevelop/arte/nav_pueblo.png se usa ese dibujo
+  // (SprNavPueblo); si no, una casita con techo de miel dibujada con formas, provisoria.
+  NAV_PUEBLO: { x1: 440, y1: 1214, x2: 520, y2: 1280 },
+  tocoPueblo: function (toque) {
+    const c = gdjs.abeja.ui.NAV_PUEBLO;
+    return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2;
+  },
+  botonPueblo: function (rs, pintor, abierta) {
+    const U = gdjs.abeja.ui, c = U.NAV_PUEBLO, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavPueblo");
+    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
+    if (!pintor) return;
+    const R = function (x1, y1, x2, y2, col) { U.rect(pintor, x1, y1, x2, y2, col); };
+    R(cx - 23, cy - 2, cx + 23, cy + 26, "70;45;25");                                 // contorno de la casa
+    R(cx - 20, cy + 1, cx + 20, cy + 23, "245;225;180");                              // pared
+    for (let k = 0; k < 6; k++) R(cx - 27 + k * 4, cy - 6 - k * 5, cx + 27 - k * 4, cy - 1 - k * 5, k % 2 ? "255;190;40" : "230;150;20"); // techo de miel (escalonado)
+    R(cx - 6, cy + 9, cx + 6, cy + 23, "120;75;35");                                  // puerta
+    R(cx + 10, cy + 6, cx + 17, cy + 13, "120;190;240");                              // ventanita
+  },
+
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null
   toque: function (rs) {

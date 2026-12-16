@@ -567,6 +567,29 @@ console.log("Animación de habilidades y poderes:");
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Juego", "tocar de nuevo la Cámara vuelve a la pelea");
 }
+{ // Pueblo: ícono entre Clase y Tienda, lugares con su cartel y "Próximamente"
+  console.log("Pueblo:");
+  check(actual.nombre === "Juego", "arranca en la pelea");
+  tocarEn(480, 1246); frame();
+  check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
+  const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
+  check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de Polen") && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
+  check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
+  tocarEn(165, 515);
+  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Mina de Polen"), "tocar un lugar avisa: " + txt("TxtPueAviso"));
+  tocarEn(360, 1246); frame();
+  check(actual.nombre === "Clase", "desde el Pueblo se va a Clase");
+  tocar("BtnCerrarClase"); frame();
+  check(actual.nombre === "Juego", "Clase se cierra y vuelve a la pelea");
+  for (const [desde, x] of [["Tienda", 600], ["Mazmorras", 240], ["Companeros", 120]]) {
+    tocarEn(x, 1246); frame();
+    check(actual.nombre === desde, "se abre " + desde);
+    tocarEn(480, 1246); frame();
+    check(actual.nombre === "Pueblo", "desde " + desde + " se va al Pueblo");
+    tocarEn(480, 1246); frame();
+  }
+  check(actual.nombre === "Juego", "tocar de nuevo el Pueblo vuelve a la pelea");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
