@@ -84,6 +84,12 @@ PARAMS = [
     ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
     ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
+    ("Piquetas máximas de la mina", "piquetasMaximas", "Mina de las Termitas"),
+    ("Minutos por piqueta", "minutosPorPiqueta", "Se recarga 1 cada tantos minutos"),
+    ("Piquetas por jefe", "piquetasJefe", ""),
+    ("Taladros iniciales", "taladrosIniciales", "Rompe 4 bloques para abajo"),
+    ("Dinamitas iniciales", "dinamitasIniciales", "Rompe 3x3 bloques"),
+    ("Diamantes de un cofre de la mina", "diamantesCofre", ""),
 ]
 
 
@@ -327,6 +333,30 @@ def main(xlsx_path):
             evento.append({"texto": texto, "etapa": etapa, "premio": r[4], "premioCantidad": num(r[5])})
     table("eventoApertura", "Evento de apertura: superar etapas da premios (como LoM)", "Evento apertura",
           "texto, n° de etapa a superar (Normal 2-5 = 15, Medio 2-10 = 120…), premio y cuánto", evento)
+    # Mina de las Termitas (como la mina de LoM): bloques
+    mina = []
+    for r in wb["Mina"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        mina.append({"nombre": r[1], "golpes": num(r[2]), "ambar": num(r[3]), "prob0": num(r[4]), "prob500": num(r[5])})
+    for k in ("prob0", "prob500"):
+        if abs(sum(b[k] for b in mina) - 1) > 1e-6:
+            sys.exit(f"Mina: la columna de probabilidad ({k}) no suma 100 %")
+    table("mina", "Mina de las Termitas: bloques (como la mina de LoM)", "Mina",
+          "bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m", mina)
+    # Centro de Tecnología de la Reina Abeja (como el de LoM): un árbol largo de mejoras
+    codigos = {a["codigo"] for a in atrs} | {"piquetasMax", "ambarExtra", "piquetaVelocidad", "oroExtra"}
+    tec = []
+    for r in wb["Tecnologia"].iter_rows(min_row=2, values_only=True):
+        if not isinstance(r[0], int):
+            break
+        if r[2] not in codigos:
+            sys.exit(f"Tecnologia: el atributo '{r[2]}' de {r[1]} no existe (hoja Atributos, piquetasMax, ambarExtra, piquetaVelocidad u oroExtra)")
+        pide = [int(x) for x in str(r[7] or "").replace(" ", "").replace(".0", "").split(",") if x]
+        tec.append({"n": r[0], "nombre": r[1], "codigo": r[2], "valor": num(r[3]), "niveles": num(r[4]),
+                    "costo": num(r[5]), "crecimiento": num(r[6]), "pide": pide, "fila": num(r[8]), "x": num(r[9])})
+    table("tecnologia", "Centro de Tecnología de la Reina Abeja: mejoras (como LoM)", "Tecnologia",
+          "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo, n° que pide al máximo, fila y lugar x en el árbol", tec)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")

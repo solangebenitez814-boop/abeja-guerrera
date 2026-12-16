@@ -20,3 +20,17 @@ Mientras no estén, el juego dibuja casitas provisorias con candado.
    - 06 Granja de Flores: una casa de granja con techo de pétalos y una huerta de flores al lado.
    - 07 Fábrica de Miel: un taller con chimenea, barriles y frascos de miel.
    - 08 Mercader misterioso: un puestito de mercado con toldo violeta y una lámpara (más chico que los otros).
+
+## Mina de las Termitas (adentro)
+
+Mismo estilo (chibi, contorno marrón grueso, colores vivos). Un chat nuevo por dibujo.
+
+- `fondo_mina.jpg` (720x390): el interior de una mina de termitas excavada en roca rojiza, con vigas de madera, un farol colgando y unas escaleras que bajan. Sin texto, sin personajes.
+- `mina_bloque_01.png` … `mina_bloque_05.png` (240x240, cuadrados, sin fondo): 01 tierra marrón clara, 02 piedra gris clara, 03 roca dura gris oscura, 04 roca con cristales de ámbar brillantes, 05 un cofrecito de madera enterrado en tierra.
+- `mina_piqueta.png`, `mina_taladro.png`, `mina_dinamita.png` (192x192, fondo blanco liso): una piqueta, un taladro amarillo con punta de metal y tres cartuchos de dinamita atados.
+- `ambar.png` (128x128, fondo blanco liso): una piedra de ámbar naranja brillante (la moneda de la mina).
+
+## Centro de Tecnología de la Reina Abeja (adentro)
+
+- `fondo_tecnologia.jpg` (720x300): una máquina grande redonda con cúpula de miel brillante, botones rojo y verde y cables, vista de frente. Sin texto.
+- `tecnologia_01.png` … `tecnologia_37.png` (128x128, fondo blanco liso): el ícono redondo de cada mejora, en el orden de la hoja Tecnologia de la planilla (la columna "Ícono en LoM" dice qué tenía cada una en LoM, para inspirarse con temática de abejas).

@@ -575,8 +575,48 @@ console.log("Animación de habilidades y poderes:");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
   check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
-  tocarEn(165, 515);
-  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Mina de las Termitas"), "tocar un lugar avisa: " + txt("TxtPueAviso"));
+  tocarEn(330, 362);
+  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Teatro"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
+  check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 6, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
+  { // Mina de las Termitas
+    const jm = global.gdjs.abeja.estado.juego, mm = jm.mina();
+    tocarEn(165, 515); frame();
+    check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPiquetas")), "el cartel de la mina abre la Mina: piquetas " + txt("TxtMinaPiquetas"));
+    check(actual.objetos.TxtMinaHerr.map((o) => o.texto).join(",") === "3," + mm.piquetas + ",3", "herramientas: taladro, piqueta y dinamita con su cantidad");
+    tocarEn(60, 460);
+    check(txt("TxtMinaAviso").includes("abierto"), "tocar la entrada abierta avisa: " + txt("TxtMinaAviso"));
+    const pq = mm.piquetas; let b = jm.minaElegir();
+    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
+    check(mm.piquetas === pq - 1, "tocar un bloque lo golpea con la piqueta (gasta 1)");
+    tocarEn(200, 1200); b = jm.minaElegir(); const td = mm.taladros;
+    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
+    check(mm.taladros <= td && mm.metros > 0, "con el taladro rompe para abajo: " + txt("TxtMinaMetros")); // (un cofre puede devolver un taladro)
+    tocarEn(620, 330);
+    check(mm.auto && txt("TxtMinaAuto").includes("ON"), "Excavación automática se prende");
+    const a = mm.ambar; for (let k = 0; k < 60; k++) frame();
+    check(mm.ambar > a, "y cava sola: ámbar " + txt("TxtMinaAmbar"));
+    tocarEn(620, 330);
+    check(!mm.auto, "y se apaga");
+    mm.ambar = 100000;
+    tocarEn(650, 1207); frame();
+    check(actual.nombre === "Pueblo", "la puerta roja vuelve al Pueblo");
+  }
+  { // Centro de Tecnología de la Reina Abeja
+    const jm = global.gdjs.abeja.estado.juego, T = jm.TECNOLOGIA;
+    tocarEn(585, 530); frame();
+    const vis = () => actual.objetos.TxtTecNivel.filter((o) => !o.oculto);
+    check(actual.nombre === "Tecnologia" && vis().length >= 7 && vis().length < T.length, "el cartel del centro abre el árbol (se ven " + vis().length + " de " + T.length + " mejoras)");
+    const t1 = T[0], vel = jm.stats.velocidad;
+    check(txt("TxtTecDetNombre").startsWith(t1.nombre) && txt("TxtTecDetEfecto").includes("15 %") && txt("TxtTecBoton").includes("ámbar"), "ficha de Mil Patitas (" + txt("TxtTecDetEfecto").split("\n")[0] + ") y botón con el precio");
+    tocarEn(360, 1205);
+    check(jm.nivelTec(t1) === 1 && jm.stats.velocidad > vel && vis().some((o) => o.texto === "1/1") && actual.objetos.TxtTecMax.some((o) => !o.oculto), "Mejorar: 1/1 y MAX");
+    tocarEn(140, 310 + 80 + 2 * 150);
+    check(global.gdjs.abeja.estado.tecElegida === 4 && txt("TxtTecBoton") === "Bloqueada", "la de más abajo está bloqueada hasta completar la de arriba");
+    presionado = true; cursor = [360, 900]; frame(); cursor = [360, 500]; frame(); presionado = false; soltado = true; frame();
+    check(global.gdjs.abeja.estado.tecScroll > 300 && global.gdjs.abeja.estado.tecElegida === 4, "arrastrando con el dedo baja el árbol (sin tocar nada)");
+    tocarEn(650, 1207); frame();
+    check(actual.nombre === "Pueblo", "la puerta roja vuelve al Pueblo");
+  }
   tocarEn(360, 1246); frame();
   check(actual.nombre === "Clase", "desde el Pueblo se va a Clase");
   tocar("BtnCerrarClase"); frame();

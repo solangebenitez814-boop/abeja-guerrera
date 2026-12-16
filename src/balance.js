@@ -71,6 +71,12 @@ gdjs.abeja.BALANCE = {
     experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
+    piquetasMaximas: 100,  // Mina de las Termitas
+    minutosPorPiqueta: 3,  // Se recarga 1 cada tantos minutos
+    piquetasJefe: 2,
+    taladrosIniciales: 3,  // Rompe 4 bloques para abajo
+    dinamitasIniciales: 3,  // Rompe 3x3 bloques
+    diamantesCofre: 20,
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -535,6 +541,56 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Infinito 4-10 (2.ª vuelta)", "etapa": 1040, "premio": "ticketsCompanero", "premioCantidad": 90},
     {"texto": "Superar Infinito 7-10 (2.ª vuelta)", "etapa": 1070, "premio": "ticketsHabilidad", "premioCantidad": 90},
     {"texto": "Superar Infinito 10-10 (2.ª vuelta)", "etapa": 1100, "premio": "ticketsCompanero", "premioCantidad": 90},
+  ],
+  // ---- Mina de las Termitas: bloques (como la mina de LoM) (hoja Mina) ----
+  // bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m
+  mina: [
+    {"nombre": "Tierra", "golpes": 1, "ambar": 1, "prob0": 0.6, "prob500": 0.3},
+    {"nombre": "Piedra", "golpes": 2, "ambar": 2, "prob0": 0.25, "prob500": 0.35},
+    {"nombre": "Roca dura", "golpes": 3, "ambar": 4, "prob0": 0.05, "prob500": 0.22},
+    {"nombre": "Veta de ámbar", "golpes": 1, "ambar": 25, "prob0": 0.08, "prob500": 0.1},
+    {"nombre": "Cofre", "golpes": 1, "ambar": 0, "prob0": 0.02, "prob500": 0.03},
+  ],
+  // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
+  // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo, n° que pide al máximo, fila y lugar x en el árbol
+  tecnologia: [
+    {"n": 1, "nombre": "Mil Patitas", "codigo": "bonusVelocidad", "valor": 0.15, "niveles": 1, "costo": 40, "crecimiento": 0.25, "pide": [], "fila": 0, "x": 360},
+    {"n": 2, "nombre": "Cocina de Miel", "codigo": "oroExtra", "valor": 0.02, "niveles": 5, "costo": 46, "crecimiento": 0.25, "pide": [1], "fila": 1, "x": 250},
+    {"n": 3, "nombre": "Picos de Termita", "codigo": "piquetasMax", "valor": 10, "niveles": 2, "costo": 53, "crecimiento": 0.25, "pide": [1], "fila": 1, "x": 470},
+    {"n": 4, "nombre": "Néctar Fortificante", "codigo": "bonusHp", "valor": 0.02, "niveles": 5, "costo": 61, "crecimiento": 0.25, "pide": [2], "fila": 2, "x": 140},
+    {"n": 5, "nombre": "Caparazón de Cera", "codigo": "bonusDef", "valor": 0.02, "niveles": 5, "costo": 70, "crecimiento": 0.25, "pide": [2], "fila": 2, "x": 360},
+    {"n": 6, "nombre": "Casita del Minero", "codigo": "ambarExtra", "valor": 0.1, "niveles": 2, "costo": 80, "crecimiento": 0.25, "pide": [3], "fila": 2, "x": 580},
+    {"n": 7, "nombre": "Caracol Guerrero", "codigo": "danoJefe", "valor": 0.05, "niveles": 1, "costo": 93, "crecimiento": 0.25, "pide": [4, 5], "fila": 3, "x": 360},
+    {"n": 8, "nombre": "Vendas de Seda", "codigo": "reduccion", "valor": 0.01, "niveles": 8, "costo": 106, "crecimiento": 0.25, "pide": [7], "fila": 4, "x": 250},
+    {"n": 9, "nombre": "Mente Brillante", "codigo": "ambarExtra", "valor": 0.05, "niveles": 5, "costo": 122, "crecimiento": 0.25, "pide": [7], "fila": 4, "x": 470},
+    {"n": 10, "nombre": "Brazo de Hierro", "codigo": "bonusAtk", "valor": 0.02, "niveles": 8, "costo": 141, "crecimiento": 0.25, "pide": [8], "fila": 5, "x": 140},
+    {"n": 11, "nombre": "Coraza de Escarabajo", "codigo": "bonusDef", "valor": 0.02, "niveles": 8, "costo": 162, "crecimiento": 0.25, "pide": [8], "fila": 5, "x": 360},
+    {"n": 12, "nombre": "Explosivos de Polen", "codigo": "piquetasMax", "valor": 10, "niveles": 5, "costo": 186, "crecimiento": 0.25, "pide": [9], "fila": 5, "x": 580},
+    {"n": 13, "nombre": "Pollito Furioso", "codigo": "critico", "valor": 0.03, "niveles": 1, "costo": 214, "crecimiento": 0.25, "pide": [10, 11], "fila": 6, "x": 250},
+    {"n": 14, "nombre": "Veta Escondida", "codigo": "ambarExtra", "valor": 0.1, "niveles": 1, "costo": 246, "crecimiento": 0.25, "pide": [12], "fila": 6, "x": 470},
+    {"n": 15, "nombre": "Fumigador", "codigo": "danoFinal", "valor": 0.01, "niveles": 10, "costo": 283, "crecimiento": 0.25, "pide": [13, 14], "fila": 7, "x": 360},
+    {"n": 16, "nombre": "Colmillos", "codigo": "danoCritico", "valor": 0.03, "niveles": 10, "costo": 325, "crecimiento": 0.25, "pide": [15], "fila": 8, "x": 140},
+    {"n": 17, "nombre": "Zumbido Doble", "codigo": "combo", "valor": 0.01, "niveles": 10, "costo": 374, "crecimiento": 0.25, "pide": [15], "fila": 8, "x": 360},
+    {"n": 18, "nombre": "Abeja Canchera", "codigo": "oroExtra", "valor": 0.1, "niveles": 1, "costo": 430, "crecimiento": 0.25, "pide": [15], "fila": 8, "x": 580},
+    {"n": 19, "nombre": "Pacto de Colmena", "codigo": "atributo", "valor": 0.1, "niveles": 1, "costo": 495, "crecimiento": 0.25, "pide": [16, 17], "fila": 9, "x": 140},
+    {"n": 20, "nombre": "Reloj del Minero", "codigo": "piquetaVelocidad", "valor": 0.05, "niveles": 5, "costo": 569, "crecimiento": 0.25, "pide": [17, 18], "fila": 9, "x": 360},
+    {"n": 21, "nombre": "Bolsa de Néctar", "codigo": "oroExtra", "valor": 0.04, "niveles": 5, "costo": 655, "crecimiento": 0.25, "pide": [18], "fila": 9, "x": 580},
+    {"n": 22, "nombre": "Panal Blindado", "codigo": "bonusHp", "valor": 0.02, "niveles": 15, "costo": 753, "crecimiento": 0.25, "pide": [19], "fila": 10, "x": 140},
+    {"n": 23, "nombre": "Chip de Cera", "codigo": "ambarExtra", "valor": 0.05, "niveles": 10, "costo": 866, "crecimiento": 0.25, "pide": [20], "fila": 10, "x": 360},
+    {"n": 24, "nombre": "Radar de Antenas", "codigo": "piquetasMax", "valor": 10, "niveles": 10, "costo": 996, "crecimiento": 0.25, "pide": [21], "fila": 10, "x": 580},
+    {"n": 25, "nombre": "Escuadrón Obrero", "codigo": "bonusAtk", "valor": 0.02, "niveles": 15, "costo": 1145, "crecimiento": 0.25, "pide": [22], "fila": 11, "x": 140},
+    {"n": 26, "nombre": "Spray de Jalea", "codigo": "danoHab", "valor": 0.02, "niveles": 15, "costo": 1317, "crecimiento": 0.25, "pide": [22, 23], "fila": 11, "x": 360},
+    {"n": 27, "nombre": "Brindis de la Colmena", "codigo": "atributo", "valor": 0.15, "niveles": 1, "costo": 1514, "crecimiento": 0.25, "pide": [24], "fila": 11, "x": 580},
+    {"n": 28, "nombre": "Mercader Viajero", "codigo": "oroExtra", "valor": 0.15, "niveles": 1, "costo": 1741, "crecimiento": 0.25, "pide": [25, 26, 27], "fila": 12, "x": 360},
+    {"n": 29, "nombre": "Bola de Panal", "codigo": "bonusDef", "valor": 0.01, "niveles": 40, "costo": 2003, "crecimiento": 0.05, "pide": [28], "fila": 13, "x": 250},
+    {"n": 30, "nombre": "Fantasma de Cera", "codigo": "evasion", "valor": 0.03, "niveles": 1, "costo": 2303, "crecimiento": 0.25, "pide": [28], "fila": 13, "x": 470},
+    {"n": 31, "nombre": "Casco de Espinas", "codigo": "bonusHp", "valor": 0.01, "niveles": 40, "costo": 2648, "crecimiento": 0.05, "pide": [29], "fila": 14, "x": 140},
+    {"n": 32, "nombre": "Puño de la Reina", "codigo": "bonusAtk", "valor": 0.01, "niveles": 40, "costo": 3046, "crecimiento": 0.05, "pide": [29], "fila": 14, "x": 360},
+    {"n": 33, "nombre": "Disco de Ámbar", "codigo": "piquetaVelocidad", "valor": 0.2, "niveles": 1, "costo": 3503, "crecimiento": 0.25, "pide": [30], "fila": 14, "x": 580},
+    {"n": 34, "nombre": "Pergamino Real", "codigo": "bonusVelocidad", "valor": 0.1, "niveles": 1, "costo": 4028, "crecimiento": 0.25, "pide": [31, 32, 33], "fila": 15, "x": 360},
+    {"n": 35, "nombre": "Laboratorio Obrero", "codigo": "bonusAtk", "valor": 0.002, "niveles": 999, "costo": 4632, "crecimiento": 0.005, "pide": [34], "fila": 16, "x": 140},
+    {"n": 36, "nombre": "Frasco Infinito", "codigo": "bonusHp", "valor": 0.002, "niveles": 999, "costo": 5327, "crecimiento": 0.005, "pide": [34], "fila": 16, "x": 360},
+    {"n": 37, "nombre": "Campana Real", "codigo": "bonusDef", "valor": 0.002, "niveles": 999, "costo": 6126, "crecimiento": 0.005, "pide": [34], "fila": 16, "x": 580},
   ],
   // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
   // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)

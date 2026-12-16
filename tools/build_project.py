@@ -10,6 +10,8 @@ Uso:  python tools/build_project.py
 - src/tienda.js    pantalla "Tienda"
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
+- src/mina.js      pantalla "Mina" (Mina de las Termitas)
+- src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
 import json
@@ -42,6 +44,8 @@ CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso"
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
+CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -753,7 +757,46 @@ def main():
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo]
+    # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
+    mina = scene("Mina", [
+        ("TxtMinaTitulo", "Mina de las Termitas", 34, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaAmbar", "0", 22, W, True, "left", [fuera]),
+        ("TxtMinaPiquetas", "0/0", 22, W, True, "left", [fuera]),
+        ("TxtMinaProxima", "", 16, "200;255;160", True, "left", [fuera]),
+        ("TxtMinaMetros", "0 m", 24, W, True, "left", [fuera]),
+        ("TxtMinaAuto", "", 18, W, True, "center", [fuera]),
+        ("TxtMinaHerr", "0", 22, W, True, "left", [fuera] * 3),
+        ("TxtMinaAviso", "", 22, "255;240;200", True, "left", [fuera]),
+    ], {"TxtMinaAviso"}, "mina.js",
+        "PANTALLA MINA DE LAS TERMITAS (como la mina de Legend of Mushroom): se cavan bloques con piqueta, taladro o dinamita\n"
+        "y se junta ámbar para el Centro de Tecnología. Números en las hojas Mina y Parametros.",
+        sprites=[("SprFondoMina", [("fondo", "fondo_mina.jpg")], 0, 0, 0),
+                 ("SprMinaBloque", [(f"b{k:02d}", f"mina_bloque_{k:02d}.png") for k in range(1, 6)], *fuera, 2, 36),
+                 ("SprMinaAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprMinaPiquetaChica", [("piqueta", "mina_piqueta.png")], *fuera, 5),
+                 ("SprMinaTaladro", [("taladro", "mina_taladro.png")], *fuera, 5),
+                 ("SprMinaPiqueta", [("piqueta", "mina_piqueta.png")], *fuera, 5),
+                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")], *fuera, 5)])
+
+    # Centro de Tecnología de la Reina Abeja (como el de LoM): se entra desde el Pueblo
+    tecnologia = scene("Tecnologia", [
+        ("TxtTecAmbar", "0", 22, W, True, "left", [fuera]),
+        ("TxtTecTitulo", "Centro de Tecnología", 28, "255;225;120", True, "left", [fuera]),
+        ("TxtTecNivel", "0/0", 20, W, True, "left", [fuera] * 15),
+        ("TxtTecMax", "MAX", 20, "255;220;60", True, "left", [fuera] * 15),
+        ("TxtTecNombre", "", 16, W, True, "center", [fuera] * 15),
+        ("TxtTecDetNombre", "", 26, "90;55;25", True, "left", [fuera]),
+        ("TxtTecDetEfecto", "", 22, "60;40;20", True, "center", [fuera]),
+        ("TxtTecBoton", "Mejorar", 24, W, True, "center", [fuera]),
+        ("TxtTecAviso", "", 22, "255;240;200", True, "left", [fuera]),
+    ], {"TxtTecAviso"}, "tecnologia.js",
+        "PANTALLA CENTRO DE TECNOLOGÍA DE LA REINA ABEJA (como el de Legend of Mushroom): árbol de mejoras que se pagan\n"
+        "con ámbar de la mina y suben la ficha de la abeja. Números en la hoja Tecnologia.",
+        sprites=[("SprFondoTec", [("fondo", "fondo_tecnologia.jpg")], 0, 0, 0),
+                 ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia]
 
     project = {
         "firstLayout": "Juego",
