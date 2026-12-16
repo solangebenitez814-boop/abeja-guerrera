@@ -28,7 +28,7 @@ def read(name):
 
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
-CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtColmenaInfo", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
+CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtMisionPremio", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
              "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
@@ -324,7 +324,10 @@ def main():
         ("BtnDescartar", "Descartar", 24, "0;0;0", True, "center", [(380, 950)]),
         # Abajo: colmena
         ("BtnMejorar", "Mejorar colmena\n500 oro", 18, "0;0;0", True, "center", [(32, 1072)]),
-        ("TxtColmenaInfo", "tap +1 exp", 16, "230;220;180", False, "left", [(32, 1134)]),
+        # Cartel de misión (como la cadena de misiones de LoM): texto, progreso y premio
+        ("TxtMision", "Derrotar enemigos x5", 16, W, True, "left", [(16, 1136)]),
+        ("TxtMisionProgreso", "(0/5)", 16, W, True, "left", [(16, 1156)]),
+        ("TxtMisionPremio", "60", 18, W, True, "left", [(200, 1154)]),
         ("BtnColmena", "0", 20, W, True, "left", [(318, 1144)]),
         ("TxtColmenaNivel", "1", 26, W, True, "left", [(482, 1066)]),
         ("BtnAutoColmena", "Auto\nOFF", 22, "0;0;0", True, "center", [(586, 1088)]),
@@ -457,7 +460,10 @@ def main():
                  ("SprMejMoneda", [("oro", "moneda_oro.png")], -500, -500, 56, 2),
                  ("SprMejDiamante", [("diamante", "diamante.png")], -500, -500, 56),  # oro de la ventana (contador y botón)
                  ("SprMejTicket", [("tiempo", "ticket_tiempo.png")], -500, -500, 56),  # ticket de tiempo de la ventana
-                 ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),  # cartelito colgante con el nivel
+                 ("SprColmenaCartel", [("cartel", "colmena_cartel_nivel.png")], 420, 1048, 7),
+                 # premio del cartel de misión: oro, diamantes, tickets de compañero, de habilidad y de tiempo
+                 ("SprMisionPremio", [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("ticketsCompanero", "ticket_companeros.png"),
+                                      ("ticketsHabilidad", "ticket_habilidades.png"), ("ticketsTiempo", "ticket_tiempo.png")], -500, -500, 8, 2),  # cartelito colgante con el nivel
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),

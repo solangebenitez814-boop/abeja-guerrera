@@ -154,6 +154,9 @@ const CMP = {
   equipar: av(400, 1078, 652, 1158),
   ventana: av(28, 165, 730, 1215),
 };
+// Cartel de misión (abajo a la izquierda, como LoM); tam = tamaño de cada dibujo de premio
+const MISION = { x1: 8, y1: 1131, x2: 262, y2: 1177, vuelo: 0.9,
+  tam: { oro: [172, 174], diamantes: [183, 159], ticketsCompanero: [224, 224], ticketsHabilidad: [224, 224], ticketsTiempo: [224, 224] } };
 const AUTO_BOTON = { x1: 566, y1: 1062, x2: 666, y2: 1162 }; // botón redondo del Auto de la colmena (dibujo de Macarena)
 
 // ---------- Botones ----------
@@ -235,6 +238,7 @@ if (j.necesitaElegirClase()) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
   else if (hayItem() && L.cerrada && dentro.apply(null, LAMP.zona)) L.cerrada = false; // tocar el ítem en el humo (o la colmena) vuelve a abrir Comparar
+  else if (dentroZ(MISION) && j.mision()) { const m = j.cobrarMision(); if (m) estado.misionCobrada = { premio: m.premio, t: 0 }; } // cobrar la misión cumplida
   else if (tocado(btnMejorar) || dentro(CARTEL_ZONA.x1, CARTEL_ZONA.y1, CARTEL_ZONA.x2, CARTEL_ZONA.y2)) estado.verMejora = true;
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
   else if (tocado(btnAutoColmena) || (obj("SprAutoColmena") && dentroZ(AUTO_BOTON))) { if (g.autoColmena) g.autoColmena = false; else { estado.verAuto = true; estado.autoLista = null; } } // prendido: lo apaga; apagado: abre los ajustes
@@ -2093,8 +2097,38 @@ if (item && !eligiendo && !estado.verAuto) {
 if (!obj("SprPanel")) R(0, 1057, 720, 1180, "60;44;30"); // si no, el fondo de madera
 U.texto(btnMejorar, j.colmenaAlMaximo() ? "Colmena\nal máximo" : "Mejorar\ncolmena"); // abre la ventana Mejora de Colmena
 U.fondoBoton(pintor, btnMejorar, j.puedeMejorar(), "120;200;255");
-if (obj("SprPanel")) R(26, 1130, 160, 1176, "0;0;0", 130);
-U.texto(obj("TxtColmenaInfo"), "tap +" + f(j.experienciaPorTap()) + " exp\nítems nv " + j.nivelItem());
+dibujarMision();
+// Cartel de misión (como LoM: una misión a la vez, abajo a la izquierda). Cumplida: (10/10) en verde, el cartel late y se cobra tocándola.
+// Al cobrar, el premio sube volando un ratito (estado.misionCobrada).
+function dibujarMision() {
+  const m = j.mision(), tm = obj("TxtMision"), tp = obj("TxtMisionProgreso"), tr = obj("TxtMisionPremio");
+  const iconos = todos("SprMisionPremio"), tt = estado.tiempo || 0;
+  [tm, tp, tr].forEach(function (o) { U.mostrar(o, !!m); });
+  iconos.forEach(function (o) { U.mostrar(o, false); });
+  const ponerIcono = function (o, premio, cx, cy, lado, op) {
+    if (!o) return;
+    if (o.__anim !== premio) { o.__anim = premio; o.setAnimationName(premio); }
+    const n = MISION.tam[premio] || [224, 224], e = lado / Math.max(n[0], n[1]);
+    U.mostrar(o, true); o.setScale(e); o.setX(cx - n[0] / 2 * e); o.setY(cy - n[1] / 2 * e);
+    if (o.setOpacity) o.setOpacity(op === undefined ? 255 : op);
+  };
+  const c = estado.misionCobrada;
+  if (c) { // premio cobrado: sube y se desvanece
+    c.t += dt;
+    const k = Math.min(1, c.t / MISION.vuelo);
+    ponerIcono(iconos[1], c.premio, MISION.x2 - 52, MISION.y1 - 10 - 70 * k, 34, Math.round(255 * (1 - k * k)));
+    if (k >= 1) estado.misionCobrada = null;
+  }
+  if (!m) return;
+  const lista = j.misionCumplida(), late = lista ? 0.5 + 0.5 * Math.sin(tt * 6) : 0;
+  R(MISION.x1, MISION.y1, MISION.x2, MISION.y2, lista ? "60;150;40" : "40;25;15", lista ? 200 + Math.round(40 * late) : 190);
+  if (lista) R(MISION.x1, MISION.y1, MISION.x2, MISION.y1 + 3, "255;230;120", 160 + Math.round(90 * late));
+  U.texto(tm, m.texto); tm.setX(MISION.x1 + 8); tm.setY(MISION.y1 + 3);
+  U.texto(tp, "(" + j.progresoMision() + "/" + j.metaMision() + ")"); tp.setX(MISION.x1 + 8); tp.setY(MISION.y1 + 24); // cumplida: (10/10) en verde (Agustin: sin "¡Cobrar!")
+  U.ponerColor(tp, lista ? "140;255;90" : "255;120;100");
+  U.texto(tr, f(m.premioCantidad)); tr.setX(MISION.x2 - 62); tr.setY(MISION.y1 + 23);
+  ponerIcono(iconos[0], m.premio, MISION.x2 - 78, MISION.y1 + 34, 30);
+}
 // Humo de miel sobre la colmena (como el humo de la lámpara de LoM): una columna que sale de la boca de la colmena y
 // una nube ancha arriba donde flota el ítem; brillitos y gotas de miel que caen. Todo se mece mientras el ítem espera.
 function dibujarHumoMiel() {

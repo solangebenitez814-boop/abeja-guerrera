@@ -414,6 +414,45 @@ check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vie
   check(B.personajes.filter((p) => p.nivel > 1).every((p) => Object.keys(p.efectosPasiva).length > 0), "las 40 fases tienen pasiva con efecto");
 }
 
+{ // Misiones (hoja Misiones, como la cadena de LoM)
+  check(B.misiones.length === 30, "hay 30 misiones en la hoja Misiones");
+  check(B.misiones[0].texto === "Derrotar enemigos x5" && B.misiones[0].premio === "diamantes" && B.misiones[0].premioCantidad === 60, "la 1.ª es Derrotar enemigos x5 → 60 diamantes (como LoM)");
+  const m = nuevo(90), g = m.guardado;
+  check(m.mision() === B.misiones[0] && m.progresoMision() === 0 && !m.misionCumplida() && m.cobrarMision() === null, "al empezar: misión 1 sin cumplir, no se cobra");
+  let t = 0; while (!m.misionCumplida() && t < 120) { m.avanzar(0.1); t += 0.1; }
+  const dia = g.diamantes;
+  check(m.misionCumplida() && m.progresoMision() === 5, "matando 5 bichos se cumple (" + t.toFixed(1) + " s)");
+  check(m.cobrarMision() && g.diamantes === dia + 60 && g.mision === 1, "cobrar da 60 diamantes y pasa a la siguiente");
+  check(m.mision().tipo === "colmena" && m.progresoMision() === 0, "Abrir colmena empieza en 0 aunque ya hubiera colmenas abiertas antes");
+  g.taps = 1; m.tocarColmena(); m.descartar();
+  check(m.misionCumplida(), "abrir 1 colmena la cumple");
+  const r = { ticketsCompanero: () => g.tickets.companeros, ticketsHabilidad: () => g.tickets.habilidades, ticketsTiempo: () => g.ticketsTiempo, oro: () => g.oro, diamantes: () => g.diamantes };
+  check(Object.keys(r).every((p) => { const a = r[p](); m.darPremio(p, 7); return r[p]() === a + 7; }), "los 5 premios (oro, diamantes y los 3 tickets) se suman bien");
+  check(B.misiones.every((x) => r[x.premio]), "todos los premios de la hoja existen");
+  // las de total: etapa, nivel de abeja, de colmena y tiradas miran la partida
+  g.mision = B.misiones.findIndex((x) => x.tipo === "etapa" && x.cantidad === 9);
+  g.etapaMaxima = 8; check(!m.misionCumplida() && m.metaMision() === 1, "Superar Normal 1-9 con 1-8 vencida: falta (0/1)");
+  g.etapaMaxima = 9; check(m.misionCumplida(), "con 1-9 vencida se cumple");
+  g.mision = B.misiones.findIndex((x) => x.tipo === "nivelAbeja"); g.nivel = 8; check(m.misionCumplida() && m.progresoMision() === 8, "La abeja llega al Nv.8 mira el nivel de la abeja");
+  g.mision = B.misiones.findIndex((x) => x.tipo === "tiradasHabilidad"); g.tickets.habilidades = 15; m.sortear("habilidades", 15);
+  check(m.misionCumplida(), "Tirada Habilidad Total: 15 se cumple tirando 15");
+  // después de la 30 se repiten las del final (como LoM en el nivel 122: "El personaje alcanza el Nv.123"), sin misiones de tienda
+  g.mision = B.misiones.length; g.misionRepetida = null; g.nivel = 122;
+  const r1 = m.mision();
+  check(B.misionesRepetidas[2].paso === 100 && B.misionesRepetidas[3].paso === 100, "repetidas: abrir 100 colmenas y derrotar 100 enemigos");
+  check(r1 && r1.texto === "La abeja llega al Nv.123" && r1.premio === "ticketsCompanero" && r1.premioCantidad === 10 && m.progresoMision() === 122 && m.metaMision() === 123, "pasada la 30: La abeja llega al Nv.123 (122/123) → 10 tickets de compañero, como LoM");
+  g.nivel = 123; check(m.cobrarMision() && m.mision().tipo === "etapa", "cobrada, sigue Superar etapa");
+  g.etapaMaxima = 40; g.misionRepetida = null;
+  check(m.mision().texto === "Superar Normal 5-10" && m.metaMision() === 1, "la de etapa pide la etapa entera siguiente (con Normal 4-10 vencida: 5-10): " + m.mision().texto);
+  g.etapaMaxima = 43; check(m.mision().texto === "Superar Normal 5-10", "la meta no cambia mientras está la misión");
+  g.etapaMaxima = 903; g.misionRepetida = null; check(m.mision().texto === "Superar Infinito 1-10", "con Infinito 1-3 vencida pide Infinito 1-10 (" + m.mision().texto + ")");
+  g.misionRepetida = null; g.etapaMaxima = 40; m.mision();
+  for (let k = 0; k < 10; k++) { g.etapaMaxima = 1000; g.nivel = 300; g.contadores.colmena = 1e6; g.contadores.enemigos = 1e6; g.misionDesde = 0; m.cobrarMision(); }
+  check(m.mision() && !B.misionesRepetidas.some((x) => /tirada/i.test(x.tipo)), "las repetidas no terminan nunca y no tienen tiradas de tienda");
+  const viejo = gdjs.abeja.crearJuego(B, { etapa: 5, etapaMaxima: 4, oro: 10, mision: undefined, contadores: undefined }, semilla(3));
+  check(viejo.guardado.mision === 0 && viejo.mision() === B.misiones[0], "partida guardada de antes: empieza en la misión 1");
+}
+
 for (let c = 1; c < B.clases.length; c++) {
   console.log("\nSimulación " + B.clases[c].nombre + " (jugador automático): tiempo → etapa, colmena, DPS");
   const s = nuevo(42);
