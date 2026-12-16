@@ -136,7 +136,7 @@ Por cada skin, 3 cosas (prompts en `docs/arte/prompts_animacion_cuadros.md`):
 2. **Golpe**: grilla 4x2 de 8 cuadros → `abeja_<skin>_golpe_0..7.png` (se pasan en orden 1,2,3,4,4,5,6,7; el tiro sale a los 3/12 s).
 3. **Caminar**: grilla 4x2 de 8 cuadros en loop → `abeja_<skin>_caminar_0..7.png`.
 
-Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con contorno negro. Además un `manos.json` con la posición del puño en cada cuadro (para que el arma siga la mano). Para meterlos al repo: `python tools/arte/cuadros_al_repo.py CARPETA` (los achica a 224 px con paleta y actualiza `MANOS` en `src/pantalla.js`), después build y tests. Hoy solo **mago luz 100** está hecho en cuadros. Los cuadros tienen prioridad sobre las piezas.
+Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con contorno negro. Además un `manos.json` con la posición del puño en cada cuadro (para que el arma siga la mano). Para meterlos al repo: `python tools/arte/cuadros_al_repo.py CARPETA` (los achica a 224 px con paleta y actualiza `MANOS` en `src/pantalla.js`), después build y tests. Desde dic 2026 **todas** las skins (base, aventurera y las 3 clases con luz y oscuridad) están en cuadros. Los cuadros tienen prioridad sobre las piezas.
 
 ## Cosas que ella ya decidió (no las cambies sin preguntar)
 
