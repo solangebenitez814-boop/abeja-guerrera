@@ -37,6 +37,7 @@ CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtM
              "TxtDetTitulo", "TxtDetRareza", "TxtDetNombre", "TxtDetCopias", "TxtDetAviso", "BtnDetEquipar", "BtnDetMejorar", "TxtDetCorto"}
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
 CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
+CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -366,6 +367,16 @@ def main():
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1222)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1222)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1222)]),
+        # Evento de apertura (botón a la derecha de la pelea y su ventana)
+        ("TxtEvtBoton", "Evento", 15, W, True, "left", [(-500, -500)]),
+        ("TxtEvtTitulo", "Evento de apertura", 34, W, True, "left", [(-500, -500)]),
+        ("TxtEvtSub", "", 20, "255;235;150", True, "left", [(-500, -500)]),
+        ("TxtEvtReloj", "", 20, "140;255;90", True, "left", [(-500, -500)]),
+        ("TxtEvtX", "X", 30, W, True, "left", [(-500, -500)]),
+        ("TxtEvtFila", "", 20, "100;60;30", True, "left", [(-500, -500)] * 6),
+        ("TxtEvtBarra", "0/1", 16, W, True, "left", [(-500, -500)] * 6),
+        ("TxtEvtCant", "", 20, W, True, "left", [(-500, -500)] * 6),
+        ("TxtEvtEstado", "", 20, "110;75;45", True, "left", [(-500, -500)] * 6),
         # Elegir clase (ventana encima de todo)
         ("TxtElegirClase", "¡Elegí tu clase!", 44, W, True, "left", [(190, 200)]),
         ("BtnMago", "Mago", 28, "0;0;0", True, "center", [(90, 330)]),
@@ -380,7 +391,8 @@ def main():
         "TxtMejCinta", "TxtMejDesc", "TxtMejBarra", "TxtMejComprar", "TxtMejBoton",
         "TxtItemNuevo", "TxtItemActual", "BtnEquipar", "BtnDescartar",
         "TxtAutoTitulo", "TxtAutoEtiqueta", "TxtAutoValor", "TxtAutoCheck", "TxtAutoIniciar", "TxtAutoAviso", "TxtAutoLista",
-        "TxtCmpCinta", "TxtCmpNombre", "TxtCmpEtiqueta", "TxtCmpValor", "TxtCmpPoder", "TxtCmpNivel"}, "pantalla.js",
+        "TxtCmpCinta", "TxtCmpNombre", "TxtCmpEtiqueta", "TxtCmpValor", "TxtCmpPoder", "TxtCmpNivel",
+        "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtFila", "TxtEvtBarra", "TxtEvtCant", "TxtEvtEstado"}, "pantalla.js",
         "ABEJA GUERRERA · pantalla principal (pelea, colmena, equipo y clase).\n"
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
@@ -464,6 +476,10 @@ def main():
                  # premio del cartel de misión: oro, diamantes, tickets de compañero, de habilidad y de tiempo
                  ("SprMisionPremio", [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("ticketsCompanero", "ticket_companeros.png"),
                                       ("ticketsHabilidad", "ticket_habilidades.png"), ("ticketsTiempo", "ticket_tiempo.png")], -500, -500, 8, 2),  # cartelito colgante con el nivel
+                 # evento de apertura: ícono del botón (lo dibuja Agustin; si no está, se dibuja un círculo) y tickets de cada fila
+                 ("SprBtnEvento", [("evento", "boton_evento.png")], -500, -500, 6),
+                 ("SprEvtPremio", [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("ticketsCompanero", "ticket_companeros.png"),
+                                   ("ticketsHabilidad", "ticket_habilidades.png"), ("ticketsTiempo", "ticket_tiempo.png")], -500, -500, 57, 6),
                  ("SprAuto", [("on", "auto_on.png")], 12, 606),
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),

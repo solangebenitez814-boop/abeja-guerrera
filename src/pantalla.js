@@ -157,6 +157,11 @@ const CMP = {
 // Cartel de misión (abajo a la izquierda, como LoM); tam = tamaño de cada dibujo de premio
 const MISION = { x1: 8, y1: 1131, x2: 262, y2: 1177, vuelo: 0.9,
   tam: { oro: [172, 174], diamantes: [183, 159], ticketsCompanero: [224, 224], ticketsHabilidad: [224, 224], ticketsTiempo: [224, 224] } };
+// Evento de apertura (como "Impulso de Apertura de Servidor" de LoM): botón a la derecha de la pelea (lugar que marcó Agustin)
+// y una ventana que no ocupa toda la pantalla (arriba quedan el perfil y la etapa). Sin arte todavía: formas dibujadas;
+// si aparece gdevelop/arte/boton_evento.png, el botón usa ese dibujo.
+const EVT = { boton: { x1: 636, y1: 246, x2: 704, y2: 314 }, ventana: { x1: 40, y1: 300, x2: 680, y2: 1150 },
+  lista: { x1: 60, y1: 440, x2: 660, y2: 1066 }, fila: 104, paso: 114, cerrar: { x1: 322, y1: 1074, x2: 398, y2: 1144 } };
 const AUTO_BOTON = { x1: 566, y1: 1062, x2: 666, y2: 1162 }; // botón redondo del Auto de la colmena (dibujo de Macarena)
 
 // ---------- Botones ----------
@@ -178,7 +183,24 @@ const mirarLampara = function () {
   L.taps = g.taps;
 };
 mirarLampara();
-const comparando = function () { return hayItem() && !!obj("SprVentanaComparar") && L.t >= LAMP.espera && !L.cerrada; };
+const comparando = function () { return hayItem() && !!obj("SprVentanaComparar") && L.t >= LAMP.espera && !L.cerrada && !estado.verEvento; };
+// Evento de apertura: corre con la hora real; al terminar el botón desaparece. La lista se arrastra con el dedo (o la ruedita).
+const AHORA = Date.now(), eventoVivo = j.eventoActivo(AHORA);
+if (!eventoVivo || j.eligiendo()) estado.verEvento = false;
+let arrastroEvento = false;
+if (estado.verEvento) {
+  const entrada = runtimeScene.getGame().getInputManager();
+  const xy = runtimeScene.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
+  if (entrada.isMouseButtonPressed && entrada.isMouseButtonPressed(0)) {
+    if (!estado.arrastreEvt) estado.arrastreEvt = { y: xy[1], scroll: estado.evtScroll || 0, movio: false };
+    const d = xy[1] - estado.arrastreEvt.y;
+    if (Math.abs(d) > 12) estado.arrastreEvt.movio = true;
+    if (estado.arrastreEvt.movio) estado.evtScroll = estado.arrastreEvt.scroll - d;
+  } else { arrastroEvento = !!(estado.arrastreEvt && estado.arrastreEvt.movio); estado.arrastreEvt = null; }
+  if (entrada.getMouseWheelDelta && entrada.getMouseWheelDelta()) estado.evtScroll = (estado.evtScroll || 0) - entrada.getMouseWheelDelta() / 2;
+  const alto = EVT.lista.y2 - EVT.lista.y1, maximo = Math.max(0, j.eventoApertura.length * EVT.paso - alto);
+  estado.evtScroll = Math.max(0, Math.min(maximo, estado.evtScroll || 0));
+}
 
 // Mapa del mundo: al pasar el X-10 (cambia el grupo de 10 etapas) se abre el mapa y la abeja corre a la zona siguiente
 {
@@ -197,6 +219,11 @@ if (j.necesitaElegirClase()) {
   for (let i = 1; i < botonesClase.length; i++) if (tocado(botonesClase[i])) j.elegirClase(i);
 } else if (j.necesitaElegirCamino()) {
   for (let i = 1; i < botonesCamino.length; i++) if (tocado(botonesCamino[i])) j.elegirCamino(i);
+} else if (toque && estado.verEvento) {
+  // Ventana del evento: "Reclamar" cobra el premio; la X o tocar afuera la cierra. Si fue un arrastre, no es toque.
+  if (arrastroEvento) { /* solo movió la lista */ }
+  else if (dentroZ(EVT.cerrar) || !dentroZ(EVT.ventana)) estado.verEvento = false;
+  else (estado.evtFilas || []).forEach(function (fl) { if (dentroZ(fl.boton)) j.cobrarEvento(fl.i); });
 } else if (toque && estado.verMejora) {
   // Ventana "Mejora de Colmena": Comprar paga, Mejorar sube el nivel; la X o tocar afuera la cierra
   if (dentroZ(MEJ_COMPRAR)) {
@@ -238,6 +265,7 @@ if (j.necesitaElegirClase()) {
   if (hayItem() && tocado(btnEquipar)) j.equipar();
   else if (hayItem() && tocado(btnDescartar)) j.descartar();
   else if (hayItem() && L.cerrada && dentro.apply(null, LAMP.zona)) L.cerrada = false; // tocar el ítem en el humo (o la colmena) vuelve a abrir Comparar
+  else if (eventoVivo && dentroZ(EVT.boton)) { estado.verEvento = true; estado.evtScroll = 0; estado.arrastreEvt = null; } // abre el evento de apertura
   else if (dentroZ(MISION) && j.mision()) { const m = j.cobrarMision(); if (m) estado.misionCobrada = { premio: m.premio, t: 0 }; } // cobrar la misión cumplida
   else if (tocado(btnMejorar) || dentro(CARTEL_ZONA.x1, CARTEL_ZONA.y1, CARTEL_ZONA.x2, CARTEL_ZONA.y2)) estado.verMejora = true;
   else if (!hayItem() && dentro(COLMENA.x1, COLMENA.y1, COLMENA.x2, COLMENA.y2)) { if (j.puedeTocarColmena()) j.tocarColmena(); }
@@ -1843,7 +1871,7 @@ if (sprPoder) {
 {
   const c = FILA(1), carga = j.cargaPoder(), pod = j.poder(), tp = obj("TxtPoderCarga");
   const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40;
-  if (pod && carga < 1 && !estado.verMejora && !j.eligiendo()) {
+  if (pod && carga < 1 && !estado.verMejora && !estado.verEvento && !j.eligiendo()) {
     const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
     for (let y = cy - rad; y < hasta; y += 4) {
       const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
@@ -1860,7 +1888,7 @@ if (sprPoder) {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
   const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
-  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || comparando() || j.eligiendo();
+  const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || !!estado.verEvento || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
     const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
     const vacia = r === undefined || r < 0;
@@ -2600,4 +2628,97 @@ if (eligiendo) {
   }
   if (!ver) tildes.forEach(function (t) { U.mostrar(t, false); });
   if (!ver) checks.forEach(function (o) { U.mostrar(o, false); });
+}
+
+// =====================================================================
+// Evento de apertura (como "Impulso de Apertura de Servidor" de LoM)
+// Botón a la derecha de la pelea con un puntito rojo si hay algo para reclamar. La ventana muestra la lista de la hoja
+// "Evento apertura" (superar etapas → tickets): primero lo que se puede reclamar, después lo que falta y al final lo cobrado.
+// =====================================================================
+{
+  const iconos = runtimeScene.getObjects("SprEvtPremio") || [], sprBoton = obj("SprBtnEvento");
+  const titulos = runtimeScene.getObjects("TxtEvtFila") || [], barras = runtimeScene.getObjects("TxtEvtBarra") || [];
+  const cantidades = runtimeScene.getObjects("TxtEvtCant") || [], estados = runtimeScene.getObjects("TxtEvtEstado") || [];
+  const otrasVentanas = !!estado.verMejora || !!estado.verAuto || comparando() || j.eligiendo();
+  const ver = !!estado.verEvento && eventoVivo, verBoton = eventoVivo && !ver && !otrasVentanas;
+  const encima = obj("DibujoFicha") || pintorArriba;
+  const circulo = function (p, x, y, r, c, op) { if (p && p.drawCircle) { p.setFillColor(c); p.setFillOpacity(op === undefined ? 255 : op); p.drawCircle(x, y, r); } };
+  const TAM_PREMIO = { ticketsCompanero: [224, 224], ticketsHabilidad: [224, 224], ticketsTiempo: [224, 224], oro: [172, 174], diamantes: [183, 159] };
+  const ponerPremio = function (o, premio, cx, cy, lado) {
+    if (!o) return;
+    if (o.__anim !== premio) { o.__anim = premio; o.setAnimationName(premio); }
+    const n = TAM_PREMIO[premio] || [224, 224], e = lado / Math.max(n[0], n[1]);
+    U.mostrar(o, true); o.setScale(e); o.setX(cx - n[0] / 2 * e); o.setY(cy - n[1] / 2 * e);
+  };
+  iconos.forEach(function (o) { U.mostrar(o, false); });
+  // ---- botón (el ícono definitivo lo hace Agustin: boton_evento.png) ----
+  const B_ = EVT.boton, bcx = (B_.x1 + B_.x2) / 2, bcy = (B_.y1 + B_.y2) / 2;
+  U.mostrar(sprBoton, verBoton); U.mostrar(obj("TxtEvtBoton"), verBoton);
+  if (verBoton) {
+    if (sprBoton) { const e = (B_.x2 - B_.x1) / Math.max(sprBoton.getWidth() / sprBoton.getScale(), 1); sprBoton.setScale(e); sprBoton.setX(B_.x1); sprBoton.setY(B_.y1); }
+    else {
+      circulo(pintorArriba, bcx, bcy, 34, "95;45;20");
+      circulo(pintorArriba, bcx, bcy, 30, "150;80;200");
+      circulo(pintorArriba, bcx, bcy - 6, 22, "190;130;235");
+      ponerPremio(iconos[0], "ticketsCompanero", bcx, bcy, 46);
+    }
+    U.centrarEn(obj("TxtEvtBoton"), "Evento", bcx, B_.y2 + 10);
+    if (j.eventoParaCobrar() > 0) { circulo(encima, B_.x2 - 6, B_.y1 + 6, 11, "255;255;255"); circulo(encima, B_.x2 - 6, B_.y1 + 6, 9, "230;40;30"); }
+  }
+  // ---- ventana ----
+  ["TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX"].forEach(function (n) { U.mostrar(obj(n), ver); });
+  [titulos, barras, cantidades, estados].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+  estado.evtFilas = [];
+  if (ver) {
+    const V = EVT.ventana, Li = EVT.lista, cx = (V.x1 + V.x2) / 2;
+    U.rect(pintorArriba, 0, 0, 720, 1280, "0;0;0", 140); // oscurece lo de atrás
+    // marco de madera, cartel violeta arriba (como el de LoM) y fondo de pergamino para la lista
+    U.rect(pintorArriba, V.x1, V.y1, V.x2, V.y2, "95;55;25");
+    U.rect(pintorArriba, V.x1 + 6, V.y1 + 6, V.x2 - 6, V.y2 - 6, "150;95;45");
+    U.rect(pintorArriba, V.x1 + 12, V.y1 + 12, V.x2 - 12, V.y1 + 128, "120;70;170");
+    U.rect(pintorArriba, V.x1 + 12, V.y1 + 12, V.x2 - 12, V.y1 + 60, "150;95;200");
+    U.rect(pintorArriba, V.x1 + 12, Li.y1 - 8, V.x2 - 12, V.y2 - 12, "235;215;170");
+    U.centrarEn(obj("TxtEvtTitulo"), "Evento de apertura", cx, V.y1 + 42);
+    U.centrarEn(obj("TxtEvtSub"), "¡Superá etapas y ganá tickets!", cx, V.y1 + 82);
+    const ms = j.eventoRestante(AHORA), d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, mi = Math.floor(ms / 60000) % 60, se = Math.floor(ms / 1000) % 60;
+    U.centrarEn(obj("TxtEvtReloj"), "Termina en " + d + "d " + h + "h " + mi + "m " + se + "s", cx, V.y1 + 112);
+    // botón cerrar
+    const C = EVT.cerrar, ccx = (C.x1 + C.x2) / 2, ccy = (C.y1 + C.y2) / 2;
+    circulo(encima, ccx, ccy, 30, "95;45;20"); circulo(encima, ccx, ccy, 26, "220;60;45");
+    U.centrarEn(obj("TxtEvtX"), "X", ccx, ccy);
+    // filas: listas para reclamar, después las que faltan, al final las cobradas
+    const orden = [];
+    ["listo", "falta", "cobrado"].forEach(function (e) { for (let i = 0; i < j.eventoApertura.length; i++) if (j.estadoEvento(i) === e) orden.push(i); });
+    let k = 0;
+    orden.forEach(function (i, pos) {
+      const y = Li.y1 + pos * EVT.paso - (estado.evtScroll || 0);
+      if (y < Li.y1 - 1 || y + EVT.fila > Li.y2 + 1 || k >= titulos.length) return; // solo las filas enteras
+      const ev = j.eventoApertura[i], est = j.estadoEvento(i), x1 = Li.x1 + 10, x2 = Li.x2 - 10;
+      U.rect(encima, x1, y, x2, y + EVT.fila, "190;150;100");
+      U.rect(encima, x1 + 3, y + 3, x2 - 3, y + EVT.fila - 3, est === "cobrado" ? "225;210;180" : "250;235;200");
+      // casillero dorado con el ticket y la cantidad
+      U.rect(encima, x1 + 10, y + 9, x1 + 96, y + 95, "150;100;20");
+      U.rect(encima, x1 + 13, y + 12, x1 + 93, y + 92, "240;190;50");
+      ponerPremio(iconos[k], ev.premio, x1 + 53, y + 50, 70);
+      const tc = cantidades[k]; U.mostrar(tc, true); U.texto(tc, j.formato(ev.premioCantidad));
+      if (tc) { const a = tc.getAABB(); tc.setX(x1 + 92 - (a.max[0] - a.min[0])); tc.setY(y + 64); }
+      // texto y barrita 0/1
+      const tt = titulos[k]; U.mostrar(tt, true); U.texto(tt, ev.texto); if (tt) { tt.setX(x1 + 112); tt.setY(y + 14); }
+      const hecho = est !== "falta";
+      U.rect(encima, x1 + 112, y + 60, x1 + 352, y + 84, "95;75;60");
+      if (hecho) U.rect(encima, x1 + 114, y + 62, x1 + 350, y + 82, "110;200;60");
+      const tb = barras[k]; U.mostrar(tb, true); U.centrarEn(tb, hecho ? "1/1" : "0/1", x1 + 232, y + 72);
+      // estado a la derecha: No completado / Reclamar (botón verde) / Reclamado
+      const te = estados[k], bx1 = x1 + 372, bx2 = x2 - 12, ecx = (bx1 + bx2) / 2, ecy = y + EVT.fila / 2;
+      U.mostrar(te, true);
+      if (est === "listo") {
+        const late = 0.5 + 0.5 * Math.sin((estado.tiempo || 0) * 6);
+        U.rect(encima, bx1, ecy - 26, bx2, ecy + 26, "60;120;30");
+        U.rect(encima, bx1 + 3, ecy - 23, bx2 - 3, ecy + 23, "110;200;60", 215 + Math.round(40 * late));
+        U.centrarEn(te, "Reclamar", ecx, ecy); U.ponerColor(te, "255;255;255");
+        estado.evtFilas.push({ i: i, boton: { x1: bx1, y1: ecy - 30, x2: bx2, y2: ecy + 30 } });
+      } else { U.centrarEn(te, est === "cobrado" ? "Reclamado ✓" : "No completado", ecx, ecy); U.ponerColor(te, est === "cobrado" ? "90;150;50" : "110;75;45"); }
+      k++;
+    });
+  }
 }

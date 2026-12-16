@@ -64,6 +64,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         misHabilidades: null, // [{ nivel (0 = no la tenés), copias }] una por habilidad de B.habilidades
         misCompaneros: null,  // [{ nivel (0 = no lo tenés), copias }] uno por compañero de B.companeros (copias = fragmentos)
         tiradas: null,   // { companeros, habilidades }: tiradas hechas en cada tienda (suben su nivel)
+        eventoInicio: 0, eventoCobrados: [], // evento de apertura: cuándo empezó (ms) y qué premios ya se cobraron
         mision: 0,       // n° de la misión actual de la cadena (hoja Misiones)
         misionRepetida: null, // pasada la última: la misión repetida en curso, con su meta fija (ej. Nv.123)
         misionDesde: 0,  // cuánto marcaba su contador cuando empezó (las "xN" cuentan desde ahí)
@@ -1430,6 +1431,32 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.nombrePremio = function (premio) {
     return { oro: "oro", diamantes: "diamantes", ticketsCompanero: "tickets de compañero", ticketsHabilidad: "tickets de habilidad", ticketsTiempo: "tickets de tiempo" }[premio] || premio;
   };
+
+  // ------------------------------------------------------------ Evento de apertura (como "Impulso de Apertura de Servidor" de LoM)
+  // Lista fija (hoja Evento apertura): superar etapas da tickets. Cada premio se cobra una vez, tocando "Reclamar".
+  // Dura P.eventoAperturaDias desde la primera vez que se juega (hora real: "ahora" en ms, lo pasa la pantalla).
+  const EVT = B.eventoApertura || [];
+  j.eventoApertura = EVT;
+  j.estadoEvento = function (i) { // "falta", "listo" (se puede reclamar) o "cobrado"
+    if (!EVT[i]) return null;
+    if ((g.eventoCobrados || []).indexOf(i) >= 0) return "cobrado";
+    return g.etapaMaxima >= EVT[i].etapa ? "listo" : "falta";
+  };
+  j.eventoParaCobrar = function () { let n = 0; for (let i = 0; i < EVT.length; i++) if (j.estadoEvento(i) === "listo") n++; return n; };
+  j.cobrarEvento = function (i) {
+    if (j.estadoEvento(i) !== "listo") return null;
+    g.eventoCobrados = (g.eventoCobrados || []).concat([i]);
+    j.darPremio(EVT[i].premio, EVT[i].premioCantidad);
+    anotar("¡Evento de apertura! +" + j.formato(EVT[i].premioCantidad) + " " + j.nombrePremio(EVT[i].premio));
+    return EVT[i];
+  };
+  // milisegundos que le quedan al evento (la primera vez que se pregunta, empieza a correr)
+  j.eventoRestante = function (ahora) {
+    if (!EVT.length) return 0;
+    if (!(g.eventoInicio > 0)) g.eventoInicio = ahora;
+    return Math.max(0, g.eventoInicio + (P.eventoAperturaDias || 14) * 86400000 - ahora);
+  };
+  j.eventoActivo = function (ahora) { return j.eventoRestante(ahora) > 0; };
 
   function anotar(texto) {
     j.registro.push(texto);

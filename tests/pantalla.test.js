@@ -525,6 +525,25 @@ console.log("Animación de habilidades y poderes:");
   g.mision = gdjs.abeja.BALANCE.misiones.length; g.misionRepetida = null; frame();
   check(!oculto("TxtMision") && txt("TxtMision") === "La abeja llega al Nv." + (g.nivel + 1) && txt("TxtMisionPremio") === "10", "pasada la 30 sigue con misiones repetidas: " + txt("TxtMision"));
 }
+{ // Evento de apertura: botón a la derecha de la pelea, ventana con la lista y "Reclamar"
+  tocar("BtnReiniciar"); frame();
+  const je = gdjs.abeja.ui.estado().juego, g = je.guardado, est = gdjs.abeja.ui.estado();
+  check(!oculto("TxtEvtBoton") && txt("TxtEvtBoton") === "Evento", "el botón del evento aparece al lado de la pelea");
+  tocarEn(670, 280);
+  check(est.verEvento && !oculto("TxtEvtTitulo") && txt("TxtEvtFila") === "Superar Normal 2-5" && txt("TxtEvtEstado") === "No completado" && txt("TxtEvtCant") === "30", "tocarlo abre la ventana: Superar Normal 2-5 → 30, No completado");
+  const nFilas = actual.objetos.TxtEvtFila.filter((o) => !o.oculto).length;
+  check(nFilas === 5 && oculto("TxtEvtBoton"), "se ven 5 filas enteras y el botón se esconde (" + nFilas + ")");
+  g.etapaMaxima = 25; frame();
+  check(txt("TxtEvtEstado") === "Reclamar" && txt("TxtEvtEstado", 1) === "Reclamar" && txt("TxtEvtEstado", 2) === "No completado", "con Normal 3-5 vencida: 2 para reclamar arriba");
+  const tic = g.tickets.habilidades; tocarEn(560, 440 + 52);
+  check(g.tickets.habilidades === tic + 30 && je.estadoEvento(0) === "cobrado" && txt("TxtEvtFila") === "Superar Normal 3-5", "Reclamar da 30 tickets de habilidad y la fila cobrada baja al final");
+  presionado = true; cursor = [300, 900]; frame(); cursor = [300, 600]; frame(); presionado = false; soltado = true; frame();
+  check(est.evtScroll > 0 && est.verEvento, "la lista se arrastra con el dedo y no se cierra");
+  tocarEn(360, 1110);
+  check(!est.verEvento && !oculto("TxtEvtBoton"), "la X cierra la ventana");
+  g.eventoInicio = Date.now() - 15 * 86400000; frame();
+  check(oculto("TxtEvtBoton"), "pasados los 14 días el botón desaparece");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 

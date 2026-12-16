@@ -470,5 +470,19 @@ for (let c = 1; c < B.clases.length; c++) {
     }
   }
 }
+{ // Evento de apertura (capturas de LoM de Agustin, con los nombres de nuestras dificultades)
+  console.log("Evento de apertura:");
+  const e = nuevo(31), g = e.guardado, EV = B.eventoApertura;
+  check(EV.length === 58 && EV[0].texto === "Superar Normal 2-5" && EV[0].etapa === 15 && EV[0].premio === "ticketsHabilidad" && EV[0].premioCantidad === 30, "58 premios; el 1.º: Superar Normal 2-5 → 30 tickets de habilidad");
+  check(EV.some((x) => x.texto === "Superar Medio 2-10" && x.etapa === 120) && EV.some((x) => x.texto === "Superar Infinito 10-10" && x.etapa === 1000), "Difícil de LoM = Medio, Abismo IV = Infinito");
+  check(EV.every((x, i) => i === 0 || x.etapa > EV[i - 1].etapa), "van en orden de etapa");
+  check(e.estadoEvento(0) === "falta" && e.cobrarEvento(0) === null, "sin superar la etapa no se cobra");
+  g.etapaMaxima = 15; const t = g.tickets.habilidades;
+  check(e.estadoEvento(0) === "listo" && e.eventoParaCobrar() === 1 && e.cobrarEvento(0) && g.tickets.habilidades === t + 30, "superada Normal 2-5 se cobra una vez: +30 tickets");
+  check(e.estadoEvento(0) === "cobrado" && e.cobrarEvento(0) === null && e.eventoParaCobrar() === 0, "no se cobra dos veces");
+  const ahora = 1e12;
+  check(e.eventoActivo(ahora) && Math.abs(e.eventoRestante(ahora + 86400000) - 13 * 86400000) < 1, "dura " + B.parametros.eventoAperturaDias + " días desde la primera vez");
+  check(!e.eventoActivo(ahora + 14 * 86400000), "pasados los 14 días termina");
+}
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);
