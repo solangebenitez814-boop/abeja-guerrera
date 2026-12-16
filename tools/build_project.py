@@ -152,6 +152,16 @@ def piezas_skins(pieza, prefijo=""):
             if f.startswith("abeja_") and f.endswith(sufijo)]
 
 
+def cuadros_skins():
+    """Animación por cuadros (Gemini, pedido de Macarena 16-dic): gdevelop/arte/animacion/video/abeja_<skin>_<quieto|golpe|caminar>_N.png
+    (224 px). Una animación por cuadro: v_<skin>_<tipo>_<N> (la pantalla elige el cuadro)."""
+    carpeta = os.path.join(ARTE, "animacion", "video")
+    if not os.path.isdir(carpeta):
+        return []
+    return [("v_" + f[len("abeja_"):-4], "animacion/video/" + f) for f in sorted(os.listdir(carpeta))
+            if f.startswith("abeja_") and f.endswith(".png")]
+
+
 def skins_abeja():
     """Skins de la abeja: 'base' primero y después cada abeja_<algo>.png que exista (aventurera, mago,
     mago_luz_50 … mago_oscuridad_despertar, y las viejas mago_15/30/70). Animación = nombre sin 'abeja_'."""
@@ -372,7 +382,7 @@ def main():
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")] + [(f"f{k:02d}", f"fondo_mapa_{k:02d}.jpg") for k in range(1, 11)], 0, 0, 0, 2),  # debajo de todo; 2 copias seguidas para que el fondo se mueva al caminar; uno por mapa (f01..f10)
-                 ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []) + piezas_skins("cuerpo", "cuerpo_"), 110, 330),
+                 ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []) + piezas_skins("cuerpo", "cuerpo_") + cuadros_skins(), 110, 330),
                  # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
                  ("SprClon", skins_abeja(), -500, -500, 7),  # Abeja Espejo: clon brillante adelante de la abeja (como el "Ataque Clon" de LoM)
                  ("SprAbejaAlas", [("alas", "abeja_alas.png")] + piezas_skins("alas"), -500, -500, 3),  # otras evoluciones en piezas: anim = nombre de la skin
