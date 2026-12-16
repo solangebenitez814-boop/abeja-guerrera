@@ -65,7 +65,8 @@ if (toque && !arrastro) {
   if (dentro(SALIR)) { estado.tecAviso = ""; estado.tecScroll = undefined; return U.irA(runtimeScene, "Pueblo"); }
   const t = mejoras.filter(function (x) { return seVe(nodo(x)) && dentro(nodo(x)); })[0];
   if (t) { estado.tecElegida = t.n; estado.tecAviso = ""; elegida = t; }
-  else if (dentro(BOTON) && elegida) { const r = j.mejorarTec(elegida); avisar(r || "¡" + elegida.nombre + " mejorada!"); }
+  else if (dentro(BOTON) && j.investigando()) { const t = j.investigando(), r = j.terminarTecYa(); avisar(r || "¡" + t.nombre + " lista!"); }
+  else if (dentro(BOTON) && elegida) { const r = j.mejorarTec(elegida); avisar(r || "Investigando " + elegida.nombre + "…"); }
 }
 
 // ---------- Texto del efecto de una mejora ----------
@@ -73,8 +74,18 @@ const ATR = {}; (A.BALANCE.atributos || []).forEach(function (a) { ATR[a.codigo]
 const efecto = function (t, valor) {
   if (t.codigo === "piquetasMax") return "+" + f(valor) + " piquetas máximas en la mina";
   if (t.codigo === "ambarExtra") return "+" + Math.round(valor * 100) + " % de ámbar en la mina";
-  if (t.codigo === "piquetaVelocidad") return "Piquetas se recargan +" + Math.round(valor * 100) + " % más rápido";
-  if (t.codigo === "oroExtra") return "+" + Math.round(valor * 100) + " % de oro en la pelea";
+  if (t.codigo === "piquetaVelocidad") return "Vel. de obtención de piquetas +" + Math.round(valor * 100) + " %";
+  const pc = function (v) { return f(Math.round(v * 100)) + " %"; };
+  if (t.codigo === "oroExtra") return "Recompensas por estar en línea +" + pc(valor);
+  if (t.codigo === "hpBasica") return "Vida básica +" + pc(valor);
+  if (t.codigo === "atkBasica") return "Ataque básico +" + pc(valor);
+  if (t.codigo === "defBasica") return "Defensa básica +" + pc(valor);
+  if (t.codigo === "velInvestigacion") return "Vel. de investigación +" + pc(valor);
+  if (t.codigo === "velCompaneros") return "Vel. ATK de compañeros +" + pc(valor);
+  if (t.codigo === "atributo") return "Daño de compañeros +" + pc(valor);
+  if (t.codigo === "danoHab") return "Daño de habilidades +" + pc(valor);
+  if (t.codigo === "offlineExtra") return "Recompensas fuera de línea +" + pc(valor) + " (próximamente)";
+  if (t.codigo === "offlineHoras") return "Tiempo de ganancias fuera de línea +" + f(valor) + " h (próximamente)";
   const a = ATR[t.codigo] || { nombre: t.codigo, tipo: "%" };
   return a.nombre + " +" + (a.tipo === "%" ? Math.round(valor * 1000) / 10 + " %" : f(valor));
 };
@@ -83,14 +94,8 @@ const efecto = function (t, valor) {
 // Máquina de arriba (el dibujo o una cúpula hecha con formas) y ámbar
 // =====================================================================
 R(0, 0, 720, 1280, "215;190;150"); // fondo de toda la pantalla
-if (!obj("SprFondoTec")) {
-  R(0, 0, 720, 300, "90;80;70"); R(0, 0, 720, 30, "60;52;45");
-  R(70, 30, 650, 220, "55;50;45"); R(80, 40, 640, 210, "120;90;30");                       // pantalla de la máquina
-  circulo(360, 200, 150, "255;190;40"); circulo(360, 200, 120, "255;220;110");               // cúpula de miel brillante
-  for (let k = 0; k < 4; k++) R(220 + k * 80, 70 + (k % 2) * 30, 236 + k * 80, 210, "255;240;180", 120);
-  R(60, 200, 660, 300, "200;110;50"); R(60, 200, 660, 216, "235;150;80");                    // base naranja
-  R(290, 220, 430, 300, "70;65;60"); R(305, 232, 415, 268, "120;200;120");                   // panel de control
-  circulo(330, 284, 10, "220;60;50"); circulo(390, 284, 10, "60;170;120");
+if (!obj("SprFondoTec")) { // lugar libre para el dibujo de la máquina (fondo_tecnologia.jpg): mientras, un marco liso
+  R(0, 0, 720, 300, "120;95;65"); R(10, 10, 710, 290, "170;140;100");
 }
 {
   const x = 20, y = 20;
@@ -136,6 +141,7 @@ U.centrarEn(obj("TxtTecTitulo"), "Centro de Tecnología de la Reina Abeja", 360,
       if (ic.__anim !== anim) { ic.__anim = anim; ic.setAnimationName(anim); }
       ubicar(ic, c.cx - 40, c.cy - 46, 80 / 128);
     } else { circulo(c.cx, c.cy - 8, 22, abierta || lleno ? "250;235;200" : "180;175;170"); }
+    if (j.investigando() === t) { circulo(c.cx, c.cy, RADIO - 8, "90;170;60"); } // la que se está investigando, en verde
     U.mostrar(niveles[i], true); U.centrarEn(niveles[i], n + "/" + t.niveles, c.cx, c.cy + 28);
     U.mostrar(maxs[i], lleno); if (lleno) U.centrarEn(maxs[i], "MAX", c.cx, c.cy - RADIO - 6);
     U.mostrar(nombres[i], true); U.centrarEn(nombres[i], t.nombre, c.cx, c.cy + RADIO + 16);
@@ -153,14 +159,17 @@ U.centrarEn(obj("TxtTecTitulo"), "Centro de Tecnología de la Reina Abeja", 360,
   const t = elegida;
   if (t) {
     const n = j.nivelTec(t), lleno = n >= t.niveles;
-    U.centrarEn(obj("TxtTecDetNombre"), t.nombre + "   Nv " + n + "/" + t.niveles, 360, 1010);
+    const inv = j.investigando() === t, hms = function (sg) { sg = Math.ceil(sg); const d = function (x) { return String(x).padStart(2, "0"); }; return Math.floor(sg / 3600) + ":" + d(Math.floor(sg / 60) % 60) + ":" + d(sg % 60); };
+    U.centrarEn(obj("TxtTecDetNombre"), t.nombre + "   Nv " + n + "/" + t.niveles + (lleno ? "" : "   Tiempo " + hms(inv ? j.restaTec() : j.tiempoTec(t))), 360, 1010);
     R(40, 1036, 680, 1124, "220;210;190");
     U.centrarEn(obj("TxtTecDetEfecto"), (lleno ? "Ahora: " : "Próximo nivel: ") + efecto(t, t.valor * (lleno ? n : n + 1)) + (n > 0 && !lleno ? "\nAhora: " + efecto(t, t.valor * n) : ""), 360, 1080);
   }
   // botón (verde = se puede; gris = no)
   const b = BOTON;
   let texto, activo;
-  if (!t || j.nivelTec(t) >= t.niveles) { texto = "MAX"; activo = false; }
+  const inv = j.investigando();
+  if (inv) { const d = j.diamantesTec(); texto = "Terminar ya\n" + f(d) + " diamantes"; activo = j.guardado.diamantes >= d; }
+  else if (!t || j.nivelTec(t) >= t.niveles) { texto = "MAX"; activo = false; }
   else if (!j.tecAbierta(t)) { texto = "Bloqueada"; activo = false; }
   else { const costo = j.costoTec(t); texto = "Mejorar\n" + f(costo) + " ámbar"; activo = m.ambar >= costo; }
   R(b.x1, b.y1, b.x2, b.y2, "90;60;20"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? "245;180;40" : "150;150;150");

@@ -246,6 +246,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.avanzar = function (dt) {
     if (j.eligiendo()) return; // pausa hasta elegir clase o camino
     j.minaAvanzar(dt); // piquetas que se recargan y excavación automática
+    j.tecAvanzar(dt);  // investigación del Centro de Tecnología
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
     // los filtros se vende solo; si cumple y es mejor, se frena y espera que equipes o descartes
@@ -321,7 +322,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const k = comp[i];
       if (k === undefined || k < 0) continue;
       j._timerCompaneros[i] = (j._timerCompaneros[i] || 0) + dt;
-      const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad);
+      const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad * (1 + (j.bonosTecnologia().velCompaneros || 0))); // Centro de Tecnología
       while (j._timerCompaneros[i] >= intervaloComp && j.monstruosRestantes > 0) {
         j._timerCompaneros[i] -= intervaloComp;
         pegarAlMonstruo(j.danoCompanero(k), "comp", "companero", i); // i = lugar del compañero (para la animación)
@@ -1291,7 +1292,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
-    let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
+    const TB = j.bonosTecnologia(); // Centro de Tecnología: vida, ataque y defensa básicos (los de la abeja sin equipo)
+    let hp = P.abejaHp * (1 + (TB.hpBasica || 0)), atk = P.abejaAtk * (1 + (TB.atkBasica || 0)), def = P.abejaDef * (1 + (TB.defBasica || 0));
     const X = {}; // extras del equipo, por código de atributo
     for (let i = 0; i < g.equipo.length; i++) {
       const it = g.equipo[i] = arreglarItem(g.equipo[i]);
@@ -1483,27 +1485,56 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.minaProxima = function () { const m = j.mina(); return m.piquetas >= j.minaPiquetasMax() ? 0 : Math.max(0, (P.minutosPorPiqueta || 3) * 60 / (1 + (j.bonosTecnologia().piquetaVelocidad || 0)) - (m.timer || 0)); };
 
   // ------------------------------------------------------------ Centro de Tecnología de la Reina Abeja (como el de LoM)
-  // Un árbol largo de mejoras (hoja Tecnologia). Cada mejora sube de nivel pagando ámbar de la mina y suma su atributo.
-  // Se abre cuando las que pide están al máximo.
+  // Un árbol largo de mejoras (hoja Tecnologia, fichas de LoM). Cada nivel se paga con ámbar de la mina y después
+  // se investiga un rato (una mejora a la vez, como LoM). Se abre cuando las que pide están al máximo.
   const TEC = B.tecnologia || [];
   j.TECNOLOGIA = TEC;
-  j.tec = function () { if (!g.tecnologia) g.tecnologia = { niveles: {} }; return g.tecnologia; };
+  j.tec = function () { if (!g.tecnologia) g.tecnologia = { niveles: {}, investigando: null }; return g.tecnologia; };
   j.nivelTec = function (t) { return j.tec().niveles[t.n] || 0; };
   j.costoTec = function (t) { const n = j.nivelTec(t); return n >= t.niveles ? 0 : Math.round(t.costo * Math.pow(1 + t.crecimiento, n)); };
+  j.velInvestigacion = function () { return 1 + (j.bonosTecnologia().velInvestigacion || 0); };
+  // segundos de investigación del próximo nivel (ya con la velocidad de investigación)
+  j.tiempoTec = function (t) { return (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)) / j.velInvestigacion(); };
   j.tecAbierta = function (t) {
     return t.pide.every(function (n) { const o = TEC.filter(function (x) { return x.n === n; })[0]; return !o || j.nivelTec(o) >= o.niveles; });
   };
+  j.investigando = function () { const i = j.tec().investigando; return i ? TEC.filter(function (t) { return t.n === i.n; })[0] : null; };
+  j.restaTec = function () { const i = j.tec().investigando; return i ? i.resta / j.velInvestigacion() : 0; }; // segundos reales que faltan
+  function terminarTec() {
+    const T = j.tec(), t = j.investigando();
+    T.investigando = null;
+    if (!t) return;
+    T.niveles[t.n] = j.nivelTec(t) + 1;
+    j._bonosTec = null;
+    j.calcularStats();
+    anotar("¡Tecnología lista: " + t.nombre + " Nv " + T.niveles[t.n] + "!");
+  }
   // devuelve "" si se pudo, o el motivo
   j.mejorarTec = function (t) {
     if (j.nivelTec(t) >= t.niveles) return "Ya está al máximo";
     if (!j.tecAbierta(t)) return "Primero completá las mejoras de arriba";
+    if (j.tec().investigando) return "Ya se está investigando " + j.investigando().nombre;
     const costo = j.costoTec(t), m = j.mina();
     if (m.ambar < costo) return "Te falta ámbar: cavá en la Mina de las Termitas";
     m.ambar -= costo;
-    j.tec().niveles[t.n] = j.nivelTec(t) + 1;
-    j._bonosTec = null;
-    j.calcularStats();
+    const seg = (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)); // en segundos "sin velocidad"
+    j.tec().investigando = { n: t.n, resta: seg };
+    if (seg <= 0) terminarTec();
     return "";
+  };
+  // terminar ya con diamantes (como la espera de la colmena: diamantes por minuto que falta)
+  j.diamantesTec = function () { return j.tec().investigando ? Math.max(1, Math.ceil(j.restaTec() / 60 * (P.diamantesPorMinuto || 1))) : 0; };
+  j.terminarTecYa = function () {
+    const d = j.diamantesTec();
+    if (!d) return "No hay nada investigándose";
+    if (g.diamantes < d) return "Te faltan diamantes";
+    g.diamantes -= d; terminarTec(); return "";
+  };
+  j.tecAvanzar = function (dt) {
+    const i = g.tecnologia && g.tecnologia.investigando;
+    if (!i) return;
+    i.resta -= dt * j.velInvestigacion();
+    if (i.resta <= 0) terminarTec();
   };
   j.bonosTecnologia = function () {
     if (j._bonosTec) return j._bonosTec;

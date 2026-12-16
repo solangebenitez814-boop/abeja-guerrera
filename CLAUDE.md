@@ -61,7 +61,7 @@ Leé esto entero antes de tocar el repo. Es todo lo que hace falta saber del jue
 | Mazmorras | `src/mazmorras.js` | Cámara de Mazmorras (como la Cámara del Oro de LoM): tarjetas con llaves del día, (i) y botón. Todavía sin pelea propia. |
 | Pueblo | `src/pueblo.js` | Pueblo (como el de LoM): mapa con 8 lugares (la Mina de las Termitas y el Centro de Tecnología de la Reina Abeja los pidió ella), cada uno con edificio y cartel. La mina y el centro están abiertos; los demás dicen "Próximamente". Arte: `fondo_pueblo.jpg`, `zona_01..08.png`, `nav_pueblo.png` (prompts en `docs/arte/prompts_pueblo.md`). |
 | Mina | `src/mina.js` | Mina de las Termitas (como la mina de LoM): grilla de bloques que se cava con piqueta (se recargan), taladro y dinamita; da ámbar. Hoja **Mina** y parámetros de piquetas. |
-| Tecnologia | `src/tecnologia.js` | Centro de Tecnología de la Reina Abeja: árbol largo de 37 mejoras (misma forma y niveles que el de LoM) que se pagan con ámbar y suben la ficha. Hoja **Tecnologia**. |
+| Tecnologia | `src/tecnologia.js` | Centro de Tecnología de la Reina Abeja: árbol largo de 37 mejoras con la forma, niveles y efectos de las fichas de LoM que pasó ella (columna L de la hoja). Se pagan con ámbar, se investigan con reloj (una a la vez, terminar ya con diamantes) y suben la ficha (vida/ataque/defensa básicos, etc.). Nombres y arte: provisorios, ella pone los suyos. Las 3 de "fuera de línea" todavía no hacen nada. Hoja **Tecnologia**. |
 
 Los nombres de escena van **sin ñ ni tildes**. La pelea sigue corriendo en todas las escenas.
 

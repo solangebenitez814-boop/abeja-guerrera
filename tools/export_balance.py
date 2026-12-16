@@ -345,18 +345,19 @@ def main(xlsx_path):
     table("mina", "Mina de las Termitas: bloques (como la mina de LoM)", "Mina",
           "bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m", mina)
     # Centro de Tecnología de la Reina Abeja (como el de LoM): un árbol largo de mejoras
-    codigos = {a["codigo"] for a in atrs} | {"piquetasMax", "ambarExtra", "piquetaVelocidad", "oroExtra"}
+    codigos = {a["codigo"] for a in atrs} | {"piquetasMax", "ambarExtra", "piquetaVelocidad", "oroExtra", "hpBasica", "atkBasica", "defBasica", "velInvestigacion", "velCompaneros", "offlineExtra", "offlineHoras"}
     tec = []
     for r in wb["Tecnologia"].iter_rows(min_row=2, values_only=True):
         if not isinstance(r[0], int):
             break
         if r[2] not in codigos:
-            sys.exit(f"Tecnologia: el atributo '{r[2]}' de {r[1]} no existe (hoja Atributos, piquetasMax, ambarExtra, piquetaVelocidad u oroExtra)")
-        pide = [int(x) for x in str(r[7] or "").replace(" ", "").replace(".0", "").split(",") if x]
+            sys.exit(f"Tecnologia: el atributo '{r[2]}' de {r[1]} no existe (hoja Atributos o uno especial: ver la nota de la hoja)")
+        pide = [int(x) for x in str(r[8] or "").replace(" ", "").replace(".0", "").split(",") if x]
         tec.append({"n": r[0], "nombre": r[1], "codigo": r[2], "valor": num(r[3]), "niveles": num(r[4]),
-                    "costo": num(r[5]), "crecimiento": num(r[6]), "pide": pide, "fila": num(r[8]), "x": num(r[9])})
+                    "costo": num(r[5]), "crecimiento": num(r[6]), "minutos": num(r[7]), "pide": pide, "fila": num(r[9]), "x": num(r[10]),
+                    "efecto": r[11] or ""})
     table("tecnologia", "Centro de Tecnología de la Reina Abeja: mejoras (como LoM)", "Tecnologia",
-          "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo, n° que pide al máximo, fila y lugar x en el árbol", tec)
+          "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM", tec)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")

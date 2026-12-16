@@ -509,26 +509,32 @@ for (let c = 1; c < B.clases.length; c++) {
 
   console.log("Centro de Tecnología:");
   const T = e.TECNOLOGIA, t = (n) => T.find((x) => x.n === n);
-  check(T.length === 37 && t(1).nombre === "Mil Patitas" && t(1).niveles === 1 && t(35).niveles === 999, "37 mejoras con los niveles de las capturas de LoM (1/1 arriba, 999 al final)");
-  check(e.tecAbierta(t(1)) && !e.tecAbierta(t(2)), "solo la primera está abierta");
+  const listo = (x) => { const r = e.mejorarTec(x); if (r) return r; e.tecAvanzar(1e9); return ""; }; // paga e investiga hasta el final
+  check(T.length === 37 && t(1).efecto.startsWith("Mil Brazos") && t(30).niveles === 40 && t(37).niveles === 999, "37 mejoras con los niveles de las fichas de LoM");
+  check(e.tecAbierta(t(1)) && !e.tecAbierta(t(2)) && !e.tecAbierta(t(3)), "solo la primera está abierta");
   m.ambar = 0;
   check(e.mejorarTec(t(1)).includes("ámbar"), "sin ámbar no se mejora");
-  m.ambar = 1e9; const vel = e.stats.velocidad;
-  check(e.mejorarTec(t(1)) === "" && e.nivelTec(t(1)) === 1 && e.stats.velocidad > vel * 1.14, "Mil Patitas: Vel. ATK +15 % (como Mil Brazos de LoM)");
-  check(e.mejorarTec(t(1)).includes("máximo") && e.tecAbierta(t(2)) && e.tecAbierta(t(3)), "al máximo abre las dos de abajo");
-  const def0 = e.stats.def; e.mejorarTec(t(5));
-  check(!e.tecAbierta(t(5)) && e.stats.def === def0, "una de más abajo sigue cerrada");
-  const max0 = e.minaPiquetasMax(); while (e.mejorarTec(t(3)) === "") {}
-  check(e.minaPiquetasMax() === max0 + t(3).valor * t(3).niveles, t(3).nombre + ": más piquetas máximas (" + e.minaPiquetasMax() + ")");
-  while (e.mejorarTec(t(2)) === "") {} while (e.mejorarTec(t(5)) === "") {}
-  check(e.nivelTec(t(5)) === 5 && e.stats.def > def0 * 1.09, "Caparazón de Cera al máximo: defensa +10 %");
-  check(Math.abs(e.costoTec(t(4)) - t(4).costo) < 1 && e.mejorarTec(t(4)) === "" && Math.abs(e.costoTec(t(4)) - Math.round(t(4).costo * (1 + t(4).crecimiento))) < 1, "cada nivel cuesta " + Math.round(t(4).crecimiento * 100) + " % más");
-  for (let k = 0; k < 200; k++) T.forEach((x) => { if (x.niveles < 100) e.mejorarTec(x); });
+  m.ambar = 1e12; const vel = e.stats.velocidad;
+  check(e.mejorarTec(t(1)) === "" && e.nivelTec(t(1)) === 0 && e.investigando() === t(1), "pagar empieza la investigación (" + Math.round(e.restaTec()) + " s)");
+  check(e.mejorarTec(t(1)).includes("investigando"), "una investigación a la vez");
+  e.tecAvanzar(e.restaTec() + 1);
+  check(e.nivelTec(t(1)) === 1 && !e.investigando() && e.stats.velocidad > vel * 1.14, "terminada: Mil Brazos da Vel. ATK +15 %");
+  check(e.tecAbierta(t(2)) && e.tecAbierta(t(3)), "al máximo abre las dos de abajo");
+  const hp0 = e.stats.hp; while (listo(t(3)) === "") {}
+  check(e.nivelTec(t(3)) === 5 && Math.abs(e.bonosTecnologia().hpBasica - 1) < 1e-9 && e.stats.hp > hp0, "Mejora de Recetas 5/5: Vida básica +100 %");
+  const max0 = e.minaPiquetasMax(); while (listo(t(2)) === "") {} while (listo(t(4)) === "") {}
+  check(e.minaPiquetasMax() === max0 + 10, "Ampliar Almacenes 2/2: piquetas +10 (" + e.minaPiquetasMax() + ")");
+  e.mejorarTec(t(5)); const r1 = e.restaTec(); e.tecAvanzar(1e9);
+  while (listo(t(5)) === "") {} while (listo(t(6)) === "") {} while (listo(t(7)) === "") {} while (listo(t(8)) === "") {}
+  e.mejorarTec(t(9)); const r9 = e.restaTec(), base9 = t(9).minutos * 60;
+  check(Math.abs(r9 - base9 / 1.5) < 1, "Supercerebro 5/5: investiga 50 % más rápido (" + Math.round(r9) + " s en vez de " + base9 + ")");
+  e.guardado.diamantes = 1e6; const d = e.diamantesTec();
+  check(d > 0 && e.terminarTecYa() === "" && e.nivelTec(t(9)) === 1 && e.guardado.diamantes === 1e6 - d, "terminar ya con " + d + " diamantes");
+  for (let k = 0; k < 300; k++) T.forEach((x) => { if (x.niveles < 100) listo(x); });
   check(T.filter((x) => x.niveles < 100).every((x) => e.nivelTec(x) === x.niveles) && e.tecAbierta(t(35)), "se puede completar todo el árbol hasta las de 999");
-  const oro = g.oro; e.guardado.etapa = 5; e.guardado.ola = 1; e.avanzar(0.01);
-  check(e.bonosTecnologia().oroExtra > 0.3, "oro extra de la tecnología: +" + Math.round(e.bonosTecnologia().oroExtra * 100) + " %");
+  check(e.bonosTecnologia().oroExtra > 0.49 && e.bonosTecnologia().velCompaneros > 0.44 && e.bonosTecnologia().danoHab === 0.5, "en línea +50 % oro, compañeros +45 % vel., habilidades +50 % daño");
   const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
-  check(e2.nivelTec(t(1)) === 1 && e2.stats.velocidad > vel * 1.14 && e2.mina().ambar === m.ambar, "se guarda y se carga");
+  check(e2.nivelTec(t(1)) === 1 && e2.nivelTec(t(30)) === 40 && Math.abs(e2.stats.hp / e.stats.hp - 1) < 1e-9 && e2.mina().ambar === m.ambar, "se guarda y se carga");
 }
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);
