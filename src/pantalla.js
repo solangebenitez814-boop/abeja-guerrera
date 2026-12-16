@@ -808,6 +808,9 @@ const PIES = [160, 318]; // punto de los pies en el dibujo de 320x320
 // La base usa los de MOV. Se van sumando de a una: si una skin no está acá (o faltan sus piezas) va como dibujo entero.
 const PIVOTES = {
   aventurera: { hombro: [190, 213], mano: [236, 216], ala: [147, 195], caderaAtras: [144, 272], caderaAdelante: [189, 274] },
+  mago: { hombro: [178, 215], mano: [233, 218], ala: [131, 201], caderaAtras: [141, 264], caderaAdelante: [188, 265] },
+  arquero: { hombro: [174, 210], mano: [244, 209], ala: [157, 181], caderaAtras: [152, 243], caderaAdelante: [198, 244] },
+  espadachin: { hombro: [184, 194], mano: [249, 204], ala: [155, 171], caderaAtras: [145, 248], caderaAdelante: [203, 248] },
 };
 const pivotesDe = function (skin) {
   if (skin === "base") return { hombro: [MOV.hombroX, MOV.hombroY], mano: [MOV.manoPiezaX, MOV.manoPiezaY], ala: [MOV.alaX, MOV.alaY], caderaAtras: [MOV.caderaAtrasX, MOV.caderaY], caderaAdelante: [MOV.caderaAdelanteX, MOV.caderaY] };
@@ -902,7 +905,8 @@ if (sprAbeja) {
       if (o.setAngle) o.setAngle(giro + ang);
       if (o.setOpacity) o.setOpacity(op);
     };
-    ponerSobreAbeja(13, g.equipo[espacioDe("arma")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? PV.hombro : PIES);
+    const agarra = enPiezas && skin !== "base" ? PV.mano : [ac[0], ac[1]]; // skins en piezas: el arma va en la mano de sus pivotes (gira con el brazo)
+    ponerSobreAbeja(13, g.equipo[espacioDe("arma")], agarra[0], agarra[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? PV.hombro : PIES);
     ponerSobreAbeja(14, null); // antifaz: sacado del personaje (Macarena 15-dic: en el personaje solo se ve el arma); anclajes en ac[3..5] por si vuelve
   }
 } else {

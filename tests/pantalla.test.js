@@ -386,8 +386,15 @@ check(oculto("BtnMago") && txt("TxtNombre").includes("Abeja Aventurera"), "nivel
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
 check(!oculto("BtnMago"), "nivel 30: aparece la elección de clase");
 tocar("BtnArquero");
-check(["arquero", "arquero_30"].includes(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
-if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "con clase la abeja es un dibujo entero (sin piezas)");
+check(["arquero", "arquero_30", "cuerpo_arquero"].includes(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
+{
+  const o = actual.objetos, gg = gdjs.abeja.estado.juego.guardado, antes = gg.clase, vistos = [];
+  ["mago", "arquero", "espadachin"].forEach((c, i) => { gg.clase = i + 1; frame(); vistos.push(o.SprAbeja[0].anim === "cuerpo_" + c && !o.SprAbejaBrazo[0].oculto && o.SprAbejaBrazo[0].anim === c && !o.SprAbejaAlas[0].oculto ? c : "NO " + c); });
+  check(vistos.every((v) => !v.startsWith("NO")), "las 3 clases de nivel 30 se arman en piezas: " + vistos.join(", "));
+  gg.clase = antes; gg.nivel = 50; gg.camino = 1; frame();
+  check(o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "las evoluciones que todavía no tienen piezas van como dibujo entero (" + o.SprAbeja[0].anim + ")");
+  gg.nivel = 30; gg.camino = 0; frame();
+}
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
 gdjs.abeja.estado.juego.guardado.nivel = 50; frame();
 check(!oculto("BtnLuz") && !oculto("BtnOscuridad") && txt("BtnLuz").includes("Arquero Iniciado") && txt("BtnOscuridad").includes("Belial"), "nivel 50: elegir luz u oscuridad");
