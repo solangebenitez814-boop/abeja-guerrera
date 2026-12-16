@@ -484,5 +484,57 @@ for (let c = 1; c < B.clases.length; c++) {
   check(e.eventoActivo(ahora) && Math.abs(e.eventoRestante(ahora + 86400000) - 13 * 86400000) < 1, "dura " + B.parametros.eventoAperturaDias + " días desde la primera vez");
   check(!e.eventoActivo(ahora + 14 * 86400000), "pasados los 14 días termina");
 }
+{ // Mina de las Termitas y Centro de Tecnología (como LoM; números de las hojas Mina y Tecnologia)
+  console.log("Mina de las Termitas:");
+  const e = nuevo(41), g = e.guardado, m = e.mina(), P = B.parametros;
+  check(m.piquetas === P.piquetasMaximas && m.taladros === P.taladrosIniciales && m.dinamitas === P.dinamitasIniciales && m.metros === 0, "arranca con " + m.piquetas + " piquetas, " + m.taladros + " taladros y " + m.dinamitas + " dinamitas");
+  check(m.filas.length === 6 && m.filas[0].every((x) => x === null) && m.filas[1].every((x) => x && x.g >= 1), "6 filas: arriba abierta y abajo bloques");
+  check(!e.minaCavar(0, 0, "piqueta").ok && e.minaCavar(0, 0, "piqueta").motivo.includes("abierto"), "no se cava en un lugar abierto");
+  check(!e.minaCavar(3, 0, "piqueta").ok, "no se llega a un bloque tapado");
+  const b = m.filas[1][2], golpes = b.g, pq = m.piquetas;
+  for (let k = 0; k < golpes; k++) e.minaCavar(1, 2, "piqueta");
+  check(m.filas[1][2] === null && m.piquetas === pq - golpes && m.ambar >= B.mina[b.t].ambar, B.mina[b.t].nombre + ": " + golpes + " golpes de piqueta lo rompen y da ámbar (" + m.ambar + ")");
+  const td = m.taladros; const r = e.minaCavar(2, 2, "taladro");
+  check(r.ok && m.taladros === td - 1 && m.metros > 0, "el taladro rompe 4 para abajo y la mina baja: " + m.metros + " m");
+  const dd = e.minaElegir(), din = e.minaCavar(dd[0], dd[1], "dinamita");
+  check(din.ok && din.rotos >= 2 && m.dinamitas === B.parametros.dinamitasIniciales - 1, "la dinamita rompe 3x3: " + din.rotos + " bloques");
+  m.piquetas = 0; e.minaAvanzar(P.minutosPorPiqueta * 60 * 5 + 1);
+  check(m.piquetas === 5, "se recarga 1 piqueta cada " + P.minutosPorPiqueta + " min");
+  m.piquetas = 200; e.minaAvanzar(3600);
+  check(m.piquetas === 200, "pasado el máximo no se recarga pero tampoco se pierde (como 188/100 de LoM)");
+  m.auto = true; const a0 = m.ambar; for (let k = 0; k < 400; k++) e.minaAvanzar(0.1);
+  check(m.ambar > a0 && m.metros > 3, "excavación automática: cava sola (" + m.metros + " m, ámbar " + m.ambar + ")");
+  m.piquetas = 0; for (let k = 0; k < 5; k++) e.minaAvanzar(0.1);
+  check(!m.auto, "sin piquetas se apaga la automática");
+
+  console.log("Centro de Tecnología:");
+  const T = e.TECNOLOGIA, t = (n) => T.find((x) => x.n === n);
+  const listo = (x) => { const r = e.mejorarTec(x); if (r) return r; e.tecAvanzar(1e9); return ""; }; // paga e investiga hasta el final
+  check(T.length === 37 && t(1).efecto.startsWith("Mil Brazos") && t(30).niveles === 40 && t(37).niveles === 999, "37 mejoras con los niveles de las fichas de LoM");
+  check(e.tecAbierta(t(1)) && !e.tecAbierta(t(2)) && !e.tecAbierta(t(3)), "solo la primera está abierta");
+  m.ambar = 0;
+  check(e.mejorarTec(t(1)).includes("ámbar"), "sin ámbar no se mejora");
+  m.ambar = 1e12; const vel = e.stats.velocidad;
+  check(e.mejorarTec(t(1)) === "" && e.nivelTec(t(1)) === 0 && e.investigando() === t(1), "pagar empieza la investigación (" + Math.round(e.restaTec()) + " s)");
+  check(e.mejorarTec(t(1)).includes("investigando"), "una investigación a la vez");
+  e.tecAvanzar(e.restaTec() + 1);
+  check(e.nivelTec(t(1)) === 1 && !e.investigando() && e.stats.velocidad > vel * 1.14, "terminada: Mil Brazos da Vel. ATK +15 %");
+  check(e.tecAbierta(t(2)) && e.tecAbierta(t(3)), "al máximo abre las dos de abajo");
+  const hp0 = e.stats.hp; while (listo(t(3)) === "") {}
+  check(e.nivelTec(t(3)) === 5 && Math.abs(e.bonosTecnologia().hpBasica - 1) < 1e-9 && e.stats.hp > hp0, "Mejora de Recetas 5/5: Vida básica +100 %");
+  const max0 = e.minaPiquetasMax(); while (listo(t(2)) === "") {} while (listo(t(4)) === "") {}
+  check(e.minaPiquetasMax() === max0 + 10, "Ampliar Almacenes 2/2: piquetas +10 (" + e.minaPiquetasMax() + ")");
+  e.mejorarTec(t(5)); const r1 = e.restaTec(); e.tecAvanzar(1e9);
+  while (listo(t(5)) === "") {} while (listo(t(6)) === "") {} while (listo(t(7)) === "") {} while (listo(t(8)) === "") {}
+  e.mejorarTec(t(9)); const r9 = e.restaTec(), base9 = t(9).minutos * 60;
+  check(Math.abs(r9 - base9 / 1.5) < 1, "Supercerebro 5/5: investiga 50 % más rápido (" + Math.round(r9) + " s en vez de " + base9 + ")");
+  e.guardado.diamantes = 1e6; const d = e.diamantesTec();
+  check(d > 0 && e.terminarTecYa() === "" && e.nivelTec(t(9)) === 1 && e.guardado.diamantes === 1e6 - d, "terminar ya con " + d + " diamantes");
+  for (let k = 0; k < 300; k++) T.forEach((x) => { if (x.niveles < 100) listo(x); });
+  check(T.filter((x) => x.niveles < 100).every((x) => e.nivelTec(x) === x.niveles) && e.tecAbierta(t(35)), "se puede completar todo el árbol hasta las de 999");
+  check(e.bonosTecnologia().oroExtra > 0.49 && e.bonosTecnologia().velCompaneros > 0.44 && e.bonosTecnologia().danoHab === 0.5, "en línea +50 % oro, compañeros +45 % vel., habilidades +50 % daño");
+  const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
+  check(e2.nivelTec(t(1)) === 1 && e2.nivelTec(t(30)) === 40 && Math.abs(e2.stats.hp / e.stats.hp - 1) < 1e-9 && e2.mina().ambar === m.ambar, "se guarda y se carga");
+}
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

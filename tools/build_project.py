@@ -9,6 +9,9 @@ Uso:  python tools/build_project.py
 - src/habilidades.js pantallas "Habilidades" y "Companeros" (como Legend of Mushroom)
 - src/tienda.js    pantalla "Tienda"
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
+- src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
+- src/mina.js      pantalla "Mina" (Mina de las Termitas)
+- src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
 import json
@@ -40,6 +43,9 @@ CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCo
 CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
+CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
+CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -490,6 +496,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
@@ -574,7 +581,8 @@ def main():
                      ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                      ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
-                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)]
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
                 ("SprCDIcono", iconos, *fuera, 56),
@@ -627,7 +635,8 @@ def main():
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
-                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)])
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
     N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
@@ -721,9 +730,73 @@ def main():
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
-                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)])
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras]
+    # Pueblo (como el pueblo de LoM): se entra por el ícono entre Clase y Tienda
+    pueblo = scene("Pueblo", [
+        ("TxtPueOro", "0", 20, W, True, "left", [fuera]),
+        ("TxtPueDiam", "0", 20, W, True, "left", [fuera]),
+        ("TxtPueZona", "", 22, W, True, "center", [fuera] * 10),
+        ("TxtPuePronto", "Próximamente", 16, "255;225;120", True, "left", [fuera] * 10),
+        ("TxtPueAviso", "", 22, "255;240;200", True, "left", [fuera]),
+        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+    ], {"TxtPueAviso"}, "pueblo.js",
+        "PANTALLA PUEBLO (como el pueblo de Legend of Mushroom): mapa de jardín con varios lugares, cada uno con su\n"
+        "edificio y su cartel. Todavía no existen: tocarlos avisa Próximamente.",
+        sprites=[("SprFondoPueblo", [("fondo", "fondo_pueblo.jpg")], 0, 0, 0),
+                 *[(f"SprPueZona{k}", [("arte", f"zona_{k:02d}.png")], *fuera, 5) for k in range(1, 11)],  # edificios (los dibuja Agustin)
+                 ("SprMonedaOro", [("oro", "moneda_oro.png")], *fuera, 5),
+                 ("SprDiamante", [("diamante", "diamante.png")], *fuera, 5),
+                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
+                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
+
+    # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
+    mina = scene("Mina", [
+        ("TxtMinaTitulo", "Mina de las Termitas", 34, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaAmbar", "0", 22, W, True, "left", [fuera]),
+        ("TxtMinaPiquetas", "0/0", 22, W, True, "left", [fuera]),
+        ("TxtMinaProxima", "", 16, "200;255;160", True, "left", [fuera]),
+        ("TxtMinaMetros", "0 m", 24, W, True, "left", [fuera]),
+        ("TxtMinaAuto", "", 18, W, True, "center", [fuera]),
+        ("TxtMinaHerr", "0", 22, W, True, "left", [fuera] * 3),
+        ("TxtMinaAviso", "", 22, "255;240;200", True, "left", [fuera]),
+    ], {"TxtMinaAviso"}, "mina.js",
+        "PANTALLA MINA DE LAS TERMITAS (como la mina de Legend of Mushroom): se cavan bloques con piqueta, taladro o dinamita\n"
+        "y se junta ámbar para el Centro de Tecnología. Números en las hojas Mina y Parametros.",
+        sprites=[("SprFondoMina", [("fondo", "fondo_mina.jpg")], 0, 0, 0),
+                 ("SprMinaBloque", [(f"b{k:02d}", f"mina_bloque_{k:02d}.png") for k in range(1, 6)], *fuera, 2, 36),
+                 ("SprMinaAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprMinaPiquetaChica", [("piqueta", "mina_piqueta.png")], *fuera, 5),
+                 ("SprMinaTaladro", [("taladro", "mina_taladro.png")], *fuera, 5),
+                 ("SprMinaPiqueta", [("piqueta", "mina_piqueta.png")], *fuera, 5),
+                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")], *fuera, 5)])
+
+    # Centro de Tecnología de la Reina Abeja (como el de LoM): se entra desde el Pueblo
+    tecnologia = scene("Tecnologia", [
+        ("TxtTecAmbar", "0", 22, W, True, "left", [fuera]),
+        ("TxtTecTitulo", "Centro de Tecnología", 28, "255;225;120", True, "left", [fuera]),
+        ("TxtTecNivel", "0/0", 20, W, True, "left", [fuera] * 15),
+        ("TxtTecMax", "MAX", 20, "255;220;60", True, "left", [fuera] * 15),
+        ("TxtTecNombre", "", 16, W, True, "center", [fuera] * 15),
+        ("TxtTecDetNombre", "", 26, "90;55;25", True, "left", [fuera]),
+        ("TxtTecDetEfecto", "", 22, "60;40;20", True, "center", [fuera]),
+        ("TxtTecBoton", "Mejorar", 24, W, True, "center", [fuera]),
+        ("TxtTecAviso", "", 22, "255;240;200", True, "left", [fuera]),
+    ], {"TxtTecAviso"}, "tecnologia.js",
+        "PANTALLA CENTRO DE TECNOLOGÍA DE LA REINA ABEJA (como el de Legend of Mushroom): árbol de mejoras que se pagan\n"
+        "con ámbar de la mina y suben la ficha de la abeja. Números en la hoja Tecnologia.",
+        sprites=[("SprFondoTec", [("fondo", "fondo_tecnologia.jpg")], 0, 0, 0),
+                 ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia]
 
     project = {
         "firstLayout": "Juego",

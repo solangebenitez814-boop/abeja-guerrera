@@ -59,6 +59,9 @@ Leé esto entero antes de tocar el repo. Es todo lo que hace falta saber del jue
 | Evolucion | `src/evolucion.js` | Árbol horizontal de las 41 evoluciones. |
 | Mapa | `src/mapa.js` | Mapa del mundo con 10 zonas; la abeja camina entre zonas al pasar un X-10. |
 | Mazmorras | `src/mazmorras.js` | Cámara de Mazmorras (como la Cámara del Oro de LoM): tarjetas con llaves del día, (i) y botón. Todavía sin pelea propia. |
+| Pueblo | `src/pueblo.js` | Pueblo (como el de LoM): mapa con 8 lugares (la Mina de las Termitas y el Centro de Tecnología de la Reina Abeja los pidió ella), cada uno con edificio y cartel. La mina y el centro están abiertos; los demás dicen "Próximamente". Arte: `fondo_pueblo.jpg`, `zona_01..08.png`, `nav_pueblo.png` (prompts en `docs/arte/prompts_pueblo.md`). |
+| Mina | `src/mina.js` | Mina de las Termitas (como la mina de LoM): grilla de bloques que se cava con piqueta (se recargan), taladro y dinamita; da ámbar. Hoja **Mina** y parámetros de piquetas. |
+| Tecnologia | `src/tecnologia.js` | Centro de Tecnología de la Reina Abeja: árbol largo de 37 mejoras con la forma, niveles y efectos de las fichas de LoM que pasó ella (columna L de la hoja). Se pagan con ámbar, se investigan con reloj (una a la vez, terminar ya con diamantes) y suben la ficha (vida/ataque/defensa básicos, etc.). Nombres y arte: provisorios, ella pone los suyos. Las 3 de "fuera de línea" todavía no hacen nada. Hoja **Tecnologia**. |
 
 Los nombres de escena van **sin ñ ni tildes**. La pelea sigue corriendo en todas las escenas.
 
@@ -92,7 +95,7 @@ Si cambiás la lógica o el ritmo, corré `simular.js` y contale a ella cómo ca
 
 ### Balance y planilla
 
-- La planilla está en `balance/abeja_guerrera_balance.xlsx` (18 hojas: Parametros, Rarezas, Colmena, Niveles de abeja, Atributos, Clases, Personajes, Equipamiento, Extras de equipo, Compañeros y habilidades, Niveles de tienda, Habilidades, Compañeros, Razas de compañeros, Mapas, Oleadas, Core loop, Misiones).
+- La planilla está en `balance/abeja_guerrera_balance.xlsx` (21 hojas: Parametros, Rarezas, Colmena, Niveles de abeja, Atributos, Clases, Personajes, Equipamiento, Extras de equipo, Compañeros y habilidades, Niveles de tienda, Habilidades, Compañeros, Razas de compañeros, Mapas, Oleadas, Core loop, Misiones, Evento apertura, Mina, Tecnologia).
 - Para cambiar números: editá la planilla con openpyxl, **recalculá las fórmulas** con `soffice --headless --convert-to xlsx` (si no, quedan vacías), y después `python tools/export_balance.py balance/abeja_guerrera_balance.xlsx` y `python tools/build_project.py`.
 - Antes de cambiar la planilla, guardá una copia de la versión anterior (ella la guarda aparte). Si no tenés LibreOffice, decílo en el PR en vez de commitear una planilla sin recalcular.
 - Ojo, si ella te pasa una planilla más nueva que la del repo, usá la de ella.
@@ -141,7 +144,7 @@ Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con c
 - Sin cara de dolor al recibir daño; sin tinte rojo (en GDevelop el tinte multiplica y ensucia el color): el golpe se marca con parpadeo.
 - El farmeo después de perder con el jefe da **solo oro** (aunque la simulación se trabe un poco ahí).
 - En el personaje se ve solo el arma.
-- La barra de abajo tiene 4 íconos: Compañeros, Cámara de Mazmorras (entre Compañeros y Clase, lugar que marcó ella), Clase y Tienda. A Habilidades se entra desde la pestaña Habilidad de Clase. No hay botón "Pelea": tocar de nuevo el ícono de la pantalla abierta vuelve a Juego.
+- La barra de abajo tiene 5 íconos: Compañeros, Cámara de Mazmorras (entre Compañeros y Clase, lugar que marcó ella), Clase, Pueblo (entre Clase y Tienda, lugar que marcó ella) y Tienda. A Habilidades se entra desde la pestaña Habilidad de Clase. No hay botón "Pelea": tocar de nuevo el ícono de la pantalla abierta vuelve a Juego.
 
 ## Flujo de PR
 

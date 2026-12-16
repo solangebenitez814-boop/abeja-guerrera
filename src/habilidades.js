@@ -159,6 +159,7 @@ if (toque && estado.detalle !== undefined) {
 if (toque) {
   if (dentro(INFO)) estado.detalle = -1;
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); }
+  else if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Pueblo"); }
   else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, esComp ? "Juego" : "Companeros"); } // en Compañeros, tocarlo de nuevo vuelve a la pelea
   else if (dentro(NAV(2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); } // Clase (a Habilidades se entra desde ahí)
   else if (dentro(NAV(3))) { estado.tienda = tipo; estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
@@ -304,6 +305,7 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
     [obj("BtnHabilidades"), "Clase", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   U.botonMazmorras(runtimeScene, pintor, false);
+  U.botonPueblo(runtimeScene, pintor, false);
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea

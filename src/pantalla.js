@@ -277,6 +277,7 @@ if (j.necesitaElegirClase()) {
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); } // Cámara de Mazmorras (entre Compañeros y Clase)
+  else if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Pueblo"); } // Pueblo (entre Clase y Tienda)
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
   else if (dentro(NAV(2).x1, NAV(2).y1, NAV(2).x2, NAV(2).y2) || tocado(btnHabilidades)) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); } // pedido de Macarena: Clase reemplaza a Habilidades en la barra (a Habilidades se entra desde Clase)
   else if (dentro(NAV(3).x1, NAV(3).y1, NAV(3).x2, NAV(3).y2) || tocado(btnTienda)) { estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
@@ -2312,6 +2313,7 @@ if (sprNavComp && btnCompaneros) {
   sprNavComp.setScale(0.5); sprNavComp.setX((c.x1 + c.x2) / 2 - 32); sprNavComp.setY(c.y1 + 1);
 }
 U.botonMazmorras(runtimeScene, pintor, false); // Cámara de Mazmorras
+U.botonPueblo(runtimeScene, pintor, false); // Pueblo
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
   if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea

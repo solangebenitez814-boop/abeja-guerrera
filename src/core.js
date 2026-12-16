@@ -69,6 +69,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         misionRepetida: null, // pasada la última: la misión repetida en curso, con su meta fija (ej. Nv.123)
         misionDesde: 0,  // cuánto marcaba su contador cuando empezó (las "xN" cuentan desde ahí)
         contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
+        mina: null,      // Mina de las Termitas: { filas, metros, piquetas, taladros, dinamitas, ambar, timer, auto }
+        tecnologia: null, // Centro de Tecnología: { niveles: { n° de la mejora: nivel } }
       },
       guardado || {}
     ),
@@ -243,6 +245,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
     if (j.eligiendo()) return; // pausa hasta elegir clase o camino
+    j.minaAvanzar(dt); // piquetas que se recargan y excavación automática
+    j.tecAvanzar(dt);  // investigación del Centro de Tecnología
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
     // los filtros se vende solo; si cumple y es mejor, se frena y espera que equipes o descartes
@@ -318,7 +322,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const k = comp[i];
       if (k === undefined || k < 0) continue;
       j._timerCompaneros[i] = (j._timerCompaneros[i] || 0) + dt;
-      const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad);
+      const intervaloComp = 1 / Math.max(0.01, CP[k].velocidad * (1 + (j.bonosTecnologia().velCompaneros || 0))); // Centro de Tecnología
       while (j._timerCompaneros[i] >= intervaloComp && j.monstruosRestantes > 0) {
         j._timerCompaneros[i] -= intervaloComp;
         pegarAlMonstruo(j.danoCompanero(k), "comp", "companero", i); // i = lugar del compañero (para la animación)
@@ -645,7 +649,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   }
 
   function ganarOleada() {
-    g.oro += j.oleada.oro;
+    g.oro += Math.round(j.oleada.oro * (1 + (j.bonosTecnologia().oroExtra || 0))); // Centro de Tecnología: más oro
     const colmenas = colmenasDeOla(j.oleada);
     g.taps += colmenas;
     if (colmenas > 0) j.colmenasCaidas = { n: colmenas, vez: j.colmenasCaidas.vez + 1 };
@@ -658,6 +662,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.tickets.habilidades += P.ticketsHabilidadJefe;
       g.diamantes += P.diamantesJefe;
       g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
+      j.mina().piquetas += P.piquetasJefe || 0;
     }
     if (g.etapa > g.etapaMaxima) {
       const antes = j.lugaresAbiertos("companeros");
@@ -1287,7 +1292,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // Supuesto: la clase y el nivel multiplican el total (base + equipo).
   j.calcularStats = function () {
-    let hp = P.abejaHp, atk = P.abejaAtk, def = P.abejaDef;
+    const TB = j.bonosTecnologia(); // Centro de Tecnología: vida, ataque y defensa básicos (los de la abeja sin equipo)
+    let hp = P.abejaHp * (1 + (TB.hpBasica || 0)), atk = P.abejaAtk * (1 + (TB.atkBasica || 0)), def = P.abejaDef * (1 + (TB.defBasica || 0));
     const X = {}; // extras del equipo, por código de atributo
     for (let i = 0; i < g.equipo.length; i++) {
       const it = g.equipo[i] = arreglarItem(g.equipo[i]);
@@ -1310,6 +1316,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         X[cod] = (X[cod] || 0) + e[cod];
       });
     });
+    // Centro de Tecnología: las mejoras suman a la ficha
+    Object.keys(j.bonosTecnologia()).forEach(function (cod) { X[cod] = (X[cod] || 0) + j.bonosTecnologia()[cod]; });
     // Efectos del poder que duran unos segundos
     (j._buffs || []).forEach(function (b) { X[b.codigo] = (X[b.codigo] || 0) + b.valor; });
     const x = function (cod) { return X[cod] || 0; };
@@ -1363,6 +1371,177 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Valor de un atributo para mostrar en la ficha (por código)
   j.atributo = function (cod) { return j.stats[cod] === undefined ? 0 : j.stats[cod]; };
   j.atributosMonstruo = function () { return Object.assign({}, MONSTRUO, { hp: j.oleada ? j.oleada.hp : 0, atk: j.oleada ? j.oleada.atk : 0 }); };
+
+  // ------------------------------------------------------------ Mina de las Termitas (como la mina de LoM)
+  // Una grilla de 6 columnas que se va cavando para abajo. Se rompe un bloque pegado a un lugar abierto:
+  // la piqueta pega 1 golpe (gasta 1 piqueta), el taladro rompe 4 para abajo y la dinamita 3x3.
+  // Cada bloque roto da ámbar (para el Centro de Tecnología); el cofre da taladro, dinamita o diamantes.
+  // Cuando se cava hasta la fila 4 de las 6 que se ven, la grilla baja una fila (+1 m).
+  const MINA = B.mina || [], MINA_COL = 6, MINA_FILAS = 6, MINA_BAJA = 3, AUTO_CADA = 0.3;
+  j.MINA_COL = MINA_COL; j.MINA_FILAS = MINA_FILAS;
+  function filaNueva(metros) {
+    const t = Math.min(1, metros / 500), fila = [];
+    for (let c = 0; c < MINA_COL; c++) {
+      let r = azar(), k = 0;
+      for (; k < MINA.length - 1; k++) { r -= MINA[k].prob0 + (MINA[k].prob500 - MINA[k].prob0) * t; if (r < 0) break; }
+      fila.push({ t: k, g: MINA[k].golpes });
+    }
+    return fila;
+  }
+  j.mina = function () {
+    if (!g.mina) g.mina = { filas: null, metros: 0, piquetas: P.piquetasMaximas || 100, taladros: P.taladrosIniciales || 0, dinamitas: P.dinamitasIniciales || 0, ambar: 0, timer: 0, auto: false };
+    const m = g.mina;
+    if (!m.filas) { // arriba abierto (la entrada) y abajo bloques
+      m.filas = [];
+      for (let f = 0; f < MINA_FILAS; f++) m.filas.push(f === 0 ? [null, null, null, null, null, null] : filaNueva(f));
+    }
+    return m;
+  };
+  j.minaPiquetasMax = function () { return (P.piquetasMaximas || 100) + (j.bonosTecnologia().piquetasMax || 0); };
+  // ¿se puede romper? (bloque pegado a un lugar abierto, de costado, arriba o abajo)
+  j.minaAlcanza = function (f, c) {
+    const m = j.mina(), x = m.filas[f] && m.filas[f][c];
+    if (!x) return false;
+    return [[f - 1, c], [f + 1, c], [f, c - 1], [f, c + 1]].some(function (p) {
+      return p[0] >= 0 && p[0] < MINA_FILAS && p[1] >= 0 && p[1] < MINA_COL && m.filas[p[0]][p[1]] === null;
+    });
+  };
+  function romper(f, c, premios) {
+    const m = g.mina, x = m.filas[f] && m.filas[f][c];
+    if (!x) return;
+    const b = MINA[x.t];
+    m.filas[f][c] = null;
+    const ambar = Math.round(b.ambar * (1 + (j.bonosTecnologia().ambarExtra || 0)));
+    m.ambar += ambar; premios.ambar += ambar; premios.rotos++;
+    if (b.nombre === "Cofre") {
+      const r = azar();
+      if (r < 0.45) { m.taladros++; premios.taladros++; } else if (r < 0.9) { m.dinamitas++; premios.dinamitas++; } else { g.diamantes += P.diamantesCofre || 0; premios.diamantes += P.diamantesCofre || 0; }
+    }
+  }
+  function bajar() { // la grilla baja mientras haya algo abierto de la fila MINA_BAJA para abajo
+    const m = g.mina;
+    for (let k = 0; k < 50; k++) {
+      let hondo = -1;
+      for (let f = 0; f < MINA_FILAS; f++) if (m.filas[f].some(function (x) { return x === null; })) hondo = f;
+      if (hondo < MINA_BAJA) return;
+      m.filas.shift(); m.metros++; m.filas.push(filaNueva(m.metros + MINA_FILAS));
+    }
+  }
+  // herramienta: "piqueta", "taladro" o "dinamita". Devuelve { ok, motivo, ambar, rotos, taladros, dinamitas, diamantes }
+  j.minaCavar = function (f, c, herramienta) {
+    const m = j.mina(), premios = { ok: false, motivo: "", ambar: 0, rotos: 0, taladros: 0, dinamitas: 0, diamantes: 0 };
+    if (!m.filas[f] || m.filas[f][c] === undefined) return premios;
+    if (m.filas[f][c] === null) { premios.motivo = "No se puede cavar en un lugar abierto"; return premios; }
+    if (!j.minaAlcanza(f, c)) { premios.motivo = "Primero cavá hasta llegar a ese bloque"; return premios; }
+    if (herramienta === "taladro") {
+      if (m.taladros <= 0) { premios.motivo = "No te quedan taladros"; return premios; }
+      m.taladros--; for (let k = 0; k < 4; k++) if (f + k < MINA_FILAS) romper(f + k, c, premios);
+    } else if (herramienta === "dinamita") {
+      if (m.dinamitas <= 0) { premios.motivo = "No te quedan dinamitas"; return premios; }
+      m.dinamitas--;
+      for (let df = -1; df <= 1; df++) for (let dc = -1; dc <= 1; dc++) if (f + df >= 0 && f + df < MINA_FILAS && c + dc >= 0 && c + dc < MINA_COL) romper(f + df, c + dc, premios);
+    } else {
+      if (m.piquetas <= 0) { premios.motivo = "No te quedan piquetas"; return premios; }
+      m.piquetas--;
+      const x = m.filas[f][c];
+      x.g--;
+      if (x.g <= 0) romper(f, c, premios);
+    }
+    premios.ok = true;
+    bajar();
+    return premios;
+  };
+  // excavación automática: elige el bloque alcanzable que conviene (vetas y cofres primero, después el más hondo y blando)
+  j.minaElegir = function () {
+    const m = j.mina();
+    let mejor = null, puntaje = -1e9;
+    for (let f = 0; f < MINA_FILAS; f++) for (let c = 0; c < MINA_COL; c++) {
+      const x = m.filas[f][c];
+      if (!x || !j.minaAlcanza(f, c)) continue;
+      const p = MINA[x.t].ambar / Math.max(1, x.g) + f * 2 - x.g;
+      if (p > puntaje) { puntaje = p; mejor = [f, c]; }
+    }
+    return mejor;
+  };
+  j.minaAvanzar = function (dt) {
+    const m = j.mina(), max = j.minaPiquetasMax();
+    if (m.piquetas < max) {
+      m.timer = (m.timer || 0) + dt;
+      const cada = (P.minutosPorPiqueta || 3) * 60 / (1 + (j.bonosTecnologia().piquetaVelocidad || 0));
+      while (m.timer >= cada && m.piquetas < max) { m.timer -= cada; m.piquetas++; }
+    } else m.timer = 0;
+    if (m.auto) {
+      j._timerMina = (j._timerMina || 0) + dt;
+      while (j._timerMina >= AUTO_CADA) {
+        j._timerMina -= AUTO_CADA;
+        const b = m.piquetas > 0 ? j.minaElegir() : null;
+        if (!b) { m.auto = false; j._timerMina = 0; break; }
+        const r = j.minaCavar(b[0], b[1], "piqueta");
+        if (r.rotos) j.minaUltimo = r;
+      }
+    }
+  };
+  // segundos que faltan para la próxima piqueta (0 si está lleno)
+  j.minaProxima = function () { const m = j.mina(); return m.piquetas >= j.minaPiquetasMax() ? 0 : Math.max(0, (P.minutosPorPiqueta || 3) * 60 / (1 + (j.bonosTecnologia().piquetaVelocidad || 0)) - (m.timer || 0)); };
+
+  // ------------------------------------------------------------ Centro de Tecnología de la Reina Abeja (como el de LoM)
+  // Un árbol largo de mejoras (hoja Tecnologia, fichas de LoM). Cada nivel se paga con ámbar de la mina y después
+  // se investiga un rato (una mejora a la vez, como LoM). Se abre cuando las que pide están al máximo.
+  const TEC = B.tecnologia || [];
+  j.TECNOLOGIA = TEC;
+  j.tec = function () { if (!g.tecnologia) g.tecnologia = { niveles: {}, investigando: null }; return g.tecnologia; };
+  j.nivelTec = function (t) { return j.tec().niveles[t.n] || 0; };
+  j.costoTec = function (t) { const n = j.nivelTec(t); return n >= t.niveles ? 0 : Math.round(t.costo * Math.pow(1 + t.crecimiento, n)); };
+  j.velInvestigacion = function () { return 1 + (j.bonosTecnologia().velInvestigacion || 0); };
+  // segundos de investigación del próximo nivel (ya con la velocidad de investigación)
+  j.tiempoTec = function (t) { return (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)) / j.velInvestigacion(); };
+  j.tecAbierta = function (t) {
+    return t.pide.every(function (n) { const o = TEC.filter(function (x) { return x.n === n; })[0]; return !o || j.nivelTec(o) >= o.niveles; });
+  };
+  j.investigando = function () { const i = j.tec().investigando; return i ? TEC.filter(function (t) { return t.n === i.n; })[0] : null; };
+  j.restaTec = function () { const i = j.tec().investigando; return i ? i.resta / j.velInvestigacion() : 0; }; // segundos reales que faltan
+  function terminarTec() {
+    const T = j.tec(), t = j.investigando();
+    T.investigando = null;
+    if (!t) return;
+    T.niveles[t.n] = j.nivelTec(t) + 1;
+    j._bonosTec = null;
+    j.calcularStats();
+    anotar("¡Tecnología lista: " + t.nombre + " Nv " + T.niveles[t.n] + "!");
+  }
+  // devuelve "" si se pudo, o el motivo
+  j.mejorarTec = function (t) {
+    if (j.nivelTec(t) >= t.niveles) return "Ya está al máximo";
+    if (!j.tecAbierta(t)) return "Primero completá las mejoras de arriba";
+    if (j.tec().investigando) return "Ya se está investigando " + j.investigando().nombre;
+    const costo = j.costoTec(t), m = j.mina();
+    if (m.ambar < costo) return "Te falta ámbar: cavá en la Mina de las Termitas";
+    m.ambar -= costo;
+    const seg = (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)); // en segundos "sin velocidad"
+    j.tec().investigando = { n: t.n, resta: seg };
+    if (seg <= 0) terminarTec();
+    return "";
+  };
+  // terminar ya con diamantes (como la espera de la colmena: diamantes por minuto que falta)
+  j.diamantesTec = function () { return j.tec().investigando ? Math.max(1, Math.ceil(j.restaTec() / 60 * (P.diamantesPorMinuto || 1))) : 0; };
+  j.terminarTecYa = function () {
+    const d = j.diamantesTec();
+    if (!d) return "No hay nada investigándose";
+    if (g.diamantes < d) return "Te faltan diamantes";
+    g.diamantes -= d; terminarTec(); return "";
+  };
+  j.tecAvanzar = function (dt) {
+    const i = g.tecnologia && g.tecnologia.investigando;
+    if (!i) return;
+    i.resta -= dt * j.velInvestigacion();
+    if (i.resta <= 0) terminarTec();
+  };
+  j.bonosTecnologia = function () {
+    if (j._bonosTec) return j._bonosTec;
+    const b = {};
+    if (g.tecnologia) TEC.forEach(function (t) { const n = j.nivelTec(t); if (n > 0) b[t.codigo] = (b[t.codigo] || 0) + n * t.valor; });
+    return (j._bonosTec = b);
+  };
 
   // ------------------------------------------------------------ Utilidades
   // ------------------------------------------------------------ Misiones (cadena de misiones como la de LoM)

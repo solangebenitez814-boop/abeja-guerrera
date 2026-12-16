@@ -71,6 +71,12 @@ gdjs.abeja.BALANCE = {
     experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
+    piquetasMaximas: 100,  // Mina de las Termitas
+    minutosPorPiqueta: 3,  // Se recarga 1 cada tantos minutos
+    piquetasJefe: 2,
+    taladrosIniciales: 3,  // Rompe 4 bloques para abajo
+    dinamitasIniciales: 3,  // Rompe 3x3 bloques
+    diamantesCofre: 20,
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -535,6 +541,56 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Infinito 4-10 (2.ª vuelta)", "etapa": 1040, "premio": "ticketsCompanero", "premioCantidad": 90},
     {"texto": "Superar Infinito 7-10 (2.ª vuelta)", "etapa": 1070, "premio": "ticketsHabilidad", "premioCantidad": 90},
     {"texto": "Superar Infinito 10-10 (2.ª vuelta)", "etapa": 1100, "premio": "ticketsCompanero", "premioCantidad": 90},
+  ],
+  // ---- Mina de las Termitas: bloques (como la mina de LoM) (hoja Mina) ----
+  // bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m
+  mina: [
+    {"nombre": "Tierra", "golpes": 1, "ambar": 1, "prob0": 0.6, "prob500": 0.3},
+    {"nombre": "Piedra", "golpes": 2, "ambar": 2, "prob0": 0.25, "prob500": 0.35},
+    {"nombre": "Roca dura", "golpes": 3, "ambar": 4, "prob0": 0.05, "prob500": 0.22},
+    {"nombre": "Veta de ámbar", "golpes": 1, "ambar": 25, "prob0": 0.08, "prob500": 0.1},
+    {"nombre": "Cofre", "golpes": 1, "ambar": 0, "prob0": 0.02, "prob500": 0.03},
+  ],
+  // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
+  // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM
+  tecnologia: [
+    {"n": 1, "nombre": "Mil Patitas", "codigo": "bonusVelocidad", "valor": 0.15, "niveles": 1, "costo": 40, "crecimiento": 0.25, "minutos": 2, "pide": [], "fila": 0, "x": 360, "efecto": "Mil Brazos: Vel. ATK +15%"},
+    {"n": 2, "nombre": "Turnos de Obreras", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 2, "costo": 46, "crecimiento": 0.25, "minutos": 2, "pide": [1], "fila": 1, "x": 470, "efecto": "Legislación Laboral: Vel. obtención piqueta +20%"},
+    {"n": 3, "nombre": "Recetas de Miel", "codigo": "hpBasica", "valor": 0.2, "niveles": 5, "costo": 53, "crecimiento": 0.25, "minutos": 3, "pide": [1], "fila": 1, "x": 250, "efecto": "Mejora de Recetas: Vida básica +100%"},
+    {"n": 4, "nombre": "Depósito de Cera", "codigo": "piquetasMax", "valor": 5, "niveles": 2, "costo": 61, "crecimiento": 0.25, "minutos": 4, "pide": [2], "fila": 2, "x": 580, "efecto": "Ampliar Almacenes: Límite máximo de piquetas +10"},
+    {"n": 5, "nombre": "Aguijón Afilado", "codigo": "atkBasica", "valor": 0.2, "niveles": 5, "costo": 70, "crecimiento": 0.25, "minutos": 5, "pide": [3], "fila": 2, "x": 140, "efecto": "Hongo Caníbal: Ataque básico +100%"},
+    {"n": 6, "nombre": "Caparazón de Cera", "codigo": "defBasica", "valor": 0.2, "niveles": 5, "costo": 80, "crecimiento": 0.25, "minutos": 6, "pide": [3], "fila": 2, "x": 360, "efecto": "Prueba de Dureza: Defensa básica +100%"},
+    {"n": 7, "nombre": "Doma de Bichos", "codigo": "atributo", "valor": 0.15, "niveles": 1, "costo": 93, "crecimiento": 0.25, "minutos": 8, "pide": [5, 6], "fila": 3, "x": 360, "efecto": "Doma de Bestias: Daño comp. +15%"},
+    {"n": 8, "nombre": "Mente de Colmena", "codigo": "velInvestigacion", "valor": 0.1, "niveles": 5, "costo": 106, "crecimiento": 0.25, "minutos": 10, "pide": [7], "fila": 4, "x": 470, "efecto": "Supercerebro: Vel. investigación tecnología +50%"},
+    {"n": 9, "nombre": "Jalea de Longevidad", "codigo": "hpBasica", "valor": 1, "niveles": 8, "costo": 122, "crecimiento": 0.25, "minutos": 12, "pide": [7], "fila": 4, "x": 250, "efecto": "Misterio de Longevidad: Vida básica +800%"},
+    {"n": 10, "nombre": "Erupción de Ámbar", "codigo": "ambarExtra", "valor": 0.1, "niveles": 5, "costo": 141, "crecimiento": 0.25, "minutos": 15, "pide": [8], "fila": 5, "x": 580, "efecto": "Erupción Terrestre: Cantidad de mineral en la mina +50%"},
+    {"n": 11, "nombre": "Aleación de Cera", "codigo": "defBasica", "valor": 1, "niveles": 8, "costo": 162, "crecimiento": 0.25, "minutos": 19, "pide": [9], "fila": 5, "x": 360, "efecto": "Artesanía de Aleación: Defensa básica +800%"},
+    {"n": 12, "nombre": "Aguijón Mecánico", "codigo": "atkBasica", "valor": 1, "niveles": 8, "costo": 186, "crecimiento": 0.25, "minutos": 23, "pide": [9], "fila": 5, "x": 140, "efecto": "Brazo Robótico: Ataque básico +800%"},
+    {"n": 13, "nombre": "Expedición de Obreras", "codigo": "oroExtra", "valor": 0.2, "niveles": 1, "costo": 214, "crecimiento": 0.25, "minutos": 29, "pide": [10], "fila": 6, "x": 470, "efecto": "Expedición Motivada: Recompensas por estar en línea +20%"},
+    {"n": 14, "nombre": "Enjambre Amigo", "codigo": "velCompaneros", "valor": 0.15, "niveles": 1, "costo": 246, "crecimiento": 0.25, "minutos": 36, "pide": [11, 12], "fila": 6, "x": 250, "efecto": "Hongos Acompañados: Vel. ATK de compañeros +15%"},
+    {"n": 15, "nombre": "Control de Plagas", "codigo": "hpBasica", "valor": 3, "niveles": 10, "costo": 283, "crecimiento": 0.25, "minutos": 45, "pide": [13, 14], "fila": 7, "x": 360, "efecto": "Control de Plagas: Vida básica +3000%"},
+    {"n": 16, "nombre": "Siesta en la Flor", "codigo": "offlineExtra", "valor": 0.2, "niveles": 1, "costo": 325, "crecimiento": 0.25, "minutos": 57, "pide": [15], "fila": 8, "x": 580, "efecto": "Plan de Vacaciones: Recompensas en modo desconectado +20%"},
+    {"n": 17, "nombre": "Zumbido Universal", "codigo": "defBasica", "valor": 3, "niveles": 10, "costo": 374, "crecimiento": 0.25, "minutos": 71, "pide": [15], "fila": 8, "x": 360, "efecto": "Palabras Universales: Defensa básica +3000%"},
+    {"n": 18, "nombre": "Mordida de Mandíbula", "codigo": "atkBasica", "valor": 3, "niveles": 10, "costo": 430, "crecimiento": 0.25, "minutos": 89, "pide": [15], "fila": 8, "x": 140, "efecto": "Prueba de Mordedura: Ataque básico +3000%"},
+    {"n": 19, "nombre": "Bolsa de Polen", "codigo": "piquetasMax", "valor": 6, "niveles": 5, "costo": 495, "crecimiento": 0.25, "minutos": 111, "pide": [16], "fila": 9, "x": 580, "efecto": "Bolsa Ilimitada: Límite máximo de piquetas +30"},
+    {"n": 20, "nombre": "Trabajo por Turnos", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 5, "costo": 569, "crecimiento": 0.25, "minutos": 139, "pide": [16, 17], "fila": 9, "x": 360, "efecto": "Trabajo por Turnos: Vel. obtención piqueta +50%"},
+    {"n": 21, "nombre": "Sinergia", "codigo": "atributo", "valor": 0.3, "niveles": 1, "costo": 655, "crecimiento": 0.25, "minutos": 173, "pide": [17, 18], "fila": 9, "x": 140, "efecto": "Sinergia: Daño comp. +30%"},
+    {"n": 22, "nombre": "Prospección de Vetas", "codigo": "ambarExtra", "valor": 0.15, "niveles": 10, "costo": 753, "crecimiento": 0.25, "minutos": 217, "pide": [19], "fila": 10, "x": 580, "efecto": "Prospección de Vetas: Cantidad de mineral en la mina +150%"},
+    {"n": 23, "nombre": "Consejo de la Colmena", "codigo": "velInvestigacion", "valor": 0.15, "niveles": 10, "costo": 866, "crecimiento": 0.25, "minutos": 271, "pide": [20], "fila": 10, "x": 360, "efecto": "Grupo de Reflexión: Vel. investigación tecnología +150%"},
+    {"n": 24, "nombre": "Cría Selecta", "codigo": "hpBasica", "valor": 8, "niveles": 15, "costo": 996, "crecimiento": 0.25, "minutos": 339, "pide": [21], "fila": 10, "x": 140, "efecto": "Selección de Cría: Vida básica +12000%"},
+    {"n": 25, "nombre": "Banquete de Néctar", "codigo": "oroExtra", "valor": 0.3, "niveles": 1, "costo": 1145, "crecimiento": 0.25, "minutos": 424, "pide": [22], "fila": 11, "x": 580, "efecto": "Banquete: Recompensas por estar en línea +30%"},
+    {"n": 26, "nombre": "Rocío Picante", "codigo": "defBasica", "valor": 8, "niveles": 15, "costo": 1317, "crecimiento": 0.25, "minutos": 529, "pide": [23, 24], "fila": 11, "x": 360, "efecto": "Espray de Pimienta: Defensa básica +12000%"},
+    {"n": 27, "nombre": "Coalición de Abejas", "codigo": "atkBasica", "valor": 8, "niveles": 15, "costo": 1514, "crecimiento": 0.25, "minutos": 662, "pide": [24], "fila": 11, "x": 140, "efecto": "Coalición Chmp.: Ataque básico +12000%"},
+    {"n": 28, "nombre": "Plan de Incentivos", "codigo": "velCompaneros", "valor": 0.3, "niveles": 1, "costo": 1741, "crecimiento": 0.25, "minutos": 827, "pide": [25, 26, 27], "fila": 12, "x": 360, "efecto": "Plan de Incentivos: Vel. ATK de compañeros +30%"},
+    {"n": 29, "nombre": "Panal Automático", "codigo": "offlineExtra", "valor": 0.3, "niveles": 1, "costo": 2003, "crecimiento": 0.25, "minutos": 1034, "pide": [28], "fila": 13, "x": 470, "efecto": "Autocultivo: Recompensas en modo desconectado +30%"},
+    {"n": 30, "nombre": "Coraza de Panal", "codigo": "hpBasica", "valor": 12, "niveles": 40, "costo": 2303, "crecimiento": 0.05, "minutos": 1292, "pide": [28], "fila": 13, "x": 250, "efecto": "Protección Corporal: Vida básica +1200% por nivel (10/40 = +12000%)"},
+    {"n": 31, "nombre": "Memoria de Cera", "codigo": "offlineHoras", "valor": 2, "niveles": 1, "costo": 2648, "crecimiento": 0.25, "minutos": 1616, "pide": [29], "fila": 14, "x": 580, "efecto": "Disco Duro: Tiempo de ganancias fuera de línea +2 horas"},
+    {"n": 32, "nombre": "Cuerpo de Bronce", "codigo": "defBasica", "valor": 12, "niveles": 40, "costo": 3046, "crecimiento": 0.05, "minutos": 2019, "pide": [30], "fila": 14, "x": 360, "efecto": "Cuerpo de Vajra: Defensa básica +1200% por nivel"},
+    {"n": 33, "nombre": "Ejército de la Reina", "codigo": "atkBasica", "valor": 12, "niveles": 40, "costo": 3503, "crecimiento": 0.05, "minutos": 2524, "pide": [30], "fila": 14, "x": 140, "efecto": "Ejército Champiñón: Ataque básico +1200% por nivel"},
+    {"n": 34, "nombre": "El Arte del Aguijón", "codigo": "danoHab", "valor": 0.5, "niveles": 1, "costo": 4028, "crecimiento": 0.25, "minutos": 3155, "pide": [31, 32, 33], "fila": 15, "x": 360, "efecto": "El Arte de Guerra: Daño habil. +50%"},
+    {"n": 35, "nombre": "Campana de Miel", "codigo": "defBasica", "valor": 15, "niveles": 999, "costo": 4632, "crecimiento": 0.005, "minutos": 3944, "pide": [34], "fila": 16, "x": 580, "efecto": "Escudo Campana de Oro: Defensa básica +1500% por nivel"},
+    {"n": 36, "nombre": "Poción de Jalea Real", "codigo": "hpBasica", "valor": 15, "niveles": 999, "costo": 5327, "crecimiento": 0.005, "minutos": 4930, "pide": [34], "fila": 16, "x": 360, "efecto": "Poción de Juventud: Vida básica +1500% por nivel"},
+    {"n": 37, "nombre": "Inventos de la Reina", "codigo": "atkBasica", "valor": 15, "niveles": 999, "costo": 6126, "crecimiento": 0.005, "minutos": 6163, "pide": [34], "fila": 16, "x": 140, "efecto": "Dispositivos para las Cartas: Ataque básico +1500% por nivel"},
   ],
   // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
   // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)
