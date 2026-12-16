@@ -41,6 +41,10 @@ Los dibujos son provisorios (rectángulos de colores): primero el loop, después
 | `src/pantalla.js` | Pantalla **Juego**. |
 | `src/habilidades.js` | Pantallas **Habilidades** y **Companeros** (como Legend of Mushroom, mismo código). |
 | `src/tienda.js` | Pantalla **Tienda**. |
+| `src/clase.js`, `src/evolucion.js`, `src/mapa.js` | Pantallas **Clase**, **Evolucion** y **Mapa**. |
+| `balance/abeja_guerrera_balance.xlsx` | La planilla de balance (de acá sale `src/balance.js`). |
+| `tools/arte/` | Contorno negro y cuadros de animación al repo. |
+| `CLAUDE.md` | Guía completa del juego para cualquier Claude que ayude. |
 | `tools/export_balance.py` | Planilla `.xlsx` → `src/balance.js`. |
 | `tools/build_project.py` | `src/*.js` → `gdevelop/game.json`. |
 | `tests/` | Pruebas: `node tests/core.test.js` y `node tests/pantalla.test.js`. Ritmo del juego: `node tests/simular.js 300 2`. |
@@ -49,6 +53,6 @@ Los dibujos son provisorios (rectángulos de colores): primero el loop, después
 
 ```
 pip install openpyxl
-python tools/export_balance.py abeja_guerrera_balance.xlsx
+python tools/export_balance.py balance/abeja_guerrera_balance.xlsx
 python tools/build_project.py
 ```

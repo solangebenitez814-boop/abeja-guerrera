@@ -1,0 +1,151 @@
+# Abeja Guerrera: guía para Claude
+
+Leé esto entero antes de tocar el repo. Es todo lo que hace falta saber del juego, de cómo está armado el código y de cómo trabajamos.
+
+## Con quién trabajás
+
+- La dueña del juego es **principiante** (no programa). Hablale en **español rioplatense** (vos, tenés, tocá), con frases cortas y simples, sin jerga técnica. Si usás una palabra técnica, explicala en una línea.
+- Ella **no puede instalar nada** en su PC: usa todo por el navegador (GDevelop web, GitHub, Gemini).
+- Ella **aprueba y mergea los PR**. Vos nunca mergeás ni tocás `main` directo.
+- Cuando algo no está definido, **elegí lo más razonable, hacelo y decí qué supusiste** ("supuesto mío: ..."), así ella lo puede cambiar. Si la decisión cambia el juego en algo grande, preguntá antes.
+- Hay otros Claude trabajando en el mismo repo al mismo tiempo. Por eso: PR chicos, una cosa por PR, y siempre arrancá desde el `main` más nuevo.
+
+## El juego en una línea
+
+**Idle RPG para celular** (720x1280, vertical) hecho en **GDevelop**. Sos una abeja guerrera que pelea sola contra oleadas de bichos, abre la **colmena** para conseguir equipo, sube de nivel, evoluciona de clase y junta compañeros y habilidades.
+
+**Referencia de género: Legend of Mushroom (LoM).** Copiamos la *distribución de pantallas, mecánicas y números* de LoM (ella manda capturas y videos), pero **nunca su arte, nombres ni personajes**: todo es temático de abejas, bichos y jardín.
+
+## Core loop
+
+1. La abeja pelea sola. Todos sus golpes son **a distancia** (dispara el arma en chiquito desde el puño).
+2. Cada **etapa** tiene 5 oleadas: 1 a 4 con 5 bichos menores (salen 2 y después 3, todos pegan a la vez) y la 5.ª es el **jefe** (con cartel VS y reloj de 40 s).
+3. Cartel arriba: **"Normal X-Y"**. Cada dificultad tiene 100 etapas: Normal → Medio → Difícil → HARD → Infierno 1-5 → Infinito. El grupo **X** (1 a 10) define fondo, bicho y jefe.
+4. Ganar da **oro** y **colmenas** (taps) que caen como colmenitas. Perder contra el jefe → cartel DERROTA y queda **farmeando** las oleadas 1-4 (solo oro) con un botón **Desafiar**.
+5. **Tocar la colmena** gasta 1 tap y da 1 ítem de equipo. Se abre la ventana **Comparar** (equipar o vender). La colmena se sacude y larga humo de miel (como la lámpara de LoM).
+6. El oro **mejora la colmena** (niveles 1-30, se paga en cuotas y tiene espera). A más nivel, mejores rarezas.
+7. Cada tap da **experiencia**: la abeja sube de nivel **solo** usando la colmena.
+8. Los jefes dan tickets y diamantes para las **2 tiendas gacha** (compañeros y habilidades).
+9. **Auto** de la colmena: abre sus ajustes (rareza mínima, 2 filtros de extras, colmenas a la vez, modo AFK). Lo que no cumple se vende solo.
+
+## Árbol de personajes
+
+- **Abeja** (nivel 1-14) → **Abeja Aventurera** (15-29) → en **30** elige **Mago, Arquero o Espadachín** → en **50** elige camino **Luz u Oscuridad** → fases **70, 100, 150, 200** → **Despertar** (arcángel).
+- Caminos: Mago luz = Clérigo… → Azrael; Mago oscuridad = Arcano… → Lucifer; Arquero luz = Iniciado… → Uriel; Arquero oscuridad = Ballestero… → Belial; Espadachín luz = Consagrado… → Miguel; Espadachín oscuridad = Berserker… → Azazel. Los nombres de cada fase están en la hoja **Personajes** de la planilla.
+- Aspecto: abeja peluda antropomórfica (nene, parado en 2 patas) hasta el 70; humanoide con rasgos de abeja en 100 y 150; **completamente humano** en 200 y despertar.
+- Cada personaje tiene un **poder** (habilidad activa propia, casillero fijo al lado de AUTO) y **pasivas** que se suman al ganar cada fase. Están en la hoja Personajes (columnas N a AC).
+- Supuestos todavía abiertos: despertar en nivel 250, nivel máximo 300.
+
+## Sistemas
+
+- **Rarezas de equipo (12):** Normal, Útil, Calidad superior, Bien, Muy bien, Excelente, Épico, Mítico, Misterioso, Ancestral, Legendario, Exótico.
+- **Equipo (10 espacios):** arma, antifaz, casco, pechera, hombreras, cinturón, guantes, brazalete, pantalones, zapatos. Cada ítem da Vida + ATK + DEF y, desde Calidad superior, extras al azar (60-100 % del máximo). Cada pieza tiene "personalidad" (Ataque, Defensa o Pareja). En el personaje **solo se dibuja el arma** (casco y antifaz no, lo decidió ella). El arma cambia de aspecto según la clase.
+- **Panel de inventario:** 17 casilleros; 7 están vacíos a propósito (montura, artefacto, alas y 4 extras) para sistemas futuros que todavía no existen.
+- **Compañeros (61) y habilidades (38):** 8 rarezas (Normal, Bien, Excelente, Mítico, Misterioso, Ancestral, Legendario, Exótico). Se equipan a mano 5 de cada uno. Son los mismos números de LoM con nombres de jardín. Compañeros tienen **raza** con efecto de despliegue (la misma raza no se suma, vale el de mayor rareza), fragmentos para subir y síntesis (3 iguales → 1 de rareza siguiente). Los 5 lugares de compañero se abren en Normal 1-10, 2-10, 3-10, 5-10 y 9-10. Subir de nivel una habilidad pide nivel+1 copias; tenerla suma "posesión" a Vida/ATK/DEF.
+- **Tiendas:** tirada de 15 (15 tickets o 300 diamantes) o de 35 (35 tickets o 600 diamantes; repetir desde "Enhorabuena por conseguir" cuesta 30). Cada tienda tiene niveles que suben con las tiradas y mejoran las rarezas. Mítico o mejor asegurado cada 50.
+- **Atributos:** copiados de la ficha de LoM (crítico, combo, contraataque, aturdimiento, evasión, etc.). Hoja **Atributos**.
+- **Animación de habilidades:** cada habilidad usa un molde (disparo, lluvia, enjambre, piso, rayo, onda) y las 11 Exóticas tienen animación propia. Si hay dibujo de efecto, se usa el dibujo: ella no quiere nada hecho solo con código si existe un dibujo.
+- **Pendiente (no está hecho):** los efectos extra de las habilidades del gacha (lento, aprisiona, buffs de Exóticas) son solo visuales; varios efectos de raza de compañeros no tienen mecánica todavía. Monturas, artefacto, reliquias, alas y alma guerrera están sin definir.
+
+## Pantallas (escenas de GDevelop)
+
+| Escena | Archivo | Qué es |
+|---|---|---|
+| Juego | `src/pantalla.js` | Pelea, perfil, fila de habilidades, panel de equipo, colmena, ventanas (Mejora de colmena, Comparar, Auto). Es la pantalla base. |
+| Companeros / Habilidades | `src/habilidades.js` | Las dos usan el mismo código (mira el nombre de la escena). |
+| Tienda | `src/tienda.js` | Las 2 máquinas gacha. |
+| Clase | `src/clase.js` | Ficha del personaje (se entra por el ícono del medio de la barra). |
+| Evolucion | `src/evolucion.js` | Árbol horizontal de las 41 evoluciones. |
+| Mapa | `src/mapa.js` | Mapa del mundo con 10 zonas; la abeja camina entre zonas al pasar un X-10. |
+
+Los nombres de escena van **sin ñ ni tildes**. La pelea sigue corriendo en todas las escenas.
+
+## Cómo está armado el código
+
+GDevelop guarda todo en un único `gdevelop/game.json`. **Ese archivo no se edita a mano**: se arma con un script.
+
+```
+planilla .xlsx ──tools/export_balance.py──► src/balance.js
+src/*.js + gdevelop/arte/ ──tools/build_project.py──► gdevelop/game.json
+```
+
+- `src/balance.js`: todos los números del juego. **Generado** desde la planilla; no editarlo a mano.
+- `src/core.js`: la lógica (pelea, colmena, ítems, niveles, gacha). No dibuja nada. `gdjs.abeja.crearJuego(B, guardado, azar)` devuelve el objeto `j`.
+- `src/comun.js`: partida compartida (`gdjs.abeja.estado`), guardado en localStorage, toques, textos y dibujos (`gdjs.abeja.ui`).
+- `src/pantalla.js` y los demás: una escena cada uno. Cada archivo se mete en un bloque de JavaScript de su escena.
+- La UI es: objetos Text + 2 ShapePainter (`Dibujo` y `DibujoArriba`) + Sprites con una animación por imagen. Los toques se detectan por rectángulos (zonas en px fijas definidas en constantes al principio de cada archivo).
+- `tools/build_project.py` suma como recurso **toda imagen** de `gdevelop/arte/` (subcarpetas incluidas) y arma los Sprites según los nombres de archivo. Si agregás un objeto nuevo, también va en `build_project.py` (y si es un texto sobre un dibujo, en `CON_BORDE` para que tenga borde negro).
+- Los números ajustables de animación están en el objeto `MOV` de `src/pantalla.js`.
+
+### Pasos en cada cambio
+
+```
+python tools/build_project.py      # rearma gdevelop/game.json (commitearlo siempre)
+node tests/core.test.js            # lógica, comparada con la planilla
+node tests/pantalla.test.js        # pantallas con objetos simulados
+node tests/simular.js 100 2        # opcional: ritmo del juego (horas, clase)
+```
+
+Si cambiás la lógica o el ritmo, corré `simular.js` y contale a ella cómo cambian los tiempos (por ejemplo "colmena 10 en ~21 h").
+
+### Balance y planilla
+
+- La planilla está en `balance/abeja_guerrera_balance.xlsx` (17 hojas: Parametros, Rarezas, Colmena, Niveles de abeja, Atributos, Clases, Personajes, Equipamiento, Extras de equipo, Compañeros y habilidades, Niveles de tienda, Habilidades, Compañeros, Razas de compañeros, Mapas, Oleadas, Core loop).
+- Para cambiar números: editá la planilla con openpyxl, **recalculá las fórmulas** con `soffice --headless --convert-to xlsx` (si no, quedan vacías), y después `python tools/export_balance.py balance/abeja_guerrera_balance.xlsx` y `python tools/build_project.py`.
+- Antes de cambiar la planilla, guardá una copia de la versión anterior (ella la guarda aparte). Si no tenés LibreOffice, decílo en el PR en vez de commitear una planilla sin recalcular.
+- Ojo, si ella te pasa una planilla más nueva que la del repo, usá la de ella.
+
+## Cómo lo abre ella
+
+Con el link del README (abre `gdevelop/game.json` de `main` en el editor web de GDevelop):
+https://editor.gdevelop.io/?project=https%3A%2F%2Fraw.githubusercontent.com%2Fsolangebenitez814-boop%2Fabeja-guerrera%2Fmain%2Fgdevelop%2Fgame.json
+
+- Después de mergear un PR tiene que **volver a abrir desde ese link** para ver el cambio.
+- Vos no podés abrir GDevelop. Para mostrarle cómo queda algo, armá una vista previa: correr la escena con objetos simulados (como hace `tests/pantalla.test.js`) en Node o en un navegador con Playwright y dibujar en un canvas con las imágenes de `gdevelop/arte/`. Mandale captura o video (mp4) y podés dejar la captura en `docs/capturas/`.
+- Si un dibujo no está en los recursos, GDevelop muestra un cuadrado con una "G": `pantalla.test.js` chequea que eso no pase.
+- La partida queda guardada en el navegador: para ver algo desde cero, el botón **Reset**. `x1/x2/x5` acelera el juego.
+
+## Arte
+
+- **Estilo:** caricatura **chibi** (cabeza grande, ojos enormes, colores vivos, contorno marrón grueso). Todo temático de abejas, bichos y jardín.
+- Ella genera los dibujos **gratis con Gemini** (le pasás los prompts; mejor en español, un chat nuevo por hoja). Vos sacás el fondo blanco, recortás, alineás y lo ponés en el repo.
+- **Limpieza obligatoria:** sin bordes blancos (ella dice que "parece pegado"). Comer el blanco pegado al borde, suavizar el borde, y los efectos de luz con "color a transparente".
+- **Contorno negro:** todo personaje nuevo (y sus cuadros de animación) lleva un contorno negro de ~2 px alrededor de la silueta: `python tools/arte/contorno.py archivos.png`.
+- Los PNG van en `gdevelop/arte/` (fondos grandes en JPG). Se dibujan a escala, normalmente al doble del tamaño en pantalla.
+- Personajes miran **a la derecha**; bichos y jefes **a la izquierda**. Pies abajo del lienzo.
+
+### Nombres de archivo (el build los lee por el nombre)
+
+- Skins: `abeja_base.png`, `abeja_aventurera.png`, `abeja_<mago|arquero|espadachin>.png`, `abeja_<clase>_<luz|oscuridad>_<50|70|100|150|200|despertar>.png` (320x320, pies abajo). Los viejos `abeja_<clase>_15/30/70.png` no se usan: ella no los quiere.
+- Bichos: `monstruo_01..10.png` (menores) y `jefe_01..10.png`, uno por zona X. Fondos de pelea `fondo_mapa_01..10.jpg` (702 de alto, empalman a lo ancho).
+- Íconos: `habilidad_01..38.png`, `companero_01..61.png` (224, número = fila en la planilla), `companero_pelea_NN.png` (sin marco), `efecto_<nombre>.png` (efectos de habilidades y tiros).
+- Equipo: `gdevelop/arte/equipo/equipo_<pieza>_<rareza 01-12>_<letra>.png` y `arma_<familia>_<rareza>_<letra>.png` (128 px). Familias de arma: aguijón (abeja y aventurera), mago, arquero, espadachín, y cada clase `_luz` / `_oscuridad`.
+
+### Animación de personajes: por CUADROS
+
+Decisión de ella: **de ahora en más todo se anima por cuadros de Gemini** (no por piezas). Las skins que todavía están por piezas (base, aventurera, clases de 30, mago luz 50/70) se van pasando a cuadros de a una.
+
+Por cada skin, 3 cosas (prompts en `docs/arte/prompts_animacion_cuadros.md`):
+1. **Quieto**: un video de Gemini; se saca un loop de ~2,3 s a 12 fps → `abeja_<skin>_quieto_00..NN.png`.
+2. **Golpe**: grilla 4x2 de 8 cuadros → `abeja_<skin>_golpe_0..7.png` (se pasan en orden 1,2,3,4,4,5,6,7; el tiro sale a los 3/12 s).
+3. **Caminar**: grilla 4x2 de 8 cuadros en loop → `abeja_<skin>_caminar_0..7.png`.
+
+Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con contorno negro. Además un `manos.json` con la posición del puño en cada cuadro (para que el arma siga la mano). Para meterlos al repo: `python tools/arte/cuadros_al_repo.py CARPETA` (los achica a 224 px con paleta y actualiza `MANOS` en `src/pantalla.js`), después build y tests. Hoy solo **mago luz 100** está hecho en cuadros. Los cuadros tienen prioridad sobre las piezas.
+
+## Cosas que ella ya decidió (no las cambies sin preguntar)
+
+- La pantalla Juego tiene la misma distribución que LoM; pelea de costado en la mitad de arriba (abeja a la izquierda).
+- Sin franja oscura detrás del cartel "Normal X-Y": el texto se lee por su borde negro.
+- Sin cara de dolor al recibir daño; sin tinte rojo (en GDevelop el tinte multiplica y ensucia el color): el golpe se marca con parpadeo.
+- El farmeo después de perder con el jefe da **solo oro** (aunque la simulación se trabe un poco ahí).
+- En el personaje se ve solo el arma.
+- La barra de abajo tiene 3 íconos: Compañeros, Clase (medio) y Tienda. A Habilidades se entra desde la pestaña Habilidad de Clase. No hay botón "Pelea": tocar de nuevo el ícono de la pantalla abierta vuelve a Juego.
+
+## Flujo de PR
+
+1. Partí del `main` más nuevo, en una rama nueva.
+2. Hacé el cambio, `python tools/build_project.py` y las pruebas. Commiteá también `gdevelop/game.json`.
+3. Si el PR choca con `main` en `game.json`, no lo arregles a mano: traé `main`, resolvé los `src/` y volvé a correr el build.
+4. PR con título y descripción **en español simple**: qué cambia para ella en el juego, qué supuestos hiciste y cómo probarlo ("abrí el juego con el link del README, tocá la colmena…"). Si es visual, sumá captura o video.
+5. Ella revisa y mergea. Después abre de nuevo el juego desde el link.
+6. Si ella edita algo directo en GDevelop, tiene que pasarte una copia ("Descargar una copia", .zip) antes de que cambies cosas, porque el build pisa `game.json`.
