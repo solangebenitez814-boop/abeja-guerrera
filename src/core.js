@@ -1373,7 +1373,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function crearRepetida() {
     const r = REP[(g.mision - MIS.length) % REP.length];
     if (!r) return null;
-    const n = r.tipo === "nivelAbeja" ? g.nivel + r.paso : r.tipo === "etapa" ? g.etapaMaxima + r.paso : r.paso;
+    // etapa: la etapa entera siguiente, hasta su jefe X-10 (Agustin: "superar Infinito 1-10")
+    const n = r.tipo === "nivelAbeja" ? g.nivel + r.paso : r.tipo === "etapa" ? Math.ceil((g.etapaMaxima + r.paso) / 10) * 10 : r.paso;
     let texto = String(r.texto).replace("{n}", n);
     if (texto.indexOf("{etapa}") >= 0) texto = texto.replace("{etapa}", j.nombreEtapa(j.datosOla(n, 1)));
     return { texto: texto, tipo: r.tipo, cantidad: n, premio: r.premio, premioCantidad: r.premioCantidad, repetida: true };

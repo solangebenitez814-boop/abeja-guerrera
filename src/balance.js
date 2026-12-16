@@ -466,12 +466,12 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Normal 1-15", "tipo": "etapa", "cantidad": 15, "premio": "ticketsHabilidad", "premioCantidad": 15},
   ],
   // ---- Misiones que se repiten después de la última (abajo de todo) (hoja Misiones) ----
-  // texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel/etapa: sobre lo que tenés; colmena/enemigos: cantidad), premio y cuánto
+  // texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel: sobre el que tenés; etapa: hasta el próximo X-10; colmena/enemigos: cantidad), premio y cuánto
   misionesRepetidas: [
     {"texto": "La abeja llega al Nv.{n}", "tipo": "nivelAbeja", "paso": 1, "premio": "ticketsCompanero", "premioCantidad": 10},
-    {"texto": "Superar {etapa}", "tipo": "etapa", "paso": 2, "premio": "diamantes", "premioCantidad": 60},
-    {"texto": "Abrir colmena x{n}", "tipo": "colmena", "paso": 20, "premio": "ticketsHabilidad", "premioCantidad": 10},
-    {"texto": "Derrotar enemigos x{n}", "tipo": "enemigos", "paso": 50, "premio": "diamantes", "premioCantidad": 60},
+    {"texto": "Superar {etapa}", "tipo": "etapa", "paso": 1, "premio": "diamantes", "premioCantidad": 60},
+    {"texto": "Abrir colmena x{n}", "tipo": "colmena", "paso": 100, "premio": "ticketsHabilidad", "premioCantidad": 10},
+    {"texto": "Derrotar enemigos x{n}", "tipo": "enemigos", "paso": 100, "premio": "diamantes", "premioCantidad": 60},
   ],
   // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
   // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)

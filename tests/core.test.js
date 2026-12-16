@@ -439,11 +439,14 @@ check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vie
   // después de la 30 se repiten las del final (como LoM en el nivel 122: "El personaje alcanza el Nv.123"), sin misiones de tienda
   g.mision = B.misiones.length; g.misionRepetida = null; g.nivel = 122;
   const r1 = m.mision();
+  check(B.misionesRepetidas[2].paso === 100 && B.misionesRepetidas[3].paso === 100, "repetidas: abrir 100 colmenas y derrotar 100 enemigos");
   check(r1 && r1.texto === "La abeja llega al Nv.123" && r1.premio === "ticketsCompanero" && r1.premioCantidad === 10 && m.progresoMision() === 122 && m.metaMision() === 123, "pasada la 30: La abeja llega al Nv.123 (122/123) → 10 tickets de compañero, como LoM");
   g.nivel = 123; check(m.cobrarMision() && m.mision().tipo === "etapa", "cobrada, sigue Superar etapa");
   g.etapaMaxima = 40; g.misionRepetida = null;
-  check(m.mision().texto === "Superar Normal 5-2" && m.metaMision() === 1, "la meta de etapa es 2 más que la vencida (Normal 4-10 → 5-2): " + m.mision().texto);
-  check(m.mision().texto === "Superar Normal 5-2", "la meta no cambia mientras está la misión");
+  check(m.mision().texto === "Superar Normal 5-10" && m.metaMision() === 1, "la de etapa pide la etapa entera siguiente (con Normal 4-10 vencida: 5-10): " + m.mision().texto);
+  g.etapaMaxima = 43; check(m.mision().texto === "Superar Normal 5-10", "la meta no cambia mientras está la misión");
+  g.etapaMaxima = 903; g.misionRepetida = null; check(m.mision().texto === "Superar Infinito 1-10", "con Infinito 1-3 vencida pide Infinito 1-10 (" + m.mision().texto + ")");
+  g.misionRepetida = null; g.etapaMaxima = 40; m.mision();
   for (let k = 0; k < 10; k++) { g.etapaMaxima = 1000; g.nivel = 300; g.contadores.colmena = 1e6; g.contadores.enemigos = 1e6; g.misionDesde = 0; m.cobrarMision(); }
   check(m.mision() && !B.misionesRepetidas.some((x) => /tirada/i.test(x.tipo)), "las repetidas no terminan nunca y no tienen tiradas de tienda");
   const viejo = gdjs.abeja.crearJuego(B, { etapa: 5, etapaMaxima: 4, oro: 10, mision: undefined, contadores: undefined }, semilla(3));

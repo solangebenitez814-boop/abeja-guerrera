@@ -307,7 +307,7 @@ def main(xlsx_path):
                     sys.exit(f"Misiones (repetidas): el premio '{r[4]}' no existe")
                 repetidas.append({"texto": r[1], "tipo": r[2], "paso": num(r[3]), "premio": r[4], "premioCantidad": num(r[5])})
     table("misionesRepetidas", "Misiones que se repiten después de la última (abajo de todo)", "Misiones",
-          "texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel/etapa: sobre lo que tenés; colmena/enemigos: cantidad), premio y cuánto", repetidas)
+          "texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel: sobre el que tenés; etapa: hasta el próximo X-10; colmena/enemigos: cantidad), premio y cuánto", repetidas)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")
