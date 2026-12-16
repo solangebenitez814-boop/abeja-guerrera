@@ -276,6 +276,7 @@ if (j.necesitaElegirClase()) {
   else if (!hayItem() && dentro(250, 172, 470, 206)) { estado.viaje = null; estado.mapaScroll = undefined; return U.irA(runtimeScene, "Mapa"); } // cartel "Normal X-Y": abre el mapa del mundo
   else if (tocado(btnVelocidad)) estado.velocidad = (estado.velocidad + 1) % U.VELOCIDADES.length;
   else if (tocado(btnReiniciar)) { U.reiniciar(); return; }
+  else if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); } // jefe infinito (esquina de abajo a la derecha)
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); } // Cámara de Mazmorras (entre Compañeros y Clase)
   else if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Pueblo"); } // Pueblo (entre Clase y Tienda)
   else if (dentro(NAV(1).x1, NAV(1).y1, NAV(1).x2, NAV(1).y2) || tocado(btnCompaneros)) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
@@ -2314,6 +2315,7 @@ if (sprNavComp && btnCompaneros) {
 }
 U.botonMazmorras(runtimeScene, pintor, false); // Cámara de Mazmorras
 U.botonPueblo(runtimeScene, pintor, false); // Pueblo
+U.botonJefe(runtimeScene, pintor, false); // jefe infinito
 pestanas.forEach(function (p, i) {
   const c = NAV(i);
   if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
