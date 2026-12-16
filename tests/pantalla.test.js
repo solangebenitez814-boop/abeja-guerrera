@@ -319,6 +319,15 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     jm.empezarOleada(); frame();
   }
 }
+{ // animación por cuadros (mago_luz_100): quieto en loop, golpe al disparar, sin piezas; después vuelve todo como estaba
+  const jm = gdjs.abeja.estado.juego, an = gdjs.abeja.estado.anim, o = actual.objetos, skinReal = jm.skinAbeja;
+  jm.skinAbeja = () => "mago_luz_100"; an.disparo = 9; frame();
+  const a1 = o.SprAbeja[0].anim; for (let k = 0; k < 6; k++) frame(); const a2 = o.SprAbeja[0].anim;
+  check(/^v_mago_luz_100_(quieto_\d\d|caminar_\d)$/.test(a1) && a1 !== a2 && o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "con cuadros el personaje se anima cuadro a cuadro (" + a1 + " → " + a2 + ") y sin piezas");
+  an.disparo = 0.26; frame();
+  check(o.SprAbeja[0].anim === "v_mago_luz_100_golpe_4", "al disparar pasa al golpe (cuadro 4 cuando sale el tiro): " + o.SprAbeja[0].anim);
+  jm.skinAbeja = skinReal; an.disparo = 9; frame();
+}
 if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Clase (reemplaza a Habilidades) es solo su ícono");
 
