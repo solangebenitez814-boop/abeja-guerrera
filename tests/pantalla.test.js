@@ -514,6 +514,17 @@ console.log("Animación de habilidades y poderes:");
   }
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }
+{ // Cartel de misión: muestra la misión y su progreso; cumplida dice "¡Cobrar!" y tocándola da el premio
+  tocar("BtnReiniciar"); frame();
+  const jm = gdjs.abeja.ui.estado().juego, g = jm.guardado;
+  check(txt("TxtMision") === "Derrotar enemigos x5" && txt("TxtMisionProgreso") === "(0/5)" && txt("TxtMisionPremio") === "60" && !oculto("TxtMision"), "cartel de misión: Derrotar enemigos x5 (0/5) → 60");
+  g.contadores.enemigos = (g.contadores.enemigos || 0) + 5; frame();
+  check(txt("TxtMisionProgreso") === "¡Cobrar!", "misión cumplida: dice ¡Cobrar!");
+  const dia = g.diamantes; tocarEn(100, 1150);
+  check(g.diamantes === dia + 60 && g.mision === 1 && txt("TxtMision") === "Abrir colmena x1", "tocar el cartel cobra 60 diamantes y pasa a Abrir colmena x1");
+  g.mision = gdjs.abeja.BALANCE.misiones.length; frame();
+  check(oculto("TxtMision") && oculto("TxtMisionPremio"), "sin misiones el cartel se esconde");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 

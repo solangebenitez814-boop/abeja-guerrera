@@ -64,6 +64,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         misHabilidades: null, // [{ nivel (0 = no la tenés), copias }] una por habilidad de B.habilidades
         misCompaneros: null,  // [{ nivel (0 = no lo tenés), copias }] uno por compañero de B.companeros (copias = fragmentos)
         tiradas: null,   // { companeros, habilidades }: tiradas hechas en cada tienda (suben su nivel)
+        mision: 0,       // n° de la misión actual de la cadena (hoja Misiones)
+        misionDesde: 0,  // cuánto marcaba su contador cuando empezó (las "xN" cuentan desde ahí)
+        contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
       },
       guardado || {}
     ),
@@ -604,7 +607,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       const golpe = { dano: dano, tipo: tipo || "habilidad", lugar: lugar === undefined ? -1 : lugar, mata: false, atras: i + 1, lanz: j._lanzActual || 0, clase: marcaGolpe ? marcaGolpe.clase : "", crit: !!(marcaGolpe && marcaGolpe.crit) };
       j.golpes.push(golpe);
       j.hpAtras[i] -= dano;
-      if (j.hpAtras[i] <= 0) { golpe.mata = true; j.hpAtras.splice(i, 1); j.monstruosRestantes--; }
+      if (j.hpAtras[i] <= 0) { golpe.mata = true; j.hpAtras.splice(i, 1); j.monstruosRestantes--; contar("enemigos"); }
     }
     if (j.golpes.length > 30) j.golpes.splice(0, j.golpes.length - 30);
   }
@@ -620,6 +623,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruoHp <= 0) {
       golpe.mata = true; // para la animación de muerte del monstruo
       j.monstruosRestantes--;
+      contar("enemigos");
       j.monstruoHp = j.hpAtras && j.hpAtras.length ? j.hpAtras.shift() : j.oleada.hp; // pasa el que esperaba (con el daño de área que ya recibió)
       j._timerMonstruo = 0;
     }
@@ -792,6 +796,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.tocarColmena = function () {
     if (!j.puedeTocarColmena()) return null;
     g.taps--;
+    contar("colmena");
     ganarExperiencia(j.experienciaPorTap());
     const prob = j.probabilidades(g.colmena);
     let tirada = azar(), acumulado = 0, rareza = 0;
@@ -1010,6 +1015,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const m = mios(tipo)[k];
     m.copias -= j.copiasPara(tipo, k);
     m.nivel++;
+    contar(tipo === "companeros" ? "mejorarCompanero" : "mejorarHabilidad");
     j.calcularStats();
     return true;
   };
@@ -1357,6 +1363,54 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.atributosMonstruo = function () { return Object.assign({}, MONSTRUO, { hp: j.oleada ? j.oleada.hp : 0, atk: j.oleada ? j.oleada.atk : 0 }); };
 
   // ------------------------------------------------------------ Utilidades
+  // ------------------------------------------------------------ Misiones (cadena de misiones como la de LoM)
+  // Una misión a la vez (hoja Misiones). Derrotar enemigos y abrir colmena cuentan desde que empieza la misión;
+  // las demás (etapa, nivel de colmena, nivel de abeja, tiradas y mejoras) miran el total de la partida.
+  const MIS = B.misiones || [];
+  function contar(cual) { g.contadores[cual] = (g.contadores[cual] || 0) + 1; }
+  j.mision = function () { return MIS[g.mision] || null; };
+  j.metaMision = function (m) { m = m || j.mision(); return !m ? 0 : m.tipo === "etapa" ? 1 : m.cantidad; };
+  j.progresoMision = function (m) {
+    m = m || j.mision();
+    if (!m) return 0;
+    const t = g.tiradas || {};
+    let n;
+    switch (m.tipo) {
+      case "etapa": n = g.etapaMaxima >= m.cantidad ? 1 : 0; break; // "Superar Normal 1-9": (0/1) o (1/1), como LoM
+      case "nivelColmena": n = g.colmena; break;
+      case "nivelAbeja": n = g.nivel; break;
+      case "tiradasHabilidad": n = t.habilidades || 0; break;
+      case "tiradasCompanero": n = t.companeros || 0; break;
+      case "mejorarHabilidad": case "mejorarCompanero": n = g.contadores[m.tipo] || 0; break; // mejoras de toda la partida (si ya mejoraste antes, cuenta)
+      default: n = (g.contadores[m.tipo] || 0) - (g.misionDesde || 0);
+    }
+    return Math.max(0, Math.min(n, j.metaMision(m)));
+  };
+  j.misionCumplida = function () { const m = j.mision(); return !!m && j.progresoMision(m) >= j.metaMision(m); };
+  j.darPremio = function (premio, cantidad) {
+    if (premio === "oro") g.oro += cantidad;
+    else if (premio === "diamantes") g.diamantes += cantidad;
+    else if (premio === "ticketsCompanero") g.tickets.companeros += cantidad;
+    else if (premio === "ticketsHabilidad") g.tickets.habilidades += cantidad;
+    else if (premio === "ticketsTiempo") g.ticketsTiempo = (g.ticketsTiempo || 0) + cantidad;
+    else return false;
+    return true;
+  };
+  // Cobra el premio de la misión cumplida y pasa a la siguiente. Devuelve la misión cobrada (o null).
+  j.cobrarMision = function () {
+    if (!j.misionCumplida()) return null;
+    const m = j.mision();
+    j.darPremio(m.premio, m.premioCantidad);
+    g.mision++;
+    const sig = j.mision();
+    g.misionDesde = sig ? g.contadores[sig.tipo] || 0 : 0;
+    anotar("¡Misión cumplida! +" + j.formato(m.premioCantidad) + " " + j.nombrePremio(m.premio));
+    return m;
+  };
+  j.nombrePremio = function (premio) {
+    return { oro: "oro", diamantes: "diamantes", ticketsCompanero: "tickets de compañero", ticketsHabilidad: "tickets de habilidad", ticketsTiempo: "tickets de tiempo" }[premio] || premio;
+  };
+
   function anotar(texto) {
     j.registro.push(texto);
     if (j.registro.length > 5) j.registro.shift();
@@ -1372,6 +1426,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
 
   // Partidas guardadas antes de los niveles de tienda: las tiradas hechas = lo que tenés
+  if (!g.contadores) g.contadores = {}; // partidas guardadas antes de las misiones
+  if (!(g.mision >= 0)) { g.mision = 0; g.misionDesde = 0; }
   if (!g.tiradas) {
     const suma = function (l) { return l.reduce(function (a, b) { return a + b; }, 0); };
     g.tiradas = { companeros: suma(g.coleccion.companeros), habilidades: suma(g.coleccion.habilidades) };

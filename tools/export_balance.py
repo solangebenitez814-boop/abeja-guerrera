@@ -280,6 +280,21 @@ def main(xlsx_path):
         for n in niveles[tipo]:
             if abs(sum(n["prob"]) - 1) > 1e-6:
                 sys.exit(f"Niveles de tienda: la fila del nivel {n['nivel']} ({tipo}) no suma 100 %")
+    tipos_mision = ("enemigos", "colmena", "etapa", "nivelColmena", "nivelAbeja", "tiradasHabilidad", "tiradasCompanero",
+                    "mejorarHabilidad", "mejorarCompanero")
+    premios_mision = ("oro", "diamantes", "ticketsCompanero", "ticketsHabilidad", "ticketsTiempo")
+    misiones = []
+    if "Misiones" in wb.sheetnames:
+        for r in wb["Misiones"].iter_rows(min_row=2, values_only=True):
+            if not isinstance(r[0], int):
+                break
+            if r[2] not in tipos_mision:
+                sys.exit(f"Misiones: el tipo '{r[2]}' de la misión {r[0]} no existe ({', '.join(tipos_mision)})")
+            if r[4] not in premios_mision:
+                sys.exit(f"Misiones: el premio '{r[4]}' de la misión {r[0]} no existe ({', '.join(premios_mision)})")
+            misiones.append({"texto": r[1], "tipo": r[2], "cantidad": num(r[3]), "premio": r[4], "premioCantidad": num(r[5])})
+    table("misiones", "Cadena de misiones (una a la vez, como LoM)", "Misiones",
+          "texto del cartel, tipo, cantidad (en etapa: n° de etapa, 1-9 = 9), premio y cuánto", misiones)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")
