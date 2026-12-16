@@ -295,6 +295,19 @@ def main(xlsx_path):
             misiones.append({"texto": r[1], "tipo": r[2], "cantidad": num(r[3]), "premio": r[4], "premioCantidad": num(r[5])})
     table("misiones", "Cadena de misiones (una a la vez, como LoM)", "Misiones",
           "texto del cartel, tipo, cantidad (en etapa: n° de etapa, 1-9 = 9), premio y cuánto", misiones)
+    repetidas, en = [], False
+    if "Misiones" in wb.sheetnames:
+        for r in wb["Misiones"].iter_rows(min_row=1, values_only=True):
+            if r[0] == "REPETIDAS":
+                en = True
+            elif en and isinstance(r[0], int):
+                if r[2] not in ("nivelAbeja", "etapa", "colmena", "enemigos"):
+                    sys.exit(f"Misiones (repetidas): el tipo '{r[2]}' no se puede repetir (nivelAbeja, etapa, colmena o enemigos)")
+                if r[4] not in premios_mision:
+                    sys.exit(f"Misiones (repetidas): el premio '{r[4]}' no existe")
+                repetidas.append({"texto": r[1], "tipo": r[2], "paso": num(r[3]), "premio": r[4], "premioCantidad": num(r[5])})
+    table("misionesRepetidas", "Misiones que se repiten después de la última (abajo de todo)", "Misiones",
+          "texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel/etapa: sobre lo que tenés; colmena/enemigos: cantidad), premio y cuánto", repetidas)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")

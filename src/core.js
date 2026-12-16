@@ -65,6 +65,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         misCompaneros: null,  // [{ nivel (0 = no lo tenés), copias }] uno por compañero de B.companeros (copias = fragmentos)
         tiradas: null,   // { companeros, habilidades }: tiradas hechas en cada tienda (suben su nivel)
         mision: 0,       // n° de la misión actual de la cadena (hoja Misiones)
+        misionRepetida: null, // pasada la última: la misión repetida en curso, con su meta fija (ej. Nv.123)
         misionDesde: 0,  // cuánto marcaba su contador cuando empezó (las "xN" cuentan desde ahí)
         contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
       },
@@ -1366,9 +1367,26 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // ------------------------------------------------------------ Misiones (cadena de misiones como la de LoM)
   // Una misión a la vez (hoja Misiones). Derrotar enemigos y abrir colmena cuentan desde que empieza la misión;
   // las demás (etapa, nivel de colmena, nivel de abeja, tiradas y mejoras) miran el total de la partida.
-  const MIS = B.misiones || [];
+  // Pasada la última, se repiten las de "misionesRepetidas" (como el final de LoM: subir de nivel, etapas…, sin tienda).
+  const MIS = B.misiones || [], REP = B.misionesRepetidas || [];
   function contar(cual) { g.contadores[cual] = (g.contadores[cual] || 0) + 1; }
-  j.mision = function () { return MIS[g.mision] || null; };
+  function crearRepetida() {
+    const r = REP[(g.mision - MIS.length) % REP.length];
+    if (!r) return null;
+    const n = r.tipo === "nivelAbeja" ? g.nivel + r.paso : r.tipo === "etapa" ? g.etapaMaxima + r.paso : r.paso;
+    let texto = String(r.texto).replace("{n}", n);
+    if (texto.indexOf("{etapa}") >= 0) texto = texto.replace("{etapa}", j.nombreEtapa(j.datosOla(n, 1)));
+    return { texto: texto, tipo: r.tipo, cantidad: n, premio: r.premio, premioCantidad: r.premioCantidad, repetida: true };
+  }
+  j.mision = function () {
+    if (MIS[g.mision]) return MIS[g.mision];
+    if (!REP.length) return null;
+    if (!g.misionRepetida || g.misionRepetida.n !== g.mision) {
+      g.misionRepetida = Object.assign(crearRepetida(), { n: g.mision });
+      g.misionDesde = g.contadores[g.misionRepetida.tipo] || 0;
+    }
+    return g.misionRepetida;
+  };
   j.metaMision = function (m) { m = m || j.mision(); return !m ? 0 : m.tipo === "etapa" ? 1 : m.cantidad; };
   j.progresoMision = function (m) {
     m = m || j.mision();
@@ -1402,6 +1420,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const m = j.mision();
     j.darPremio(m.premio, m.premioCantidad);
     g.mision++;
+    g.misionRepetida = null;
     const sig = j.mision();
     g.misionDesde = sig ? g.contadores[sig.tipo] || 0 : 0;
     anotar("¡Misión cumplida! +" + j.formato(m.premioCantidad) + " " + j.nombrePremio(m.premio));

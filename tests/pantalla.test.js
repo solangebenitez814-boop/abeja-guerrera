@@ -522,8 +522,8 @@ console.log("Animación de habilidades y poderes:");
   check(txt("TxtMisionProgreso") === "¡Cobrar!", "misión cumplida: dice ¡Cobrar!");
   const dia = g.diamantes; tocarEn(100, 1150);
   check(g.diamantes === dia + 60 && g.mision === 1 && txt("TxtMision") === "Abrir colmena x1", "tocar el cartel cobra 60 diamantes y pasa a Abrir colmena x1");
-  g.mision = gdjs.abeja.BALANCE.misiones.length; frame();
-  check(oculto("TxtMision") && oculto("TxtMisionPremio"), "sin misiones el cartel se esconde");
+  g.mision = gdjs.abeja.BALANCE.misiones.length; g.misionRepetida = null; frame();
+  check(!oculto("TxtMision") && txt("TxtMision") === "La abeja llega al Nv." + (g.nivel + 1) && txt("TxtMisionPremio") === "10", "pasada la 30 sigue con misiones repetidas: " + txt("TxtMision"));
 }
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");

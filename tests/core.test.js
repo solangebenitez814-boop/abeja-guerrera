@@ -436,7 +436,16 @@ check(vieja.guardado.equipo[0].hp > 0 && vieja.guardado.equipo[0].atk > 0 && vie
   g.mision = B.misiones.findIndex((x) => x.tipo === "nivelAbeja"); g.nivel = 8; check(m.misionCumplida() && m.progresoMision() === 8, "La abeja llega al Nv.8 mira el nivel de la abeja");
   g.mision = B.misiones.findIndex((x) => x.tipo === "tiradasHabilidad"); g.tickets.habilidades = 15; m.sortear("habilidades", 15);
   check(m.misionCumplida(), "Tirada Habilidad Total: 15 se cumple tirando 15");
-  g.mision = B.misiones.length; check(m.mision() === null && !m.misionCumplida() && m.cobrarMision() === null, "después de la 30 no hay más misiones");
+  // después de la 30 se repiten las del final (como LoM en el nivel 122: "El personaje alcanza el Nv.123"), sin misiones de tienda
+  g.mision = B.misiones.length; g.misionRepetida = null; g.nivel = 122;
+  const r1 = m.mision();
+  check(r1 && r1.texto === "La abeja llega al Nv.123" && r1.premio === "ticketsCompanero" && r1.premioCantidad === 10 && m.progresoMision() === 122 && m.metaMision() === 123, "pasada la 30: La abeja llega al Nv.123 (122/123) → 10 tickets de compañero, como LoM");
+  g.nivel = 123; check(m.cobrarMision() && m.mision().tipo === "etapa", "cobrada, sigue Superar etapa");
+  g.etapaMaxima = 40; g.misionRepetida = null;
+  check(m.mision().texto === "Superar Normal 5-2" && m.metaMision() === 1, "la meta de etapa es 2 más que la vencida (Normal 4-10 → 5-2): " + m.mision().texto);
+  check(m.mision().texto === "Superar Normal 5-2", "la meta no cambia mientras está la misión");
+  for (let k = 0; k < 10; k++) { g.etapaMaxima = 1000; g.nivel = 300; g.contadores.colmena = 1e6; g.contadores.enemigos = 1e6; g.misionDesde = 0; m.cobrarMision(); }
+  check(m.mision() && !B.misionesRepetidas.some((x) => /tirada/i.test(x.tipo)), "las repetidas no terminan nunca y no tienen tiradas de tienda");
   const viejo = gdjs.abeja.crearJuego(B, { etapa: 5, etapaMaxima: 4, oro: 10, mision: undefined, contadores: undefined }, semilla(3));
   check(viejo.guardado.mision === 0 && viejo.mision() === B.misiones[0], "partida guardada de antes: empieza en la misión 1");
 }
