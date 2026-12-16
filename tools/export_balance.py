@@ -83,6 +83,7 @@ PARAMS = [
     ("Nivel del despertar", "nivelDespertar", "Supuesto"),
     ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
+    ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
 ]
 
 
@@ -308,6 +309,24 @@ def main(xlsx_path):
                 repetidas.append({"texto": r[1], "tipo": r[2], "paso": num(r[3]), "premio": r[4], "premioCantidad": num(r[5])})
     table("misionesRepetidas", "Misiones que se repiten después de la última (abajo de todo)", "Misiones",
           "texto ({n} = meta, {etapa} = nombre de la etapa), tipo, cuánto suma (nivel: sobre el que tenés; etapa: hasta el próximo X-10; colmena/enemigos: cantidad), premio y cuánto", repetidas)
+    # Evento de apertura (como "Impulso de Apertura de Servidor" de LoM): superar etapas da tickets
+    evento = []
+    if "Evento apertura" in wb.sheetnames:
+        nombres = [m["nombre"] for m in maps]
+        for r in wb["Evento apertura"].iter_rows(min_row=2, values_only=True):
+            if not isinstance(r[0], int):
+                break
+            if r[1] not in nombres:
+                sys.exit(f"Evento apertura: la dificultad '{r[1]}' de la fila {r[0]} no existe ({', '.join(nombres)})")
+            if r[4] not in premios_mision:
+                sys.exit(f"Evento apertura: el premio '{r[4]}' de la fila {r[0]} no existe")
+            x, y = (int(v) for v in str(r[2]).split("-"))
+            vuelta = int(r[3] or 1)
+            etapa = (nombres.index(r[1]) + vuelta - 1) * 100 + (x - 1) * 10 + y  # vuelta 2 = el Infinito repetido (etapas 1001-1100)
+            texto = f"Superar {r[1]} {x}-{y}" + (f" ({vuelta}.ª vuelta)" if vuelta > 1 else "")
+            evento.append({"texto": texto, "etapa": etapa, "premio": r[4], "premioCantidad": num(r[5])})
+    table("eventoApertura", "Evento de apertura: superar etapas da premios (como LoM)", "Evento apertura",
+          "texto, n° de etapa a superar (Normal 2-5 = 15, Medio 2-10 = 120…), premio y cuánto", evento)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")
