@@ -536,5 +536,30 @@ for (let c = 1; c < B.clases.length; c++) {
   const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
   check(e2.nivelTec(t(1)) === 1 && e2.nivelTec(t(30)) === 40 && Math.abs(e2.stats.hp / e.stats.hp - 1) < 1e-9 && e2.mina().ambar === m.ambar, "se guarda y se carga");
 }
+{ // Jefe infinito: Escarabajo Titán (como las Bestias de Lava de LoM)
+  console.log("Jefe infinito:");
+  const e = nuevo(11), P = B.parametros, x = e.jefeInf();
+  check(x.intentos === P.jefeInfIntentos && x.mejorDano === 0, P.jefeInfIntentos + " intentos por día y sin récord");
+  check(e.jefeInfVida(1) === P.jefeInfVida && Math.abs(e.jefeInfVida(11) / e.jefeInfVida(10) - (1 + P.jefeInfCrecimiento)) < 1e-3, "cada nivel tiene " + Math.round(P.jefeInfCrecimiento * 100) + " % más vida");
+  const v12 = e.jefeInfVida(1) + e.jefeInfVida(2);
+  check(e.jefeInfNivel(0).nivel === 1 && e.jefeInfNivel(v12 - 1).nivel === 2 && e.jefeInfNivel(v12).nivel === 3 && e.jefeInfNivel(v12).barra === 0, "al vaciarse la barra sube de nivel");
+  const fila = (n) => B.jefeInfinito.filter((r) => n >= r.desde).pop();
+  check(e.jefeInfPremios(1).diamantes === fila(1).diamantes && e.jefeInfPremios(7).oro === fila(5).oro && e.jefeInfPremios(500).ambar === fila(500).ambar, "premios según el nivel, igual que la hoja Jefe infinito");
+  check(e.jefeInfSuperar() === null, "sin récord no se puede Superar");
+  let suma = 0; for (let k = 0; k < 2000; k++) suma += e.jefeInfGolpe(1).dano;
+  const dps = e.dpsTotal() * (1 + (e.stats.danoJefe || 0));
+  check(Math.abs(suma / 2000 / dps - 1) < 0.05, "los golpes promedian el daño por segundo (" + Math.round(suma / 2000) + " ≈ " + Math.round(dps) + ")");
+  const g = e.guardado, antes = { oro: g.oro, d: g.diamantes, t: g.taps, tc: g.tickets.companeros, am: e.mina().ambar };
+  const dano = v12 + e.jefeInfVida(3) * 0.5, r = e.jefeInfTerminar(dano), pr = e.jefeInfPremios(3);
+  check(r.nivel === 3 && x.intentos === P.jefeInfIntentos - 1 && x.mejorDano === Math.round(dano) && x.mejorNivel === 3, "terminar: gasta 1 intento y guarda el récord (Nv. 3)");
+  check(g.oro - antes.oro === pr.oro && g.diamantes - antes.d === pr.diamantes && g.taps - antes.t === pr.colmenas && g.tickets.companeros - antes.tc === pr.ticketsCompanero && e.mina().ambar - antes.am === pr.ambar, "da oro, diamantes, colmenas, tickets y ámbar");
+  e.jefeInfTerminar(10);
+  check(x.mejorDano === Math.round(dano) && x.intentos === 0, "un daño más chico no pisa el récord");
+  check(e.jefeInfTerminar(1e9) === null && e.jefeInfSuperar() === null, "sin intentos no hay premios");
+  e.hoy = () => "mañana";
+  check(e.jefeInf().intentos === P.jefeInfIntentos && e.jefeInfSuperar().nivel === 3 && x.intentos === P.jefeInfIntentos - 1, "al día siguiente se reponen y Superar da los premios del récord");
+  const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
+  check(e2.guardado.jefeInfinito.mejorDano === x.mejorDano, "se guarda y se carga");
+}
 console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

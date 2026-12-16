@@ -77,6 +77,10 @@ gdjs.abeja.BALANCE = {
     taladrosIniciales: 3,  // Rompe 4 bloques para abajo
     dinamitasIniciales: 3,  // Rompe 3x3 bloques
     diamantesCofre: 20,
+    jefeInfIntentos: 2,  // Escarabajo Titán (como las Bestias de Lava de LoM)
+    jefeInfSegundos: 30,
+    jefeInfVida: 1000,
+    jefeInfCrecimiento: 0.12,  // 0.12 = cada nivel tiene 12 % más vida
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----
@@ -591,6 +595,24 @@ gdjs.abeja.BALANCE = {
     {"n": 35, "nombre": "Campana de Miel", "codigo": "defBasica", "valor": 15, "niveles": 999, "costo": 4632, "crecimiento": 0.005, "minutos": 3944, "pide": [34], "fila": 16, "x": 580, "efecto": "Escudo Campana de Oro: Defensa básica +1500% por nivel"},
     {"n": 36, "nombre": "Poción de Jalea Real", "codigo": "hpBasica", "valor": 15, "niveles": 999, "costo": 5327, "crecimiento": 0.005, "minutos": 4930, "pide": [34], "fila": 16, "x": 360, "efecto": "Poción de Juventud: Vida básica +1500% por nivel"},
     {"n": 37, "nombre": "Inventos de la Reina", "codigo": "atkBasica", "valor": 15, "niveles": 999, "costo": 6126, "crecimiento": 0.005, "minutos": 6163, "pide": [34], "fila": 16, "x": 140, "efecto": "Dispositivos para las Cartas: Ataque básico +1500% por nivel"},
+  ],
+  // ---- Jefe infinito: premios según el nivel del jefe (como LoM) (hoja Jefe infinito) ----
+  // desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar
+  jefeInfinito: [
+    {"desde": 1, "oro": 2000, "diamantes": 20, "colmenas": 5, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 100},
+    {"desde": 5, "oro": 4000, "diamantes": 30, "colmenas": 8, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 200},
+    {"desde": 10, "oro": 8000, "diamantes": 40, "colmenas": 10, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 300},
+    {"desde": 15, "oro": 12000, "diamantes": 50, "colmenas": 12, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 400},
+    {"desde": 20, "oro": 20000, "diamantes": 60, "colmenas": 15, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 500},
+    {"desde": 25, "oro": 30000, "diamantes": 70, "colmenas": 18, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 600},
+    {"desde": 30, "oro": 45000, "diamantes": 80, "colmenas": 20, "ticketsCompanero": 4, "ticketsHabilidad": 4, "ambar": 800},
+    {"desde": 40, "oro": 70000, "diamantes": 100, "colmenas": 25, "ticketsCompanero": 5, "ticketsHabilidad": 5, "ambar": 1000},
+    {"desde": 50, "oro": 100000, "diamantes": 120, "colmenas": 30, "ticketsCompanero": 6, "ticketsHabilidad": 6, "ambar": 1200},
+    {"desde": 60, "oro": 150000, "diamantes": 150, "colmenas": 35, "ticketsCompanero": 7, "ticketsHabilidad": 7, "ambar": 1500},
+    {"desde": 70, "oro": 220000, "diamantes": 180, "colmenas": 40, "ticketsCompanero": 8, "ticketsHabilidad": 8, "ambar": 1800},
+    {"desde": 80, "oro": 300000, "diamantes": 210, "colmenas": 45, "ticketsCompanero": 9, "ticketsHabilidad": 9, "ambar": 2100},
+    {"desde": 90, "oro": 400000, "diamantes": 250, "colmenas": 50, "ticketsCompanero": 10, "ticketsHabilidad": 10, "ambar": 2500},
+    {"desde": 100, "oro": 550000, "diamantes": 300, "colmenas": 60, "ticketsCompanero": 12, "ticketsHabilidad": 12, "ambar": 3000},
   ],
   // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
   // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)

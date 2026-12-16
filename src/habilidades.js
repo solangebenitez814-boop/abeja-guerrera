@@ -158,6 +158,7 @@ if (toque && estado.detalle !== undefined) {
 }
 if (toque) {
   if (dentro(INFO)) estado.detalle = -1;
+  else if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); } // jefe infinito (esquina de abajo a la derecha)
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); }
   else if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Pueblo"); }
   else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, esComp ? "Juego" : "Companeros"); } // en Compañeros, tocarlo de nuevo vuelve a la pelea
@@ -306,6 +307,7 @@ centrar(obj("TxtMensaje"), estado.mensaje || (j.porPoder(tipo).length ? W.tocar 
   const sprNavTienda = obj("SprNavTienda"), sprNavHab = obj("SprNavHabilidades"), sprNavComp = obj("SprNavCompaneros");
   U.botonMazmorras(runtimeScene, pintor, false);
   U.botonPueblo(runtimeScene, pintor, false);
+  U.botonJefe(runtimeScene, pintor, false);
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea

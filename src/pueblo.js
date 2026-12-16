@@ -46,7 +46,8 @@ const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: 
 // ---------- Toques ----------
 if (toque) {
   estado.avisoPueblo = "";
-  if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarlo de nuevo vuelve a la pelea
+  if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); }
+  else if (U.tocoPueblo(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarlo de nuevo vuelve a la pelea
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; estado.mazScroll = 0; return U.irA(runtimeScene, "Mazmorras"); }
   else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
   else if (dentro(NAV(2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); }
@@ -136,6 +137,7 @@ if (!obj("SprFondoPueblo")) {
   const sprites = [null, obj("SprNavCompaneros"), obj("SprNavHabilidades"), obj("SprNavTienda")];
   U.botonMazmorras(runtimeScene, pintor, false);
   U.botonPueblo(runtimeScene, pintor, true);
+  U.botonJefe(runtimeScene, pintor, false);
   pestanas.forEach(function (p, i) {
     const c = NAV(i);
     if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea

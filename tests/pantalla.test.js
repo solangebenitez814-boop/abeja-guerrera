@@ -515,7 +515,41 @@ console.log("Animación de habilidades y poderes:");
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }
 { // Cartel de misión: muestra la misión y su progreso; cumplida dice "¡Cobrar!" y tocándola da el premio
-  tocar("BtnReiniciar"); frame();
+  { // Jefe infinito: ícono en la esquina de abajo a la derecha, entrada, pelea de 30 s, Huir y premios
+  console.log("Jefe infinito:");
+  tocarEn(680, 1246); frame();
+  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el ícono de la esquina abre el Escarabajo Titán");
+  const E = () => global.gdjs.abeja.estado.ji, X = () => global.gdjs.abeja.estado.juego.jefeInf();
+  check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 5), "botones Superar y Desafío, 2 intentos y 6 premios");
+  tocarEn(200, 980);
+  check(E().aviso.includes("Desafío") && X().intentos === 2, "Superar sin récord avisa y no gasta");
+  tocarEn(640, 160); check(E().info && !oculto("TxtNotTexto"), "la (i) explica cómo funciona");
+  tocarEn(360, 885); check(!E().info, "Aceptar la cierra");
+  tocarEn(500, 980);
+  check(E().fase === "vs" && oculto("BtnTienda"), "Desafío: cartel VS y sin barra de abajo");
+  for (let k = 0; k < 120; k++) frame();
+  check(E().fase === "pelea" && E().dano > 0 && !oculto("TxtJIDano") && txt("TxtJINivel").startsWith("Nv."), "le pega y salen los números de daño (" + txt("TxtJIDanoTotal") + ")");
+  tocarEn(360, 1180);
+  check(E().fase === "entrada" && X().intentos === 2 && X().mejorDano === 0, "Huir no gasta el intento ni da premios");
+  tocarEn(500, 980);
+  const oro0 = global.gdjs.abeja.estado.juego.guardado.oro;
+  for (let k = 0; k < 60 * 33; k++) frame();
+  check(E().fase === "premios" && X().intentos === 1 && X().mejorDano > 0 && !oculto("TxtJIResTexto") && txt("TxtJIResTexto").includes("Daño más alto"), "a los 30 s: Enhorabuena con el daño y el nivel (" + txt("TxtJIResTexto").split("\n")[0] + ")");
+  check(global.gdjs.abeja.estado.juego.guardado.oro > oro0 && !oculto("TxtJIResCant"), "da los premios");
+  tocarEn(360, 600);
+  check(E().fase === "entrada" && txt("TxtJIRecNivel").startsWith("Nv.") && txt("TxtJIRecord").includes("Daño más alto"), "se cierra y queda el récord");
+  tocarEn(200, 980);
+  check(E().fase === "premios" && E().res.superar && X().intentos === 0, "Superar da los premios del récord sin pelear");
+  tocarEn(360, 600); tocarEn(500, 980);
+  check(E().fase === "entrada" && E().aviso.includes("intentos"), "sin intentos, Desafío avisa");
+  tocarEn(600, 1246); frame();
+  check(actual.nombre === "Tienda", "desde acá se va a la Tienda");
+  tocarEn(680, 1246); frame();
+  check(actual.nombre === "JefeInfinito", "desde la Tienda se vuelve al jefe");
+  tocarEn(360, 1158); frame();
+  check(actual.nombre === "Juego", "la X vuelve a la pelea");
+}
+tocar("BtnReiniciar"); frame();
   const jm = gdjs.abeja.ui.estado().juego, g = jm.guardado;
   check(txt("TxtMision") === "Derrotar enemigos x5" && txt("TxtMisionProgreso") === "(0/5)" && txt("TxtMisionPremio") === "60" && !oculto("TxtMision"), "cartel de misión: Derrotar enemigos x5 (0/5) → 60");
   g.contadores.enemigos = (g.contadores.enemigos || 0) + 5; frame();

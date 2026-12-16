@@ -71,6 +71,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
         mina: null,      // Mina de las Termitas: { filas, metros, piquetas, taladros, dinamitas, ambar, timer, auto }
         tecnologia: null, // Centro de Tecnología: { niveles: { n° de la mejora: nivel } }
+        jefeInfinito: null, // Escarabajo Titán: { dia, intentos, mejorDano, mejorNivel }
       },
       guardado || {}
     ),
@@ -1541,6 +1542,67 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const b = {};
     if (g.tecnologia) TEC.forEach(function (t) { const n = j.nivelTec(t); if (n > 0) b[t.codigo] = (b[t.codigo] || 0) + n * t.valor; });
     return (j._bonosTec = b);
+  };
+
+  // ------------------------------------------------------------ Jefe infinito: Escarabajo Titán
+  // Como "Combate contra las Bestias de Lava" de LoM: un jefe que no se muere. Le pegás 30 s; cada vez que se le vacía
+  // la barra sube de nivel (y tiene más vida). Los premios dependen del nivel al que llegaste (hoja Jefe infinito).
+  // Hay 2 intentos por día: "Desafío" (pelear) o "Superar" (los premios de tu daño más alto, sin pelear).
+  // Huir no gasta el intento ni da premios.
+  const JI = B.jefeInfinito || [];
+  j.hoy = function () { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }; // día del celular
+  j.jefeInf = function () {
+    if (!g.jefeInfinito) g.jefeInfinito = { dia: "", intentos: 0, mejorDano: 0, mejorNivel: 0 };
+    const x = g.jefeInfinito, hoy = j.hoy();
+    if (x.dia !== hoy) { x.dia = hoy; x.intentos = P.jefeInfIntentos || 2; } // se reponen cada día
+    return x;
+  };
+  j.jefeInfVida = function (nivel) { return Math.round((P.jefeInfVida || 1000) * Math.pow(1 + (P.jefeInfCrecimiento || 0.12), nivel - 1)); };
+  // Con ese daño total: en qué nivel está el jefe y cuánto de la barra de ese nivel ya perdió (0 a 1)
+  j.jefeInfNivel = function (dano) {
+    let n = 1, d = Math.max(0, dano || 0);
+    while (n < 100000) { const v = j.jefeInfVida(n); if (d < v) return { nivel: n, barra: d / v }; d -= v; n++; }
+    return { nivel: n, barra: 0 };
+  };
+  j.jefeInfPremios = function (nivel) {
+    let fila = JI[0] || {};
+    JI.forEach(function (f) { if (nivel >= f.desde) fila = f; });
+    return { oro: fila.oro || 0, diamantes: fila.diamantes || 0, colmenas: fila.colmenas || 0,
+      ticketsCompanero: fila.ticketsCompanero || 0, ticketsHabilidad: fila.ticketsHabilidad || 0, ambar: fila.ambar || 0 };
+  };
+  // Un golpe durante el desafío (cada "seg" segundos): el daño por segundo de todo (abeja, compañeros, habilidades y poder),
+  // con daño a jefe, un poco de azar y críticos (el promedio queda igual al daño por segundo).
+  j.jefeInfGolpe = function (seg) {
+    const st = j.stats, p = Math.min(1, Math.max(0, st.critico || 0)), dc = Math.max(1, st.danoCritico || 1);
+    const medio = j.dpsTotal() * seg * (1 + (st.danoJefe || 0));
+    const critico = azar() < p;
+    const dano = medio / (1 + p * (dc - 1)) * (critico ? dc : 1) * (0.85 + 0.3 * azar());
+    return { dano: Math.max(1, Math.round(dano)), critico: critico };
+  };
+  function darPremiosJefeInf(pr) {
+    g.oro += pr.oro; g.diamantes += pr.diamantes; g.taps += pr.colmenas;
+    g.tickets.companeros += pr.ticketsCompanero; g.tickets.habilidades += pr.ticketsHabilidad;
+    j.mina().ambar += pr.ambar;
+  }
+  // Terminó el desafío (se acabó el tiempo): gasta 1 intento, guarda el récord y da los premios
+  j.jefeInfTerminar = function (dano) {
+    const x = j.jefeInf();
+    if (x.intentos <= 0) return null;
+    x.intentos--;
+    const nivel = j.jefeInfNivel(dano).nivel;
+    if (dano > x.mejorDano) { x.mejorDano = Math.round(dano); x.mejorNivel = nivel; }
+    const premios = j.jefeInfPremios(nivel);
+    darPremiosJefeInf(premios);
+    return { dano: Math.round(dano), mejor: x.mejorDano, nivel: nivel, premios: premios };
+  };
+  // "Superar" (barrido): los premios de tu daño más alto, sin pelear
+  j.jefeInfSuperar = function () {
+    const x = j.jefeInf();
+    if (x.intentos <= 0 || !(x.mejorDano > 0)) return null;
+    x.intentos--;
+    const premios = j.jefeInfPremios(x.mejorNivel);
+    darPremiosJefeInf(premios);
+    return { dano: x.mejorDano, mejor: x.mejorDano, nivel: x.mejorNivel, premios: premios, superar: true };
   };
 
   // ------------------------------------------------------------ Utilidades

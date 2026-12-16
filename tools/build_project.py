@@ -11,6 +11,7 @@ Uso:  python tools/build_project.py
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
 - src/mina.js      pantalla "Mina" (Mina de las Termitas)
+- src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Titán, jefe de vida infinita)
 - src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
@@ -46,6 +47,8 @@ CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtM
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
 CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
+CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
+              "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -497,6 +500,7 @@ def main():
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
@@ -582,7 +586,8 @@ def main():
                      ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)]
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
                 ("SprCDIcono", iconos, *fuera, 56),
@@ -636,7 +641,8 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
     N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
@@ -731,7 +737,8 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
 
     # Pueblo (como el pueblo de LoM): se entra por el ícono entre Clase y Tienda
     pueblo = scene("Pueblo", [
@@ -755,7 +762,8 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
 
     # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
     mina = scene("Mina", [
@@ -796,7 +804,69 @@ def main():
                  ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia]
+    # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
+    def existe(f):
+        return os.path.exists(os.path.join(ARTE, f))
+    premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
+                                       ("ticketsCompanero", "ticket_companeros.png"), ("ticketsHabilidad", "ticket_habilidades.png"),
+                                       ("ambar", "ambar.png")] if existe(f)]
+    golpes_ji = [(a, f) for a, f in cuadros_skins() if "_golpe_" in a]
+    jefe_infinito = scene("JefeInfinito", [
+        ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
+        ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
+        ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
+        ("TxtJISegun", "", 20, "210;110;30", True, "left", [fuera]),
+        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJIBoton", "", 30, W, True, "left", [fuera] * 2),
+        ("TxtJIIntentos", "2", 20, W, True, "left", [fuera]),
+        ("TxtJINota", "", 17, "110;70;40", True, "center", [fuera]),
+        ("TxtJIAviso", "", 22, "255;240;200", True, "left", [fuera]),
+        ("TxtJIPeleaTitulo", "", 22, "255;225;120", True, "left", [fuera]),
+        ("TxtJIReloj", "00:30", 20, W, True, "left", [fuera]),
+        ("TxtJINivel", "Nv.1", 24, W, True, "left", [fuera]),
+        ("TxtJIDano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtJIDanoTotal", "", 28, "110;40;30", True, "left", [fuera]),
+        ("TxtJIMejor", "", 22, "110;70;40", True, "left", [fuera]),
+        ("TxtJIPremiosAhora", "", 20, "210;110;30", True, "left", [fuera]),
+        ("TxtJIHuir", "Huir", 30, W, True, "left", [fuera]),
+        ("TxtJIHuirNota", "", 16, "110;70;40", True, "left", [fuera]),
+        ("TxtJIResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtJIResTexto", "", 26, W, True, "left", [fuera]),
+        ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJIResCerrar", "", 22, W, True, "left", [fuera]),
+        ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
+        ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
+        ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
+        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+    ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
+        "PANTALLA JEFE INFINITO: el Escarabajo Titán (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
+        "30 s pegándole; cada vez que se le vacía la barra sube de nivel. Premios según el nivel (hoja Jefe infinito).",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprJIFondo", [("fondo", "fondo_jefe_infinito.jpg" if existe("fondo_jefe_infinito.jpg") else "fondo_mapa_10.jpg")], *fuera, 0),
+                 ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
+                 ("SprJIInfo", [("info", "boton_info.png")], *fuera, 5),
+                 ("SprJIJefe", ([("propio", "jefe_infinito.png")] if existe("jefe_infinito.png") else []) + [("j10", "jefe_10.png")], *fuera, 5),
+                 ("SprJIAbeja", skins_abeja() + golpes_ji, *fuera, 6),
+                 ("SprJITiro", tiros_basicos(), *fuera, 7),
+                 ("SprJIPremio", premios_ji, *fuera, 5, 6),
+                 ("SprJIBoton", [("verde", "boton_verde.png")], *fuera, 5),
+                 ("SprJIBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
+                 ("SprJIVs", [("vs", "letras_vs.png")], *fuera, 55),
+                 ("SprJIResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprJIResPremio", premios_ji, *fuera, 56, 6),
+                 ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
+                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
+                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
+                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia, jefe_infinito]
 
     project = {
         "firstLayout": "Juego",
