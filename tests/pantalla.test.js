@@ -573,7 +573,7 @@ console.log("Animación de habilidades y poderes:");
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de Polen") && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
+  check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de Polen") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
   tocarEn(165, 515);
   check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Mina de Polen"), "tocar un lugar avisa: " + txt("TxtPueAviso"));

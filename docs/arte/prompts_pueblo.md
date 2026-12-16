@@ -14,7 +14,7 @@ Mientras no estén, el juego dibuja casitas provisorias con candado.
 
    - 01 Teatro de las Flores: un teatrito al aire libre con escenario redondo, columnas de tallo y corazones de pétalos.
    - 02 Mina de Polen: la entrada de una mina de madera con un carrito lleno de polen amarillo.
-   - 03 Laboratorio de Miel: una cúpula redonda amarilla con tubos y frascos de miel.
+   - 03 Centro de Tecnología de la Reina Abeja: un edificio redondo de metal amarillo y negro con cúpula de vidrio en forma de panal, antenas, tubos con miel brillante y una corona de reina arriba.
    - 04 Estatua de la Reina: una estatua de piedra de una abeja reina con corona, sobre un pedestal con flores.
    - 05 Enclave Abejorro: un campamento de abejorros con carpas redondas y una banderita.
    - 06 Granja de Flores: una casa de granja con techo de pétalos y una huerta de flores al lado.

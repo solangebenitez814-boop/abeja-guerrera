@@ -27,7 +27,7 @@ const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true
 const ZONAS = [
   { nombre: "Teatro de las Flores", x: 330, y: 255, cartel: [330, 362], color: "235;120;170" },
   { nombre: "Mina de Polen", x: 150, y: 420, cartel: [165, 515], color: "150;110;70" },
-  { nombre: "Laboratorio\nde Miel", x: 590, y: 420, cartel: [590, 530], color: "255;190;40" },
+  { nombre: "Centro de Tecnología\nde la Reina Abeja", x: 590, y: 420, cartel: [585, 530], color: "255;190;40", ancho: 250 }, // pedido de Agustin
   { nombre: "Estatua\nde la Reina", x: 150, y: 655, cartel: [160, 760], color: "200;200;190" },
   { nombre: "Enclave Abejorro", x: 590, y: 690, cartel: [595, 790], color: "230;90;60" },
   { nombre: "Granja de Flores", x: 165, y: 925, cartel: [170, 1020], color: "200;80;60" },
@@ -36,9 +36,10 @@ const ZONAS = [
 ];
 const EDIFICIO = 180;                 // lado del dibujo del edificio en pantalla (zona_NN.png de 360 a escala 0,5)
 const CARTEL = { ancho: 220, alto: 62 };
+const anchoCartel = function (z) { return z.ancho || CARTEL.ancho; };
 const zonaToque = function (z) {      // el edificio y su cartel se pueden tocar
-  const m = (z.chico ? 0.7 : 1) * EDIFICIO / 2;
-  return { x1: Math.min(z.x - m, z.cartel[0] - CARTEL.ancho / 2), y1: z.y - m, x2: Math.max(z.x + m, z.cartel[0] + CARTEL.ancho / 2), y2: z.cartel[1] + CARTEL.alto / 2 };
+  const m = (z.chico ? 0.7 : 1) * EDIFICIO / 2, w = anchoCartel(z) / 2;
+  return { x1: Math.min(z.x - m, z.cartel[0] - w), y1: z.y - m, x2: Math.max(z.x + m, z.cartel[0] + w), y2: z.cartel[1] + CARTEL.alto / 2 };
 };
 const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 
@@ -106,7 +107,7 @@ if (!obj("SprFondoPueblo")) {
       R(z.x - 14, z.y + b * 0.25, z.x + 14, z.y + b * 0.25 + 22, "90;90;100"); R(z.x - 3, z.y + b * 0.25 + 6, z.x + 3, z.y + b * 0.25 + 16, "40;40;50");
     }
     // cartel de madera (como los de LoM): borde oscuro, madera y el nombre en blanco con borde
-    const cx = z.cartel[0], cy = z.cartel[1], w = CARTEL.ancho / 2, h = CARTEL.alto / 2;
+    const cx = z.cartel[0], cy = z.cartel[1], w = anchoCartel(z) / 2, h = CARTEL.alto / 2;
     R(cx - w, cy - h, cx + w, cy + h, "60;35;20"); R(cx - w + 4, cy - h + 4, cx + w - 4, cy + h - 4, "150;95;55"); R(cx - w + 4, cy - h + 4, cx + w - 4, cy - h + 14, "180;125;80");
     U.mostrar(nombres[i], true); U.centrarEn(nombres[i], z.nombre, cx, cy);
     // "Próximamente" en una pastilla oscura debajo del cartel
