@@ -521,6 +521,398 @@
         "userAdded": true
       },
       {
+        "file": "arte/animacion/abeja_arquero_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_arquero_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_arquero_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_aventurera_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_aventurera_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_espadachin_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_espadachin_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_100_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_100_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_50_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_50_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_alas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_alas.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_brazo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_brazo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_cara_enojada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_cara_enojada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_cara_parpadeo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_cara_parpadeo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_cuerpo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_cuerpo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_luz_70_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_luz_70_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_pierna_adelante.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_pierna_adelante.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/abeja_mago_pierna_atras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/abeja_mago_pierna_atras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/auto_colmena_off.png",
         "kind": "image",
         "metadata": "",
@@ -17609,6 +18001,216 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "cuerpo_arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "cuerpo_mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_cuerpo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -19165,6 +19767,216 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_alas.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -19191,6 +20003,216 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_brazo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_brazo.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -19251,6 +20273,216 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_pierna_atras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -19277,6 +20509,216 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_pierna_adelante.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_pierna_adelante.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -19350,6 +20792,426 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/abeja_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "enojada_mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_cara_enojada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_arquero",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_arquero_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_aventurera",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_aventurera_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_espadachin",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_espadachin_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_mago",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_mago_luz_100",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_100_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_mago_luz_50",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_50_cara_parpadeo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "parpadeo_mago_luz_70",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/animacion/abeja_mago_luz_70_cara_parpadeo.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -82625,14 +84487,33 @@
             "const sprAlas = obj(\"SprAbejaAlas\"), sprBrazo = obj(\"SprAbejaBrazo\"), sprCara = obj(\"SprAbejaCara\");",
             "const piernas = [obj(\"SprAbejaPiernaAtras\"), obj(\"SprAbejaPiernaAdelante\")];",
             "const PIES = [160, 318]; // punto de los pies en el dibujo de 320x320",
+            "// Evoluciones animadas por piezas como la base (hilo de arte, arte/animacion/pivotes.json): pivotes en px del dibujo de 320.",
+            "// La base usa los de MOV. Se van sumando de a una: si una skin no está acá (o faltan sus piezas) va como dibujo entero.",
+            "const PIVOTES = {",
+            "  aventurera: { hombro: [190, 213], mano: [236, 216], ala: [147, 195], caderaAtras: [144, 272], caderaAdelante: [189, 274] },",
+            "  mago: { hombro: [178, 215], mano: [233, 218], ala: [131, 201], caderaAtras: [141, 264], caderaAdelante: [188, 265] },",
+            "  espadachin: { hombro: [184, 194], mano: [249, 204], ala: [155, 171], caderaAtras: [145, 248], caderaAdelante: [203, 248] },",
+            "  arquero: { hombro: [174, 210], mano: [244, 209], ala: [157, 181], caderaAtras: [152, 243], caderaAdelante: [198, 244] },",
+            "  mago_luz_50: { hombro: [178, 221], mano: [237, 219], ala: [158, 193], caderaAtras: [143, 250], caderaAdelante: [183, 251] },",
+            "  mago_luz_70: { hombro: [173, 202], mano: [246, 197], ala: [155, 188], caderaAtras: [150, 226], caderaAdelante: [184, 229] },",
+            "  mago_luz_100: { hombro: [176, 153], mano: [243, 146], ala: [134, 162], caderaAtras: [134, 228], caderaAdelante: [180, 229] },",
+            "};",
+            "const pivotesDe = function (skin) {",
+            "  if (skin === \"base\") return { hombro: [MOV.hombroX, MOV.hombroY], mano: [MOV.manoPiezaX, MOV.manoPiezaY], ala: [MOV.alaX, MOV.alaY], caderaAtras: [MOV.caderaAtrasX, MOV.caderaY], caderaAdelante: [MOV.caderaAdelanteX, MOV.caderaY] };",
+            "  return PIVOTES[skin] || null;",
+            "};",
+            "// nombre de la animación de cada pieza: la base usa las de siempre; las demás, el nombre de la skin",
+            "const animPieza = function (skin, base) { return skin === \"base\" ? base : (base === \"cuerpo\" || base === \"enojada\" || base === \"parpadeo\" ? base + \"_\" + skin : skin); };",
+            "const tienePieza = function (spr, nombre) { if (!spr) return false; if (spr.__anim === nombre) return true; spr.setAnimationName(nombre); const ok = spr.getAnimationName() === nombre; if (ok) spr.__anim = nombre; return ok; };",
             "if (sprAbeja) {",
             "  const skin = j.skinAbeja();",
-            "  const enPiezas = skin === \"base\" && !!sprAlas && !!sprBrazo;",
-            "  const anim = enPiezas ? \"cuerpo\" : skin;",
+            "  const PV = pivotesDe(skin);",
+            "  const enPiezas = !!PV && !!sprAlas && !!sprBrazo && tienePieza(sprAlas, animPieza(skin, \"alas\")) && tienePieza(sprBrazo, animPieza(skin, \"brazo\"));",
+            "  const anim = enPiezas ? animPieza(skin, \"cuerpo\") : skin;",
             "  if (sprAbeja.__skin !== anim) {",
             "    sprAbeja.__skin = anim;",
             "    // si todavía no está el dibujo de esa evolución, se usa la anterior que haya (mismo camino, después los viejos)",
-            "    const probar = enPiezas ? [anim, \"base\"] : j.skinsAlternativas();",
+            "    const probar = enPiezas ? [anim, skin] : j.skinsAlternativas();",
             "    for (let k = 0; k < probar.length; k++) {",
             "      sprAbeja.setAnimationName(probar[k]);",
             "      if (sprAbeja.getAnimationName() === probar[k]) break;",
@@ -82667,8 +84548,9 @@
             "  if (an.parpadeo < 0) { if (!cara) cara = \"parpadeo\"; if (an.parpadeo < -MOV.parpadeoDur) an.parpadeo = MOV.parpadeoCada * (0.6 + Math.random() * 0.8); }",
             "  if (sprCara) {",
             "    U.mostrar(sprCara, enPiezas && !!cara);",
-            "    if (enPiezas && cara) {",
-            "      if (sprCara.__anim !== cara) { sprCara.__anim = cara; sprCara.setAnimationName(cara); }",
+            "    const animCara = cara ? animPieza(skin, cara) : \"\";",
+            "    if (enPiezas && cara && !tienePieza(sprCara, animCara)) U.mostrar(sprCara, false); // esa skin todavía no tiene esa cara",
+            "    else if (enPiezas && cara) {",
             "      ponerPieza(sprCara, 0, 160, 160);",
             "      if (sprCara.setOpacity) sprCara.setOpacity(op);",
             "    }",
@@ -82677,21 +84559,23 @@
             "  if (enPiezas) {",
             "    const brazo = brazoAng = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original",
             "    const aleteo = (1 - Math.cos(estado.tiempo * MOV.aleteoVel * (1 + w * 0.5))) / 2 * MOV.aleteoGiro; // de 0 (su lugar) hacia arriba y vuelve (más rápido al caminar)",
-            "    ponerPieza(sprAlas, aleteo, MOV.alaX, MOV.alaY);",
+            "    ponerPieza(sprAlas, aleteo, PV.ala[0], PV.ala[1]);",
             "    // piernas: quietas peleando; al caminar, una va para adelante mientras la otra va para atrás",
             "    const zancada = Math.sin(paso) * MOV.piernaGiro * w;",
-            "    if (piernas[0]) ponerPieza(piernas[0], -zancada, MOV.caderaAtrasX, MOV.caderaY);",
-            "    if (piernas[1]) ponerPieza(piernas[1], zancada, MOV.caderaAdelanteX, MOV.caderaY);",
-            "    ponerPieza(sprBrazo, brazo, MOV.hombroX, MOV.hombroY);",
+            "    const conPiernas = piernas.map(function (p, i) { return tienePieza(p, animPieza(skin, \"pierna\")); });",
+            "    piernas.forEach(function (p, i) { U.mostrar(p, conPiernas[i]); });",
+            "    if (conPiernas[0]) ponerPieza(piernas[0], -zancada, PV.caderaAtras[0], PV.caderaAtras[1]);",
+            "    if (conPiernas[1]) ponerPieza(piernas[1], zancada, PV.caderaAdelante[0], PV.caderaAdelante[1]);",
+            "    ponerPieza(sprBrazo, brazo, PV.hombro[0], PV.hombro[1]);",
             "    [sprAlas, sprBrazo].concat(piernas).forEach(function (p) { if (p && p.setOpacity) p.setOpacity(op); });",
             "    // la mano gira con el brazo: de ahí sale el disparo",
-            "    const H = punto(MOV.hombroX, MOV.hombroY), v = rot((MOV.manoPiezaX - MOV.hombroX) * sx, (MOV.manoPiezaY - MOV.hombroY) * sy, g0 + brazo * Math.PI / 180);",
+            "    const H = punto(PV.hombro[0], PV.hombro[1]), v = rot((PV.mano[0] - PV.hombro[0]) * sx, (PV.mano[1] - PV.hombro[1]) * sy, g0 + brazo * Math.PI / 180);",
             "    an.mano = [H[0] + v[0], H[1] + v[1]];",
             "  } else an.mano = punto(MOV.manoX, MOV.manoY); // de acá sale el disparo",
             "  // Equipo puesto (hilo de arte): SOLO el arma en el puño, con los anclajes de cada skin (Macarena: ni casco ni antifaz",
             "  // en el personaje). En piezas, el arma gira con el brazo.",
             "  {",
-            "    const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === \"cuerpo\" ? \"base\" : real;",
+            "    const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === \"cuerpo\" ? \"base\" : real.replace(/^cuerpo_/, \"\");",
             "    const ac = ANCLAJES[clave] || ANCLAJES[(clave.match(/^(mago|arquero|espadachin)/) || [\"base\"])[0]] || ANCLAJES.base;",
             "    const espacioDe = function (n) { return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === n; }); };",
             "    const ponerSobreAbeja = function (k, it, ax, ay, tam, frac, ang, pv) {",
@@ -82707,7 +84591,8 @@
             "      if (o.setAngle) o.setAngle(giro + ang);",
             "      if (o.setOpacity) o.setOpacity(op);",
             "    };",
-            "    ponerSobreAbeja(13, g.equipo[espacioDe(\"arma\")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? [MOV.hombroX, MOV.hombroY] : PIES);",
+            "    const agarra = enPiezas && skin !== \"base\" ? PV.mano : [ac[0], ac[1]]; // skins en piezas: el arma va en la mano de sus pivotes (gira con el brazo)",
+            "    ponerSobreAbeja(13, g.equipo[espacioDe(\"arma\")], agarra[0], agarra[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? PV.hombro : PIES);",
             "    ponerSobreAbeja(14, null); // antifaz: sacado del personaje (Macarena 15-dic: en el personaje solo se ve el arma); anclajes en ac[3..5] por si vuelve",
             "  }",
             "} else {",
