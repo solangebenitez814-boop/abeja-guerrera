@@ -27,6 +27,8 @@ function crearObjeto(def, inst) {
     o.anim = def.animations[0].name;
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
     o.getAnimationName = () => o.anim;
+    // con cuadros la animación es "v" y la pantalla le pone el dibujo del cuadro (U.ponerCuadro): "vista" dice cuál se ve
+    Object.defineProperty(o, "vista", { get: () => (o.anim === "v" && o.__cuadro ? o.__cuadro.replace(/^arte\/animacion\/video\/abeja_(.*)\.png$/, "v_$1") : o.anim) });
     o.setColor = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); o.color = c; };
     o.setScale = (v) => { o.sx = o.sy = v; }; o.setOpacity = (v) => { o.opacidad = v; }; o.setScaleX = (v) => { o.sx = v; }; o.setScaleY = (v) => { o.sy = v; };
   }
@@ -322,13 +324,13 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
 { // animación por cuadros (mago_luz_100): quieto en loop, golpe al disparar, sin piezas; después vuelve todo como estaba
   const jm = gdjs.abeja.estado.juego, an = gdjs.abeja.estado.anim, o = actual.objetos, skinReal = jm.skinAbeja;
   jm.skinAbeja = () => "mago_luz_100"; an.disparo = 9; frame();
-  const a1 = o.SprAbeja[0].anim; for (let k = 0; k < 6; k++) frame(); const a2 = o.SprAbeja[0].anim;
+  const a1 = o.SprAbeja[0].vista; for (let k = 0; k < 6; k++) frame(); const a2 = o.SprAbeja[0].vista;
   check(/^v_mago_luz_100_(quieto_\d\d|caminar_\d)$/.test(a1) && a1 !== a2 && o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "con cuadros el personaje se anima cuadro a cuadro (" + a1 + " → " + a2 + ") y sin piezas");
   an.disparo = 0.26; frame();
-  check(o.SprAbeja[0].anim === "v_mago_luz_100_golpe_4", "al disparar pasa al golpe (cuadro 4 cuando sale el tiro): " + o.SprAbeja[0].anim);
+  check(o.SprAbeja[0].vista === "v_mago_luz_100_golpe_4", "al disparar pasa al golpe (cuadro 4 cuando sale el tiro): " + o.SprAbeja[0].vista);
   jm.skinAbeja = skinReal; an.disparo = 9; frame();
 }
-if (actual.objetos.SprAbejaBrazo) check(/^v_base_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(actual.objetos.SprAbeja[0].anim) && actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "la abeja base ya va por cuadros (sin piezas): " + actual.objetos.SprAbeja[0].anim);
+if (actual.objetos.SprAbejaBrazo) check(/^v_base_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(actual.objetos.SprAbeja[0].vista) && actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "la abeja base ya va por cuadros (sin piezas): " + actual.objetos.SprAbeja[0].vista);
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Clase (reemplaza a Habilidades) es solo su ícono");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
@@ -389,21 +391,21 @@ gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(oculto("BtnMago") && txt("TxtNombre").includes("Abeja Aventurera"), "nivel 15: Abeja Aventurera, todavía sin elegir clase");
 {
   const o = actual.objetos, pz = ["SprAbejaAlas", "SprAbejaBrazo", "SprAbejaPiernaAtras", "SprAbejaPiernaAdelante"];
-  check(/^v_aventurera_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(o.SprAbeja[0].anim) && pz.every((n) => o[n][0].oculto),
-    "la Aventurera va por cuadros (sin piezas): " + o.SprAbeja[0].anim);
+  check(/^v_aventurera_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(o.SprAbeja[0].vista) && pz.every((n) => o[n][0].oculto),
+    "la Aventurera va por cuadros (sin piezas): " + o.SprAbeja[0].vista);
 }
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
 check(!oculto("BtnMago"), "nivel 30: aparece la elección de clase");
 tocar("BtnArquero");
-check(["arquero", "arquero_30", "cuerpo_arquero"].includes(actual.objetos.SprAbeja[0].anim) || /^v_arquero_[a-z]+_\d+$/.test(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
+check(["arquero", "arquero_30", "cuerpo_arquero"].includes(actual.objetos.SprAbeja[0].vista) || /^v_arquero_[a-z]+_\d+$/.test(actual.objetos.SprAbeja[0].vista), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].vista);
 {
   const o = actual.objetos, gg = gdjs.abeja.estado.juego.guardado, antes = gg.clase, vistos = [];
-  ["mago", "arquero", "espadachin"].forEach((c, i) => { gg.clase = i + 1; frame(); const piezas = o.SprAbeja[0].anim === "cuerpo_" + c && !o.SprAbejaBrazo[0].oculto && o.SprAbejaBrazo[0].anim === c && !o.SprAbejaAlas[0].oculto;
-    const cuadros = new RegExp("^v_" + c + "_[a-z]+_\\d+$").test(o.SprAbeja[0].anim) && o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto;
+  ["mago", "arquero", "espadachin"].forEach((c, i) => { gg.clase = i + 1; frame(); const piezas = o.SprAbeja[0].vista === "cuerpo_" + c && !o.SprAbejaBrazo[0].oculto && o.SprAbejaBrazo[0].anim === c && !o.SprAbejaAlas[0].oculto;
+    const cuadros = new RegExp("^v_" + c + "_[a-z]+_\\d+$").test(o.SprAbeja[0].vista) && o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto;
     vistos.push(piezas ? c : cuadros ? c + " (cuadros)" : "NO " + c); });
   check(vistos.every((v) => !v.startsWith("NO")), "las 3 clases de nivel 30 se arman en piezas o en cuadros: " + vistos.join(", "));
   gg.clase = antes; gg.nivel = 50; gg.camino = 1; frame();
-  check(o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "las evoluciones que todavía no tienen piezas van como dibujo entero (" + o.SprAbeja[0].anim + ")");
+  check(o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "las evoluciones que todavía no tienen piezas van como dibujo entero (" + o.SprAbeja[0].vista + ")");
   gg.nivel = 30; gg.camino = 0; frame();
 }
 check(txt("TxtNombre").includes("Arquero") && oculto("BtnMago"), "elegir Arquero: " + txt("TxtNombre"));
@@ -669,5 +671,33 @@ tocar("BtnReiniciar"); frame();
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
-console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
-process.exit(fallas ? 1 : 0);
+console.log("Solo la skin en uso queda cargada:");
+{
+  const usados = [];
+  proyecto.layouts.forEach((l) => l.objects.forEach((ob) => (ob.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => usados.push(sp.image))))));
+  check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
+  const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
+  check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
+}
+(async () => {
+  // cargador de dibujos de mentira: anota qué está cargado
+  const cargados = new Set(), U = gdjs.abeja.ui;
+  const im = { loadResource: (n) => { cargados.add(n); return Promise.resolve(); }, unloadResource: (r) => cargados.delete(r.name), getPIXITexture: (n) => ({ n }) };
+  const rs = { getGame: () => ({ getImageManager: () => im, getResourceLoader: () => ({ getResource: (n) => ({ name: n }) }) }) };
+  delete gdjs.abeja.cargaCuadros;
+  const deSkin = (sk) => [...cargados].filter((n) => n.indexOf("/abeja_" + sk + "_") >= 0).length;
+  const espera = () => new Promise((r) => setTimeout(r, 0));
+  const a1 = U.cuadrosSkin(rs, "mago_luz_100"); await espera();
+  const a2 = U.cuadrosSkin(rs, "mago_luz_100");
+  check(a1 === null && a2 && deSkin("mago_luz_100") === 46 && cargados.size === 46, "la skin se carga al usarla (" + cargados.size + " cuadros) y mientras carga se ve la skin quieta");
+  U.cuadrosSkin(rs, "mago_luz_150"); await espera();
+  check(deSkin("mago_luz_100") === 46 && deSkin("mago_luz_150") === 46, "al evolucionar, la skin anterior sigue hasta que la nueva está lista");
+  U.cuadrosSkin(rs, "mago_luz_150");
+  check(deSkin("mago_luz_100") === 0 && cargados.size === 46, "con la nueva lista, se suelta la anterior: queda cargada solo la skin en uso");
+  const spr = { anim: "mago_luz_150", getAnimationName() { return this.anim; }, setAnimationName(n) { this.anim = n; }, getRendererObject() { return this.ro; }, ro: {} };
+  U.ponerCuadro(rs, spr, "mago_luz_150", "golpe", 3);
+  check(spr.anim === "v" && spr.ro.texture.n === "arte/animacion/video/abeja_mago_luz_150_golpe_3.png", "el cuadro se pone como dibujo del personaje");
+  delete gdjs.abeja.cargaCuadros;
+  console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
+  process.exit(fallas ? 1 : 0);
+})();

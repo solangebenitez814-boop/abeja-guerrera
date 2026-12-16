@@ -138,6 +138,8 @@ Por cada skin, 3 cosas (prompts en `docs/arte/prompts_animacion_cuadros.md`):
 
 Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con contorno negro. Además un `manos.json` con la posición del puño en cada cuadro (para que el arma siga la mano). Para meterlos al repo: `python tools/arte/cuadros_al_repo.py CARPETA` (los achica a 224 px con paleta y actualiza `MANOS` en `src/pantalla.js`), después build y tests. Desde dic 2026 **todas** las skins (base, aventurera y las 3 clases con luz y oscuridad) están en cuadros. Los cuadros tienen prioridad sobre las piezas.
 
+**Solo la skin en uso queda cargada** (pedido de Agustin): los cuadros NO van dentro de ningún Sprite (si no, GDevelop los carga todos al empezar, ~380 MB). `build_project.py` escribe la tabla `gdjs.abeja.CUADROS_SKINS` (cuántos cuadros tiene cada skin) y los Sprites `SprAbeja` / `SprJIAbeja` tienen una animación `v` vacía; `U.cuadrosSkin` (comun.js) carga los cuadros de la skin actual y suelta los de la anterior, y `U.ponerCuadro` le pone al Sprite el dibujo del cuadro. Mientras cargan se ve la skin quieta. No uses "quitar recursos sin usar" en GDevelop: borraría los cuadros.
+
 ## Cosas que ella ya decidió (no las cambies sin preguntar)
 
 - La pantalla Juego tiene la misma distribución que LoM; pelea de costado en la mitad de arriba (abeja a la izquierda).

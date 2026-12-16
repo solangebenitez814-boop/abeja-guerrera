@@ -17,6 +17,7 @@ Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
 import json
 import os
+import re
 import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -164,6 +165,21 @@ def piezas_skins(pieza, prefijo=""):
             if f.startswith("abeja_") and f.endswith(sufijo)]
 
 
+CUADRO_VACIO = "animacion/cuadro_vacio.png"  # 224 px transparente: el Sprite lo muestra y la pantalla le pone el cuadro de la skin
+
+
+def tabla_cuadros():
+    """Cuántos cuadros tiene cada skin: {skin: {quieto: 30, golpe: 8, caminar: 8}}. La pantalla carga solo los de la skin
+    en uso (pedido de Agustin), así que los cuadros NO van dentro de ningún Sprite (si no, GDevelop los carga todos)."""
+    t = {}
+    for anim, _ in cuadros_skins():
+        m = re.match(r"v_(.+)_(quieto|golpe|caminar)_(\d+)$", anim)
+        if m:
+            c = t.setdefault(m.group(1), {"quieto": 0, "golpe": 0, "caminar": 0})
+            c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
+    return t
+
+
 def cuadros_skins():
     """Animación por cuadros (Gemini, pedido de Macarena 16-dic): gdevelop/arte/animacion/video/abeja_<skin>_<quieto|golpe|caminar>_N.png
     (224 px). Una animación por cuadro: v_<skin>_<tipo>_<N> (la pantalla elige el cuadro)."""
@@ -273,6 +289,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         guarded("balance.js", "gdjs.abeja.BALANCE"),
         guarded("core.js", "gdjs.abeja.crearJuego"),
         guarded("comun.js", "gdjs.abeja.ui"),
+        js_event(["if (!gdjs.abeja.CUADROS_SKINS) gdjs.abeja.CUADROS_SKINS = " + json.dumps(tabla_cuadros(), separators=(",", ":")) + ";"]),
         comment("Esta pantalla (se ejecuta en cada frame)"),
         js_event(read(code_file)),
     ]
@@ -408,7 +425,7 @@ def main():
         "Los objetos (textos y botones) se pueden mover y cambiar de tamaño de letra, pero no de nombre.\n"
         "Otras pantallas: Companeros, Habilidades y Tienda.",
         sprites=[("SprFondo", [("normal", "fondo_pelea.png")] + [(f"f{k:02d}", f"fondo_mapa_{k:02d}.jpg") for k in range(1, 11)], 0, 0, 0, 2),  # debajo de todo; 2 copias seguidas para que el fondo se mueva al caminar; uno por mapa (f01..f10)
-                 ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []) + piezas_skins("cuerpo", "cuerpo_") + cuadros_skins(), 110, 330),
+                 ("SprAbeja", skins_abeja() + ([("cuerpo", "abeja_cuerpo.png")] if os.path.exists(os.path.join(ARTE, "abeja_cuerpo.png")) else []) + piezas_skins("cuerpo", "cuerpo_") + [("v", CUADRO_VACIO)], 110, 330),  # cuadros: ver tabla_cuadros()
                  # abeja base en piezas (alas atrás, brazo detrás del torso, cuerpo = SprAbeja adelante) para aletear y mover el brazo al disparar
                  ("SprClon", skins_abeja(), -500, -500, 7),  # Abeja Espejo: clon brillante adelante de la abeja (como el "Ataque Clon" de LoM)
                  ("SprAbejaAlas", [("alas", "abeja_alas.png")] + piezas_skins("alas"), -500, -500, 3),  # otras evoluciones en piezas: anim = nombre de la skin
@@ -810,7 +827,6 @@ def main():
     premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
                                        ("ticketsCompanero", "ticket_companeros.png"), ("ticketsHabilidad", "ticket_habilidades.png"),
                                        ("ambar", "ambar.png")] if existe(f)]
-    golpes_ji = [(a, f) for a, f in cuadros_skins() if "_golpe_" in a]
     jefe_infinito = scene("JefeInfinito", [
         ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
         ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
@@ -850,7 +866,7 @@ def main():
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
                  ("SprJIInfo", [("info", "boton_info.png")], *fuera, 5),
                  ("SprJIJefe", ([("propio", "jefe_infinito.png")] if existe("jefe_infinito.png") else []) + [("j10", "jefe_10.png")], *fuera, 5),
-                 ("SprJIAbeja", skins_abeja() + golpes_ji, *fuera, 6),
+                 ("SprJIAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprJITiro", tiros_basicos(), *fuera, 7),
                  ("SprJIPremio", premios_ji, *fuera, 5, 6),
                  ("SprJIBoton", [("verde", "boton_verde.png")], *fuera, 5),
