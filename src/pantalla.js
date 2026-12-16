@@ -809,8 +809,11 @@ const PIES = [160, 318]; // punto de los pies en el dibujo de 320x320
 const PIVOTES = {
   aventurera: { hombro: [190, 213], mano: [236, 216], ala: [147, 195], caderaAtras: [144, 272], caderaAdelante: [189, 274] },
   mago: { hombro: [178, 215], mano: [233, 218], ala: [131, 201], caderaAtras: [141, 264], caderaAdelante: [188, 265] },
-  arquero: { hombro: [174, 210], mano: [244, 209], ala: [157, 181], caderaAtras: [152, 243], caderaAdelante: [198, 244] },
   espadachin: { hombro: [184, 194], mano: [249, 204], ala: [155, 171], caderaAtras: [145, 248], caderaAdelante: [203, 248] },
+  arquero: { hombro: [174, 210], mano: [244, 209], ala: [157, 181], caderaAtras: [152, 243], caderaAdelante: [198, 244] },
+  mago_luz_50: { hombro: [178, 221], mano: [237, 219], ala: [158, 193], caderaAtras: [143, 250], caderaAdelante: [183, 251] },
+  mago_luz_70: { hombro: [173, 202], mano: [246, 197], ala: [155, 188], caderaAtras: [150, 226], caderaAdelante: [184, 229] },
+  mago_luz_100: { hombro: [176, 153], mano: [243, 146], ala: [134, 162], caderaAtras: [134, 228], caderaAdelante: [180, 229] },
 };
 const pivotesDe = function (skin) {
   if (skin === "base") return { hombro: [MOV.hombroX, MOV.hombroY], mano: [MOV.manoPiezaX, MOV.manoPiezaY], ala: [MOV.alaX, MOV.alaY], caderaAtras: [MOV.caderaAtrasX, MOV.caderaY], caderaAdelante: [MOV.caderaAdelanteX, MOV.caderaY] };
