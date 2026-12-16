@@ -328,7 +328,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   check(o.SprAbeja[0].anim === "v_mago_luz_100_golpe_4", "al disparar pasa al golpe (cuadro 4 cuando sale el tiro): " + o.SprAbeja[0].anim);
   jm.skinAbeja = skinReal; an.disparo = 9; frame();
 }
-if (actual.objetos.SprAbejaBrazo) check(actual.objetos.SprAbeja[0].anim === "cuerpo" && !actual.objetos.SprAbejaBrazo[0].oculto && !actual.objetos.SprAbejaAlas[0].oculto, "la abeja base se arma en piezas: alas, cuerpo y brazo");
+if (actual.objetos.SprAbejaBrazo) check(/^v_base_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(actual.objetos.SprAbeja[0].anim) && actual.objetos.SprAbejaBrazo[0].oculto && actual.objetos.SprAbejaAlas[0].oculto, "la abeja base ya va por cuadros (sin piezas): " + actual.objetos.SprAbeja[0].anim);
 check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].oculto, "la pestaña Clase (reemplaza a Habilidades) es solo su ícono");
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
@@ -389,17 +389,19 @@ gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(oculto("BtnMago") && txt("TxtNombre").includes("Abeja Aventurera"), "nivel 15: Abeja Aventurera, todavía sin elegir clase");
 {
   const o = actual.objetos, pz = ["SprAbejaAlas", "SprAbejaBrazo", "SprAbejaPiernaAtras", "SprAbejaPiernaAdelante"];
-  check(o.SprAbeja[0].anim === "cuerpo_aventurera" && pz.every((n) => !o[n][0].oculto && o[n][0].anim === "aventurera"),
-    "la Aventurera también se arma en piezas (cuerpo, alas, brazo y piernas): " + o.SprAbeja[0].anim);
+  check(/^v_aventurera_(quieto_\d\d|caminar_\d|golpe_\d)$/.test(o.SprAbeja[0].anim) && pz.every((n) => o[n][0].oculto),
+    "la Aventurera va por cuadros (sin piezas): " + o.SprAbeja[0].anim);
 }
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
 check(!oculto("BtnMago"), "nivel 30: aparece la elección de clase");
 tocar("BtnArquero");
-check(["arquero", "arquero_30", "cuerpo_arquero"].includes(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
+check(["arquero", "arquero_30", "cuerpo_arquero"].includes(actual.objetos.SprAbeja[0].anim) || /^v_arquero_[a-z]+_\d+$/.test(actual.objetos.SprAbeja[0].anim), "elegir Arquero cambia el dibujo: " + actual.objetos.SprAbeja[0].anim);
 {
   const o = actual.objetos, gg = gdjs.abeja.estado.juego.guardado, antes = gg.clase, vistos = [];
-  ["mago", "arquero", "espadachin"].forEach((c, i) => { gg.clase = i + 1; frame(); vistos.push(o.SprAbeja[0].anim === "cuerpo_" + c && !o.SprAbejaBrazo[0].oculto && o.SprAbejaBrazo[0].anim === c && !o.SprAbejaAlas[0].oculto ? c : "NO " + c); });
-  check(vistos.every((v) => !v.startsWith("NO")), "las 3 clases de nivel 30 se arman en piezas: " + vistos.join(", "));
+  ["mago", "arquero", "espadachin"].forEach((c, i) => { gg.clase = i + 1; frame(); const piezas = o.SprAbeja[0].anim === "cuerpo_" + c && !o.SprAbejaBrazo[0].oculto && o.SprAbejaBrazo[0].anim === c && !o.SprAbejaAlas[0].oculto;
+    const cuadros = new RegExp("^v_" + c + "_[a-z]+_\\d+$").test(o.SprAbeja[0].anim) && o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto;
+    vistos.push(piezas ? c : cuadros ? c + " (cuadros)" : "NO " + c); });
+  check(vistos.every((v) => !v.startsWith("NO")), "las 3 clases de nivel 30 se arman en piezas o en cuadros: " + vistos.join(", "));
   gg.clase = antes; gg.nivel = 50; gg.camino = 1; frame();
   check(o.SprAbejaBrazo[0].oculto && o.SprAbejaAlas[0].oculto, "las evoluciones que todavía no tienen piezas van como dibujo entero (" + o.SprAbeja[0].anim + ")");
   gg.nivel = 30; gg.camino = 0; frame();
