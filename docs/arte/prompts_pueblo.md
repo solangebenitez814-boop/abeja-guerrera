@@ -13,7 +13,7 @@ Mientras no estén, el juego dibuja casitas provisorias con candado.
    > Edificio de juego de celular estilo chibi caricatura, contorno marrón grueso, colores vivos, vista en diagonal desde arriba, temática de abejas y jardín: …
 
    - 01 Teatro de las Flores: un teatrito al aire libre con escenario redondo, columnas de tallo y corazones de pétalos.
-   - 02 Mina de Polen: la entrada de una mina de madera con un carrito lleno de polen amarillo.
+   - 02 Mina de las Termitas: la entrada de una mina de madera excavada en roca, con vigas roídas por termitas, un carrito con piedras y gemas y una lámpara colgando.
    - 03 Centro de Tecnología de la Reina Abeja: un edificio redondo de metal amarillo y negro con cúpula de vidrio en forma de panal, antenas, tubos con miel brillante y una corona de reina arriba.
    - 04 Estatua de la Reina: una estatua de piedra de una abeja reina con corona, sobre un pedestal con flores.
    - 05 Enclave Abejorro: un campamento de abejorros con carpas redondas y una banderita.

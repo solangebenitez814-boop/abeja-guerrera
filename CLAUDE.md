@@ -59,7 +59,7 @@ Leé esto entero antes de tocar el repo. Es todo lo que hace falta saber del jue
 | Evolucion | `src/evolucion.js` | Árbol horizontal de las 41 evoluciones. |
 | Mapa | `src/mapa.js` | Mapa del mundo con 10 zonas; la abeja camina entre zonas al pasar un X-10. |
 | Mazmorras | `src/mazmorras.js` | Cámara de Mazmorras (como la Cámara del Oro de LoM): tarjetas con llaves del día, (i) y botón. Todavía sin pelea propia. |
-| Pueblo | `src/pueblo.js` | Pueblo (como el de LoM): mapa con 8 lugares (uno es el Centro de Tecnología de la Reina Abeja, pedido de ella), cada uno con edificio y cartel; todos "Próximamente". Arte: `fondo_pueblo.jpg`, `zona_01..08.png`, `nav_pueblo.png` (prompts en `docs/arte/prompts_pueblo.md`). |
+| Pueblo | `src/pueblo.js` | Pueblo (como el de LoM): mapa con 8 lugares (la Mina de las Termitas y el Centro de Tecnología de la Reina Abeja los pidió ella), cada uno con edificio y cartel; todos "Próximamente". Arte: `fondo_pueblo.jpg`, `zona_01..08.png`, `nav_pueblo.png` (prompts en `docs/arte/prompts_pueblo.md`). |
 
 Los nombres de escena van **sin ñ ni tildes**. La pelea sigue corriendo en todas las escenas.
 

@@ -203855,7 +203855,7 @@
             "// x, y = centro del edificio; cartel = centro del cartel de madera con el nombre; color = techo del edificio provisorio",
             "const ZONAS = [",
             "  { nombre: \"Teatro de las Flores\", x: 330, y: 255, cartel: [330, 362], color: \"235;120;170\" },",
-            "  { nombre: \"Mina de Polen\", x: 150, y: 420, cartel: [165, 515], color: \"150;110;70\" },",
+            "  { nombre: \"Mina de las Termitas\", x: 150, y: 420, cartel: [165, 515], color: \"150;110;70\", ancho: 250 }, // pedido de Agustin",
             "  { nombre: \"Centro de Tecnología\\nde la Reina Abeja\", x: 590, y: 420, cartel: [585, 530], color: \"255;190;40\", ancho: 250 }, // pedido de Agustin",
             "  { nombre: \"Estatua\\nde la Reina\", x: 150, y: 655, cartel: [160, 760], color: \"200;200;190\" },",
             "  { nombre: \"Enclave Abejorro\", x: 590, y: 690, cartel: [595, 790], color: \"230;90;60\" },",
