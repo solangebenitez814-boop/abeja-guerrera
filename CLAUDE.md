@@ -58,6 +58,7 @@ Leé esto entero antes de tocar el repo. Es todo lo que hace falta saber del jue
 | Clase | `src/clase.js` | Ficha del personaje (se entra por el ícono del medio de la barra). |
 | Evolucion | `src/evolucion.js` | Árbol horizontal de las 41 evoluciones. |
 | Mapa | `src/mapa.js` | Mapa del mundo con 10 zonas; la abeja camina entre zonas al pasar un X-10. |
+| Mazmorras | `src/mazmorras.js` | Cámara de Mazmorras (como la Cámara del Oro de LoM): tarjetas con llaves del día, (i) y botón. Todavía sin pelea propia. |
 
 Los nombres de escena van **sin ñ ni tildes**. La pelea sigue corriendo en todas las escenas.
 
@@ -140,7 +141,7 @@ Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con c
 - Sin cara de dolor al recibir daño; sin tinte rojo (en GDevelop el tinte multiplica y ensucia el color): el golpe se marca con parpadeo.
 - El farmeo después de perder con el jefe da **solo oro** (aunque la simulación se trabe un poco ahí).
 - En el personaje se ve solo el arma.
-- La barra de abajo tiene 3 íconos: Compañeros, Clase (medio) y Tienda. A Habilidades se entra desde la pestaña Habilidad de Clase. No hay botón "Pelea": tocar de nuevo el ícono de la pantalla abierta vuelve a Juego.
+- La barra de abajo tiene 4 íconos: Compañeros, Cámara de Mazmorras (entre Compañeros y Clase, lugar que marcó ella), Clase y Tienda. A Habilidades se entra desde la pestaña Habilidad de Clase. No hay botón "Pelea": tocar de nuevo el ícono de la pantalla abierta vuelve a Juego.
 
 ## Flujo de PR
 

@@ -1,0 +1,197 @@
+// =====================================================================
+// PANTALLA "Mazmorras": la Cámara de Mazmorras (como la "Cámara del Oro" de Legend of Mushroom).
+//   arriba:  cinta con el título y el cartel "las llaves se reponen cada día" con el tiempo que falta
+//   lista:   una tarjeta por mazmorra (jefe dibujado, nombre, llaves y botón). Se arrastra con el dedo.
+//   abajo:   pestañas (la Cámara marcada; tocarla de nuevo vuelve a la pelea)
+// Las mazmorras todavía no existen (las define Agustin más adelante): por ahora las tarjetas dicen "Próximamente".
+// Medidas en píxeles de la pantalla de 720 x 1280.
+// =====================================================================
+const A = gdjs.abeja, U = A.ui;
+const estado = U.estado();
+const j = estado.juego;
+const obj = function (n) { return U.obj(runtimeScene, n); };
+const todos = function (n) { return U.todos(runtimeScene, n); };
+const toque = U.toque(runtimeScene);
+const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2; };
+
+U.avanzar(runtimeScene);
+
+const pintor = obj("Dibujo");
+const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
+const circulo = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
+const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };
+
+// ---------- Las mazmorras (las 2 que pidió Agustin; nombres cortos y dificultad máxima son supuestos) ----------
+// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, se usa el jefe_NN.png provisorio.
+// color = fondo de la tarjeta; llave = color de la llave; texto = lo que dice la (i)
+const MAZMORRAS = [
+  { nombre: "A la caza del Oso Mielero", jefe: 7, color: "150;100;30", llave: "255;205;50", maxima: 150,
+    texto: "¡Derrota al Oso Mielero en el menor\ntiempo posible y recupera la miel!" },
+  { nombre: "Tesoro de las Termitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
+    texto: "¡Derrota a los jefes de cada nivel\ny consigue el tesoro de las termitas!" },
+];
+const LLAVES_POR_DIA = 3; // supuesto (como LoM: 3/3)
+
+// ---------- Zonas ----------
+const CINTA = { x: 41, y: 18, esc: 0.55 };                        // cinta_titulo.png (1160x220) → 638x121
+const INFO = { x1: 24, y1: 150, x2: 696, y2: 226 };              // cartel de las llaves y el reloj
+const LISTA = { x1: 24, y1: 244, x2: 696, y2: 1196 };            // donde van las tarjetas
+const TARJETA = { alto: 220, paso: 236 };
+const BOTON = function (y) { return { x1: LISTA.x2 - 250, y1: y + 120, x2: LISTA.x2 - 22, y2: y + 196 }; };
+const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
+
+// ---------- Arrastre de la lista (dedo o ruedita) ----------
+let arrastro = false;
+{
+  const entrada = runtimeScene.getGame().getInputManager();
+  const xy = runtimeScene.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
+  if (entrada.isMouseButtonPressed && entrada.isMouseButtonPressed(0)) {
+    if (!estado.arrastreMaz && xy[1] >= LISTA.y1 && xy[1] <= LISTA.y2) estado.arrastreMaz = { y: xy[1], scroll: estado.mazScroll || 0, movio: false };
+    if (estado.arrastreMaz) {
+      const d = xy[1] - estado.arrastreMaz.y;
+      if (Math.abs(d) > 12) estado.arrastreMaz.movio = true;
+      if (estado.arrastreMaz.movio) estado.mazScroll = estado.arrastreMaz.scroll - d;
+    }
+  } else { arrastro = !!(estado.arrastreMaz && estado.arrastreMaz.movio); estado.arrastreMaz = null; }
+  if (entrada.getMouseWheelDelta && entrada.getMouseWheelDelta()) estado.mazScroll = (estado.mazScroll || 0) - entrada.getMouseWheelDelta() / 2;
+  const maximo = Math.max(0, MAZMORRAS.length * TARJETA.paso - TARJETA.paso + TARJETA.alto - (LISTA.y2 - LISTA.y1));
+  estado.mazScroll = Math.max(0, Math.min(maximo, estado.mazScroll || 0));
+}
+const yTarjeta = function (i) { return LISTA.y1 + i * TARJETA.paso - (estado.mazScroll || 0); };
+const entera = function (y) { return y >= LISTA.y1 - 1 && y + TARJETA.alto <= LISTA.y2 + 1; }; // solo se dibujan las tarjetas enteras
+
+// ---------- Toques ----------
+const NOTI = { x1: 50, y1: 380, x2: 670, y2: 860, aceptar: { x1: 230, y1: 740, x2: 490, y2: 830 } };
+const INFO_BTN = function (y) { return { x1: LISTA.x2 - 92, y1: y + 14, x2: LISTA.x2 - 30, y2: y + 76 }; };
+if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
+  // ventana "Notificación": Aceptar o tocar afuera la cierra
+  if (dentro(NOTI.aceptar) || !dentro(NOTI)) estado.mazInfo = null;
+} else if (toque && !arrastro) {
+  estado.avisoMaz = "";
+  let boton = -1, info = -1;
+  MAZMORRAS.forEach(function (m, i) { const y = yTarjeta(i); if (entera(y) && dentro(BOTON(y))) boton = i; if (entera(y) && dentro(INFO_BTN(y))) info = i; });
+  if (info >= 0) estado.mazInfo = info;
+  else if (boton >= 0) { estado.avisoMaz = "¡Muy pronto! " + MAZMORRAS[boton].nombre + " todavía no está abierta."; estado.timerMaz = 0; }
+  else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarla de nuevo vuelve a la pelea
+  else if (dentro(NAV(1))) { estado.mensaje = ""; return U.irA(runtimeScene, "Companeros"); }
+  else if (dentro(NAV(2))) { estado.mensaje = ""; return U.irA(runtimeScene, "Clase"); }
+  else if (dentro(NAV(3))) { estado.verResultados = false; return U.irA(runtimeScene, "Tienda"); }
+}
+
+// =====================================================================
+// Fondo, cinta con el título y cartel de las llaves
+// =====================================================================
+if (!obj("SprFondoMadera")) R(0, 0, 720, 1280, "70;45;25");
+R(LISTA.x1 - 8, LISTA.y1 - 10, LISTA.x2 + 8, LISTA.y2 + 8, "45;30;20", 200); // fondo oscuro detrás de la lista
+const cinta = obj("SprCinta");
+if (cinta) ubicar(cinta, CINTA.x, CINTA.y, CINTA.esc); else { R(60, 30, 660, 128, "120;30;25"); R(66, 36, 654, 122, "200;55;40"); }
+U.centrarEn(obj("TxtMazTitulo"), "Cámara de Mazmorras", 360, CINTA.y + 58);
+R(INFO.x1, INFO.y1, INFO.x2, INFO.y2, "110;70;35");
+R(INFO.x1 + 4, INFO.y1 + 4, INFO.x2 - 4, INFO.y2 - 4, "60;40;25");
+R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
+{
+  const ti = obj("TxtMazInfo");
+  U.texto(ti, "Las llaves de entrada a la mazmorra\nse reponen al máximo cada día.");
+  if (ti) { ti.setX(INFO.x1 + 22); ti.setY(INFO.y1 + 14); }
+  // reloj de arena (dibujado) y tiempo hasta la medianoche (hora del celular)
+  const hx = 456, hy = (INFO.y1 + INFO.y2) / 2;
+  R(hx - 11, hy - 24, hx + 11, hy - 19, "200;150;80"); R(hx - 11, hy + 19, hx + 11, hy + 24, "200;150;80");
+  R(hx - 8, hy - 19, hx + 8, hy - 4, "230;220;200"); R(hx - 3, hy - 4, hx + 3, hy + 4, "230;220;200"); R(hx - 8, hy + 4, hx + 8, hy + 19, "230;220;200");
+  R(hx - 5, hy - 12, hx + 5, hy - 4, "255;200;60"); R(hx - 6, hy + 10, hx + 6, hy + 18, "255;200;60");
+  const ahora = new Date(), manana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1);
+  const s = Math.max(0, Math.floor((manana - ahora) / 1000)), dos = function (n) { return String(n).padStart(2, "0"); };
+  const te = obj("TxtMazRelojEtiqueta"), tr = obj("TxtMazReloj");
+  U.texto(te, "Tiempo\nrestante:"); if (te) { te.setX(478); te.setY(INFO.y1 + 14); }
+  U.texto(tr, dos(Math.floor(s / 3600)) + ":" + dos(Math.floor(s / 60) % 60) + ":" + dos(s % 60)); if (tr) { tr.setX(590); tr.setY(INFO.y1 + 24); }
+}
+
+// =====================================================================
+// Tarjetas de las mazmorras
+// =====================================================================
+{
+  const jefes = runtimeScene.getObjects("SprMazJefe") || [], infos = runtimeScene.getObjects("SprMazInfo") || [];
+  const nombres = todos("TxtMazNombre"), llaves = todos("TxtMazLlaves"), botones = todos("TxtMazBoton");
+  [jefes, infos, nombres, llaves, botones].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+  let k = 0;
+  MAZMORRAS.forEach(function (m, i) {
+    const y = yTarjeta(i);
+    if (!entera(y) || k >= nombres.length) return;
+    const x1 = LISTA.x1 + 6, x2 = LISTA.x2 - 6, y2 = y + TARJETA.alto;
+    // marco dorado y fondo del color de la mazmorra (más oscuro abajo)
+    R(x1, y, x2, y2, "120;85;35"); R(x1 + 4, y + 4, x2 - 4, y2 - 4, "225;180;90");
+    R(x1 + 8, y + 8, x2 - 8, y2 - 8, m.color);
+    R(x1 + 8, y + TARJETA.alto / 2, x2 - 8, y2 - 8, "0;0;0", 60);
+    // jefe dibujado (jefe_NN.png, 400x400) del lado izquierdo de la tarjeta
+    const arte = obj("SprMazArte" + (i + 1)), jf = arte ? null : jefes[k];
+    if (arte) ubicar(arte, x1 + 20, y + 14, (TARJETA.alto - 22) / 400);
+    if (jf) {
+      const anim = "j" + String(m.jefe).padStart(2, "0");
+      if (jf.__anim !== anim) { jf.__anim = anim; jf.setAnimationName(anim); }
+      ubicar(jf, x1 + 30, y + 22, (TARJETA.alto - 26) / 400);
+    }
+    // nombre arriba
+    const tn = nombres[k]; U.mostrar(tn, true); U.texto(tn, m.nombre); if (tn) { tn.setX(x1 + 220); tn.setY(y + 30); }
+    // (i) con la explicación de la mazmorra
+    const bi = INFO_BTN(y), si = infos[k];
+    if (si) ubicar(si, bi.x1, bi.y1, (bi.x2 - bi.x1) / 96);
+    else { circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 28, "120;80;30"); circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 24, "240;220;170"); }
+    // llaves: pastilla oscura con la llave del color de la mazmorra y "3/3"
+    const lx1 = x2 - 250, lx2 = x2 - 22, ly = y + 78;
+    R(lx1, ly, lx2, ly + 34, "25;20;30"); R(lx1 + 3, ly + 3, lx2 - 3, ly + 31, "45;40;60");
+    circulo(lx1 + 34, ly + 13, 9, m.llave); circulo(lx1 + 34, ly + 13, 4, "45;40;60");
+    R(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); R(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
+    const tl = llaves[k]; U.mostrar(tl, true); U.centrarEn(tl, LLAVES_POR_DIA + "/" + LLAVES_POR_DIA, (lx1 + lx2) / 2 + 16, ly + 17);
+    // botón: gris "Próximamente" mientras la mazmorra no exista
+    const b = BOTON(y);
+    R(b.x1, b.y1, b.x2, b.y2, "60;60;60"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, "140;140;140"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, "170;170;170");
+    const tb = botones[k]; U.mostrar(tb, true); U.centrarEn(tb, "Próximamente", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
+    k++;
+  });
+  // aviso abajo (se borra solo a los 3 segundos)
+  estado.timerMaz = (estado.timerMaz || 0) + runtimeScene.getTimeManager().getElapsedTime() / 1000;
+  if (estado.timerMaz > 3) estado.avisoMaz = "";
+  const av = obj("TxtMazAviso");
+  U.mostrar(av, !!estado.avisoMaz);
+  if (av && estado.avisoMaz) { U.centrarEn(av, estado.avisoMaz, 360, 1168); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 190); }
+}
+
+// =====================================================================
+// Ventana "Notificación" de la (i): qué hay que hacer y la dificultad máxima (como LoM)
+// =====================================================================
+{
+  const m = estado.mazInfo !== undefined && estado.mazInfo !== null ? MAZMORRAS[estado.mazInfo] : null;
+  const arriba = obj("DibujoArriba"), RA = function (x1, y1, x2, y2, c, op) { U.rect(arriba, x1, y1, x2, y2, c, op); };
+  const tt = obj("TxtNotTitulo"), tx = obj("TxtNotTexto"), tb = obj("TxtNotBoton"), sb = obj("SprNotBoton");
+  [tt, tx, tb, sb].forEach(function (o) { U.mostrar(o, !!m); });
+  if (m) {
+    const N = NOTI, B = N.aceptar;
+    RA(0, 0, 720, 1280, "0;0;0", 140);                                   // oscurece lo de atrás
+    RA(N.x1, N.y1, N.x2, N.y2, "95;60;30"); RA(N.x1 + 8, N.y1 + 8, N.x2 - 8, N.y2 - 8, "235;225;195"); // marco de madera y papel
+    RA(N.x1 + 110, N.y1 - 34, N.x2 - 110, N.y1 + 40, "70;40;20"); RA(N.x1 + 116, N.y1 - 28, N.x2 - 116, N.y1 + 34, "110;70;40"); // cartel del título
+    U.centrarEn(tt, "Notificación", 360, N.y1 + 3);
+    U.texto(tx, m.texto + "\n\nLa dificultad máxima de la instancia\n" + m.nombre + " es " + m.maxima);
+    if (tx) { tx.setX(N.x1 + 44); tx.setY(N.y1 + 80); }
+    if (sb) ubicar(sb, B.x1, B.y1, (B.x2 - B.x1) / 320);
+    else { RA(B.x1, B.y1, B.x2, B.y2, "60;110;30"); RA(B.x1 + 4, B.y1 + 4, B.x2 - 4, B.y2 - 4, "110;180;60"); }
+    U.centrarEn(tb, "Aceptar", (B.x1 + B.x2) / 2, (B.y1 + B.y2) / 2);
+  }
+}
+
+// =====================================================================
+// Pestañas de abajo (la Cámara de Mazmorras marcada)
+// =====================================================================
+{
+  const pestanas = [[obj("BtnNavJuego"), "Pelea", "255;209;26"], [obj("BtnCompaneros"), "Compañeros", "255;170;220"],
+    [obj("BtnHabilidades"), "Clase", "170;200;255"], [obj("BtnTienda"), "Tienda", "255;230;150"]];
+  const sprites = [null, obj("SprNavCompaneros"), obj("SprNavHabilidades"), obj("SprNavTienda")];
+  U.botonMazmorras(runtimeScene, pintor, true);
+  pestanas.forEach(function (p, i) {
+    const c = NAV(i);
+    if (i === 0) { U.mostrar(p[0], false); return; } // sin botón de pelea
+    if (sprites[i]) { U.texto(p[0], ""); ubicar(sprites[i], (c.x1 + c.x2) / 2 - 32, c.y1 + 1, 0.5); return; }
+    R(c.x1, c.y1, c.x2, c.y2, "90;70;50");
+    R(c.x1 + 6, c.y1 + 6, c.x2 - 6, c.y2 - 6, p[2], 170);
+    U.centrarEn(p[0], p[1], (c.x1 + c.x2) / 2, c.y1 + 33);
+    if (p[0]) U.ponerColor(p[0], "0;0;0");
+  });
+}

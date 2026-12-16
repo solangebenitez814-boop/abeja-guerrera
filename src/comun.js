@@ -105,6 +105,28 @@ gdjs.abeja.ui = {
     U.ponerColor(b, activo ? "0;0;0" : "170;170;170");
   },
 
+  // ---------- Botón de la Cámara de Mazmorras (barra de abajo) ----------
+  // Va entre Compañeros y Clase (lugar que marcó Agustin). Si existe gdevelop/arte/nav_mazmorras.png se usa ese
+  // dibujo (SprNavMazmorras); si no, una puertita de piedra con una llave dibujada con formas, provisoria.
+  NAV_MAZMORRAS: { x1: 200, y1: 1214, x2: 280, y2: 1280 },
+  tocoMazmorras: function (toque) {
+    const c = gdjs.abeja.ui.NAV_MAZMORRAS;
+    return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2;
+  },
+  botonMazmorras: function (rs, pintor, abierta) {
+    const U = gdjs.abeja.ui, c = U.NAV_MAZMORRAS, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavMazmorras");
+    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
+    if (!pintor || !pintor.drawCircle) return;
+    const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
+    circ(cx, cy - 6, 27, "70;45;25"); U.rect(pintor, cx - 27, cy - 6, cx + 27, cy + 27, "70;45;25");   // contorno
+    circ(cx, cy - 6, 24, "150;140;125"); U.rect(pintor, cx - 24, cy - 6, cx + 24, cy + 24, "150;140;125"); // arco de piedra
+    circ(cx, cy - 4, 16, "95;55;25"); U.rect(pintor, cx - 16, cy - 4, cx + 16, cy + 24, "95;55;25");   // puerta de madera
+    U.rect(pintor, cx - 1, cy - 18, cx + 1, cy + 24, "60;35;15");
+    circ(cx + 15, cy + 15, 8, "120;80;10"); circ(cx + 15, cy + 15, 6, "255;205;50");                     // llave dorada
+    U.rect(pintor, cx - 4, cy + 13, cx + 10, cy + 17, "255;205;50"); U.rect(pintor, cx - 4, cy + 17, cx, cy + 21, "255;205;50");
+  },
+
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null
   toque: function (rs) {

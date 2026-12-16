@@ -8,6 +8,7 @@ Uso:  python tools/build_project.py
 - src/pantalla.js  pantalla "Juego"
 - src/habilidades.js pantallas "Habilidades" y "Companeros" (como Legend of Mushroom)
 - src/tienda.js    pantalla "Tienda"
+- src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
 import json
@@ -38,6 +39,7 @@ CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtM
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
 CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
+CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -364,7 +366,7 @@ def main():
         ("TxtMejBoton", "Mejorar", 28, W, True, "left", [(-500, -500)]),
         # Pestañas
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
-        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1222)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1222)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1222)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1222)]),
         # Evento de apertura (botón a la derecha de la pelea y su ventana)
@@ -487,6 +489,7 @@ def main():
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
@@ -532,7 +535,7 @@ def main():
             ("BtnEquiparAuto", "Equipar\nautomático", 24, W, True, "center", [(130, 1122)]),
             ("BtnMejorarAuto", "Mejorar\nautomático", 24, W, True, "center", [(466, 1122)]),
             ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
-            ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
+            ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
             ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
             ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
             # Ficha de una habilidad (ventana encima de todo)
@@ -570,7 +573,8 @@ def main():
                      ("SprBotonVerde", [("verde", "boton_verde.png")], 392, 1098, 5),
                      ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                      ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
-                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)]
+                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
                 ("SprCDIcono", iconos, *fuera, 56),
@@ -591,7 +595,7 @@ def main():
         ("BtnSortear15D", "Invocar 15 veces", 24, W, True, "center", [fuera]),
         ("BtnSortear35", "Invocar 35 veces", 26, W, True, "center", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
-        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(205, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
         ("TxtResTitulo", "Enhorabuena por conseguir", 30, "255;250;220", True, "left", [fuera]),
@@ -622,7 +626,8 @@ def main():
                  ("SprResMoneda", [("hab", "ticket_habilidades.png"), ("comp", "ticket_companeros.png"), ("diamante", "diamante.png")], *fuera, 55, 2),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
-                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5)])
+                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
     N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
@@ -686,7 +691,39 @@ def main():
                  ("SprMapaBrazo", [("brazo", "abeja_brazo.png")], *fuera, 6),
                  ("SprMapaAbeja", skins_abeja() + [("cuerpo", "abeja_cuerpo.png")], *fuera, 7)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa]
+    # Cámara de Mazmorras (como la "Cámara del Oro" de LoM): se entra por el ícono entre Compañeros y Clase
+    mazmorras = scene("Mazmorras", [
+        ("TxtMazTitulo", "Cámara de Mazmorras", 40, "255;225;120", True, "left", [fuera]),
+        ("TxtMazInfo", "", 19, W, True, "left", [fuera]),
+        ("TxtMazRelojEtiqueta", "Tiempo\nrestante:", 19, "140;255;90", True, "left", [fuera]),
+        ("TxtMazReloj", "00:00:00", 26, "140;255;90", True, "left", [fuera]),
+        ("TxtMazNombre", "", 26, W, True, "left", [fuera] * 5),
+        ("TxtMazLlaves", "3/3", 22, W, True, "left", [fuera] * 5),
+        ("TxtMazBoton", "Próximamente", 26, W, True, "left", [fuera] * 5),
+        ("TxtMazAviso", "", 22, "255;240;200", True, "left", [fuera]),
+        ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
+        ("TxtNotTexto", "", 24, "90;65;40", True, "left", [fuera]),
+        ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
+        ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
+        ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
+        ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
+        ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
+    ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "mazmorras.js",
+        "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
+        "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
+                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], *fuera, 5, 5),  # provisorio si falta el dibujo propio
+                 ("SprMazArte1", [("arte", "mazmorra_01.png")], *fuera, 5),  # Oso Mielero (lo dibuja Agustin)
+                 ("SprMazArte2", [("arte", "mazmorra_02.png")], *fuera, 5),  # Tesoro de las Termitas (lo dibuja Agustin)
+                 ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
+                 ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
+                 ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
+                 ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
+                 ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
+                 ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras]
 
     project = {
         "firstLayout": "Juego",
