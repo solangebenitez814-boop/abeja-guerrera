@@ -804,14 +804,27 @@ const LUGAR = [[80, 452], [92, 362], [296, 456], [300, 366], [30, 408]].map(func
 const sprAlas = obj("SprAbejaAlas"), sprBrazo = obj("SprAbejaBrazo"), sprCara = obj("SprAbejaCara");
 const piernas = [obj("SprAbejaPiernaAtras"), obj("SprAbejaPiernaAdelante")];
 const PIES = [160, 318]; // punto de los pies en el dibujo de 320x320
+// Evoluciones animadas por piezas como la base (hilo de arte, arte/animacion/pivotes.json): pivotes en px del dibujo de 320.
+// La base usa los de MOV. Se van sumando de a una: si una skin no está acá (o faltan sus piezas) va como dibujo entero.
+const PIVOTES = {
+  aventurera: { hombro: [190, 213], mano: [236, 216], ala: [147, 195], caderaAtras: [144, 272], caderaAdelante: [189, 274] },
+};
+const pivotesDe = function (skin) {
+  if (skin === "base") return { hombro: [MOV.hombroX, MOV.hombroY], mano: [MOV.manoPiezaX, MOV.manoPiezaY], ala: [MOV.alaX, MOV.alaY], caderaAtras: [MOV.caderaAtrasX, MOV.caderaY], caderaAdelante: [MOV.caderaAdelanteX, MOV.caderaY] };
+  return PIVOTES[skin] || null;
+};
+// nombre de la animación de cada pieza: la base usa las de siempre; las demás, el nombre de la skin
+const animPieza = function (skin, base) { return skin === "base" ? base : (base === "cuerpo" || base === "enojada" || base === "parpadeo" ? base + "_" + skin : skin); };
+const tienePieza = function (spr, nombre) { if (!spr) return false; if (spr.__anim === nombre) return true; spr.setAnimationName(nombre); const ok = spr.getAnimationName() === nombre; if (ok) spr.__anim = nombre; return ok; };
 if (sprAbeja) {
   const skin = j.skinAbeja();
-  const enPiezas = skin === "base" && !!sprAlas && !!sprBrazo;
-  const anim = enPiezas ? "cuerpo" : skin;
+  const PV = pivotesDe(skin);
+  const enPiezas = !!PV && !!sprAlas && !!sprBrazo && tienePieza(sprAlas, animPieza(skin, "alas")) && tienePieza(sprBrazo, animPieza(skin, "brazo"));
+  const anim = enPiezas ? animPieza(skin, "cuerpo") : skin;
   if (sprAbeja.__skin !== anim) {
     sprAbeja.__skin = anim;
     // si todavía no está el dibujo de esa evolución, se usa la anterior que haya (mismo camino, después los viejos)
-    const probar = enPiezas ? [anim, "base"] : j.skinsAlternativas();
+    const probar = enPiezas ? [anim, skin] : j.skinsAlternativas();
     for (let k = 0; k < probar.length; k++) {
       sprAbeja.setAnimationName(probar[k]);
       if (sprAbeja.getAnimationName() === probar[k]) break;
@@ -846,8 +859,9 @@ if (sprAbeja) {
   if (an.parpadeo < 0) { if (!cara) cara = "parpadeo"; if (an.parpadeo < -MOV.parpadeoDur) an.parpadeo = MOV.parpadeoCada * (0.6 + Math.random() * 0.8); }
   if (sprCara) {
     U.mostrar(sprCara, enPiezas && !!cara);
-    if (enPiezas && cara) {
-      if (sprCara.__anim !== cara) { sprCara.__anim = cara; sprCara.setAnimationName(cara); }
+    const animCara = cara ? animPieza(skin, cara) : "";
+    if (enPiezas && cara && !tienePieza(sprCara, animCara)) U.mostrar(sprCara, false); // esa skin todavía no tiene esa cara
+    else if (enPiezas && cara) {
       ponerPieza(sprCara, 0, 160, 160);
       if (sprCara.setOpacity) sprCara.setOpacity(op);
     }
@@ -856,21 +870,23 @@ if (sprAbeja) {
   if (enPiezas) {
     const brazo = brazoAng = curva(an.brazo, MOV.brazoDur) * MOV.brazoGiro; // en reposo 0: queda igual que el dibujo original
     const aleteo = (1 - Math.cos(estado.tiempo * MOV.aleteoVel * (1 + w * 0.5))) / 2 * MOV.aleteoGiro; // de 0 (su lugar) hacia arriba y vuelve (más rápido al caminar)
-    ponerPieza(sprAlas, aleteo, MOV.alaX, MOV.alaY);
+    ponerPieza(sprAlas, aleteo, PV.ala[0], PV.ala[1]);
     // piernas: quietas peleando; al caminar, una va para adelante mientras la otra va para atrás
     const zancada = Math.sin(paso) * MOV.piernaGiro * w;
-    if (piernas[0]) ponerPieza(piernas[0], -zancada, MOV.caderaAtrasX, MOV.caderaY);
-    if (piernas[1]) ponerPieza(piernas[1], zancada, MOV.caderaAdelanteX, MOV.caderaY);
-    ponerPieza(sprBrazo, brazo, MOV.hombroX, MOV.hombroY);
+    const conPiernas = piernas.map(function (p, i) { return tienePieza(p, animPieza(skin, "pierna")); });
+    piernas.forEach(function (p, i) { U.mostrar(p, conPiernas[i]); });
+    if (conPiernas[0]) ponerPieza(piernas[0], -zancada, PV.caderaAtras[0], PV.caderaAtras[1]);
+    if (conPiernas[1]) ponerPieza(piernas[1], zancada, PV.caderaAdelante[0], PV.caderaAdelante[1]);
+    ponerPieza(sprBrazo, brazo, PV.hombro[0], PV.hombro[1]);
     [sprAlas, sprBrazo].concat(piernas).forEach(function (p) { if (p && p.setOpacity) p.setOpacity(op); });
     // la mano gira con el brazo: de ahí sale el disparo
-    const H = punto(MOV.hombroX, MOV.hombroY), v = rot((MOV.manoPiezaX - MOV.hombroX) * sx, (MOV.manoPiezaY - MOV.hombroY) * sy, g0 + brazo * Math.PI / 180);
+    const H = punto(PV.hombro[0], PV.hombro[1]), v = rot((PV.mano[0] - PV.hombro[0]) * sx, (PV.mano[1] - PV.hombro[1]) * sy, g0 + brazo * Math.PI / 180);
     an.mano = [H[0] + v[0], H[1] + v[1]];
   } else an.mano = punto(MOV.manoX, MOV.manoY); // de acá sale el disparo
   // Equipo puesto (hilo de arte): SOLO el arma en el puño, con los anclajes de cada skin (Macarena: ni casco ni antifaz
   // en el personaje). En piezas, el arma gira con el brazo.
   {
-    const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === "cuerpo" ? "base" : real;
+    const real = sprAbeja.getAnimationName ? sprAbeja.getAnimationName() : anim, clave = real === "cuerpo" ? "base" : real.replace(/^cuerpo_/, "");
     const ac = ANCLAJES[clave] || ANCLAJES[(clave.match(/^(mago|arquero|espadachin)/) || ["base"])[0]] || ANCLAJES.base;
     const espacioDe = function (n) { return A.BALANCE.equipo.findIndex(function (e) { return sinTilde(e.nombre) === n; }); };
     const ponerSobreAbeja = function (k, it, ax, ay, tam, frac, ang, pv) {
@@ -886,7 +902,7 @@ if (sprAbeja) {
       if (o.setAngle) o.setAngle(giro + ang);
       if (o.setOpacity) o.setOpacity(op);
     };
-    ponerSobreAbeja(13, g.equipo[espacioDe("arma")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? [MOV.hombroX, MOV.hombroY] : PIES);
+    ponerSobreAbeja(13, g.equipo[espacioDe("arma")], ac[0], ac[1], ac[2], AGARRE, enPiezas ? brazoAng : 0, enPiezas ? PV.hombro : PIES);
     ponerSobreAbeja(14, null); // antifaz: sacado del personaje (Macarena 15-dic: en el personaje solo se ve el arma); anclajes en ac[3..5] por si vuelve
   }
 } else {

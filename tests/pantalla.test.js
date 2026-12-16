@@ -378,6 +378,11 @@ check(actual.nombre === "Juego", "y la X de Clase vuelve a la pelea");
 console.log("Clase y reset:");
 gdjs.abeja.estado.juego.guardado.nivel = 15; frame();
 check(oculto("BtnMago") && txt("TxtNombre").includes("Abeja Aventurera"), "nivel 15: Abeja Aventurera, todavía sin elegir clase");
+{
+  const o = actual.objetos, pz = ["SprAbejaAlas", "SprAbejaBrazo", "SprAbejaPiernaAtras", "SprAbejaPiernaAdelante"];
+  check(o.SprAbeja[0].anim === "cuerpo_aventurera" && pz.every((n) => !o[n][0].oculto && o[n][0].anim === "aventurera"),
+    "la Aventurera también se arma en piezas (cuerpo, alas, brazo y piernas): " + o.SprAbeja[0].anim);
+}
 gdjs.abeja.estado.juego.guardado.nivel = 30; frame();
 check(!oculto("BtnMago"), "nivel 30: aparece la elección de clase");
 tocar("BtnArquero");
