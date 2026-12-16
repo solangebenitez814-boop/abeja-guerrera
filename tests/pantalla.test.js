@@ -544,6 +544,29 @@ console.log("Animación de habilidades y poderes:");
   g.eventoInicio = Date.now() - 15 * 86400000; frame();
   check(oculto("TxtEvtBoton"), "pasados los 14 días el botón desaparece");
 }
+{ // Cámara de Mazmorras: ícono entre Compañeros y Clase, tarjetas con jefe, llaves y "Próximamente"
+  console.log("Cámara de Mazmorras:");
+  const est = gdjs.abeja.ui.estado(), LISTA_X2 = 696;
+  check(actual.nombre === "Juego", "arranca en la pelea");
+  tocarEn(240, 1246); frame();
+  check(actual.nombre === "Mazmorras" && txt("TxtMazTitulo") === "Cámara de Mazmorras", "el ícono entre Compañeros y Clase abre la Cámara de Mazmorras");
+  const visibles = () => actual.objetos.TxtMazNombre.filter((o) => !o.oculto);
+  check(visibles().length === 2 && txt("TxtMazNombre") === "A la caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Próximamente", "2 mazmorras: nombre, llaves 3/3 y Próximamente");
+  check(actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 2, "cada tarjeta muestra su dibujo (provisorio: un jefe)");
+  tocarEn(LISTA_X2 - 60, 244 + 45);
+  check(!oculto("TxtNotTitulo") && txt("TxtNotTexto").includes("Oso Mielero") && txt("TxtNotTexto").includes("es 150"), "la (i) abre la Notificación: " + txt("TxtNotTexto").split("\n")[0]);
+  tocarEn(360, 785);
+  check(oculto("TxtNotTitulo") && est.mazInfo === null, "Aceptar la cierra");
+  check(/^\d\d:\d\d:\d\d$/.test(txt("TxtMazReloj")), "reloj hasta que se reponen las llaves: " + txt("TxtMazReloj"));
+  tocarEn(570, 244 + 158);
+  check(!oculto("TxtMazAviso") && txt("TxtMazAviso").includes("Muy pronto"), "tocar Próximamente avisa: " + txt("TxtMazAviso"));
+  tocarEn(600, 1246); frame();
+  check(actual.nombre === "Tienda", "desde la Cámara se va a la Tienda");
+  tocarEn(240, 1246); frame();
+  check(actual.nombre === "Mazmorras", "desde la Tienda se vuelve a la Cámara");
+  tocarEn(240, 1246); frame();
+  check(actual.nombre === "Juego", "tocar de nuevo la Cámara vuelve a la pelea");
+}
 tocar("BtnReiniciar"); frame();
 check(txt("TxtEtapa").startsWith("Normal 1-1") && txt("TxtNombre") === "Abeja", "Reset empieza de cero");
 
