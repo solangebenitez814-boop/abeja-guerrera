@@ -280,7 +280,8 @@ if (!peleando) {
   if (abeja) {
     const skin = j.skinAbeja();
     const cuadro = GOLPE[Math.min(GOLPE.length - 1, Math.floor((E.fase === "pelea" ? E.ciclo : 0) * FPS))];
-    let ok = animar(abeja, "v_" + skin + "_golpe_" + cuadro), alto = 224;
+    let ok = !!U.cuadrosSkin(runtimeScene, skin) && animar(abeja, "v"), alto = 224; // solo la skin en uso queda cargada
+    if (ok) U.ponerCuadro(runtimeScene, abeja, skin, "golpe", cuadro);
     if (!ok) {
       alto = 320;
       const probar = [skin].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat(["base"]);

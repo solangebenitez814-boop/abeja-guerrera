@@ -67,6 +67,53 @@ gdjs.abeja.ui = {
     gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);
   },
 
+  // ---------- Cuadros de las skins: solo la skin en uso queda cargada (pedido de Agustin) ----------
+  // Los cuadros (arte/animacion/video/abeja_<skin>_<tipo>_<N>.png) no van dentro de ningún Sprite, así GDevelop no
+  // los carga todos al empezar (eran ~380 MB). Se cargan los de la skin en uso y, cuando están listos, se descargan
+  // los de la skin anterior. Mientras cargan (un instante al evolucionar) se ve la skin quieta.
+  // gdjs.abeja.CUADROS_SKINS (lo escribe tools/build_project.py): { skin: { quieto: 30, golpe: 8, caminar: 8 } }
+  nombreCuadro: function (skin, tipo, n) {
+    return "arte/animacion/video/abeja_" + skin + "_" + tipo + "_" + (tipo === "quieto" ? String(n).padStart(2, "0") : n) + ".png";
+  },
+  // cuántos cuadros tiene la skin si ya están cargados; null si no tiene cuadros o todavía están cargando
+  cuadrosSkin: function (rs, skin) {
+    const A = gdjs.abeja, U = A.ui, cu = (A.CUADROS_SKINS || {})[skin];
+    if (!cu) return null;
+    const g = rs.getGame(), im = g.getImageManager ? g.getImageManager() : null;
+    if (!im || !im.loadResource) return cu; // sin cargador de dibujos (pruebas): como si ya estuvieran
+    const C = A.cargaCuadros = A.cargaCuadros || { listas: {}, pidiendo: {} };
+    const nombres = function (s) {
+      const c = A.CUADROS_SKINS[s], l = [];
+      ["quieto", "golpe", "caminar"].forEach(function (t) { for (let n = 0; n < (c[t] || 0); n++) l.push(U.nombreCuadro(s, t, n)); });
+      return l;
+    };
+    if (C.listas[skin]) {
+      for (const s in C.listas) { // la skin en uso ya se ve con sus cuadros: se sueltan las demás
+        if (s === skin || !g.getResourceLoader) continue;
+        const rl = g.getResourceLoader();
+        nombres(s).forEach(function (n) { const r = rl.getResource(n); if (r) { try { im.unloadResource(r); } catch (e) {} } });
+        delete C.listas[s];
+      }
+      return cu;
+    }
+    if (!C.pidiendo[skin]) {
+      C.pidiendo[skin] = true;
+      const listo = function () { delete C.pidiendo[skin]; C.listas[skin] = true; };
+      Promise.all(nombres(skin).map(function (n) { return im.loadResource(n); })).then(listo, listo);
+    }
+    return null;
+  },
+  // muestra en el Sprite (animación "v") el cuadro pedido; devuelve el nombre del dibujo
+  ponerCuadro: function (rs, spr, skin, tipo, n) {
+    const nombre = gdjs.abeja.ui.nombreCuadro(skin, tipo, n);
+    if (spr.getAnimationName() !== "v") spr.setAnimationName("v");
+    spr.__cuadro = nombre;
+    if (spr._animationFrameDirty && spr._updateAnimationFrame) spr._updateAnimationFrame(); // que GDevelop no pise el dibujo después
+    const g = rs.getGame(), im = g.getImageManager ? g.getImageManager() : null, ro = spr.getRendererObject ? spr.getRendererObject() : null;
+    if (im && ro) { const t = im.getPIXITexture(nombre); if (ro.texture !== t) ro.texture = t; }
+    return nombre;
+  },
+
   // ---------- Objetos ----------
   obj: function (rs, nombre) { const l = rs.getObjects(nombre); return l && l.length ? l[0] : null; },
   // Todas las copias de un objeto, de arriba a abajo y de izquierda a derecha
