@@ -510,6 +510,18 @@ for (let c = 1; c < B.clases.length; c++) {
   pasar(P.minaVidaMinutos * 10); check(m.vida === 1 && e.minaFaltaVida() === 0, "con el juego cerrado sigue recargando hasta el 100 % y ahí se frena");
   m.picos = 3; e.mina(); pasar(P.minaPicoMinutos * 2 + 5); check(m.picos === 5 && Math.round(e.minaFaltaPico() / 60) === P.minaPicoMinutos - 5, "1 pico cada " + P.minaPicoMinutos + " min (3 → 5)");
   pasar(60 * 24); check(m.picos === e.minaPicosDia() && e.minaFaltaPico() === 0, "los picos se frenan en el máximo (" + m.picos + ")");
+  { // dinamita (Agustin): 3 al empezar, rompe la mena sin gastar picos, 1 gratis cada 24 h hasta el tope de la recarga
+    check(m.dinamitas === P.minaDinamitasInicio, "la mina arranca con " + m.dinamitas + " dinamitas");
+    const pq = m.picos, d0 = m.dinamitas; m.cuevas = ["mena", "mena"]; m.elegida = -1; e.minaElegir(0); const rd = e.minaCobrar(true);
+    check(rd.dinamita && m.picos === pq && m.dinamitas === d0 - 1 && rd.ambar > 0, "la dinamita rompe la mena: da ámbar y no gasta picos");
+    m.dinamitas = 0; e.mina(); pasar(P.minaDinamitaHoras * 60 - 1); check(m.dinamitas === 0 && e.minaFaltaDinamita() > 0, "sin dinamitas el reloj corre (falta " + Math.round(e.minaFaltaDinamita()) + " s)");
+    pasar(1); check(m.dinamitas === 1, "a las " + P.minaDinamitaHoras + " h vuelve 1 dinamita");
+    pasar(60 * 24 * 5); check(m.dinamitas === P.minaDinamitaTope && e.minaFaltaDinamita() === 0, "la recarga gratis se frena en " + P.minaDinamitaTope);
+    let ganadas = 0; const N = 2000; for (let k = 0; k < N; k++) { m.vida = 1; const x = cobrar("soldado"); if (x.dinamitaGanada) ganadas++; }
+    const ch = B.mina.find((o) => o.codigo === "soldado").dinamita;
+    check(Math.abs(ganadas / N - ch) < 0.02, "el Soldado da dinamita a veces (" + (ganadas / N * 100).toFixed(1) + " %, hoja " + ch * 100 + " %)");
+    m.dinamitas = 3; m.vida = 1; m.capa = 1;
+  }
   m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
   check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
   { // profundidad

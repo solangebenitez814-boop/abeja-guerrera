@@ -76,6 +76,9 @@ gdjs.abeja.BALANCE = {
     minaVidaRecarga: 0.25,  // 0.25 = 25 %
     minaPicoMinutos: 30,  // Agustin: 1 pico cada 30 minutos
     minaCapaTope: 300,  // Agustin: desde esta capa el premio extra no crece más
+    minaDinamitasInicio: 3,  // Agustin: 3 la primera vez
+    minaDinamitaHoras: 24,  // Agustin: 1 día
+    minaDinamitaTope: 1,  // el reloj corre mientras tengas menos que esto
     minaPorCapa: 0.01,  // 0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas
     minaCapasRareza: 5,  // compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
@@ -554,10 +557,10 @@ gdjs.abeja.BALANCE = {
   // ---- Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin) (hoja Mina) ----
   // opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), rareza tope con la profundidad, segundos de pelea
   mina: [
-    {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.45, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 5},
-    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 2, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5},
-    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.09, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 5, "segundos": 8},
-    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.01, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 6, "segundos": 8},
+    {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.45, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 5, "dinamita": 0.05},
+    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 2, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5, "dinamita": 0},
+    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.09, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 5, "segundos": 8, "dinamita": 0.1},
+    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.01, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 6, "segundos": 8, "dinamita": 0.2},
   ],
   // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
   // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)

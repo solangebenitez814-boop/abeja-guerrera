@@ -15,7 +15,7 @@ gdjs.abeja.ui = {
   // Rareza de cada premio (índice en COLORES_GACHA), para el color de fondo de su casillero (pedido de Agustin: no todos del mismo color).
   // Supuesto mío: oro Bien (azul), colmenas Excelente (violeta, como la lámpara de LoM), diamantes Mítico (naranja),
   // tickets Misterioso (rojo claro), ámbar Ancestral (rojo).
-  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5, companeros: 6, habilidades: 6 },
+  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5, companeros: 6, habilidades: 6, dinamita: 4 },
   // Casillero de premio con el color de su rareza: borde oscuro, borde claro, fondo, brillo arriba (como los de LoM)
   // tipo: nombre del premio (oro, diamantes...) o directamente el número de rareza (compañeros y habilidades que salieron)
   casilleroPremio: function (p, tipo, x, y, tam) {

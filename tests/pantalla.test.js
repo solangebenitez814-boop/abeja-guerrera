@@ -755,6 +755,18 @@ tocar("BtnReiniciar"); frame();
     check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pq - 2 && mm.ambar > a0 && txt("TxtMinaResTexto").includes("Soldado Termita"), "la mena se pica: +" + (mm.ambar - a0) + " ámbar, gasta 2 picos y dice qué había en la otra cueva");
     for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
     check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.elegida === -1, "tocar cierra el cartel y salen 2 cuevas nuevas");
+    // la dinamita: se arrastra desde su ícono hasta la mena y la rompe de un golpe, sin gastar picos
+    mm.cuevas = ["mena", "soldado"]; mm.dinamitas = 3; const pqD = mm.picos; tocarEn(190, 430);
+    for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    check(!oculto("SprMinaDinamita") && txt("TxtMinaDinamitas") === "x3", "abajo de la abeja está la dinamita (x3)");
+    cursor = [335, 770]; presionado = true; frame(); cursor = [450, 650]; frame();
+    const sdD = actual.objetos.SprMinaDinamita[0];
+    check(Math.abs(sdD.x + 200 * sdD.sx - 450) < 2, "la dinamita sigue al dedo");
+    cursor = [540, 600]; frame(); presionado = false; soltado = true; frame();
+    check(gdjs.abeja.estado.minaE.fase === "accion" && gdjs.abeja.estado.minaE.dinamita, "soltada sobre la mena: explota");
+    for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase !== "premio"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pqD && mm.dinamitas === 2 && txt("TxtMinaResTexto").includes("dinamita"), "la mena se rompe de un golpe, no gasta picos y queda x2");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
     // el soldado: primero Pelear o Huir
     mm.cuevas = ["mena", "soldado"]; tocarEn(530, 430);
     frame(); const cueva = actual.objetos.SprMinaCueva[1];
@@ -823,7 +835,7 @@ console.log("Solo la skin en uso queda cargada:");
   proyecto.layouts.forEach((l) => l.objects.forEach((ob) => (ob.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => usados.push(sp.image))))));
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
-  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB).filter((k) => k !== "cueva" && k !== "pico"); // cueva y pico: los de la mina
+  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB).filter((k) => k !== "cueva" && k !== "pico" && k !== "explosion"); // cueva y pico: los de la mina
   check(TB.pico && TB.pico.golpe === 6, "el pico tiene sus 6 cuadros para picar la mena");
   check(TB.cueva && TB.cueva.abre >= 30, "la cueva de la mina tiene sus cuadros para abrirse (" + (TB.cueva && TB.cueva.abre) + ")");
   check(bichos.length === 33 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
