@@ -27,12 +27,12 @@ const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true
 // x, y = centro del edificio; cartel = centro del cartel de madera con el nombre; color = techo del edificio provisorio
 const EDIFICIO = 170;                 // lado del dibujo del edificio en pantalla (zona_NN.png de 360)
 // claro = centro del claro de tierra vacío del dibujo de fondo (fondo_pueblo.jpg de Gemini); ahí se para el edificio y abajo va el cartel.
-// El fondo tiene 9 claros: el de abajo a la derecha (530, 1010) queda libre para un lugar nuevo (supuesto mío).
+// El fondo tiene 9 claros: el de la izquierda en el medio (143, 616) queda libre para un lugar nuevo.
 const ZONAS = [
   { nombre: "Teatro de las Flores", claro: [360, 316], color: "235;120;170" },
   { nombre: "Mina de las Termitas", claro: [152, 420], color: "150;110;70", ancho: 250, escena: "Mina" }, // pedido de Agustin
   { nombre: "Centro de Tecnología\nde la Reina Abeja", claro: [571, 418], color: "255;190;40", ancho: 250, escena: "Tecnologia" }, // pedido de Agustin
-  { nombre: "Estatua\nde la Reina", claro: [143, 616], color: "200;200;190" },
+  { nombre: "Estatua\nde la Reina", claro: [468, 1010], color: "200;200;190" },  // claro que marcó Agustin
   { nombre: "Enclave Abejorro", claro: [576, 588], color: "230;90;60" },
   { nombre: "Granja de Flores", claro: [234, 1010], color: "200;80;60" },  // claro que marcó Agustin
   { nombre: "Fábrica de Miel", claro: [576, 790], color: "240;150;30" },
