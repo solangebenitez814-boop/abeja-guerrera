@@ -152,8 +152,8 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 {
   const jefes = runtimeScene.getObjects("SprMazJefe") || [], infos = runtimeScene.getObjects("SprMazInfo") || [];
   const nombres = todos("TxtMazNombre"), llaves = todos("TxtMazLlaves"), botones = todos("TxtMazBoton");
-  const llaveDib = obj("SprMazLlave"); // llave dibujada (Tesoro de las Termitas); las demás se dibujan con código
-  [jefes, infos, nombres, llaves, botones, [llaveDib]].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+  const llavesDib = runtimeScene.getObjects("SprMazLlave") || []; // llave dibujada de cada mazmorra (si no tiene, se dibuja con código)
+  [jefes, infos, nombres, llaves, botones, llavesDib].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
   let k = 0;
   MAZMORRAS.forEach(function (m, i) {
     const y = yTarjeta(i);
@@ -180,7 +180,9 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     // llaves: pastilla oscura con la llave del color de la mazmorra y "3/3"
     const lx1 = x2 - 250, lx2 = x2 - 22, ly = y + 78;
     RT(lx1, ly, lx2, ly + 34, "25;20;30"); RT(lx1 + 3, ly + 3, lx2 - 3, ly + 31, "45;40;60");
-    if (m.id === "termitas" && llaveDib) { U.mostrar(llaveDib, true); ubicar(llaveDib, lx1 + 12, ly - 7, 48 / 256); }
+    const llaveDib = llavesDib[k];
+    if (llaveDib && m.id && llaveDib.setAnimationName) llaveDib.setAnimationName(m.id);
+    if (llaveDib && m.id && (!llaveDib.getAnimationName || llaveDib.getAnimationName() === m.id)) ubicar(llaveDib, lx1 + 12, ly - 7, 48 / 256);
     else {
       circulo(lx1 + 34, ly + 13, 9, m.llave, tarjeta); circulo(lx1 + 34, ly + 13, 4, "45;40;60", tarjeta);
       RT(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); RT(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
