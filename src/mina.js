@@ -233,8 +233,10 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   const fv = j.minaFaltaVida(), fp = j.minaFaltaPico(), P = A.BALANCE.parametros;
   U.centrarEn(obj("TxtMinaVidaT"), fv > 0 ? "+" + Math.round((P.minaVidaRecarga || 0.25) * 100) + " % en " + hms(fv) : "Vida llena", 171, y + 53);
   // vida (corazón + barra)
-  circulo(pintor, 40, y + 22, 11, "220;50;60"); circulo(pintor, 56, y + 22, 11, "220;50;60"); R(34, y + 24, 62, y + 32, "220;50;60");
-  for (let k = 0; k < 12; k++) R(36 + k, y + 30 + k, 60 - k, y + 31 + k, "220;50;60");
+  const spVida = obj("SprMinaVida"); // la abejita de Agustin; sin dibujo, el corazón
+  if (spVida && animar(spVida, "vida")) ubicar(spVida, 23, y - 1, 60 / 256);
+  else { circulo(pintor, 40, y + 22, 11, "220;50;60"); circulo(pintor, 56, y + 22, 11, "220;50;60"); R(34, y + 24, 62, y + 32, "220;50;60");
+    for (let k = 0; k < 12; k++) R(36 + k, y + 30 + k, 60 - k, y + 31 + k, "220;50;60"); }
   const bx = 76, bw = 190;
   R(bx - 3, y + 13, bx + bw + 3, y + 41, "20;12;8"); R(bx, y + 16, bx + bw, y + 38, "70;40;35");
   R(bx, y + 16, bx + bw * vidaVer, y + 38, vidaVer > 0.3 ? "90;200;80" : "230;80;60"); R(bx, y + 16, bx + bw * vidaVer, y + 26, "255;255;255", 60);
