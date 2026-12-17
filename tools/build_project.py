@@ -873,14 +873,15 @@ def main():
         return os.path.exists(os.path.join(ARTE, f))
     premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
                                        ("ticketsCompanero", "ticket_companeros.png"), ("ticketsHabilidad", "ticket_habilidades.png"),
-                                       ("ambar", "ambar.png")] if existe(f)]
+                                       ("ambar", "ambar.png"), ("companeros", "nav_companeros.png"), ("habilidades", "nav_habilidades.png")] if existe(f)]
+    iconos_items_ji = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
     jefe_infinito = scene("JefeInfinito", [
         ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
         ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
         ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
         ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
         ("TxtJISegun", "", 20, "210;110;30", True, "left", [fuera]),
-        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 8),
         ("TxtJIBoton", "", 30, W, True, "left", [fuera] * 2),
         ("TxtJIIntentos", "2", 20, W, True, "left", [fuera]),
         ("TxtJINota", "", 17, "110;70;40", True, "center", [fuera]),
@@ -899,7 +900,7 @@ def main():
         ("TxtJIResSub", "", 26, "255;220;120", True, "left", [fuera]),
         ("TxtJIPanel", "", 22, "90;55;30", True, "center", [fuera]),
         ("TxtJIPanelDif", "", 24, W, True, "left", [fuera]),
-        ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 30),
         ("TxtJIResCerrar", "", 22, W, True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
@@ -919,7 +920,7 @@ def main():
                  ("SprJIJefe", ([("propio", "jefe_infinito.png")] if existe("jefe_infinito.png") else []) + [("j10", "jefe_10.png")], *fuera, 5),
                  ("SprJIAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprJITiro", tiros_basicos(), *fuera, 7),
-                 ("SprJIPremio", premios_ji, *fuera, 5, 6),
+                 ("SprJIPremio", premios_ji, *fuera, 5, 8),
                  ("SprJIBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprJIBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
                  ("SprJIBotonGris", [("gris", "boton_gris.png")], *fuera, 5, 2),   # Superar / Desafío sin intentos
@@ -930,7 +931,7 @@ def main():
                  ("SprJIRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprJIVs", [("vs", "letras_vs.png")], *fuera, 55),
                  ("SprJIResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
-                 ("SprJIResPremio", premios_ji, *fuera, 56, 6),
+                 ("SprJIResPremio", premios_ji + iconos_items_ji, *fuera, 56, 30),  # premios + compañeros y habilidades que salieron
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),

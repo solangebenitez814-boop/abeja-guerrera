@@ -65,12 +65,20 @@ const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.
 const PREMIOS = [
   ["oro", "255;215;90"], ["diamantes", "200;150;255"], ["colmenas", "255;190;80"],
   ["ticketsCompanero", "255;170;220"], ["ticketsHabilidad", "170;200;255"], ["ambar", "255;170;60"],
+  ["companeros", "255;217;26"], ["habilidades", "255;217;26"], // cuántos compañeros y habilidades al azar (pedido de Agustin)
 ];
 
 // Premios de la ventana final, uno después del otro (como LoM): solo los que dan algo
 const REVELA = { inicio: 0.35, paso: 0.28, pop: 0.24, destello: 0.45 };
-const premiosVer = function (pr) { return PREMIOS.filter(function (d) { return (pr && pr[d[0]]) > 0; }); };
-const tiempoPremios = function () { const n = E.res && !E.res.sinIntento ? premiosVer(E.res.premios).length : 0; return REVELA.inicio + n * REVELA.paso + REVELA.pop; };
+const MAX_CASILLEROS = 30;
+const premiosVer = function (r) {
+  if (!r || r.sinIntento) return [];
+  const lista = PREMIOS.filter(function (d) { return d[0] !== "companeros" && d[0] !== "habilidades" && (r.premios[d[0]] || 0) > 0; })
+    .map(function (d) { return { premio: d[0], cant: r.premios[d[0]] }; });
+  (r.items || []).forEach(function (it) { lista.push({ item: it }); });
+  return lista.slice(0, MAX_CASILLEROS);
+};
+const tiempoPremios = function () { const n = premiosVer(E.res).length; return REVELA.inicio + n * REVELA.paso + REVELA.pop; };
 // ---------- Toques ----------
 const empezar = function () { Object.assign(E, { fase: "vs", t: 0, dano: 0, ciclo: 0, tiro: null, numeros: [], vista: 0, nivelVisto: 1, sacudida: 0, aviso: "" }); };
 if (E.fase === "entrada" && toque) {
@@ -151,7 +159,7 @@ const filaPremios = function (pr, x0, y0, paso, tam, sprites, textos, p) {
     if (t) { U.mostrar(t, true); U.texto(t, f(cuanto)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y0 + tam - 6 - (a.max[1] - a.min[1]))); }
   });
 };
-const TAM_ICONO = { oro: 174, diamantes: 183, colmenas: 440, ticketsCompanero: 224, ticketsHabilidad: 224, ambar: 256 };
+const TAM_ICONO = { oro: 174, diamantes: 183, colmenas: 440, ticketsCompanero: 224, ticketsHabilidad: 224, ambar: 256, companeros: 128, habilidades: 128 };
 
 // =====================================================================
 // ENTRADA (y la ventana de premios encima)
@@ -191,7 +199,7 @@ if (!peleando) {
   const nivelPremios = Math.max(1, X.mejorNivel || 0);
   const trc = obj("TxtJIRecompensas"); U.mostrar(trc, true); U.centrarEn(trc, "Recompensas de combate", 360, 744);
   const ts = obj("TxtJISegun"); U.mostrar(ts, true); U.centrarEn(ts, "(según el nivel del jefe: Nv. " + nivelPremios + ")", 360, 780);
-  filaPremios(j.jefeInfPremios(nivelPremios), 66, FILA_PREMIOS, 100, 88, iconos, cants, pintor);
+  filaPremios(j.jefeInfPremios(nivelPremios), 68, FILA_PREMIOS + 8, 74, 66, iconos, cants, pintor);
   // botones Superar y Desafío (con los intentos que quedan)
   const botones = todos("TxtJIBoton"), gris = todos("SprJIBotonGris");
   const boton = function (b, spr, activo, color, texto, k) {
@@ -257,29 +265,33 @@ if (!peleando) {
     const rx = obj("TxtJIResTexto"); U.mostrar(rx, true);
     U.texto(rx, (r.superar ? "•  Superar con tu daño más alto\n" : "") + "•  Daño del desafío:   " + f(r.dano) + "\n•  Daño más alto:   " + f(r.mejor) + "\n•  Nivel del jefe:   Nv. " + r.nivel +
       (r.sinIntento ? "\n(sin intentos: no hay premios)" : ""));
-    if (rx) { rx.setX(120); rx.setY(370); }
-    const rs = obj("TxtJIResSub"); U.mostrar(rs, !r.sinIntento); U.centrarEn(rs, "Enhorabuena por conseguir", 360, 560);
+    if (rx) { rx.setX(120); rx.setY(350); }
+    const nCas = premiosVer(r).length, filas = nCas <= 6 ? Math.ceil(nCas / 3) : Math.ceil(nCas / 5);
+    const yCerrar = nCas <= 6 ? 960 : Math.min(1250, 530 + filas * 112 + 30);
+    const rs = obj("TxtJIResSub"); U.mostrar(rs, !r.sinIntento); U.centrarEn(rs, "Enhorabuena por conseguir", 360, nCas <= 6 ? 560 : 498);
     if (!r.sinIntento) {
       // casilleros con el color de la rareza de cada premio que van apareciendo de a uno, con un saltito y un destello
-      const lista = premiosVer(r.premios), tam = 130, sep = 24, cols = 3;
+      const lista = premiosVer(r), pocos = lista.length <= 6, tam = pocos ? 130 : 100, sep = pocos ? 24 : 12, cols = pocos ? 3 : 5, y0 = pocos ? 600 : 530;
       const rr = function (x1, y1, x2, y2, rad, c, op) { arriba.setFillColor(c); arriba.setFillOpacity(op === undefined ? 255 : op); if (arriba.drawRoundedRectangle) arriba.drawRoundedRectangle(x1, y1, x2, y2, rad); else arriba.drawRectangle(x1, y1, x2, y2); };
+      const paso = lista.length > 12 ? REVELA.paso * 0.6 : REVELA.paso;
       lista.forEach(function (d, i) {
-        const t0 = REVELA.inicio + i * REVELA.paso; if (T < t0) return;
+        const t0 = REVELA.inicio + i * paso; if (T < t0) return;
         const fila = Math.floor(i / cols), enFila = Math.min(cols, lista.length - fila * cols);
-        const cx = 360 + ((i % cols) - (enFila - 1) / 2) * (tam + sep), cy = 600 + tam / 2 + fila * (tam + sep);
+        const cx = 360 + ((i % cols) - (enFila - 1) / 2) * (tam + sep), cy = y0 + tam / 2 + fila * (tam + sep);
         const u = Math.min(1, (T - t0) / REVELA.pop), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tt = Math.max(4, tam * k);
-        const x = cx - tt / 2, y = cy - tt / 2, b = Math.max(2, tt * 0.04);
-        U.casilleroPremio(arriba, d[0], x, y, tt); // color de la rareza del premio
+        const x = cx - tt / 2, y = cy - tt / 2;
+        U.casilleroPremio(arriba, d.item ? d.item.rareza : d.premio, x, y, tt); // color de la rareza
         const s = iconosRes[i];
-        if (s && animar(s, d[0])) ubicar(s, x + tt * 0.12, y + tt * 0.1, tt * 0.76 / (TAM_ICONO[d[0]] || 128));
+        if (d.item) { if (s && animar(s, (d.item.tipo === "companeros" ? "c" : "h") + String(d.item.k + 1).padStart(2, "0"))) ubicar(s, x + tt * 0.06, y + tt * 0.06, tt * 0.88 / 224); }
+        else if (s && animar(s, d.premio)) ubicar(s, x + tt * 0.12, y + tt * 0.1, tt * 0.76 / (TAM_ICONO[d.premio] || 128));
         else { const ax = x + tt / 2, ay = y + tt * 0.45; circulo(arriba, ax, ay, tt * 0.26, "150;80;20"); circulo(arriba, ax, ay, tt * 0.21, "255;180;60"); circulo(arriba, ax - tt * 0.07, ay - tt * 0.06, tt * 0.07, "255;235;170"); } // ámbar (sin dibujo todavía)
         const tx = cantsRes[i];
-        if (tx && u >= 1) { U.mostrar(tx, true); U.texto(tx, f(r.premios[d[0]])); const a = tx.getAABB(); tx.setX(Math.round(x + tt - 8 - (a.max[0] - a.min[0]))); tx.setY(Math.round(y + tt - 6 - (a.max[1] - a.min[1]))); }
-        const fl = (T - t0) / REVELA.destello; // destello violeta al aparecer
+        if (tx && u >= 1) { U.mostrar(tx, true); U.texto(tx, d.item ? (d.item.nuevo ? "¡Nuevo!" : "") : f(d.cant)); const a = tx.getAABB(); tx.setX(Math.round(x + tt - 8 - (a.max[0] - a.min[0]))); tx.setY(Math.round(y + tt - 6 - (a.max[1] - a.min[1]))); }
+        const fl = (T - t0) / REVELA.destello; // destello al aparecer
         if (fl < 1) rr(x - 14, y - 14, x + tt + 14, y + tt + 14, tt * 0.14, "255;255;255", Math.round(190 * (1 - fl)));
       });
     }
-    const rcz = obj("TxtJIResCerrar"); U.mostrar(rcz, T >= tiempoPremios()); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 960);
+    const rcz = obj("TxtJIResCerrar"); U.mostrar(rcz, T >= tiempoPremios()); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, yCerrar);
   }
 } else {
   // =====================================================================

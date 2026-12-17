@@ -368,11 +368,12 @@ def main(xlsx_path):
         if not isinstance(r[0], int):
             break
         jefe_inf.append({"desde": r[0], "oro": num(r[1]), "diamantes": num(r[2]), "colmenas": num(r[3]),
-                         "ticketsCompanero": num(r[4]), "ticketsHabilidad": num(r[5]), "ambar": num(r[6])})
+                         "ticketsCompanero": num(r[4]), "ticketsHabilidad": num(r[5]), "ambar": num(r[6]),
+                         "companeros": num(r[7]), "habilidades": num(r[8])})
     if not jefe_inf or jefe_inf[0]["desde"] != 1 or any(a["desde"] >= b["desde"] for a, b in zip(jefe_inf, jefe_inf[1:])):
         sys.exit("Jefe infinito: la columna 'Desde nivel' tiene que empezar en 1 e ir subiendo")
     table("jefeInfinito", "Jefe infinito: premios según el nivel del jefe (como LoM)", "Jefe infinito",
-          "desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar", jefe_inf)
+          "desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar, compañeros y habilidades al azar", jefe_inf)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")

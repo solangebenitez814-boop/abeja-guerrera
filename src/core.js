@@ -1570,7 +1570,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     let fila = JI[0] || {};
     JI.forEach(function (f) { if (nivel >= f.desde) fila = f; });
     return { oro: fila.oro || 0, diamantes: fila.diamantes || 0, colmenas: fila.colmenas || 0,
-      ticketsCompanero: fila.ticketsCompanero || 0, ticketsHabilidad: fila.ticketsHabilidad || 0, ambar: fila.ambar || 0 };
+      ticketsCompanero: fila.ticketsCompanero || 0, ticketsHabilidad: fila.ticketsHabilidad || 0, ambar: fila.ambar || 0,
+      companeros: fila.companeros || 0, habilidades: fila.habilidades || 0 };
   };
   // Un golpe durante el desafío (cada "seg" segundos): el daño por segundo de todo (abeja, compañeros, habilidades y poder),
   // con daño a jefe, un poco de azar y críticos (el promedio queda igual al daño por segundo).
@@ -1581,10 +1582,32 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const dano = medio / (1 + p * (dc - 1)) * (critico ? dc : 1) * (0.85 + 0.3 * azar());
     return { dano: Math.max(1, Math.round(dano)), critico: critico };
   };
+  // Una rareza al azar con las probabilidades del nivel actual de esa tienda (sin contar como tirada ni para la garantía)
+  function rarezaComoTienda(tipo) {
+    const prob = j.nivelTienda(tipo).prob;
+    let total = 0; for (let i = 0; i < prob.length; i++) total += prob[i];
+    let t = azar() * total;
+    for (let i = 0; i < prob.length; i++) { if (prob[i] <= 0) continue; if (t < prob[i]) return i; t -= prob[i]; }
+    return 0;
+  }
+  // Da los premios. Los compañeros y habilidades (pedido de Agustin) salen al azar como en la tienda; devuelve cuáles salieron
   function darPremiosJefeInf(pr) {
     g.oro += pr.oro; g.diamantes += pr.diamantes; g.taps += pr.colmenas;
     g.tickets.companeros += pr.ticketsCompanero; g.tickets.habilidades += pr.ticketsHabilidad;
     j.mina().ambar += pr.ambar;
+    const items = [];
+    [["companeros", pr.companeros || 0], ["habilidades", pr.habilidades || 0]].forEach(function (d) {
+      for (let n = 0; n < d[1]; n++) {
+        const r = rarezaComoTienda(d[0]), k = deRareza(d[0], r);
+        if (k < 0) continue;
+        const nuevo = !j.tiene(d[0], k);
+        g.coleccion[d[0]][r]++; recibir(d[0], k);
+        items.push({ tipo: d[0], k: k, rareza: r, nuevo: nuevo });
+      }
+    });
+    items.sort(function (a, b) { return b.rareza - a.rareza; }); // los mejores primero
+    if (items.length) { j.rellenarVacios("companeros"); j.rellenarVacios("habilidades"); j.calcularStats(); }
+    return items;
   }
   // Terminó el desafío (se acabó el tiempo): gasta 1 intento, guarda el récord y da los premios
   j.jefeInfTerminar = function (dano) {
@@ -1594,8 +1617,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const nivel = j.jefeInfNivel(dano).nivel;
     if (dano > x.mejorDano) { x.mejorDano = Math.round(dano); x.mejorNivel = nivel; }
     const premios = j.jefeInfPremios(nivel);
-    darPremiosJefeInf(premios);
-    return { dano: Math.round(dano), mejor: x.mejorDano, nivel: nivel, premios: premios };
+    const items = darPremiosJefeInf(premios);
+    return { dano: Math.round(dano), mejor: x.mejorDano, nivel: nivel, premios: premios, items: items };
   };
   // "Superar" (barrido): los premios de tu daño más alto, sin pelear
   j.jefeInfSuperar = function () {
@@ -1603,8 +1626,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (x.intentos <= 0 || !(x.mejorDano > 0)) return null;
     x.intentos--;
     const premios = j.jefeInfPremios(x.mejorNivel);
-    darPremiosJefeInf(premios);
-    return { dano: x.mejorDano, mejor: x.mejorDano, nivel: x.mejorNivel, premios: premios, superar: true };
+    const items = darPremiosJefeInf(premios);
+    return { dano: x.mejorDano, mejor: x.mejorDano, nivel: x.mejorNivel, premios: premios, items: items, superar: true };
   };
 
   // ------------------------------------------------------------ Cámara de Mazmorras: Caza del Oso Mielero

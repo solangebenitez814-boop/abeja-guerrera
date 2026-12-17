@@ -597,22 +597,22 @@ gdjs.abeja.BALANCE = {
     {"n": 37, "nombre": "Inventos de la Reina", "codigo": "atkBasica", "valor": 15, "niveles": 999, "costo": 6126, "crecimiento": 0.005, "minutos": 6163, "pide": [34], "fila": 16, "x": 140, "efecto": "Dispositivos para las Cartas: Ataque básico +1500% por nivel"},
   ],
   // ---- Jefe infinito: premios según el nivel del jefe (como LoM) (hoja Jefe infinito) ----
-  // desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar
+  // desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar, compañeros y habilidades al azar
   jefeInfinito: [
-    {"desde": 1, "oro": 2000, "diamantes": 20, "colmenas": 5, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 100},
-    {"desde": 5, "oro": 4000, "diamantes": 30, "colmenas": 8, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 200},
-    {"desde": 10, "oro": 8000, "diamantes": 40, "colmenas": 10, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 300},
-    {"desde": 15, "oro": 12000, "diamantes": 50, "colmenas": 12, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 400},
-    {"desde": 20, "oro": 20000, "diamantes": 60, "colmenas": 15, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 500},
-    {"desde": 25, "oro": 30000, "diamantes": 70, "colmenas": 18, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 600},
-    {"desde": 30, "oro": 45000, "diamantes": 80, "colmenas": 20, "ticketsCompanero": 4, "ticketsHabilidad": 4, "ambar": 800},
-    {"desde": 40, "oro": 70000, "diamantes": 100, "colmenas": 25, "ticketsCompanero": 5, "ticketsHabilidad": 5, "ambar": 1000},
-    {"desde": 50, "oro": 100000, "diamantes": 120, "colmenas": 30, "ticketsCompanero": 6, "ticketsHabilidad": 6, "ambar": 1200},
-    {"desde": 60, "oro": 150000, "diamantes": 150, "colmenas": 35, "ticketsCompanero": 7, "ticketsHabilidad": 7, "ambar": 1500},
-    {"desde": 70, "oro": 220000, "diamantes": 180, "colmenas": 40, "ticketsCompanero": 8, "ticketsHabilidad": 8, "ambar": 1800},
-    {"desde": 80, "oro": 300000, "diamantes": 210, "colmenas": 45, "ticketsCompanero": 9, "ticketsHabilidad": 9, "ambar": 2100},
-    {"desde": 90, "oro": 400000, "diamantes": 250, "colmenas": 50, "ticketsCompanero": 10, "ticketsHabilidad": 10, "ambar": 2500},
-    {"desde": 100, "oro": 550000, "diamantes": 300, "colmenas": 60, "ticketsCompanero": 12, "ticketsHabilidad": 12, "ambar": 3000},
+    {"desde": 1, "oro": 2000, "diamantes": 20, "colmenas": 5, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 100, "companeros": 1, "habilidades": 1},
+    {"desde": 5, "oro": 4000, "diamantes": 30, "colmenas": 8, "ticketsCompanero": 1, "ticketsHabilidad": 1, "ambar": 200, "companeros": 1, "habilidades": 1},
+    {"desde": 10, "oro": 8000, "diamantes": 40, "colmenas": 10, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 300, "companeros": 2, "habilidades": 2},
+    {"desde": 15, "oro": 12000, "diamantes": 50, "colmenas": 12, "ticketsCompanero": 2, "ticketsHabilidad": 2, "ambar": 400, "companeros": 2, "habilidades": 2},
+    {"desde": 20, "oro": 20000, "diamantes": 60, "colmenas": 15, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 500, "companeros": 3, "habilidades": 3},
+    {"desde": 25, "oro": 30000, "diamantes": 70, "colmenas": 18, "ticketsCompanero": 3, "ticketsHabilidad": 3, "ambar": 600, "companeros": 3, "habilidades": 3},
+    {"desde": 30, "oro": 45000, "diamantes": 80, "colmenas": 20, "ticketsCompanero": 4, "ticketsHabilidad": 4, "ambar": 800, "companeros": 4, "habilidades": 4},
+    {"desde": 40, "oro": 70000, "diamantes": 100, "colmenas": 25, "ticketsCompanero": 5, "ticketsHabilidad": 5, "ambar": 1000, "companeros": 5, "habilidades": 5},
+    {"desde": 50, "oro": 100000, "diamantes": 120, "colmenas": 30, "ticketsCompanero": 6, "ticketsHabilidad": 6, "ambar": 1200, "companeros": 6, "habilidades": 6},
+    {"desde": 60, "oro": 150000, "diamantes": 150, "colmenas": 35, "ticketsCompanero": 7, "ticketsHabilidad": 7, "ambar": 1500, "companeros": 7, "habilidades": 7},
+    {"desde": 70, "oro": 220000, "diamantes": 180, "colmenas": 40, "ticketsCompanero": 8, "ticketsHabilidad": 8, "ambar": 1800, "companeros": 8, "habilidades": 8},
+    {"desde": 80, "oro": 300000, "diamantes": 210, "colmenas": 45, "ticketsCompanero": 9, "ticketsHabilidad": 9, "ambar": 2100, "companeros": 9, "habilidades": 9},
+    {"desde": 90, "oro": 400000, "diamantes": 250, "colmenas": 50, "ticketsCompanero": 10, "ticketsHabilidad": 10, "ambar": 2500, "companeros": 10, "habilidades": 10},
+    {"desde": 100, "oro": 550000, "diamantes": 300, "colmenas": 60, "ticketsCompanero": 12, "ticketsHabilidad": 12, "ambar": 3000, "companeros": 12, "habilidades": 12},
   ],
   // ---- Niveles de las tiendas (hoja Niveles de tienda) ----
   // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)
