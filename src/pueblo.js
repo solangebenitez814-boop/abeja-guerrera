@@ -34,9 +34,9 @@ const ZONAS = [
   { nombre: "Centro de Tecnología\nde la Reina Abeja", claro: [571, 418], color: "255;190;40", ancho: 250, escena: "Tecnologia" }, // pedido de Agustin
   { nombre: "Estatua\nde la Reina", claro: [143, 616], color: "200;200;190" },
   { nombre: "Enclave Abejorro", claro: [576, 588], color: "230;90;60" },
-  { nombre: "Granja de Flores", claro: [148, 806], color: "200;80;60" },
+  { nombre: "Granja de Flores", claro: [234, 1010], color: "200;80;60" },  // claro que marcó Agustin
   { nombre: "Fábrica de Miel", claro: [576, 790], color: "240;150;30" },
-  { nombre: "Mercader\nmisterioso", claro: [234, 1010], color: "120;80;170" },
+  { nombre: "Mercader\nmisterioso", claro: [148, 806], color: "120;80;170" },
 ];
 ZONAS.forEach(function (z) { z.x = z.claro[0]; z.y = z.claro[1] + 25 - EDIFICIO / 2; z.cartel = [z.claro[0], z.claro[1] + 42]; }); // el edificio pisa el claro y el cartel va adelante
 
