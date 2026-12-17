@@ -1911,11 +1911,11 @@ if (sprPoder) {
 // Carga del poder: sombra redonda que se despeja y los segundos que faltan (igual que las habilidades)
 {
   const c = FILA(1), carga = j.cargaPoder(), pod = j.poder(), tp = obj("TxtPoderCarga");
-  const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40;
+  const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40.5;
   if (pod && carga < 1 && !estado.verMejora && !estado.verEvento && !j.eligiendo()) {
-    const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
-    for (let y = cy - rad; y < hasta; y += 4) {
-      const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+    const rad = (g.clase || 0) === 0 ? 28.5 : 31, hasta = cy - rad + 2 * rad * (1 - carga);
+    for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px
+      const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
       if (mitad > 0) U.rect(tapa, c.cx - mitad, y, c.cx + mitad, yy, "0;0;0", 150);
     }
     if (tp) { U.centrarEn(tp, String(Math.ceil(pod.espera * (1 - carga) / (j.stats.energia || 1))), c.cx, cy); U.ponerColor(tp, "255;255;255"); }
@@ -1948,9 +1948,9 @@ if (sprPoder) {
         const carga = j.cargaHabilidad(i), hab = A.BALANCE.habilidades[r];
         if (carga < 1 && !ventanaAbierta) {
           // sombra redonda (en franjas) que se va despejando de arriba hacia abajo a medida que carga
-          const cy = h.y1 + 40, rad = 29, hasta = cy - rad + 2 * rad * (1 - carga); // adentro del aro dorado
-          for (let y = cy - rad; y < hasta; y += 4) {
-            const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+          const cy = h.y1 + 40, rad = 28.5, hasta = cy - rad + 2 * rad * (1 - carga); // adentro del aro dorado
+          for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px: la sombra llena todo el círculo (pedido de Agustin)
+            const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
             if (mitad > 0) U.rect(tapa, h.cx - mitad, y, h.cx + mitad, yy, "0;0;0", 150);
           }
           const faltan = Math.ceil(hab.enfriamiento * (1 - carga) / (j.stats.energia || 1));

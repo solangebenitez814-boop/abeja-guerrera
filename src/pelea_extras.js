@@ -166,8 +166,8 @@ gdjs.abeja.peleaExtras = {
     saro.forEach(function (a) { U.mostrar(a, false); });
     const sombra = function (cx, cy, carga, r) {
       const rad = r || 38, hasta = cy - rad + 2 * rad * (1 - carga);
-      for (let y = cy - rad; y < hasta; y += 4) {
-        const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), m = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+      for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px: la sombra llena todo el círculo (pedido de Agustin)
+        const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), m = Math.sqrt(Math.max(0, rad * rad - dy * dy));
         if (m > 0) U.rect(o.tapa, cx - m, y, cx + m, yy, "0;0;0", 150);
       }
     };
@@ -178,7 +178,7 @@ gdjs.abeja.peleaExtras = {
     if (spod) {
       const c = fila(1); anim(spod, ["abeja", "mago", "arquero", "espadachin"][g.clase] || "abeja"); ubicar(spod, c.x1, c.y1, 0.5);
       const carga = pod ? Math.min(1, X.poder / pod.espera) : 0;
-      if (pod && carga < 1) { sombra(c.cx, c.y1 + 40, carga); numero(tcar[5], String(Math.ceil(pod.espera * (1 - carga) / energia)), c.cx, c.y1 + 40); }
+      if (pod && carga < 1) { sombra(c.cx, c.y1 + 40.5, carga, (g.clase || 0) === 0 ? 28.5 : 31); numero(tcar[5], String(Math.ceil(pod.espera * (1 - carga) / energia)), c.cx, c.y1 + 40); }
 
     }
     for (let i = 0; i < shab.length; i++) {
@@ -187,7 +187,7 @@ gdjs.abeja.peleaExtras = {
       anim(sp, "h" + String(k + 1).padStart(2, "0")); ubicar(sp, c.cx - 224 * 0.325 / 2, c.y1 + 40 - 224 * 0.325 / 2, 0.325); // adentro del aro dorado
       if (saro[i]) ubicar(saro[i], c.x1, c.y1, 0.5);
       const enfr = B.habilidades[k].enfriamiento, carga = Math.min(1, (X.hab[i] || 0) / enfr);
-      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga, 29); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
+      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga, 28.5); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
 
     }
     return res;
