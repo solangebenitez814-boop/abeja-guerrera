@@ -4,7 +4,7 @@
 //   arriba: el oro y los diamantes
 //   abajo:  pestañas (el Pueblo marcado; tocarlo de nuevo vuelve a la pelea)
 // Abiertos: la Mina de las Termitas y el Centro de Tecnología. Los demás todavía no existen: tocar uno avisa "¡Muy pronto!".
-// Arte: si existen fondo_pueblo.jpg (720x1214) y zona_01..08.png (360x360) se usan; si no, se dibuja con formas.
+// Arte: fondo_pueblo.jpg (720x1214, de Gemini, con claros vacíos) y zona_01..08.png (360x360, un edificio por lugar); si faltan, se dibuja con formas.
 // Medidas en píxeles de la pantalla de 720 x 1280.
 // =====================================================================
 const A = gdjs.abeja, U = A.ui;
@@ -19,23 +19,28 @@ U.avanzar(runtimeScene);
 
 const pintor = obj("Dibujo");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
+const RC = function (x1, y1, x2, y2, c, op) { U.rect(obj("DibujoCartel") || pintor, x1, y1, x2, y2, c, op); }; // carteles: encima de los edificios
 const circulo = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
 const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };
 
 // ---------- Los lugares del pueblo (supuestos míos: nombres de jardín y lugar en el mapa copiado de la captura de LoM) ----------
 // x, y = centro del edificio; cartel = centro del cartel de madera con el nombre; color = techo del edificio provisorio
+const EDIFICIO = 170;                 // lado del dibujo del edificio en pantalla (zona_NN.png de 360)
+// claro = centro del claro de tierra vacío del dibujo de fondo (fondo_pueblo.jpg de Gemini); ahí se para el edificio y abajo va el cartel.
+// El fondo tiene 9 claros: el de abajo a la derecha (530, 1010) queda libre para un lugar nuevo (supuesto mío).
 const ZONAS = [
-  { nombre: "Teatro de las Flores", x: 330, y: 255, cartel: [330, 362], color: "235;120;170" },
-  { nombre: "Mina de las Termitas", x: 150, y: 420, cartel: [165, 515], color: "150;110;70", ancho: 250, escena: "Mina" }, // pedido de Agustin
-  { nombre: "Centro de Tecnología\nde la Reina Abeja", x: 590, y: 420, cartel: [585, 530], color: "255;190;40", ancho: 250, escena: "Tecnologia" }, // pedido de Agustin
-  { nombre: "Estatua\nde la Reina", x: 150, y: 655, cartel: [160, 760], color: "200;200;190" },
-  { nombre: "Enclave Abejorro", x: 590, y: 690, cartel: [595, 790], color: "230;90;60" },
-  { nombre: "Granja de Flores", x: 165, y: 925, cartel: [170, 1020], color: "200;80;60" },
-  { nombre: "Fábrica de Miel", x: 590, y: 925, cartel: [595, 1020], color: "240;150;30" },
-  { nombre: "Mercader\nmisterioso", x: 375, y: 1040, cartel: [375, 1130], color: "120;80;170", chico: true },
+  { nombre: "Teatro de las Flores", claro: [360, 316], color: "235;120;170" },
+  { nombre: "Mina de las Termitas", claro: [152, 420], color: "150;110;70", ancho: 250, escena: "Mina" }, // pedido de Agustin
+  { nombre: "Centro de Tecnología\nde la Reina Abeja", claro: [571, 418], color: "255;190;40", ancho: 250, escena: "Tecnologia" }, // pedido de Agustin
+  { nombre: "Estatua\nde la Reina", claro: [143, 616], color: "200;200;190" },
+  { nombre: "Enclave Abejorro", claro: [576, 588], color: "230;90;60" },
+  { nombre: "Granja de Flores", claro: [148, 806], color: "200;80;60" },
+  { nombre: "Fábrica de Miel", claro: [576, 790], color: "240;150;30" },
+  { nombre: "Mercader\nmisterioso", claro: [234, 1010], color: "120;80;170" },
 ];
-const EDIFICIO = 180;                 // lado del dibujo del edificio en pantalla (zona_NN.png de 360 a escala 0,5)
-const CARTEL = { ancho: 220, alto: 62 };
+ZONAS.forEach(function (z) { z.x = z.claro[0]; z.y = z.claro[1] + 25 - EDIFICIO / 2; z.cartel = [z.claro[0], z.claro[1] + 42]; }); // el edificio pisa el claro y el cartel va adelante
+
+const CARTEL = { ancho: 210, alto: 54 };
 const anchoCartel = function (z) { return z.ancho || CARTEL.ancho; };
 const zonaToque = function (z) {      // el edificio y su cartel se pueden tocar
   const m = (z.chico ? 0.7 : 1) * EDIFICIO / 2, w = anchoCartel(z) / 2;
@@ -112,11 +117,11 @@ if (!obj("SprFondoPueblo")) {
     }
     // cartel de madera (como los de LoM): borde oscuro, madera y el nombre en blanco con borde
     const cx = z.cartel[0], cy = z.cartel[1], w = anchoCartel(z) / 2, h = CARTEL.alto / 2;
-    R(cx - w, cy - h, cx + w, cy + h, "60;35;20"); R(cx - w + 4, cy - h + 4, cx + w - 4, cy + h - 4, "150;95;55"); R(cx - w + 4, cy - h + 4, cx + w - 4, cy - h + 14, "180;125;80");
+    RC(cx - w, cy - h, cx + w, cy + h, "60;35;20"); RC(cx - w + 4, cy - h + 4, cx + w - 4, cy + h - 4, "150;95;55"); RC(cx - w + 4, cy - h + 4, cx + w - 4, cy - h + 14, "180;125;80");
     U.mostrar(nombres[i], true); U.centrarEn(nombres[i], z.nombre, cx, cy);
     // "Próximamente" en una pastilla oscura debajo del cartel
-    const tp = pronto[i]; U.mostrar(tp, !z.escena); U.centrarEn(tp, "Próximamente", cx, cy + h + 16);
-    if (tp && !z.escena) { const c = U.caja(tp, 4); R(c.x1 - 6, c.y1, c.x2 + 6, c.y2, "0;0;0", 150); }
+    const tp = pronto[i]; U.mostrar(tp, !z.escena); U.centrarEn(tp, "Próximamente", cx, cy + h + 13);
+    if (tp && !z.escena) { const c = U.caja(tp, 4); RC(c.x1 - 6, c.y1, c.x2 + 6, c.y2, "0;0;0", 150); }
   });
   for (let k = ZONAS.length; k < nombres.length; k++) { U.mostrar(nombres[k], false); U.mostrar(pronto[k], false); }
   // aviso abajo (se borra solo a los 3 segundos)

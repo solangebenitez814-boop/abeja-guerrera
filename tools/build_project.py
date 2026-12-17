@@ -284,6 +284,9 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name == "Mazmorras":  # encima del dibujo de la tarjeta (llaves y botón), debajo de los textos
         objects.append(painter("DibujoTarjeta"))
         instances.append(instance("DibujoTarjeta", 0, 0, 3))
+    if name == "Pueblo":  # carteles de los lugares encima de los edificios (z 5), debajo de los textos
+        objects.append(painter("DibujoCartel"))
+        instances.append(instance("DibujoCartel", 0, 0, 6))
     if name == "CazaOso":  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
