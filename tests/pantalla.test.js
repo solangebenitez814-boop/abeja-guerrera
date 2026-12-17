@@ -603,6 +603,7 @@ tocar("BtnReiniciar"); frame();
   const visibles = () => actual.objetos.TxtMazNombre.filter((o) => !o.oculto);
   check(visibles().length === 2 && txt("TxtMazNombre") === "A la caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Próximamente", "2 mazmorras: nombre, llaves 3/3 y Próximamente");
   check(actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 2, "cada tarjeta muestra su dibujo (provisorio: un jefe)");
+  check(actual.objetos.SprMazJefe[0].anim === "oso", "la mazmorra del Oso Mielero muestra al oso (" + actual.objetos.SprMazJefe[0].anim + ")");
   tocarEn(LISTA_X2 - 60, 244 + 45);
   check(!oculto("TxtNotTitulo") && txt("TxtNotTexto").includes("Oso Mielero") && txt("TxtNotTexto").includes("es 150"), "la (i) abre la Notificación: " + txt("TxtNotTexto").split("\n")[0]);
   tocarEn(360, 785);

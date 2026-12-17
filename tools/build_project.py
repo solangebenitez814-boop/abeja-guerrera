@@ -760,7 +760,7 @@ def main():
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
-                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], *fuera, 5, 5),  # provisorio si falta el dibujo propio
+                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
                  ("SprMazArte1", [("arte", "mazmorra_01.png")], *fuera, 5),  # Oso Mielero (lo dibuja Agustin)
                  ("SprMazArte2", [("arte", "mazmorra_02.png")], *fuera, 5),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),

@@ -2193,6 +2193,134 @@
         "userAdded": true
       },
       {
+        "file": "arte/animacion/bichos/joso_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/joso_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/joso_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/animacion/bichos/m01_caminar_0.png",
         "kind": "image",
         "metadata": "",
@@ -28061,6 +28189,14 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/jefe_10.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/jefe_oso.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/jefe_oso.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -179501,6 +179637,36 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "oso",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_oso.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -183281,10 +183447,10 @@
             "const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };",
             "",
             "// ---------- Las mazmorras (las 2 que pidió Agustin; nombres cortos y dificultad máxima son supuestos) ----------",
-            "// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, se usa el jefe_NN.png provisorio.",
+            "// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, el jefe (jefe_NN.png, o el nombre: \"oso\" = jefe_oso.png).",
             "// color = fondo de la tarjeta; llave = color de la llave; texto = lo que dice la (i)",
             "const MAZMORRAS = [",
-            "  { nombre: \"A la caza del Oso Mielero\", jefe: 7, color: \"150;100;30\", llave: \"255;205;50\", maxima: 150,",
+            "  { nombre: \"A la caza del Oso Mielero\", jefe: \"oso\", color: \"150;100;30\", llave: \"255;205;50\", maxima: 150,",
             "    texto: \"¡Derrota al Oso Mielero en el menor\\ntiempo posible y recupera la miel!\" },",
             "  { nombre: \"Tesoro de las Termitas\", jefe: 1, color: \"120;60;40\", llave: \"255;150;50\", maxima: 150,",
             "    texto: \"¡Derrota a los jefes de cada nivel\\ny consigue el tesoro de las termitas!\" },",
@@ -183386,7 +183552,7 @@
             "    const arte = obj(\"SprMazArte\" + (i + 1)), jf = arte ? null : jefes[k];",
             "    if (arte) ubicar(arte, x1 + 20, y + 14, (TARJETA.alto - 22) / 400);",
             "    if (jf) {",
-            "      const anim = \"j\" + String(m.jefe).padStart(2, \"0\");",
+            "      const anim = typeof m.jefe === \"string\" ? m.jefe : \"j\" + String(m.jefe).padStart(2, \"0\"); // \"oso\" = jefe_oso.png",
             "      if (jf.__anim !== anim) { jf.__anim = anim; jf.setAnimationName(anim); }",
             "      ubicar(jf, x1 + 30, y + 22, (TARJETA.alto - 26) / 400);",
             "    }",

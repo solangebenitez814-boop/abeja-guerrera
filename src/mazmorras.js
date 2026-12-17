@@ -22,10 +22,10 @@ const circulo = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pinto
 const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };
 
 // ---------- Las mazmorras (las 2 que pidió Agustin; nombres cortos y dificultad máxima son supuestos) ----------
-// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, se usa el jefe_NN.png provisorio.
+// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, el jefe (jefe_NN.png, o el nombre: "oso" = jefe_oso.png).
 // color = fondo de la tarjeta; llave = color de la llave; texto = lo que dice la (i)
 const MAZMORRAS = [
-  { nombre: "A la caza del Oso Mielero", jefe: 7, color: "150;100;30", llave: "255;205;50", maxima: 150,
+  { nombre: "A la caza del Oso Mielero", jefe: "oso", color: "150;100;30", llave: "255;205;50", maxima: 150,
     texto: "¡Derrota al Oso Mielero en el menor\ntiempo posible y recupera la miel!" },
   { nombre: "Tesoro de las Termitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
     texto: "¡Derrota a los jefes de cada nivel\ny consigue el tesoro de las termitas!" },
@@ -127,7 +127,7 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     const arte = obj("SprMazArte" + (i + 1)), jf = arte ? null : jefes[k];
     if (arte) ubicar(arte, x1 + 20, y + 14, (TARJETA.alto - 22) / 400);
     if (jf) {
-      const anim = "j" + String(m.jefe).padStart(2, "0");
+      const anim = typeof m.jefe === "string" ? m.jefe : "j" + String(m.jefe).padStart(2, "0"); // "oso" = jefe_oso.png
       if (jf.__anim !== anim) { jf.__anim = anim; jf.setAnimationName(anim); }
       ubicar(jf, x1 + 30, y + 22, (TARJETA.alto - 26) / 400);
     }
