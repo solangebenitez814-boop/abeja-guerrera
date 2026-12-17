@@ -293,7 +293,6 @@ const ponerOso = function (spr, t, corre) {
     if (gano) {
       const pulso = 1 + 0.04 * Math.sin(E.tRes * 3);
       if (de) { const esc = P.destello * pulso / 512; ubicar(de, P.cx - 256 * esc, P.destelloY - 256 * esc, esc); de.setOpacity(Math.min(255, E.tRes * 900)); }
-      else if (fx && fx.drawCircle) [[230, 25], [170, 40], [110, 60], [60, 90]].forEach(function (c) { fx.setFillColor("255;200;80"); fx.setFillOpacity(c[1]); fx.drawCircle(P.cx, P.destelloY, c[0] * pulso); });
       // brillitos que titilan alrededor de la cinta
       todos("SprCOResBrillo").forEach(function (b, i) {
         const q = P.brillos[i]; if (!q) return;

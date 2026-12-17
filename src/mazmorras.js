@@ -261,7 +261,6 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     U.rect(obj("DibujoArriba") || fx, 0, 0, 720, 1280, "0;0;0", 215); // debajo del destello
     const pulso = 1 + 0.04 * Math.sin(P.t * 3), de = obj("SprMazResDestello");
     if (de) { const esc = PZ.destello * pulso / 512; ubicar(de, PZ.cx - 256 * esc, PZ.destelloY - 256 * esc, esc); de.setOpacity(Math.min(255, Math.round(P.t * 900))); }
-    else if (fx.drawCircle) [[230, 25], [170, 40], [110, 60], [60, 90]].forEach(function (c) { fx.setFillColor("255;200;80"); fx.setFillOpacity(c[1]); fx.drawCircle(PZ.cx, PZ.destelloY, c[0] * pulso); });
     todos("SprMazResBrillo").forEach(function (b, i) {
       const q = PZ.brillos[i]; if (!q) return;
       const v = 0.5 + 0.5 * Math.sin(P.t * 4 + i * 1.7), esc = (q[2] / 64) * (0.6 + 0.4 * v);
