@@ -11,7 +11,9 @@ Pedido de Agustin: más grande, más grotesco y más gordo, que no se pueda move
 
 ## 2. El fondo de la pelea: `fondo_jefe_infinito.jpg` (1398 x 702)
 
-> Fondo horizontal para un juego de celular estilo caricatura chibi: una cueva de jardín volcánica, con piso de piedra oscura y ríos de lava naranja, hongos y raíces brillantes, colores vivos. Que el piso ocupe el tercio de abajo y el medio quede libre para los personajes. Sin personajes, sin texto.
+Pedido de Agustin: inspirado en la arena de lava del Pueblo (`zona_09.png`), visto desde adentro.
+
+> Fondo horizontal para un juego de celular estilo caricatura chibi, contorno marrón grueso, colores vivos: el interior de una arena redonda de roca volcánica oscura, vista desde el centro del piso. Al fondo, las gradas de piedra en semicírculo con escaleras, y arriba del muro columnas de piedra coronadas con cuernos de escarabajo ciervo. Grietas de lava naranja brillante en el muro y en el piso, antorchas encendidas, un estandarte rojo con un escarabajo dorado colgado en el medio, y a un costado una puerta redonda de hierro con remaches como caparazón. Cielo rojizo con humo y chispas. Piso de tierra y piedra agrietada que ocupe el tercio de abajo, plano, y el medio libre para los personajes. Sin personajes, sin texto.
 
 ## 3. El ícono de la barra de abajo: `nav_jefe_infinito.png` (128 x 128)
 
