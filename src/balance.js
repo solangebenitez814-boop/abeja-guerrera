@@ -79,7 +79,7 @@ gdjs.abeja.BALANCE = {
     diamantesCofre: 20,
     jefeInfIntentos: 2,  // Escarabajo Titán (como las Bestias de Lava de LoM)
     jefeInfSegundos: 30,
-    jefeInfVida: 1000,
+    jefeInfVida: 300,
     jefeInfCrecimiento: 0.12,  // 0.12 = cada nivel tiene 12 % más vida
     colmenaNivelMaximo: 30,
   },

@@ -50,7 +50,7 @@ CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
 CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
-              "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
+              "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
 CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
               "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
@@ -896,6 +896,9 @@ def main():
         ("TxtJIHuirNota", "", 16, "110;70;40", True, "left", [fuera]),
         ("TxtJIResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
         ("TxtJIResTexto", "", 26, W, True, "left", [fuera]),
+        ("TxtJIResSub", "", 26, "255;220;120", True, "left", [fuera]),
+        ("TxtJIPanel", "", 22, "90;55;30", True, "center", [fuera]),
+        ("TxtJIPanelDif", "", 24, W, True, "left", [fuera]),
         ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 6),
         ("TxtJIResCerrar", "", 22, W, True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
@@ -905,7 +908,7 @@ def main():
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-    ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
+    ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResSub", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
         "PANTALLA JEFE INFINITO: el Escarabajo Titán (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
         "30 s pegándole; cada vez que se le vacía la barra sube de nivel. Premios según el nivel (hoja Jefe infinito).",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -922,6 +925,7 @@ def main():
                  ("SprJIBotonGris", [("gris", "boton_gris.png")], *fuera, 5, 2),   # Superar / Desafío sin intentos
                  ("SprJIBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 5),     # Huir
                  ("SprJIRelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
+                 ("SprJIPanelIcono", [("sol", "efecto_sol.png")], *fuera, 9),  # iconito que gira en "Desafío Actual" (el mismo de la Caza del Oso)
                  ("SprJIRelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
                  ("SprJIRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprJIVs", [("vs", "letras_vs.png")], *fuera, 55),
