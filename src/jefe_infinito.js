@@ -161,7 +161,10 @@ if (!peleando) {
   R(C.x1 + 5, C.y1 + 260, C.x2 - 5, C.y2 - 5, "70;20;10");
   for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
   const jefe = obj("SprJIJefe");
-  if (jefe) { if (!animar(jefe, "propio")) animar(jefe, "j10"); ubicar(jefe, 160, C.y1 + 8, 1); }
+  if (jefe) {
+    if (animar(jefe, "propio")) ubicar(jefe, 360 - 216, C.y2 - 18 - 432, 0.9); // su dibujo (480, gordo y ancho): bien grande, apoyado en el piso de la cueva
+    else { animar(jefe, "j10"); ubicar(jefe, 160, C.y1 + 8, 1); }
+  }
   // récord: nivel más alto y daño más alto
   R(RECORD.x1, RECORD.y1, RECORD.x2, RECORD.y2, "150;45;40"); R(RECORD.x1 + 4, RECORD.y1 + 4, RECORD.x2 - 4, RECORD.y2 - 4, "190;70;55");
   R(RECORD.x1 + 4, RECORD.y1 + 4, RECORD.x1 + 120, RECORD.y2 - 4, "110;30;25");
@@ -270,9 +273,10 @@ if (!peleando) {
   // el jefe (parpadea y se sacude al recibir)
   const jefe = obj("SprJIJefe");
   if (jefe) {
-    if (!animar(jefe, "propio")) animar(jefe, "j10");
     const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
-    ubicar(jefe, 330 + sac, PISO - 380, 0.95);
+    // no se mueve (pedido de Agustin: tan gordo que no puede caminar); solo se sacude al recibir
+    if (animar(jefe, "propio")) ubicar(jefe, 250 + sac, PISO - 490 + 16, 1.02); // su dibujo de 480 → ~490 px
+    else { animar(jefe, "j10"); ubicar(jefe, 330 + sac, PISO - 380, 0.95); }
     if (jefe.setOpacity) jefe.setOpacity(E.sacudida > 0.09 ? 170 : 255);
   }
   // la abeja: cuadros del golpe de su skin si existen; si no, la skin quieta con un saltito
