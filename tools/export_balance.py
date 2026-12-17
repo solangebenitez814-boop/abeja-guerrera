@@ -84,7 +84,14 @@ PARAMS = [
     ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
     ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
-    ("Picos por día de la mina", "picosPorDia", "Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)"),
+    ("Picos máximos de la mina", "picosPorDia", "Mina de las Termitas: tope de picos (dato de Agustin)"),
+    ("Minutos para recargar vida en la mina", "minaVidaMinutos", "Agustin: 25 % de vida cada 2 horas"),
+    ("Vida que se recarga en la mina", "minaVidaRecarga", "0.25 = 25 %"),
+    ("Minutos para recargar 1 pico en la mina", "minaPicoMinutos", "Agustin: 1 pico cada 30 minutos"),
+    ("Capa tope de los premios extra de la mina", "minaCapaTope", "Agustin: desde esta capa el premio extra no crece más"),
+    ("Dinamitas al empezar la mina", "minaDinamitasInicio", "Agustin: 3 la primera vez"),
+    ("Horas para recargar 1 dinamita", "minaDinamitaHoras", "Agustin: 1 día"),
+    ("Dinamitas que da la recarga", "minaDinamitaTope", "el reloj corre mientras tengas menos que esto"),
     ("Premios extra por profundidad de la mina", "minaPorCapa", "0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas"),
     ("Capas para subir 1 rareza en la mina", "minaCapasRareza", "compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope"),
     ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
@@ -348,7 +355,8 @@ def main(xlsx_path):
             rar.append(rnombres.index(v) if v else 0)
         mina.append({"nombre": r[1], "codigo": r[2], "prob": num(r[3]), "oro": num(r[4] or 0), "ambar": num(r[5] or 0), "colmenas": num(r[6] or 0),
                      "vida": num(r[7] or 0), "picos": num(r[8] or 0), "companeros": num(r[9] or 0), "habilidades": num(r[10] or 0),
-                     "rarezaMin": rar[0], "rarezaMax": rar[1], "rarezaTope": max(rar[1], rar[2]), "segundos": num(r[13] or 1)})
+                     "rarezaMin": rar[0], "rarezaMax": rar[1], "rarezaTope": max(rar[1], rar[2]), "segundos": num(r[13] or 1),
+                     "dinamita": num(r[16] or 0) if len(r) > 16 else 0})  # chance de que dé 1 dinamita (Agustin: 10 % jefes, 25 % oso)
     if abs(sum(b["prob"] for b in mina) - 1) > 1e-6:
         sys.exit("Mina: la columna Probabilidad no suma 100 %")
     if sorted(b["codigo"] for b in mina) != ["mena", "oso", "rey", "soldado"]:

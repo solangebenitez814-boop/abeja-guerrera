@@ -194,10 +194,10 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso|jsol|jrey)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey|cueva|pico|explosion)_(caminar|golpe|abre)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita; cueva_abre = la cueva de la mina que se abre (video de Agustin); pico_golpe = el pico que pica la mena (grilla de Agustin)
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
-                c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
+                c[m.group(2)] = max(c.get(m.group(2), 0), int(m.group(3)) + 1)
     return t
 
 
@@ -852,14 +852,20 @@ def main():
     # Mina de las Termitas (modo de Agustin, 17-dic: 2 cuevas al azar): se entra desde el Pueblo
     def existe_m(f):
         return os.path.exists(os.path.join(ARTE, f))
-    premios_mina = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("colmenas", "colmena.png"), ("ambar", "ambar.png")] if existe_m(f)]
+    premios_mina = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("colmenas", "colmena.png"), ("ambar", "ambar.png"), ("dinamita", "mina_dinamita.png")] if existe_m(f)]
     iconos_items_mina = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    mena_mina = [("mena", "mina_mena.png")] if existe_m("mina_mena.png") else []
     rivales_mina = [(n, f) for n, f in [("soldado", "jefe_soldado_termita.png"), ("rey", "jefe_rey_termita.png"), ("oso", "jefe_oso.png")] if existe_m(f)]
     mina = scene("Mina", [
         ("TxtMinaTitulo", "Mina de las Termitas", 30, "255;225;120", True, "left", [fuera]),
         ("TxtMinaVida", "100 %", 20, W, True, "left", [fuera]),
         ("TxtMinaPicos", "15/15", 24, W, True, "left", [fuera]),
         ("TxtMinaAmbar", "0", 24, W, True, "left", [fuera]),
+        ("TxtMinaVidaT", "", 15, "255;225;120", True, "left", [fuera]),   # cuánto falta para que vuelva vida / un pico
+        ("TxtMinaPicosT", "", 15, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaDinamitas", "x3", 20, W, True, "left", [fuera]),
+        ("TxtMinaDinamitasArriba", "x3", 24, W, True, "left", [fuera]),
+        ("TxtMinaDinamitaT", "", 15, "255;225;120", True, "left", [fuera]),
         ("TxtMinaCapa", "Capa 1", 20, "255;225;120", True, "center", [fuera]),
         ("TxtMinaCueva", "?", 90, "255;225;120", True, "left", [fuera] * 2),
         ("TxtMinaMsg", "", 26, W, True, "center", [fuera]),
@@ -875,7 +881,7 @@ def main():
         ("TxtMinaResTexto", "", 24, W, True, "center", [fuera]),
         ("TxtMinaResCant", "0", 20, W, True, "left", [fuera] * 6),
         ("TxtMinaResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
-    ], {"TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
+    ], {"TxtMinaVidaT", "TxtMinaPicosT", "TxtMinaDinamitas", "TxtMinaDinamitasArriba", "TxtMinaDinamitaT", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
         "PANTALLA MINA DE LAS TERMITAS (modo de Agustin): elegís 1 de 2 cuevas; adentro sale al azar un Soldado Termita,\n"
         "una mena, el Rey Termita o el Oso Mielero. Vida y picos por día. Números en la hoja Mina.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -884,7 +890,17 @@ def main():
                  ("SprMinaRival", rivales_mina + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
                  ("SprMinaAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprMinaTiro", tiros_basicos(), *fuera, 7),
-                 ("SprMinaLista", rivales_mina, *fuera, 5, 4),
+                 ("SprMinaLista", rivales_mina + mena_mina, *fuera, 5, 4),
+                 # dibujos de Agustin (17-dic): la cueva (quieta; al elegirla se abre con los cuadros animacion/bichos/cueva_abre_N), la mena, el pico y el ámbar
+                 ("SprMinaCueva", [("quieta", "mina_cueva.png"), ("v", "animacion/cuadro_vacio_cueva.png")] if existe_m("mina_cueva.png") else [("v", CUADRO_VACIO)], *fuera, 4, 2),
+                 ("SprMinaMena", (mena_mina + [(n, f) for n, f in [("rajada", "mina_mena_rajada.png"), ("rota", "mina_mena_rota.png")] if existe_m(f)]) or [("v", CUADRO_VACIO)], *fuera, 5),  # la mena entera, rajada (1 toque) y rota (2 toques)
+                 ("SprMinaPico", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaPicoGolpe", ([("pico", "mina_pico.png")] if existe_m("mina_pico.png") else []) + [("v", "animacion/cuadro_vacio_pico.png")], *fuera, 7),  # cuadros animacion/bichos/pico_golpe_N (si faltan, el pico girado)  # el pico que pega en la mena con cada toque
+                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")] if existe_m("mina_dinamita.png") else [("v", CUADRO_VACIO)], *fuera, 8),  # la dinamita que se arrastra a la mena
+                 ("SprMinaDinamitaArriba", [("dinamita", "mina_dinamita.png")] if existe_m("mina_dinamita.png") else [("v", CUADRO_VACIO)], *fuera, 5),  # la dinamita del cartel de arriba
+                 ("SprMinaExplosion", [("v", "animacion/cuadro_vacio_explosion.png")], *fuera, 8),  # cuadros animacion/bichos/explosion_golpe_N
+                 ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaVida", [("vida", "mina_vida.png")] if existe_m("mina_vida.png") else [("v", CUADRO_VACIO)], *fuera, 5),  # la abejita de la vida (dibujo de Agustin)
                  ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
                  ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprMinaPremio", premios_mina + iconos_items_mina, *fuera, 56, 6)])

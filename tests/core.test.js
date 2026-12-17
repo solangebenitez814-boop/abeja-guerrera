@@ -486,7 +486,8 @@ for (let c = 1; c < B.clases.length; c++) {
 }
 { // Mina de las Termitas y Centro de Tecnología (como LoM; números de las hojas Mina y Tecnologia)
   console.log("Mina de las Termitas:");
-  const e = nuevo(41), g = e.guardado, m = e.mina(), P = B.parametros;
+  const e = nuevo(41), g = e.guardado, P = B.parametros; let reloj = 1e12; e.ahoraMs = () => reloj; const m = e.mina();
+  const pasar = (min) => { reloj += min * 60000; e.mina(); };
   check(m.picos === P.picosPorDia && m.vida === 1 && m.cuevas.length === 2 && m.elegida === -1, "arranca con " + m.picos + " picos, vida 100 % y 2 cuevas tapadas");
   check(Math.abs(B.mina.reduce((s, o) => s + o.prob, 0) - 1) < 1e-9, "las 4 opciones suman 100 %");
   const cobrar = (codigo, i) => { m.cuevas = [codigo, codigo]; m.elegida = -1; e.minaElegir(i || 0); return e.minaCobrar(); };
@@ -494,7 +495,7 @@ for (let c = 1; c < B.clases.length; c++) {
   let r = cobrar("soldado");
   check(r.oro > 0 && g.oro - o0.oro === r.oro && Math.abs(m.vida - 0.75) < 1e-9 && m.picos === P.picosPorDia, "Soldado Termita: oro (" + r.oro + ") y quita un cuarto de la vida, no gasta pico");
   r = cobrar("mena");
-  check(r.ambar > 0 && m.ambar - o0.ambar === r.ambar && m.picos === P.picosPorDia - 1 && Math.abs(m.vida - 0.75) < 1e-9, "mena: ámbar (" + r.ambar + "), gasta 1 pico y no quita vida");
+  check(r.ambar > 0 && m.ambar - o0.ambar === r.ambar && m.picos === P.picosPorDia - B.mina[1].picos && Math.abs(m.vida - 0.75) < 1e-9, "mena: ámbar (" + r.ambar + "), gasta " + B.mina[1].picos + " picos y no quita vida");
   const comp0 = e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0);
   r = cobrar("rey");
   check(r.items.length === 1 && r.items[0].tipo === "companeros" && r.items[0].rareza <= 2 && Math.abs(m.vida - 0.25) < 1e-9 && e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0) === comp0 + 1,
@@ -504,12 +505,28 @@ for (let c = 1; c < B.clases.length; c++) {
   check(!e.minaTerminada() && m.cuevas && m.elegida === -1, "con 25 % de vida todavía se puede seguir");
   r = cobrar("rey");
   check(r && m.vida === 0 && e.minaTerminada() && typeof e.minaElegir(0) === "string", "con 25 % igual se pelea con el Rey y se gana; quedás en 0 y por hoy se terminó");
-  m.dia = "ayer"; e.mina();
-  check(m.vida === 1 && m.picos === P.picosPorDia && !e.minaTerminada(), "al otro día vuelven la vida y los picos");
+  pasar(P.minaVidaMinutos - 1); check(m.vida === 0 && Math.round(e.minaFaltaVida()) === 60, "la vida todavía no volvió (falta " + Math.round(e.minaFaltaVida()) + " s)");
+  pasar(1); check(Math.abs(m.vida - P.minaVidaRecarga) < 1e-9 && !e.minaTerminada(), "a las " + P.minaVidaMinutos / 60 + " h vuelve " + P.minaVidaRecarga * 100 + " % de vida");
+  pasar(P.minaVidaMinutos * 10); check(m.vida === 1 && e.minaFaltaVida() === 0, "con el juego cerrado sigue recargando hasta el 100 % y ahí se frena");
+  m.picos = 3; e.mina(); pasar(P.minaPicoMinutos * 2 + 5); check(m.picos === 5 && Math.round(e.minaFaltaPico() / 60) === P.minaPicoMinutos - 5, "1 pico cada " + P.minaPicoMinutos + " min (3 → 5)");
+  pasar(60 * 24); check(m.picos === e.minaPicosDia() && e.minaFaltaPico() === 0, "los picos se frenan en el máximo (" + m.picos + ")");
+  { // dinamita (Agustin): 3 al empezar, rompe la mena sin gastar picos, 1 gratis cada 24 h hasta el tope de la recarga
+    check(m.dinamitas === P.minaDinamitasInicio, "la mina arranca con " + m.dinamitas + " dinamitas");
+    const pq = m.picos, d0 = m.dinamitas; m.cuevas = ["mena", "mena"]; m.elegida = -1; e.minaElegir(0); const rd = e.minaCobrar(true);
+    check(rd.dinamita && m.picos === pq && m.dinamitas === d0 - 1 && rd.ambar > 0, "la dinamita rompe la mena: da ámbar y no gasta picos");
+    m.dinamitas = 0; e.mina(); pasar(P.minaDinamitaHoras * 60 - 1); check(m.dinamitas === 0 && e.minaFaltaDinamita() > 0, "sin dinamitas el reloj corre (falta " + Math.round(e.minaFaltaDinamita()) + " s)");
+    pasar(1); check(m.dinamitas === 1, "a las " + P.minaDinamitaHoras + " h vuelve 1 dinamita");
+    pasar(60 * 24 * 5); check(m.dinamitas === P.minaDinamitaTope && e.minaFaltaDinamita() === 0, "la recarga gratis se frena en " + P.minaDinamitaTope);
+    let ganadas = 0; const N = 2000; for (let k = 0; k < N; k++) { m.vida = 1; const x = cobrar("soldado"); if (x.dinamitaGanada) ganadas++; }
+    const ch = B.mina.find((o) => o.codigo === "soldado").dinamita;
+    check(Math.abs(ganadas / N - ch) < 0.02, "el Soldado da dinamita a veces (" + (ganadas / N * 100).toFixed(1) + " %, hoja " + ch * 100 + " %)");
+    m.dinamitas = 3; m.vida = 1; m.capa = 1;
+  }
   m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
   check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
   { // profundidad
-    m.dia = "otro"; e.mina(); check(m.capa === 1, "cada día arranca en la capa 1");
+    check(Math.abs(e.minaMult(5000) - (1 + P.minaPorCapa * (P.minaCapaTope - 1))) < 1e-9 && e.minaMult(5000) === e.minaMult(P.minaCapaTope), "el premio extra se frena en la capa " + P.minaCapaTope + " (+" + Math.round((e.minaMult(5000) - 1) * 100) + " %)");
+    m.capa = 7; e.hoy = () => "otro día"; e.mina(); check(m.capa === 7, "la capa no se reinicia: al otro día sigue en la 7"); m.capa = 1;
     const r1 = cobrar("mena"); check(m.capa === 2 && r1.bajo === 1, "picar una mena baja 1 capa");
     const amb1 = r1.ambar; m.capa = 11; const r11 = cobrar("mena");
     check(Math.abs(r11.ambar / amb1 - (1 + 10 * P.minaPorCapa)) < 0.01 && m.capa === 12, "en la capa 11 la mena da " + Math.round(10 * P.minaPorCapa * 100) + " % más (" + amb1 + " → " + r11.ambar + ")");
@@ -526,12 +543,13 @@ for (let c = 1; c < B.clases.length; c++) {
   }
   m.picos = 1; cobrar("mena");
   check(e.minaTerminada(), "sin picos también se termina");
-  { // un mes de mina (elige siempre la izquierda): cuánto da por día
-    const ej = nuevo(77), mj = ej.mina(); let dias = 30, oro = 0, ambar = 0, comps = 0, habs = 0, vueltas = 0, colm = 0;
-    for (let d = 0; d < dias; d++) {
-      mj.dia = "d" + d; ej.mina();
+  { // un mes de mina (elige siempre la izquierda y entra cada 30 minutos, el jugador más atento): cuánto da por día
+    const ej = nuevo(77); let rj = 1e12; ej.ahoraMs = () => rj; const mj = ej.mina(); let dias = 30, oro = 0, ambar = 0, comps = 0, habs = 0, vueltas = 0, colm = 0;
+    for (let d = 0; d < dias * 48; d++) {
+      rj += 30 * 60000; ej.hoy = () => "d" + Math.floor(d / 48); ej.mina(); // cada día vuelve a la capa 1
       while (!ej.minaTerminada()) { ej.minaElegir(0); const x = ej.minaCobrar(); oro += x.oro; ambar += x.ambar; colm += x.colmenas; x.items.forEach((it) => { if (it.tipo === "companeros") comps++; else habs++; }); vueltas++; }
     }
+    console.log("    al final del mes: capa " + mj.capa);
     console.log("    por día (promedio de " + dias + "): " + (vueltas / dias).toFixed(1) + " cuevas, " + Math.round(ambar / dias) + " ámbar, " + Math.round(oro / dias) + " oro, " + (colm / dias).toFixed(1) + " colmenas, " + (comps / dias).toFixed(2) + " compañeros, " + (habs / dias).toFixed(2) + " habilidades");
     check(ambar > 0 && vueltas / dias > 4, "un día de mina da varias cuevas");
   }
@@ -555,7 +573,7 @@ for (let c = 1; c < B.clases.length; c++) {
   const hp0 = e.stats.hp; while (listo(t(3)) === "") {}
   check(e.nivelTec(t(3)) === 5 && Math.abs(e.bonosTecnologia().hpBasica - 1) < 1e-9 && e.stats.hp > hp0, "Mejora de Recetas 5/5: Vida básica +100 %");
   const max0 = e.minaPicosDia(); while (listo(t(2)) === "") {} while (listo(t(4)) === "") {}
-  check(e.minaPicosDia() === max0 + 2, "Depósito de Cera 2/2: +2 picos por día en la mina (" + e.minaPicosDia() + ")");
+  check(e.minaPicosDia() === max0 + 2, "Depósito de Cera 2/2: +2 picos máximos en la mina (" + e.minaPicosDia() + ")");
   e.mejorarTec(t(5)); const r1 = e.restaTec(); e.tecAvanzar(1e9);
   while (listo(t(5)) === "") {} while (listo(t(6)) === "") {} while (listo(t(7)) === "") {} while (listo(t(8)) === "") {}
   e.mejorarTec(t(9)); const r9 = e.restaTec(), base9 = t(9).minutos * 60;
