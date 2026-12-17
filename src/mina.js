@@ -211,7 +211,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 // ---------- Todo lo que se prende y se apaga ----------
 A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
 ["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaCueva", "SprMinaMena", "SprMinaPicoGolpe", "SprMinaDinamita", "SprMinaExplosion", "TxtMinaDinamitas", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
-  "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir", "TxtMinaJackpot"]
+  "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir", "TxtMinaJackpot", "SprMinaJackpotRayos", "SprMinaJackpotCartel", "SprMinaJackpotPremio"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // =====================================================================
@@ -432,21 +432,47 @@ if (E.fase === "decidir") {
   });
 }
 
-// ---------- ¡JACKPOT! (salió el Oso Mielero): destello dorado, rayos y letras que laten ----------
+// ---------- ¡JACKPOT! (salió el Oso Mielero): destello, rayos que giran, cartel que late y premios que saltan ----------
+// Arte de Agustin (17-dic), en partes para moverlas: mina_jackpot_rayos.png, mina_jackpot_cartel.png y 6 premios (mina_jackpot_<moneda|moneda_canto|ambar_a|ambar_b|colmena|estrella>.png)
 if (E.fase === "jackpot") {
-  const t = E.t, entra = Math.min(1, t / 0.25), late = 1 + Math.sin(t * 14) * 0.06 * entra;
+  const t = E.t, entra = Math.min(1, t / 0.25), late = 1 + Math.sin(t * 14) * 0.04 * entra;
   if (t < 0.35) RA(0, 0, 720, 1280, "255;240;180", Math.round(220 * (1 - t / 0.35)));       // destello
   RA(0, 0, 720, 1280, "0;0;0", 110);
   const cx = 360, cy = 430;
-  for (let k = 0; k < 16; k++) { // rayos que giran
-    const a = k * Math.PI / 8 + t * 1.2, w = 18;
-    for (let r = 60; r < 420; r += 22) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; RA(x - w / 2, y - w / 2, x + w / 2, y + w / 2, k % 2 ? "255;210;60" : "255;160;40", Math.round(120 * entra * (1 - r / 460))); }
+  const ray = obj("SprMinaJackpotRayos"), cartel = obj("SprMinaJackpotCartel");
+  if (ray && animar(ray, "rayos")) { // los rayos crecen y giran detrás del cartel
+    const e = (0.3 + 1.3 * Math.min(1, t / 0.35)) * (1 + Math.sin(t * 5) * 0.03), lado = 512 * e;
+    ubicar(ray, cx - lado / 2, cy - lado / 2, e); if (ray.setAngle) ray.setAngle(t * 35); if (ray.setOpacity) ray.setOpacity(Math.round(235 * entra));
+  } else {
+    for (let k = 0; k < 16; k++) { // rayos con código (si falta el dibujo)
+      const a = k * Math.PI / 8 + t * 1.2, w = 18;
+      for (let r = 60; r < 420; r += 22) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; RA(x - w / 2, y - w / 2, x + w / 2, y + w / 2, k % 2 ? "255;210;60" : "255;160;40", Math.round(120 * entra * (1 - r / 460))); }
+    }
+    circulo(arriba, cx, cy, 150 * entra, "255;200;60", 90); circulo(arriba, cx, cy, 100 * entra, "255;240;170", 110);
   }
-  circulo(arriba, cx, cy, 150 * entra, "255;200;60", 90); circulo(arriba, cx, cy, 100 * entra, "255;240;170", 110);
-  const tj = obj("TxtMinaJackpot"); U.mostrar(tj, true);
-  if (tj && tj.setCharacterSize) tj.setCharacterSize(Math.round(96 * (0.4 + 0.6 * entra) * late));
-  U.centrarEn(tj, "¡JACKPOT!", cx, cy - 20);
-  const td = obj("TxtMinaDecidir"); U.mostrar(td, t > 0.4); U.centrarEn(td, "¡Salió el Oso Mielero!\nAtrapalo antes de que se escape", cx, cy + 90);
+  // premios que saltan desde el centro (las monedas giran: de frente y de canto)
+  const PJ = ["moneda", "ambar_a", "colmena", "moneda", "estrella", "ambar_b", "moneda", "ambar_a", "colmena", "moneda", "estrella", "ambar_b"];
+  todos("SprMinaJackpotPremio").forEach(function (sp, k) {
+    const t0 = 0.12 + k * 0.1, tt0 = t - t0; if (tt0 < 0 || k >= PJ.length) return; const tt = tt0 % 1.15; // fuente: cada uno vuelve a saltar
+    let n = PJ[k]; const gira = n === "moneda" && Math.floor(tt / 0.09 + k) % 2 === 1; if (gira) n = "moneda_canto";
+    if (!animar(sp, "jp_" + n)) return;
+    const a = -Math.PI / 2 + (k % 2 ? 1 : -1) * (0.35 + (k * 37 % 6) * 0.11), v = 560 + (k * 53 % 5) * 50;
+    const x = cx + Math.cos(a) * v * tt, y = cy + 40 + Math.sin(a) * v * tt + 1000 * tt * tt;
+    const esc = 0.42 + (k % 3) * 0.06; ubicar(sp, x - 80 * esc, y - 80 * esc, esc);
+    if (sp.setAngle) sp.setAngle(n.indexOf("moneda") === 0 ? 0 : (k % 2 ? 1 : -1) * tt * 220);
+  });
+  // el cartel: entra de golpe con rebote y late
+  const tj = obj("TxtMinaJackpot");
+  if (cartel && animar(cartel, "cartel")) {
+    const u = Math.min(1, t / 0.3), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1;
+    const e = 0.72 * Math.max(0.05, k) * late;
+    ubicar(cartel, cx - 450 * e, cy - 20 - 198 * e, e);
+  } else {
+    U.mostrar(tj, true);
+    if (tj && tj.setCharacterSize) tj.setCharacterSize(Math.round(96 * (0.4 + 0.6 * entra) * late));
+    U.centrarEn(tj, "¡JACKPOT!", cx, cy - 20);
+  }
+  const td = obj("TxtMinaDecidir"); U.mostrar(td, t > 0.4); U.centrarEn(td, "¡Salió el Oso Mielero!\nAtrapalo antes de que se escape", cx, cy + (cartel && cartel.__anim === "cartel" ? 190 : 90));
 }
 
 // barra de vida del rival (como la de los jefes de las mazmorras)

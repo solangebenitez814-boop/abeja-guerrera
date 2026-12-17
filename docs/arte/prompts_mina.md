@@ -33,3 +33,17 @@ Al tocar la mena, el pico baja y le pega. Mientras no esté este dibujo, el jueg
 
 **Grilla `pico_golpe` (4 columnas x 2 filas, 8 cuadros):**
 "Usá esta imagen como base. Hacé una hoja de animación en grilla de 4 columnas por 2 filas (8 cuadros del mismo tamaño, separados) con exactamente este mismo pico, mismo estilo caricatura chibi con contorno marrón grueso, dando un golpe hacia abajo y a la derecha, como picando una roca que está abajo a la derecha del cuadro. Cuadro 1: el pico quieto apoyado. Cuadros 2 y 3: se levanta hacia atrás. Cuadro 4: arriba de todo. Cuadro 5: baja rápido con líneas de movimiento. Cuadro 6: la punta pega abajo a la derecha con un estallido de chispas amarillas y polvo gris. Cuadro 7: rebota un poco con chispitas. Cuadro 8: vuelve a la posición del cuadro 1. El mango siempre a la izquierda, la cabeza del pico a la derecha. Sin roca, sin personaje, solo el pico y los efectos. Fondo blanco liso, sin texto, sin números."
+
+
+## Arte del ¡JACKPOT! (Mina, cuando sale el Oso Mielero)
+
+Va en 3 partes sueltas, así el juego las mueve: los rayos giran detrás, el cartel aparece de golpe y late, y las monedas saltan. Cada una en un chat nuevo de Gemini.
+
+## 1. Cartel (mina_jackpot_cartel.png)
+"Ilustración estilo caricatura chibi para un juego de celular, colores vivos y contorno marrón grueso. Un cartel de premio gordo con la palabra JACKPOT! en letras enormes doradas, gruesas e infladas, con brillo blanco arriba y borde marrón oscuro, sobre una cinta o placa de madera y miel con gotas de miel chorreando y dos abejitas chiquitas a los costados. Escrito exactamente: JACKPOT! Formato horizontal, fondo blanco liso, sin nada más."
+
+## 2. Rayos de luz (mina_jackpot_rayos.png)
+"Ilustración estilo caricatura para un juego de celular: un estallido de rayos de luz dorados y amarillos que salen desde el centro hacia afuera en todas direcciones, como un sol de premio, con destellos y estrellitas. El centro más claro y brillante, las puntas se van apagando. Sin texto, sin personajes. Formato cuadrado, fondo blanco liso."
+
+## 3. Monedas y premios que saltan (mina_jackpot_premios.png)
+"Ilustración estilo caricatura chibi para un juego de celular, colores vivos y contorno marrón grueso. Una hoja con 6 objetos sueltos y separados entre sí, en grilla de 3 columnas por 2 filas: 2 monedas de oro distintas (una de frente y una de costado), 2 cristales de ámbar naranja brillantes, 1 colmenita de miel dorada y 1 estrellita brillante. Cada uno bien separado, sin tocarse. Sin texto. Fondo blanco liso."
