@@ -47,6 +47,15 @@ const BTN_RES = [zonaVR(90, 788, 315, 862), zonaVR(350, 788, 575, 862)]; // 15 y
 const CERRAR_RES = zonaVR(283, 885, 380, 980);
 // casillero n (0..34): 5 columnas x 7 filas, 70 px de lado en la plantilla
 const CASILLA_RES = function (n) { return zonaVR(96 + 100 * (n % 5), 186 + 78 * Math.floor(n / 5), 166 + 100 * (n % 5), 256 + 78 * Math.floor(n / 5)); };
+// Los premios aparecen de a uno, en orden, con un saltito (pedido de Agustin: más divertido el gacha).
+// paso = segundos entre uno y otro; los Mítico o mejores (rareza >= rara) hacen una pausa y largan un destello de su color.
+const REVELA = { inicio: 0.2, paso15: 0.13, paso35: 0.075, pausaRara: 0.45, pop: 0.24, destello: 0.6, rara: 3 };
+const tiemposRes = function (res) { // cuándo aparece cada premio y cuándo termina todo
+  const paso = res.items.length > 15 ? REVELA.paso35 : REVELA.paso15, ts = [];
+  let t = REVELA.inicio;
+  res.items.slice(0, 35).forEach(function (it) { if (it.rareza >= REVELA.rara) t += REVELA.pausaRara / 2; ts.push(t); t += paso + (it.rareza >= REVELA.rara ? REVELA.pausaRara / 2 : 0); });
+  return { ts: ts, fin: t + REVELA.pop };
+};
 // Ventana (i) de probabilidades: plantilla de Macarena (ventana_probabilidades.png, 756x1344) a escala 0,82
 // con cinta de título, < Nivel N >, 8 filas (una por rareza) y botón X para cerrar
 const VP = { x: 50, y: 80, esc: 0.82 };
@@ -64,7 +73,7 @@ function sortearDeNuevo(t, cantidad, repetida, moneda) {
     estado.avisoTienda = moneda === "tickets" ? "No te alcanzan los tickets." : moneda === "diamantes" ? "No te alcanzan los diamantes." : "No te alcanzan tickets ni diamantes.";
     return;
   }
-  estado.verResultados = true;
+  estado.verResultados = true; estado.resT = 0; // empiezan a aparecer de a uno
   if (j.ultimoSorteo.subioA) { estado.avisoTienda = "¡La tienda subió a nivel " + j.ultimoSorteo.subioA + "!"; estado.timerAvisoTienda = 0; }
 }
 
@@ -79,7 +88,8 @@ if (toque) {
   } else if (estado.verResultados && !dentro(NAV(1)) && !dentro(NAV(2)) && !dentro(NAV(3)) && !U.tocoMazmorras(toque) && !U.tocoPueblo(toque) && !U.tocoJefe(toque)) {
     // ventana "Enhorabuena": los botones verdes vuelven a invocar; la X o tocar afuera cierra
     const t = estado.tienda;
-    if (dentro(BTN_RES[0])) sortearDeNuevo(t, P.tiradaChica, false);
+    if (j.ultimoSorteo && (estado.resT || 0) < tiemposRes(j.ultimoSorteo).fin) estado.resT = 99; // tocar mientras aparecen: se muestran todos de una
+    else if (dentro(BTN_RES[0])) sortearDeNuevo(t, P.tiradaChica, false);
     else if (dentro(BTN_RES[1])) sortearDeNuevo(t, P.tiradaGrande, true);
     else if (dentro(CERRAR_RES) || !dentro(VENTANA_RES)) estado.verResultados = false;
   } else if (dentro(INFO)) { estado.verProb = true; estado.nivelProb = j.nivelTienda(estado.tienda).nivel; }
@@ -225,11 +235,38 @@ TAB.forEach(function (c, i) {
     centrar(obj("TxtResTitulo"), "Enhorabuena por conseguir", t[0], t[1] - 20);
     // grilla: un casillero por tirada, del color de su rareza, con el dibujo de lo que salió
     const anim = tipo === "companeros" ? "c" : "h";
-    res.items.slice(0, 35).forEach(function (it, n) {
-      const c = CASILLA_RES(n), color = U.COLORES_GACHA[it.rareza] || "200;200;200";
-      U.rect(encima, c.x1 - 3, c.y1 - 3, c.x2 + 3, c.y2 + 3, "110;70;35");
-      U.rect(encima, c.x1, c.y1, c.x2, c.y2, color);
-      U.rect(encima, c.x1 + 4, c.y1 + 4, c.x2 - 4, c.y2 - 4, "250;240;215", 150);
+    estado.resT = (estado.resT === undefined ? 99 : estado.resT) + Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+    const tr = tiemposRes(res), items = res.items.slice(0, 35);
+    const caja = function (c, k) { // el casillero n agrandado k veces desde su centro
+      const cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2, m = (c.x2 - c.x1) / 2 * k;
+      return { x1: cx - m, y1: cy - m, x2: cx + m, y2: cy + m, cx: cx, cy: cy };
+    };
+    const redondo = function (x1, y1, x2, y2, r, color, op) {
+      if (!encima) return;
+      if (encima.drawRoundedRectangle) { encima.setFillColor(color); encima.setFillOpacity(op === undefined ? 255 : op); encima.drawRoundedRectangle(x1, y1, x2, y2, r); }
+      else U.rect(encima, x1, y1, x2, y2, color, op);
+    };
+    const circ = function (x, y, r, color, op) { if (encima && encima.drawCircle) { encima.setFillColor(color); encima.setFillOpacity(op); encima.drawCircle(x, y, r); } };
+    // 1) huecos de los que todavía no salieron, y brillo detrás de los raros (abajo de todo)
+    items.forEach(function (it, n) {
+      const c = CASILLA_RES(n), e = estado.resT - tr.ts[n], color = U.COLORES_GACHA[it.rareza] || "200;200;200";
+      if (e < 0) { redondo(c.x1, c.y1, c.x2, c.y2, 10, "150;110;70", 45); return; }
+      if (it.rareza >= REVELA.rara) {
+        const b = caja(c, 1);
+        circ(b.cx, b.cy, (c.x2 - c.x1) * 0.62, color, 70); // brillo que queda
+        if (e < REVELA.destello) { const f = e / REVELA.destello; circ(b.cx, b.cy, (c.x2 - c.x1) * (0.6 + 1.1 * f), color, Math.round(200 * (1 - f))); } // destello al salir
+      }
+    });
+    // 2) los casilleros que ya salieron: marco del color de la rareza, con un saltito al aparecer
+    items.forEach(function (it, n) {
+      const e = estado.resT - tr.ts[n];
+      if (e < 0) return;
+      const u = Math.min(1, e / REVELA.pop), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1; // crece y se pasa un poquito (easeOutBack)
+      const c = caja(CASILLA_RES(n), Math.max(0.05, k)), color = U.COLORES_GACHA[it.rareza] || "200;200;200";
+      redondo(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y2 + 4, 12, "110;70;35");
+      redondo(c.x1, c.y1, c.x2, c.y2, 10, color);
+      redondo(c.x1 + 4, c.y1 + 4, c.x2 - 4, c.y2 - 4, 7, "255;248;230", 170);
+      redondo(c.x1 + 4, c.y1 + 4, c.x2 - 4, (c.y1 + c.y2) / 2, 7, "255;255;255", 60); // brillito arriba
       const ic = iconos[usados];
       if (ic && it.k >= 0) {
         usados++;
@@ -238,7 +275,7 @@ TAB.forEach(function (c, i) {
         const lado = c.x2 - c.x1 - 6;
         ubicar(ic, c.x1 + 3, c.y1 + 3, lado / 224);
       }
-      if (it.nuevo && nuevos[nNuevo]) centrar(nuevos[nNuevo++], "¡Nuevo!", (c.x1 + c.x2) / 2, c.y2 - 14);
+      if (it.nuevo && u >= 1 && nuevos[nNuevo]) centrar(nuevos[nNuevo++], "¡Nuevo!", c.cx, c.y2 - 14);
     });
     // botones verdes: invocar otra vez (precio arriba, con su ticket o diamante)
     const botones = todos("TxtResBoton"), precios = todos("TxtResPrecio"), monedas = todos("SprResMoneda");
