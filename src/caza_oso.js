@@ -214,11 +214,12 @@ const ponerOso = function (spr, t, corre) {
   // panel de abajo: el mensaje, la dificultad y Huir
   R(0, 820, 720, 1280, "95;60;30"); R(8, 830, 712, 1272, "235;225;195");
   R(40, 870, 680, 1060, "120;85;45"); R(44, 874, 676, 1056, "245;235;210");
-  const tpa = obj("TxtCOPanel"); U.mostrar(tpa, true);
+  const enRes = (E.fase === "premios" || E.fase === "derrota") && E.res; // con la ventana de resultado, los textos del panel se esconden (si no, se ven por encima)
+  const tpa = obj("TxtCOPanel"); U.mostrar(tpa, !enRes);
   U.centrarEn(tpa, "¡El Oso Mielero se escapa con la miel!\n¡Pegale antes de que se acabe el tiempo!\n\nDificultad " + E.dif + "  ·  Premio: " + f(j.osoPremio(E.dif).colmenas) + " colmenas", 360, 965);
   R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75");
-  const th = obj("TxtCOHuir"); U.mostrar(th, true); U.centrarEn(th, "Huir", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);
-  const thn = obj("TxtCOHuirNota"); U.mostrar(thn, true); U.centrarEn(thn, "Si huís no se gasta la llave, pero tampoco recibís las colmenas", 360, 1220);
+  const th = obj("TxtCOHuir"); U.mostrar(th, !enRes); U.centrarEn(th, "Huir", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);
+  const thn = obj("TxtCOHuirNota"); U.mostrar(thn, !enRes); U.centrarEn(thn, "Si huís no se gasta la llave, pero tampoco recibís las colmenas", 360, 1220);
 }
 {
   // ---------- "Enhorabuena por conseguir" o "Derrota" ----------
@@ -239,6 +240,6 @@ const ponerOso = function (spr, t, corre) {
       const s = obj("SprCOResPremio"); if (s) ubicar(s, x + tam * 0.12, y + tam * 0.08, tam * 0.76 / 440);
       const t = obj("TxtCOResCant"); if (t) { U.mostrar(t, true); U.texto(t, f(r.premios.colmenas)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 6 - (a.max[1] - a.min[1]))); }
     }
-    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 910);
+    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 820); // adentro de la ventana
   }
 }

@@ -1613,7 +1613,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Perder o huir no gasta la llave. "Superar" da los premios de la dificultad más alta vencida sin pelear (gasta 1 llave).
   // Supuestos míos (Agustin los puede cambiar): 3 llaves por día, dificultad máxima 150, vida = 6 veces la del jefe de la
   // etapa con ese número (dificultad 25 = jefe de la etapa 25), colmenas = 20 + 2 x dificultad.
-  const MAZ = { llavesPorDia: 3, maxima: 150, osoMultVida: 6, osoColmenasBase: 20, osoColmenasPorNivel: 2, osoSegundos: 30 };
+  const MAZ = { llavesPorDia: 3, maxima: 150, osoMultVida: 3, osoColmenasBase: 20, osoColmenasPorNivel: 2, osoSegundos: 30 };
   j.MAZ = MAZ;
   j.mazmorra = function (id) { // { llaves, mejor } de esa mazmorra; las llaves se reponen cada día
     if (!g.mazmorras) g.mazmorras = { dia: "" };
