@@ -1494,10 +1494,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.TECNOLOGIA = TEC;
   j.tec = function () { if (!g.tecnologia) g.tecnologia = { niveles: {}, investigando: null }; return g.tecnologia; };
   j.nivelTec = function (t) { return j.tec().niveles[t.n] || 0; };
-  j.costoTec = function (t) { const n = j.nivelTec(t); return n >= t.niveles ? 0 : Math.round(t.costo * Math.pow(1 + t.crecimiento, n)); };
+  // Costo y tiempo del próximo nivel: suben un % por nivel (crecimiento) o, si la hoja tiene "suma por nivel", una cantidad fija (como LoM)
+  j.costoTec = function (t) { const n = j.nivelTec(t); return n >= t.niveles ? 0 : Math.round(t.sumaCosto ? t.costo + t.sumaCosto * n : t.costo * Math.pow(1 + t.crecimiento, n)); };
+  const minutosTec = function (t, n) { return t.sumaMinutos ? (t.minutos || 0) + t.sumaMinutos * n : (t.minutos || 0) * Math.pow(1 + t.crecimiento, n); };
   j.velInvestigacion = function () { return 1 + (j.bonosTecnologia().velInvestigacion || 0); };
   // segundos de investigación del próximo nivel (ya con la velocidad de investigación)
-  j.tiempoTec = function (t) { return (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)) / j.velInvestigacion(); };
+  j.tiempoTec = function (t) { return minutosTec(t, j.nivelTec(t)) * 60 / j.velInvestigacion(); };
   j.tecAbierta = function (t) {
     return t.pide.every(function (n) { const o = TEC.filter(function (x) { return x.n === n; })[0]; return !o || j.nivelTec(o) >= o.niveles; });
   };
@@ -1520,7 +1522,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const costo = j.costoTec(t), m = j.mina();
     if (m.ambar < costo) return "Te falta ámbar: cavá en la Mina de las Termitas";
     m.ambar -= costo;
-    const seg = (t.minutos || 0) * 60 * Math.pow(1 + t.crecimiento, j.nivelTec(t)); // en segundos "sin velocidad"
+    const seg = minutosTec(t, j.nivelTec(t)) * 60; // en segundos "sin velocidad"
     j.tec().investigando = { n: t.n, resta: seg };
     if (seg <= 0) terminarTec();
     return "";

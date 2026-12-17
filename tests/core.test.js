@@ -535,6 +535,10 @@ for (let c = 1; c < B.clases.length; c++) {
   check(e.bonosTecnologia().oroExtra > 0.49 && e.bonosTecnologia().velCompaneros > 0.44 && e.bonosTecnologia().danoHab === 0.5, "en línea +50 % oro, compañeros +45 % vel., habilidades +50 % daño");
   const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
   check(e2.nivelTec(t(1)) === 1 && e2.nivelTec(t(30)) === 40 && Math.abs(e2.stats.hp / e.stats.hp - 1) < 1e-9 && e2.mina().ambar === m.ambar, "se guarda y se carga");
+  const e3 = gdjs.abeja.crearJuego(B, null, semilla(6)), hs = (x) => e3.tiempoTec(x) * e3.velInvestigacion() / 3600;
+  e3.tec().niveles[t(30).n] = 10; e3.tec().niveles[t(35).n] = 2; e3.tec().niveles[t(37).n] = 18;
+  check(e3.costoTec(t(30)) === 93260 && Math.abs(hs(t(30)) - 66.25) < 0.01, "como LoM: Coraza nivel 10 → 93.260 ámbar y 66:15 h");
+  check(Math.abs(hs(t(35)) - 134.5) < 0.2 && Math.abs(hs(t(37)) - 293.5) < 0.3, "como LoM: 134:30 h (nivel 2) y 293:30 h (nivel 18)");
 }
 { // Jefe infinito: Escarabajo Titán (como las Bestias de Lava de LoM)
   console.log("Jefe infinito:");
