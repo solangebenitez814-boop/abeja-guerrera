@@ -48,7 +48,7 @@ CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso"
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
-CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaCapa", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
@@ -860,10 +860,11 @@ def main():
         ("TxtMinaVida", "100 %", 20, W, True, "left", [fuera]),
         ("TxtMinaPicos", "15/15", 24, W, True, "left", [fuera]),
         ("TxtMinaAmbar", "0", 24, W, True, "left", [fuera]),
+        ("TxtMinaCapa", "Capa 1", 20, "255;225;120", True, "center", [fuera]),
         ("TxtMinaCueva", "?", 90, "255;225;120", True, "left", [fuera] * 2),
         ("TxtMinaMsg", "", 26, W, True, "center", [fuera]),
         ("TxtMinaDano", "", 30, W, True, "left", [fuera] * 14),
-        ("TxtMinaListaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaListaTitulo", "", 22, "255;225;120", True, "left", [fuera]),
         ("TxtMinaLista", "", 22, "90;55;30", True, "left", [fuera] * 4),
         ("TxtMinaListaInfo", "", 16, "110;75;45", True, "left", [fuera] * 4),
         ("TxtMinaDecidir", "", 24, W, True, "center", [fuera]),

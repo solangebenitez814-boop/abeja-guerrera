@@ -85,6 +85,7 @@ PARAMS = [
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
     ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
     ("Picos por día de la mina", "picosPorDia", "Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)"),
+    ("Premios extra por profundidad de la mina", "minaPorCapa", "0.1 = cada capa más abajo da 10 % más de todo"),
     ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
@@ -351,6 +352,24 @@ def main(xlsx_path):
         sys.exit("Mina: la columna Probabilidad no suma 100 %")
     if sorted(b["codigo"] for b in mina) != ["mena", "oso", "rey", "soldado"]:
         sys.exit("Mina: los códigos tienen que ser soldado, mena, rey y oso")
+    # profundidad: chances de subir 1-5 capas al huir y de bajar 1-5 de golpe con el oso
+    capas = None
+    for r in wb["Mina"].iter_rows(values_only=True):
+        if r[0] == "Capas":
+            capas = []
+        elif capas is not None:
+            if not isinstance(r[0], int):
+                break
+            capas.append(r)
+    if not capas:
+        sys.exit("Mina: falta la tabla 'Capas' (chances al huir y con el oso)")
+    sube, baja = [num(r[1] or 0) for r in capas], [num(r[2] or 0) for r in capas]
+    for nombre, l in (("huir", sube), ("oso", baja)):
+        if abs(sum(l) - 1) > 1e-6:
+            sys.exit(f"Mina: la columna de chances ({nombre}) de la tabla Capas no suma 100 %")
+    lines.append("  // Mina: chances de subir 1, 2, 3, 4 o 5 capas al huir y de bajar 1-5 de golpe con el Oso Mielero (hoja Mina, tabla Capas)")
+    lines.append("  minaHuirSube: " + json.dumps(sube) + ",")
+    lines.append("  minaOsoBaja: " + json.dumps(baja) + ",")
     table("mina", "Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin)", "Mina",
           "opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), segundos de pelea", mina)
     # Centro de Tecnología de la Reina Abeja (como el de LoM): un árbol largo de mejoras

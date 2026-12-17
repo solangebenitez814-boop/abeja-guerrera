@@ -508,6 +508,19 @@ for (let c = 1; c < B.clases.length; c++) {
   check(m.vida === 1 && m.picos === P.picosPorDia && !e.minaTerminada(), "al otro día vuelven la vida y los picos");
   m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
   check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
+  { // profundidad
+    m.dia = "otro"; e.mina(); check(m.capa === 1, "cada día arranca en la capa 1");
+    const r1 = cobrar("mena"); check(m.capa === 2 && r1.bajo === 1, "picar una mena baja 1 capa");
+    const amb1 = r1.ambar; m.capa = 11; const r11 = cobrar("mena");
+    check(Math.abs(r11.ambar / amb1 - (1 + 10 * P.minaPorCapa)) < 0.01 && m.capa === 12, "en la capa 11 la mena da " + Math.round(10 * P.minaPorCapa * 100) + " % más (" + amb1 + " → " + r11.ambar + ")");
+    m.capa = 10; m.cuevas = ["soldado", "soldado"]; e.minaElegir(0); const h = e.minaHuir();
+    check(h.subio >= 1 && h.subio <= 5 && m.capa === 10 - h.subio, "huir sube " + h.subio + " capas");
+    m.capa = 1; m.cuevas = ["soldado", "soldado"]; e.minaElegir(0);
+    check(e.minaHuir().subio === 0 && m.capa === 1, "en la capa 1 huir no sube más");
+    const bajadas = []; for (let k = 0; k < 40; k++) { m.vida = 1; m.capa = 5; const ro = cobrar("oso"); bajadas.push(ro.bajo); }
+    check(bajadas.every((b) => b >= 2 && b <= 5) && new Set(bajadas).size >= 3, "el oso baja de golpe 2 a 5 capas (" + [...new Set(bajadas)].sort().join(", ") + ")");
+    m.vida = 1; m.picos = P.picosPorDia;
+  }
   m.picos = 1; cobrar("mena");
   check(e.minaTerminada(), "sin picos también se termina");
   { // un mes de mina (elige siempre la izquierda): cuánto da por día

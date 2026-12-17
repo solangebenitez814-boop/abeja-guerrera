@@ -10,6 +10,7 @@
 //            El oso no pregunta: sale un cartel de ¡JACKPOT! y se lo persigue directo (pedido de Agustin).
 //            Las peleas usan habilidades, poder y compañeros (src/pelea_extras.js) y la abeja pega a su velocidad de ataque.
 //            Al terminar sale el cartel de premios (casilleros con el color de su rareza) y se abren 2 cuevas nuevas.
+//   profundidad (pedido de Agustin): ganar o picar baja 1 capa, huir sube 1 a 5, el oso baja 2 a 5 de golpe; más abajo, más premios.
 //   abajo:   la lista de lo que puede salir. El día se termina sin picos o sin vida; todo vuelve al otro día.
 // La lógica (sorteo, premios, vida y picos) está en src/core.js (j.mina, j.minaElegir, j.minaCobrar...).
 // Arte reusado: fondo_termitero.jpg (adentro de la mina), Soldado y Rey Termita, Oso Mielero, flecha_mejora (flechas
@@ -91,7 +92,10 @@ if (E.fase === "elegir" && toque) {
   }
 } else if (E.fase === "decidir" && toque) {
   if (dentro(BOTONES.pelear)) { E.fase = "accion"; E.entra = ENTRA; E.t = 0; E.ciclo = 0; }
-  else if (dentro(BOTONES.huir)) { j.minaHuir(); U.guardar(); E.fase = "elegir"; E.t = 0; avisar("Huiste: salen 2 cuevas nuevas"); }
+  else if (dentro(BOTONES.huir)) {
+    const h = j.minaHuir(); U.guardar(); E.fase = "elegir"; E.t = 0;
+    avisar(h && h.subio ? "Huiste: subiste " + h.subio + " capa" + (h.subio > 1 ? "s" : "") + " (capa " + h.capa + ")" : "Huiste: ya estabas en la capa 1");
+  }
 } else if (E.fase === "premio" && toque && (E.t || 0) > 0.6) { E.fase = "elegir"; E.res = null; E.t = 0; }
 
 // ---------- Avance ----------
@@ -190,6 +194,9 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   circulo(pintor, ax + 18, y + 26, 18, "150;80;10"); circulo(pintor, ax + 18, y + 26, 14, "255;170;40"); circulo(pintor, ax + 13, y + 21, 5, "255;230;150");
   if (!pintor || !pintor.drawCircle) R(ax + 4, y + 12, ax + 32, y + 40, "255;170;40");
   U.centrarEn(obj("TxtMinaAmbar"), f(m.ambar), ax + 110, y + 27);
+  // profundidad: la capa en la que estás y cuánto más dan los premios
+  rr(pintor, 14, 146, 176, 206, 12, "40;24;14", 210);
+  U.centrarEn(obj("TxtMinaCapa"), "Capa " + m.capa + "\npremios +" + Math.round((j.minaMult() - 1) * 100) + " %", 95, 176);
 }
 
 // =====================================================================
@@ -221,17 +228,17 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   if (terminada) {
     const ahora = new Date(), manana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1), s = Math.max(0, Math.floor((manana - ahora) / 1000));
     const dos = function (n) { return String(Math.floor(n)).padStart(2, "0"); };
-    U.centrarEn(msg, (m.vida <= 1e-9 ? "Te quedaste sin vida" : "Te quedaste sin picos") + ": por hoy se terminó la mina.\nVidas y picos vuelven en " + dos(s / 3600) + ":" + dos(s / 60 % 60) + ":" + dos(s % 60), 360, 188);
-  } else U.centrarEn(msg, E.fase === "aparece" ? "¡Adentro!" : "Elegí una cueva", 360, 175);
-  if (E.fase !== "premio") { if (terminada) rr(pintor, 30, 148, 690, 228, 16, "0;0;0", 170); else rr(pintor, 190, 150, 530, 200, 12, "0;0;0", 120); }
+    U.centrarEn(msg, (m.vida <= 1e-9 ? "Sin vida" : "Sin picos") + ": por hoy se terminó.\nLa vida, los picos y la capa 1\nVuelven en " + dos(s / 3600) + ":" + dos(s / 60 % 60) + ":" + dos(s % 60), 448, 188);
+  } else U.centrarEn(msg, E.fase === "aparece" ? "¡Adentro!" : "Elegí una cueva", 400, 175);
+  if (E.fase !== "premio") { if (terminada) rr(pintor, 190, 140, 706, 238, 16, "0;0;0", 170); else rr(pintor, 230, 150, 570, 200, 12, "0;0;0", 120); }
   // la abeja espera entre las cuevas
   ponerAbeja(false);
 } else {
   // ---------- Acción: pelea (soldado, rey, oso) o picar la mena ----------
   const o = opcion(), codigo = o.codigo;
-  rr(pintor, 150, 150, 570, 200, 12, "0;0;0", 120);
+  rr(pintor, 190, 150, 706, 200, 12, "0;0;0", 120);
   const msg = obj("TxtMinaMsg"); U.mostrar(msg, true);
-  U.centrarEn(msg, codigo === "mena" ? "¡Una mena de ámbar! A picar" : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 360, 175);
+  U.centrarEn(msg, codigo === "mena" ? "¡Una mena de ámbar! A picar" : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 175);
   const esc = ESC_RIVAL[codigo] || 0.8, camina = E.entra < ENTRA, x = RIVAL_X + (camina && codigo !== "mena" ? (1 - E.entra / ENTRA) * 260 : 0);
   const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
   if (codigo === "mena") {
@@ -300,7 +307,7 @@ if (E.fase === "decidir") {
   const partes = []; if (o.oro) partes.push("oro"); if (o.ambar) partes.push("ámbar"); if (o.colmenas) partes.push("colmenas"); if (o.companeros) partes.push("compañero"); if (o.habilidades) partes.push("habilidad");
   RA(0, 820, 720, 1280, "20;12;8", 235);
   const td = obj("TxtMinaDecidir"); U.mostrar(td, true);
-  U.centrarEn(td, "¡Apareció el " + o.nombre + "!\nSi peleás, siempre ganás: da " + partes.join(", ") + ".\n" + costo + ". Si huís, no pasa nada\ny salen 2 cuevas nuevas.", 360, 940);
+  U.centrarEn(td, "¡Apareció el " + o.nombre + "!\nSi peleás, siempre ganás: da " + partes.join(", ") + ".\n" + costo + ". Si huís no perdés vida,\npero subís de 1 a 5 capas.", 360, 940);
   const bs = todos("SprMinaBoton"), ts = todos("TxtMinaBoton");
   [["pelear", "Pelear", "verde"], ["huir", "Huir", "rojo"]].forEach(function (d, i) {
     const b = BOTONES[d[0]], s = bs[i];
@@ -359,7 +366,7 @@ function ponerAbeja(peleando) {
 // =====================================================================
 {
   rr(pintor, 16, LISTA.y - 34, 704, LISTA.y + 4 * LISTA.alto + 14, 16, "60;38;22", 200);
-  U.centrarEn(obj("TxtMinaListaTitulo"), "Qué puede haber en las cuevas", 360, LISTA.y - 12);
+  U.centrarEn(obj("TxtMinaListaTitulo"), "Qué puede haber en las cuevas (más abajo, más premios)", 360, LISTA.y - 12);
   const sprs = todos("SprMinaLista"), noms = todos("TxtMinaLista"), info = todos("TxtMinaListaInfo");
   (A.BALANCE.mina || []).forEach(function (o, i) {
     const y = LISTA.y + 8 + i * LISTA.alto;
@@ -421,7 +428,9 @@ if (E.fase === "premio" && E.res) {
   });
   const costo = o.vida ? "Perdiste " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida." : o.picos ? "Gastaste " + o.picos + " pico." : "¡No perdiste nada!";
   const rx = obj("TxtMinaResTexto"); U.mostrar(rx, true);
-  U.centrarEn(rx, (r.codigo === "oso" ? "¡Jackpot! Atrapaste al Oso Mielero." : r.codigo === "mena" ? "Picaste la mena de ámbar." : "Venciste al " + o.nombre + ".") + "\n" + costo + "\nEn la otra cueva había: " + (otra ? otra.nombre : "?"), 360, 410);
+  U.centrarEn(rx, (r.codigo === "oso" ? "¡Jackpot! Atrapaste al Oso Mielero." : r.codigo === "mena" ? "Picaste la mena de ámbar." : "Venciste al " + o.nombre + ".") + "\n" + costo + "\n" +
+    (r.bajo > 1 ? "¡El oso te hizo bajar " + r.bajo + " capas de golpe!\nAhora estás en la capa " + m.capa + "." : "Bajaste a la capa " + m.capa + ".") +
+    "\nEn la otra cueva había: " + (otra ? otra.nombre : "?"), 360, 410);
   const fila = Math.ceil(lista.length / 3);
   const rcz = obj("TxtMinaResCerrar"); U.mostrar(rcz, T > 0.6); U.centrarEn(rcz, j.minaTerminada() ? "Tocá para cerrar (por hoy se terminó la mina)" : "Tocá para elegir otra cueva", 360, y0 + fila * (tam + sep) + 40);
 }

@@ -1385,6 +1385,10 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // algo de vida (con 25 % igual peleás contra el Rey, ganás y quedás en 0); antes de cada pelea se elige Pelear o Huir.
   // Supuestos míos: el oro es "tantas oleadas" de la etapa actual; las 2 cuevas se ven tapadas (se descubren al elegir);
   // huir no cuesta nada.
+  // Profundidad (pedido de Agustin): ganar una pelea o picar una mena baja 1 capa; huir sube 1 a 5 capas; el oso baja 2 a 5
+  // de golpe (tabla Capas de la hoja Mina). A más capa, más premios: +minaPorCapa por capa (supuesto mío: 10 %).
+  // Supuestos míos: la profundidad vuelve a la capa 1 cada día (se guarda la más honda); los compañeros y habilidades
+  // no cambian de rareza con la profundidad (solo suben oro, ámbar y colmenas).
   const MINA = B.mina || [];
   const minaOpcion = function (codigo) { return MINA.filter(function (o) { return o.codigo === codigo; })[0]; };
   j.minaOpcion = minaOpcion;
@@ -1394,18 +1398,22 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return MINA.length ? MINA[MINA.length - 1].codigo : "mena";
   }
   j.minaPicosDia = function () { return (P.picosPorDia || 15) + (j.bonosTecnologia().piquetasMax || 0); };
-  // { ambar, dia, picos, vida (0 a 1), cuevas: [código, código], elegida (0/1 o -1) }
+  // { ambar, dia, picos, vida (0 a 1), cuevas: [código, código], elegida (0/1 o -1), capa, capaMax }
   j.mina = function () {
     if (!g.mina || g.mina.filas !== undefined) g.mina = { ambar: (g.mina && g.mina.ambar) || 0, dia: "" }; // partidas viejas: se queda el ámbar
     const m = g.mina, hoy = j.hoy();
-    if (m.dia !== hoy) { m.dia = hoy; m.picos = j.minaPicosDia(); m.vida = 1; m.cuevas = null; m.elegida = -1; }
+    if (m.dia !== hoy) { m.dia = hoy; m.picos = j.minaPicosDia(); m.vida = 1; m.cuevas = null; m.elegida = -1; m.capa = 1; }
+    if (!m.capa) m.capa = 1;
     if (!m.cuevas) { m.cuevas = [minaSortear(), minaSortear()]; m.elegida = -1; }
     return m;
   };
   j.minaTerminada = function () { const m = j.mina(); return m.picos <= 0 || m.vida <= 1e-9; };
   // oro de una opción: tantas oleadas de bichos de la etapa actual (con el oro extra de la tecnología)
-  j.minaOro = function (o) { return Math.round((o.oro || 0) * j.datosOla(Math.max(1, g.etapa), 1).oro * (1 + (j.bonosTecnologia().oroExtra || 0))); };
-  j.minaAmbar = function (o) { return Math.round((o.ambar || 0) * (1 + (j.bonosTecnologia().ambarExtra || 0))); };
+  j.minaMult = function (capa) { return 1 + (P.minaPorCapa || 0) * (Math.max(1, capa || j.mina().capa) - 1); }; // premios según la profundidad
+  j.minaOro = function (o, capa) { return Math.round((o.oro || 0) * j.datosOla(Math.max(1, g.etapa), 1).oro * (1 + (j.bonosTecnologia().oroExtra || 0)) * j.minaMult(capa)); };
+  j.minaAmbar = function (o, capa) { return Math.round((o.ambar || 0) * (1 + (j.bonosTecnologia().ambarExtra || 0)) * j.minaMult(capa)); };
+  j.minaColmenas = function (o, capa) { return Math.round((o.colmenas || 0) * j.minaMult(capa)); };
+  function sortearCapas(chances) { let r = azar(); for (let k = 0; k < chances.length; k++) { r -= chances[k]; if (r < 0) return k + 1; } return chances.length; }
   // vida del rival para que la pelea dure lo que dice la hoja (con todo el daño de la abeja)
   j.minaVidaRival = function (o) { return Math.max(1, Math.round(j.dpsTotal() * (1 + (j.stats.danoJefe || 0)) * (o.segundos || 1))); };
   // elegir una cueva (0 = izquierda, 1 = derecha). Devuelve la opción o "" con el motivo
@@ -1417,7 +1425,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return minaOpcion(m.cuevas[i]);
   };
   // Huir (pedido de Agustin: antes de cada pelea se elige Pelear o Huir): no cuesta nada ni da nada; salen 2 cuevas nuevas
-  j.minaHuir = function () { const m = j.mina(); if (m.elegida < 0) return false; m.cuevas = null; j.mina(); return true; };
+  // huir sube de 1 a 5 capas (nunca más arriba de la 1). Devuelve { subio, capa } o null si no había nada elegido
+  j.minaHuir = function () {
+    const m = j.mina(); if (m.elegida < 0) return null;
+    const k = sortearCapas(B.minaHuirSube || [1]), antes = m.capa;
+    m.capa = Math.max(1, m.capa - k); m.cuevas = null; j.mina();
+    return { subio: antes - m.capa, capa: m.capa };
+  };
   // una rareza entre la mínima y la máxima, con las chances de la tienda (las bajas salen más)
   function rarezaMina(tipo, min, max) {
     const prob = B.rarezasGacha.map(function (x) { return tipo === "companeros" ? x.probCompanero : x.probHabilidad; });
@@ -1431,7 +1445,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const m = j.mina();
     if (m.elegida < 0) return null;
     const o = minaOpcion(m.cuevas[m.elegida]), otra = m.cuevas[1 - m.elegida];
-    const pr = { codigo: o.codigo, nombre: o.nombre, oro: j.minaOro(o), ambar: j.minaAmbar(o), colmenas: o.colmenas || 0, items: [], otra: otra };
+    const capa = m.capa;
+    const pr = { codigo: o.codigo, nombre: o.nombre, oro: j.minaOro(o, capa), ambar: j.minaAmbar(o, capa), colmenas: j.minaColmenas(o, capa), items: [], otra: otra, capa: capa };
     g.oro += pr.oro; m.ambar += pr.ambar; g.taps += pr.colmenas;
     [["companeros", o.companeros || 0], ["habilidades", o.habilidades || 0]].forEach(function (d) {
       for (let n = 0; n < d[1]; n++) {
@@ -1445,6 +1460,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (pr.items.length) { j.rellenarVacios("companeros"); j.rellenarVacios("habilidades"); j.calcularStats(); }
     m.vida = Math.max(0, m.vida - (o.vida || 0));
     m.picos = Math.max(0, m.picos - (o.picos || 0));
+    pr.bajo = o.codigo === "oso" ? sortearCapas(B.minaOsoBaja || [0, 1]) : 1; // el oso baja de golpe 2 a 5 capas
+    m.capa = capa + pr.bajo; m.capaMax = Math.max(m.capaMax || 0, m.capa);
     m.cuevas = null; j.mina();
     return pr;
   };

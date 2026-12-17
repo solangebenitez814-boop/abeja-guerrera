@@ -72,6 +72,7 @@ gdjs.abeja.BALANCE = {
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
     picosPorDia: 15,  // Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)
+    minaPorCapa: 0.1,  // 0.1 = cada capa más abajo da 10 % más de todo
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
     jefeInfSegundos: 30,
     jefeInfVida: 300,
@@ -542,6 +543,9 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Infinito 7-10 (2.ª vuelta)", "etapa": 1070, "premio": "ticketsHabilidad", "premioCantidad": 90},
     {"texto": "Superar Infinito 10-10 (2.ª vuelta)", "etapa": 1100, "premio": "ticketsCompanero", "premioCantidad": 90},
   ],
+  // Mina: chances de subir 1, 2, 3, 4 o 5 capas al huir y de bajar 1-5 de golpe con el Oso Mielero (hoja Mina, tabla Capas)
+  minaHuirSube: [0.4, 0.25, 0.17, 0.11, 0.07],
+  minaOsoBaja: [0, 0.4, 0.3, 0.2, 0.1],
   // ---- Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin) (hoja Mina) ----
   // opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), segundos de pelea
   mina: [
