@@ -1418,7 +1418,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (!g.mina || g.mina.filas !== undefined) g.mina = { ambar: (g.mina && g.mina.ambar) || 0, dia: "" }; // partidas viejas: se queda el ámbar
     const m = g.mina, hoy = j.hoy();
     if (typeof m.picos !== "number") { m.picos = j.minaPicosDia(); m.vida = 1; } // mina nueva: llena
-    if (m.dia !== hoy) { m.dia = hoy; m.cuevas = null; m.elegida = -1; m.capa = 1; } // cada día se vuelve a la capa 1 (supuesto)
+    m.dia = hoy; // la capa nunca se reinicia: queda donde la dejaste (pedido de Agustin, 17-dic)
     minaRecargar(m);
     if (!m.capa) m.capa = 1;
     if (!m.cuevas) { m.cuevas = [minaSortear(), minaSortear()]; m.elegida = -1; }

@@ -513,7 +513,7 @@ for (let c = 1; c < B.clases.length; c++) {
   m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
   check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
   { // profundidad
-    m.capa = 7; m.dia = "otro"; e.mina(); check(m.capa === 1, "cada día arranca en la capa 1");
+    m.capa = 7; e.hoy = () => "otro día"; e.mina(); check(m.capa === 7, "la capa no se reinicia: al otro día sigue en la 7"); m.capa = 1;
     const r1 = cobrar("mena"); check(m.capa === 2 && r1.bajo === 1, "picar una mena baja 1 capa");
     const amb1 = r1.ambar; m.capa = 11; const r11 = cobrar("mena");
     check(Math.abs(r11.ambar / amb1 - (1 + 10 * P.minaPorCapa)) < 0.01 && m.capa === 12, "en la capa 11 la mena da " + Math.round(10 * P.minaPorCapa * 100) + " % más (" + amb1 + " → " + r11.ambar + ")");
@@ -536,6 +536,7 @@ for (let c = 1; c < B.clases.length; c++) {
       rj += 30 * 60000; ej.hoy = () => "d" + Math.floor(d / 48); ej.mina(); // cada día vuelve a la capa 1
       while (!ej.minaTerminada()) { ej.minaElegir(0); const x = ej.minaCobrar(); oro += x.oro; ambar += x.ambar; colm += x.colmenas; x.items.forEach((it) => { if (it.tipo === "companeros") comps++; else habs++; }); vueltas++; }
     }
+    console.log("    al final del mes: capa " + mj.capa);
     console.log("    por día (promedio de " + dias + "): " + (vueltas / dias).toFixed(1) + " cuevas, " + Math.round(ambar / dias) + " ámbar, " + Math.round(oro / dias) + " oro, " + (colm / dias).toFixed(1) + " colmenas, " + (comps / dias).toFixed(2) + " compañeros, " + (habs / dias).toFixed(2) + " habilidades");
     check(ambar > 0 && vueltas / dias > 4, "un día de mina da varias cuevas");
   }
