@@ -11,7 +11,7 @@ Uso:  python tools/build_project.py
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
 - src/mina.js      pantalla "Mina" (Mina de las Termitas)
-- src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Titán, jefe de vida infinita)
+- src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Infinito, jefe de vida infinita)
 - src/caza_oso.js pantalla "CazaOso" (mazmorra Caza del Oso Mielero: elegir dificultad y pelea de 30 s)
 - src/tesoro_termitas.js pantalla "TesoroTermitas" (mazmorra Tesoro de las Termitas: 5 jefes seguidos en 1:20)
 - src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
@@ -878,7 +878,7 @@ def main():
                  ("SprTecMarco", [("bloqueada", "tecnologia_marco_bloqueada.png"), ("abierta", "tecnologia_marco_abierta.png"), ("max", "tecnologia_marco_max.png")], *fuera, 4, 15),
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
-    # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
+    # Jefe infinito: Escarabajo Infinito (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
     def existe(f):
         return os.path.exists(os.path.join(ARTE, f))
     premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
@@ -886,7 +886,7 @@ def main():
                                        ("ambar", "ambar.png"), ("companeros", "nav_companeros.png"), ("habilidades", "nav_habilidades.png")] if existe(f)]
     iconos_items_ji = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
     jefe_infinito = scene("JefeInfinito", [
-        ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtJITitulo", "Desafío del Escarabajo Infinito", 30, "255;225;120", True, "left", [fuera]),
         ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
         ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
         ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
@@ -920,7 +920,7 @@ def main():
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
     ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResSub", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
-        "PANTALLA JEFE INFINITO: el Escarabajo Titán (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
+        "PANTALLA JEFE INFINITO: el Escarabajo Infinito (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
         "30 s pegándole; cada vez que se le vacía la barra sube de nivel. Premios según el nivel (hoja Jefe infinito).",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprJIFondo", [("fondo", "fondo_jefe_infinito.jpg" if existe("fondo_jefe_infinito.jpg") else "fondo_mapa_10.jpg")], *fuera, 0),

@@ -544,7 +544,7 @@ console.log("Animación de habilidades y poderes:");
   check(!(actual.objetos.SprNavJefe || []).some((o) => !o.oculto), "ya no hay ícono del jefe en la barra de abajo");
   if (actual.nombre === "Pueblo") { tocarEn(480, 1246); frame(); }
   tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
-  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el lugar Escarabajo Titán del Pueblo abre el jefe infinito");
+  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Infinito", "el lugar Escarabajo Infinito del Pueblo abre el jefe infinito");
   const E = () => global.gdjs.abeja.estado.ji, X = () => global.gdjs.abeja.estado.juego.jefeInf();
   check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 7), "botones Superar y Desafío, 2 intentos y 8 premios (con compañeros y habilidades)");
   tocarEn(200, 980);
@@ -710,7 +710,7 @@ tocar("BtnReiniciar"); frame();
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Titán), cada uno con su cartel");
+  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Infinito") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Infinito), cada uno con su cartel");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
   check(!actual.objetos.TxtPueZona.some((o) => !o.oculto && o.texto === "Teatro de las Flores"), "el Teatro (sin dibujo) no aparece");
   tocarEn(360, 358); frame();

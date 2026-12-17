@@ -77,7 +77,7 @@ gdjs.abeja.BALANCE = {
     taladrosIniciales: 3,  // Rompe 4 bloques para abajo
     dinamitasIniciales: 3,  // Rompe 3x3 bloques
     diamantesCofre: 20,
-    jefeInfIntentos: 2,  // Escarabajo Titán (como las Bestias de Lava de LoM)
+    jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
     jefeInfSegundos: 30,
     jefeInfVida: 300,
     jefeInfCrecimiento: 0.12,  // 0.12 = cada nivel tiene 12 % más vida

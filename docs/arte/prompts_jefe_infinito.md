@@ -1,4 +1,4 @@
-# Prompts para Gemini: jefe infinito (Escarabajo Titán)
+# Prompts para Gemini: jefe infinito (Escarabajo Infinito)
 
 Un chat nuevo por dibujo. Después pasame la imagen y yo le saco el fondo, la recorto y la pongo en el juego.
 Mientras no estén, el juego usa el jefe de la zona 10 y su fondo.

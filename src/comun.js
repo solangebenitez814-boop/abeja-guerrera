@@ -255,7 +255,7 @@ gdjs.abeja.ui = {
     R(cx + 10, cy + 6, cx + 17, cy + 13, "120;190;240");                              // ventanita
   },
 
-  // ---------- Jefe infinito, el Escarabajo Titán ----------
+  // ---------- Jefe infinito, el Escarabajo Infinito ----------
   // Ya no tiene ícono en la barra de abajo: se entra desde el Pueblo (pedido de Agustin, 17-dic).
   // tocoJefe / botonJefe quedan sin efecto para no tocar todas las pantallas.
   tocoJefe: function () { return false; },

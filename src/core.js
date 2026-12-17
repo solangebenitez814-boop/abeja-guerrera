@@ -71,7 +71,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
         mina: null,      // Mina de las Termitas: { filas, metros, piquetas, taladros, dinamitas, ambar, timer, auto }
         tecnologia: null, // Centro de Tecnología: { niveles: { n° de la mejora: nivel } }
-        jefeInfinito: null, // Escarabajo Titán: { dia, intentos, mejorDano, mejorNivel }
+        jefeInfinito: null, // Escarabajo Infinito: { dia, intentos, mejorDano, mejorNivel }
       },
       guardado || {}
     ),
@@ -1548,7 +1548,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return (j._bonosTec = b);
   };
 
-  // ------------------------------------------------------------ Jefe infinito: Escarabajo Titán
+  // ------------------------------------------------------------ Jefe infinito: Escarabajo Infinito
   // Como "Combate contra las Bestias de Lava" de LoM: un jefe que no se muere. Le pegás 30 s; cada vez que se le vacía
   // la barra sube de nivel (y tiene más vida). Los premios dependen del nivel al que llegaste (hoja Jefe infinito).
   // Hay 2 intentos por día: "Desafío" (pelear) o "Superar" (los premios de tu daño más alto, sin pelear).
