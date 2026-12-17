@@ -105,8 +105,50 @@ gdjs.abeja.ui = {
   },
   // muestra en el Sprite (animación "v") el cuadro pedido; devuelve el nombre del dibujo
   ponerCuadro: function (rs, spr, skin, tipo, n) {
-    const nombre = gdjs.abeja.ui.nombreCuadro(skin, tipo, n);
-    if (spr.getAnimationName() !== "v") spr.setAnimationName("v");
+    return gdjs.abeja.ui.ponerDibujo(rs, spr, gdjs.abeja.ui.nombreCuadro(skin, tipo, n));
+  },
+
+  // ---------- Cuadros de bichos y jefes (grillas de Gemini: caminar y golpe) ----------
+  // arte/animacion/bichos/<m01..m10 | j01..j10>_<caminar|golpe>_<N>.png, con un lienzo 1,3 veces el del dibujo quieto (364 / 520).
+  // Igual que las skins, no van en ningún Sprite: se cargan solo los de la zona en uso y se sueltan los de la zona anterior.
+  // gdjs.abeja.CUADROS_BICHOS (lo escribe tools/build_project.py): { m01: { caminar: 8, golpe: 8 }, ... }
+  nombreCuadroBicho: function (bicho, tipo, n) { return "arte/animacion/bichos/" + bicho + "_" + tipo + "_" + n + ".png"; },
+  // de la lista de bichos (["m03", "j03"]), cuáles ya tienen sus cuadros listos: { m03: { caminar: 8, golpe: 8 } }
+  cuadrosBichos: function (rs, lista) {
+    const A = gdjs.abeja, U = A.ui, T = A.CUADROS_BICHOS || {}, out = {};
+    const g = rs.getGame(), im = g.getImageManager ? g.getImageManager() : null;
+    const C = A.cargaBichos = A.cargaBichos || { listas: {}, pidiendo: {} };
+    const nombres = function (b) {
+      const l = [];
+      ["caminar", "golpe"].forEach(function (t) { for (let n = 0; n < (T[b][t] || 0); n++) l.push(U.nombreCuadroBicho(b, t, n)); });
+      return l;
+    };
+    let todos = true;
+    lista.forEach(function (b) {
+      if (!T[b]) return;
+      if (!im || !im.loadResource || C.listas[b]) { out[b] = T[b]; return; } // sin cargador (pruebas): como si ya estuvieran
+      todos = false;
+      if (!C.pidiendo[b]) {
+        C.pidiendo[b] = true;
+        const listo = function () { delete C.pidiendo[b]; C.listas[b] = true; };
+        Promise.all(nombres(b).map(function (n) { return im.loadResource(n); })).then(listo, listo);
+      }
+    });
+    if (todos && im && g.getResourceLoader) { // los de la zona ya se ven: se sueltan los demás
+      for (const b in C.listas) {
+        if (lista.indexOf(b) >= 0) continue;
+        const rl = g.getResourceLoader();
+        nombres(b).forEach(function (n) { const r = rl.getResource(n); if (r) { try { im.unloadResource(r); } catch (e) {} } });
+        delete C.listas[b];
+      }
+    }
+    return out;
+  },
+  // muestra en el Sprite (animación "v") el dibujo pedido (un cuadro suelto, que no está en ningún Sprite)
+  // (anim: la animación vacía del Sprite con el tamaño del dibujo; "v" = 224 px de las skins, "v364" / "v520" los bichos)
+  ponerDibujo: function (rs, spr, nombre, anim) {
+    anim = anim || "v";
+    if (spr.getAnimationName() !== anim) spr.setAnimationName(anim);
     spr.__cuadro = nombre;
     if (spr._animationFrameDirty && spr._updateAnimationFrame) spr._updateAnimationFrame(); // que GDevelop no pise el dibujo después
     const g = rs.getGame(), im = g.getImageManager ? g.getImageManager() : null, ro = spr.getRendererObject ? spr.getRendererObject() : null;

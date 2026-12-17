@@ -268,19 +268,27 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
   jc.guardado.equipados.companeros = []; frame();
 }
 {
-  const jm = gdjs.abeja.estado.juego, sm = () => actual.objetos.SprMonstruo[0];
+  const jm = gdjs.abeja.estado.juego, sm = () => actual.objetos.SprMonstruo[0], bichoSm = () => sm().__bicho || sm().anim;
   sm().setAnimationName("m01");
   if (sm().anim === "m01") {
     const ver = (e, ola, quedan) => { jm.descansando = 0; jm.oleada = jm.datosOla(e, ola || 1); jm.monstruosRestantes = quedan || jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; const an = gdjs.abeja.estado.anim; an.muerte = 9; an.claveOla = e + "-" + (ola || 1); an.vs = 99; frame(); };
-    const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.anim); // de la más cercana a la más lejana
+    const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.__bicho || o.anim); // de la más cercana a la más lejana
     ver(1, 1);
-    check(jm.oleada.monstruos === 5 && sm().anim === "m01" && cola().join() === "m01", "oleada de 5 menores: salen 2 primero (" + [sm().anim].concat(cola()).join(" ") + ")");
+    check(jm.oleada.monstruos === 5 && bichoSm() === "m01" && cola().join() === "m01", "oleada de 5 menores: salen 2 primero (" + [bichoSm()].concat(cola()).join(" ") + ")");
+    { // cuadros de bichos (grillas de Gemini): quieto = golpe_0, pega con el golpe y entra caminando
+      const an = gdjs.abeja.estado.anim, cu = () => (sm().__cuadro || "").replace(/^.*\//, "");
+      ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.ataque = 9; frame(); const quieto = cu();
+      jm._timerMonstruo = 0; an.ataque = 0.2; frame(); const pega = cu();
+      jm._timerMonstruo = 0; an.ataque = 9; an.entrada = 0; frame(); const camina = cu();
+      check(!gdjs.abeja.CUADROS_BICHOS.m02 || (quieto === "m02_golpe_0.png" && /^m02_golpe_[2-4]\.png$/.test(pega) && /^m02_caminar_\d\.png$/.test(camina) && sm().anim === "v364"),
+        "el bicho se anima por cuadros (la hormiga): quieto " + quieto + ", pega " + pega + ", entra " + camina);
+    }
     ver(1, 1, 4);
     check(cola().length === 0, "cae el 2.º de la 1.ª tanda: no queda nadie esperando");
     ver(1, 1, 3);
     check(cola().length === 2 && gdjs.abeja.estado.anim.entrada < 0.5, "después entran 3 más caminando");
     ver(1, 5);
-    check(sm().anim === "j01" && cola().length === 0 && !oculto("TxtRelojJefe") && /^00:[0-4]\d$/.test(txt("TxtRelojJefe")), "la 5.ª oleada es el jefe del grupo (" + sm().anim + ") con reloj " + txt("TxtRelojJefe"));
+    check(bichoSm() === "j01" && cola().length === 0 && !oculto("TxtRelojJefe") && /^00:[0-4]\d$/.test(txt("TxtRelojJefe")), "la 5.ª oleada es el jefe del grupo (" + bichoSm() + ") con reloj " + txt("TxtRelojJefe"));
     { // al llegar la oleada del jefe sale el "VS" y la pelea espera
       const an = gdjs.abeja.estado.anim; jm.descansando = 0; jm.oleada = jm.datosOla(2, 5); jm.monstruosRestantes = 1; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; frame();
       const vsSe = oculto("SprVsFondo") && !oculto("SprVsMiel") && !oculto("SprVsBichos") && !oculto("SprVsAbeja") && !oculto("SprVsJefe") && actual.objetos.SprVsJefe[0].anim === "j01" && jm.descansando > 0;
@@ -307,12 +315,12 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
       tocarEn(360, 232);
       check(salio && arriba && !jm.guardado.farmeo, "el cartel se va solo y Desafiar vuelve arriba (" + Math.round(actual.objetos.SprDesafiar[0].y) + ")");
     }
-    ver(10, 5); const j1 = sm().anim; ver(11, 5); const j2 = sm().anim; ver(19, 2); const m2 = sm().anim;
+    ver(10, 5); const j1 = bichoSm(); ver(11, 5); const j2 = bichoSm(); ver(19, 2); const m2 = bichoSm();
     check(j1 === "j01" && j2 === "j02" && m2 === "m02", "Normal 1-1 a 1-10 = jefe 1, 2-1 a 2-10 = jefe 2 y su bicho: " + [j1, j2, m2].join(" "));
     ver(101, 5);
-    check(sm().anim === "j01" && txt("TxtEtapa").startsWith("Medio 1-1"), "en Medio 1-1 vuelve el jefe 1: " + txt("TxtEtapa"));
+    check(bichoSm() === "j01" && txt("TxtEtapa").startsWith("Medio 1-1"), "en Medio 1-1 vuelve el jefe 1: " + txt("TxtEtapa"));
     ver(1000, 1);
-    check(sm().anim === "m10", "Infinito 10-10: " + sm().anim);
+    check(bichoSm() === "m10", "Infinito 10-10: " + bichoSm());
     const fondo = () => (actual.objetos.SprFondo || []).map((o) => o.anim).join();
     ver(1); const f1 = fondo(); ver(15); const f2 = fondo(); ver(110); const f1b = fondo(); ver(1000); const f10 = fondo();
     check(f1 === "f01,f01" && f2 === "f02,f02" && f1b === "f01,f01" && f10 === "f10,f10", "el fondo va con el primer número: " + [f1, f2, f1b, f10].join(" / "));
@@ -676,6 +684,9 @@ console.log("Solo la skin en uso queda cargada:");
   const usados = [];
   proyecto.layouts.forEach((l) => l.objects.forEach((ob) => (ob.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => usados.push(sp.image))))));
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
+  check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
+  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB);
+  check(bichos.length === 20 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }
@@ -698,6 +709,15 @@ console.log("Solo la skin en uso queda cargada:");
   U.ponerCuadro(rs, spr, "mago_luz_150", "golpe", 3);
   check(spr.anim === "v" && spr.ro.texture.n === "arte/animacion/video/abeja_mago_luz_150_golpe_3.png", "el cuadro se pone como dibujo del personaje");
   delete gdjs.abeja.cargaCuadros;
+  { // bichos: solo los de la zona en uso
+    delete gdjs.abeja.cargaBichos; cargados.clear();
+    const de = (b) => [...cargados].filter((n) => n.indexOf("/bichos/" + b + "_") >= 0).length;
+    const b1 = U.cuadrosBichos(rs, ["m03", "j03"]); await espera();
+    const b2 = U.cuadrosBichos(rs, ["m03", "j03"]);
+    U.cuadrosBichos(rs, ["m04", "j04"]); await espera(); U.cuadrosBichos(rs, ["m04", "j04"]);
+    check(!b1.m03 && b2.m03 && b2.j03 && de("m04") === 16 && de("j04") === 16 && cargados.size === 32, "bichos: se cargan los de la zona (16 cuadros cada uno) y al cambiar de zona se sueltan los anteriores");
+    delete gdjs.abeja.cargaBichos;
+  }
   console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
   process.exit(fallas ? 1 : 0);
 })();
