@@ -773,6 +773,7 @@ tocar("BtnReiniciar"); frame();
     check(cueva && !cueva.oculto && cueva.anim === "v", "la cueva elegida se abre con los cuadros del video (" + (cueva && cueva.anim) + ")");
     for (let k = 0; k < 60 || gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
     check(gdjs.abeja.estado.minaE.fase === "decidir" && !oculto("TxtMinaDecidir") && actual.objetos.TxtMinaBoton.map((o) => o.texto).join(",") === "Pelear,Huir", "antes de pelear: Pelear o Huir");
+    check(oculto("SprMinaDinamita") && !oculto("SprMinaDinamitaArriba") && txt("TxtMinaDinamitasArriba") === "x2", "con el soldado la dinamita de abajo no está; arriba sigue el contador (" + txt("TxtMinaDinamitasArriba") + ")");
     const vida0 = mm.vida; tocarEn(520, 1105); frame();
     check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.vida === vida0 && mm.elegida === -1 && txt("TxtMinaAviso").startsWith("Huiste"), "Huir no quita vida: " + txt("TxtMinaAviso"));
     check(txt("TxtMinaCapa").startsWith("Capa " + mm.capa), "arriba se ve la capa: " + txt("TxtMinaCapa").replace("\n", " "));

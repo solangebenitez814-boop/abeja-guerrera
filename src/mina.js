@@ -232,7 +232,6 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   const hms = function (seg) { seg = Math.ceil(seg); const h = Math.floor(seg / 3600), mi = Math.floor(seg / 60) % 60, se = seg % 60; return (h ? h + ":" + String(mi).padStart(2, "0") : mi) + ":" + String(se).padStart(2, "0"); };
   const fv = j.minaFaltaVida(), fp = j.minaFaltaPico(), P = A.BALANCE.parametros;
   U.centrarEn(obj("TxtMinaVidaT"), fv > 0 ? "+" + Math.round((P.minaVidaRecarga || 0.25) * 100) + " % en " + hms(fv) : "Vida llena", 171, y + 53);
-  U.centrarEn(obj("TxtMinaPicosT"), fp > 0 ? "+1 en " + hms(fp) : "Picos llenos", 375, y + 53);
   // vida (corazón + barra)
   circulo(pintor, 40, y + 22, 11, "220;50;60"); circulo(pintor, 56, y + 22, 11, "220;50;60"); R(34, y + 24, 62, y + 32, "220;50;60");
   for (let k = 0; k < 12; k++) R(36 + k, y + 30 + k, 60 - k, y + 31 + k, "220;50;60");
@@ -241,18 +240,25 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   R(bx, y + 16, bx + bw * vidaVer, y + 38, vidaVer > 0.3 ? "90;200;80" : "230;80;60"); R(bx, y + 16, bx + bw * vidaVer, y + 26, "255;255;255", 60);
   U.centrarEn(obj("TxtMinaVida"), Math.round(vidaVer * 100) + " %", bx + bw / 2, y + 27);
   // picos (una piqueta dibujada)
-  const px = 300, spPico = obj("SprMinaPico");
+  const px = 282, spPico = obj("SprMinaPico");
   if (spPico && animar(spPico, "pico")) ubicar(spPico, px - 4, y + 2, 48 / 256);
   else R(px + 14, y + 12, px + 20, y + 44, "140;85;40"); if (!(spPico && spPico.__anim === "pico")) { R(px, y + 8, px + 36, y + 16, "170;170;190"); R(px, y + 8, px + 6, y + 22, "170;170;190"); R(px + 30, y + 8, px + 36, y + 22, "170;170;190"); }
-  U.centrarEn(obj("TxtMinaPicos"), f(m.picos) + "/" + f(j.minaPicosDia()), px + 90, y + 27);
+  U.centrarEn(obj("TxtMinaPicos"), f(m.picos) + "/" + f(j.minaPicosDia()), px + 82, y + 27);
+  U.centrarEn(obj("TxtMinaPicosT"), fp > 0 ? "+1 en " + hms(fp) : "Picos llenos", px + 60, y + 53);
+  // dinamitas (pedido de Agustin: también arriba, siempre)
+  const dx = 412, spDA = obj("SprMinaDinamitaArriba");
+  if (spDA && animar(spDA, "dinamita")) ubicar(spDA, dx, y + 6, 48 / 400);
+  const fdA = j.minaFaltaDinamita(), hA = Math.ceil(fdA);
+  U.centrarEn(obj("TxtMinaDinamitasArriba"), "x" + m.dinamitas, dx + 76, y + 27);
+  U.centrarEn(obj("TxtMinaDinamitaT"), m.dinamitas === 0 && fdA > 0 ? "+1 en " + Math.floor(hA / 3600) + ":" + String(Math.floor(hA / 60) % 60).padStart(2, "0") : "", dx + 42, y + 53);
   // ámbar
-  const ax = 500, spAmbar = obj("SprMinaAmbar");
+  const ax = 540, spAmbar = obj("SprMinaAmbar");
   if (spAmbar && animar(spAmbar, "ambar")) ubicar(spAmbar, ax, y + 3, 46 / 256);
   else {
     circulo(pintor, ax + 18, y + 26, 18, "150;80;10"); circulo(pintor, ax + 18, y + 26, 14, "255;170;40"); circulo(pintor, ax + 13, y + 21, 5, "255;230;150");
     if (!pintor || !pintor.drawCircle) R(ax + 4, y + 12, ax + 32, y + 40, "255;170;40");
   }
-  U.centrarEn(obj("TxtMinaAmbar"), f(m.ambar), ax + 110, y + 27);
+  U.centrarEn(obj("TxtMinaAmbar"), f(m.ambar), ax + 92, y + 27);
   // profundidad: la capa en la que estás y cuánto más dan los premios
   rr(pintor, 14, 156, 176, 216, 12, "40;24;14", 210);
   U.centrarEn(obj("TxtMinaCapa"), "Capa " + m.capa + "\npremios +" + Math.round((j.minaMult() - 1) * 100) + " %", 95, 186);
@@ -495,7 +501,7 @@ function ponerAbeja(peleando) {
   });
 }
 // ---------- Dinamita: el ícono (con cuántas hay), la que se arrastra y la explosión ----------
-if (E.fase !== "premio") {
+if (E.fase !== "premio" && opcion() && opcion().codigo === "mena" && E.fase !== "aparece") { // abajo, solo cuando salió una mena (pedido de Agustin)
   const o = opcion(), menaVisible = o && o.codigo === "mena" && (E.fase === "decidir" || (E.fase === "accion" && !E.golpeando && E.muere <= 0 && !E.dinamita));
   const sd = obj("SprMinaDinamita"), td = obj("TxtMinaDinamitas"), esc = DINAMITA.lado / 400;
   const late = menaVisible && m.dinamitas > 0 && !E.arrastra ? 1 + Math.sin((estado.tiempo || 0) * 6) * 0.06 : 1;
