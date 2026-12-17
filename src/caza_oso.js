@@ -66,7 +66,10 @@ const HUIR = { x1: 255, y1: 1120, x2: 465, y2: 1190 };              // botón Hu
 const PANEL = { y: 820, escY: 460 / 578, cx: 240,                     // panel de abajo: fondo_panel.png (720x578) aplastado a 460 de alto
   oso: { x: 486, y: 850, tam: 210 },                                  // retrato del oso, a la derecha de la línea de puntos
   casilla: { x: 250, y: 1004, tam: 74 } };                             // casillero del premio
-const VENTANA = { x: 95, y: 235, esc: 0.8 };                          // ventana de premios (ventana_premio.png, 662x994)
+// ventana de premios como la de LoM: cinta roja (cinta_titulo.png 1160x220), destello dorado atrás (destello_premio.png 512x512, si existe),
+// el casillero del premio en el medio y brillitos (brillo_miel.png) que titilan: [x, y, tamaño]
+const PREMIO = { cintaY: 230, cinta: 0.56, cx: 360, cy: 540, destelloY: 300, destello: 680, casilla: 140, textoY: 400, cerrarY: 960,
+  brillos: [[150, 220, 46], [580, 210, 40], [250, 420, 30], [500, 430, 34], [120, 380, 26], [610, 370, 28]] };
 const PISO = 712, OSO_X = 360, OSO_ESC = 0.62;                        // el oso: cuadros de 520 px (lienzo 1,3x de 400)
 const FONDO_ANCHO = 1398 * 820 / 702, VEL_FONDO = 150;                // fondo de la granja (fondo_mapa_07), se corre: el oso escapa
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
@@ -112,7 +115,7 @@ else if (E.fase === "pelea") {
   }
   if (E.vida <= 0) { // ¡vencido! gasta la llave y da las colmenas
     E.res = j.osoGanar(E.dif) || { dificultad: E.dif, premios: { colmenas: 0 }, sinLlave: true };
-    E.fase = "premios"; U.guardar();
+    E.fase = "premios"; E.tRes = 0; U.guardar();
   } else if (E.t >= SEGUNDOS) { E.fase = "derrota"; E.res = { dificultad: E.dif }; } // se escapó: no gasta la llave
 }
 if (E.fase === "pelea" || E.fase === "vs") {
@@ -140,7 +143,7 @@ const peleando = E.fase === "vs" || E.fase === "pelea";
 [todos("TxtCODano"), todos("SprCOColmena"), todos("SprCOFondo")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
 ["TxtCOPeleaTitulo", "TxtCOReloj", "TxtCOPanel", "TxtCOPanelDif", "TxtCOPanelPremio", "TxtCOPanelCant", "TxtCOHuir", "TxtCOHuirNota",
   "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResDif", "TxtCOResCant", "TxtCOResCerrar",
-  "SprCOResVentana", "SprCOPremio", "SprCOCasilla", "SprCOPanelOso", "SprCOBotonRojo", "SprCOPanel", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOResPremio"]
+  "SprCOResDestello", "SprCOResBrillo", "SprCOResCinta", "SprCOPremio", "SprCOCasilla", "SprCOPanelOso", "SprCOBotonRojo", "SprCOPanel", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOResPremio"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // el oso con sus cuadros (correr / revolear la miel); si todavía no cargaron, el dibujo quieto
@@ -270,23 +273,33 @@ const ponerOso = function (spr, t, corre) {
   // ---------- "Enhorabuena por conseguir" o "Derrota" ----------
   if ((E.fase === "premios" || E.fase === "derrota") && E.res) {
     const r = E.res, gano = E.fase === "premios";
-    RA(0, 0, 720, 1280, "0;0;0", 170);
-    const V = VENTANA, vx = function (x) { return V.x + x * V.esc; }, vy = function (y) { return V.y + y * V.esc; };
-    const ve = obj("SprCOResVentana");
-    if (ve) ubicar(ve, V.x, V.y, V.esc); else { RA(vx(40), vy(120), vx(622), vy(900), "245;225;185"); }
-    const rt = obj("TxtCOResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, gano ? "Enhorabuena por conseguir" : "Derrota", vx(331), vy(64));
-    const osos = todos("SprCOPanelOso"), tamOso = 200;
-    if (osos[1]) ubicar(osos[1], 360 - tamOso / 2, vy(170), tamOso / 400);
-    const rx = obj("TxtCOResTexto"); U.mostrar(rx, true);
-    const textoRes = gano ? (r.superar ? "Superar (sin pelear)" : "¡Venciste al Oso Mielero!") + (r.sinLlave ? "\n(sin llaves: no hay premios)" : "")
-      : "Se te escapó el Oso Mielero.\nNo se gastó la llave.\n\nPara hacerte más fuerte:\nabrí la colmena para conseguir\nmejor equipo y conseguí habilidades\ny compañeros en la Tienda.";
-    U.centrarEn(rx, textoRes, 360, vy(170) + tamOso + 20 + (textoRes.split("\n").length * 29) / 2);
-    const yDif = vy(170) + tamOso + 40 + textoRes.split("\n").length * 29;
-    pildora(obj("DibujoFicha"), obj("TxtCOResDif"), "Dificultad " + r.dificultad, 360, yDif);
-    if (gano && !r.sinLlave) {
-      const tam = 130;
-      casillero(todos("SprCOCasilla")[1], todos("SprCOPremio")[1], obj("TxtCOResCant"), obj("DibujoFicha"), 360 - tam / 2, yDif + 45, tam, f(r.premios.colmenas));
+    // como la de LoM: sin ventana, todo oscuro, la cinta roja con un destello dorado atrás, el premio en el medio y el aviso abajo
+    RA(0, 0, 720, 1280, "0;0;0", 215);
+    E.tRes = (E.tRes || 0) + dt;
+    const P = PREMIO, de = obj("SprCOResDestello"), fx = obj("DibujoFicha");
+    if (gano) {
+      const pulso = 1 + 0.04 * Math.sin(E.tRes * 3);
+      if (de) { const esc = P.destello * pulso / 512; ubicar(de, P.cx - 256 * esc, P.destelloY - 256 * esc, esc); de.setOpacity(Math.min(255, E.tRes * 900)); }
+      else if (fx && fx.drawCircle) [[230, 25], [170, 40], [110, 60], [60, 90]].forEach(function (c) { fx.setFillColor("255;200;80"); fx.setFillOpacity(c[1]); fx.drawCircle(P.cx, P.destelloY, c[0] * pulso); });
+      // brillitos que titilan alrededor de la cinta
+      todos("SprCOResBrillo").forEach(function (b, i) {
+        const q = P.brillos[i]; if (!q) return;
+        const v = 0.5 + 0.5 * Math.sin(E.tRes * 4 + i * 1.7), esc = (q[2] / 64) * (0.6 + 0.4 * v);
+        ubicar(b, q[0] - 32 * esc, q[1] - 32 * esc, esc); b.setOpacity(Math.round(120 + 135 * v));
+      });
     }
-    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, vy(860)); // adentro de la ventana, arriba de la cruz
+    const rc = obj("SprCOResCinta");
+    if (rc) ubicar(rc, 360 - 1160 * P.cinta / 2, P.cintaY, P.cinta);
+    else { RA(80, P.cintaY + 8, 640, P.cintaY + 98, gano ? "120;30;25" : "40;50;110"); RA(86, P.cintaY + 14, 634, P.cintaY + 92, gano ? "200;55;40" : "70;90;170"); }
+    const rt = obj("TxtCOResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, gano ? "Enhorabuena por conseguir" : "Derrota", 360, P.cintaY + 52);
+    const rx = obj("TxtCOResTexto"); U.mostrar(rx, true);
+    const textoRes = gano ? (r.superar ? "Superar (sin pelear)" : "¡Venciste al Oso Mielero!") + "  ·  Dificultad " + r.dificultad + (r.sinLlave ? "\n(sin llaves: no hay premios)" : "")
+      : "Se te escapó el Oso Mielero. No se gastó la llave.\n\nPara hacerte más fuerte:\nabrí la colmena para conseguir mejor equipo\ny conseguí habilidades y compañeros en la Tienda.";
+    U.centrarEn(rx, textoRes, 360, gano ? P.textoY : P.cy);
+    if (gano && !r.sinLlave) { // el premio salta al aparecer
+      const u = Math.min(1, E.tRes / 0.3), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tam = Math.max(4, P.casilla * k);
+      casillero(todos("SprCOCasilla")[1], todos("SprCOPremio")[1], obj("TxtCOResCant"), fx, P.cx - tam / 2, P.cy - tam / 2, tam, f(r.premios.colmenas));
+    }
+    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, P.cerrarY);
   }
 }

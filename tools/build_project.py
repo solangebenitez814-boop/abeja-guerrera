@@ -53,7 +53,7 @@ CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJ
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
 CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
-              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
+              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -945,11 +945,11 @@ def main():
         ("TxtCOPanelCant", "0", 20, W, True, "left", [fuera]),
         ("TxtCOHuir", "Huir", 30, W, True, "left", [fuera]),
         ("TxtCOHuirNota", "", 17, "110;70;40", True, "left", [fuera]),
-        ("TxtCOResTitulo", "Enhorabuena por conseguir", 26, "255;225;120", True, "left", [fuera]),
-        ("TxtCOResTexto", "", 24, "110;70;40", True, "center", [fuera]),
+        ("TxtCOResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtCOResTexto", "", 24, W, True, "center", [fuera]),
         ("TxtCOResDif", "", 22, W, True, "left", [fuera]),
         ("TxtCOResCant", "0", 22, W, True, "left", [fuera]),
-        ("TxtCOResCerrar", "", 19, "130;90;50", True, "left", [fuera]),
+        ("TxtCOResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
         ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
@@ -967,9 +967,11 @@ def main():
                  ("SprCOPremio", [("colmena", "colmena.png")], *fuera, [5, 56], 2),  # colmena del premio: panel de abajo y ventana de premios
                  ("SprCOPanel", [("panel", "fondo_panel.png")], *fuera, 2),  # panel de abajo (el mismo de la pantalla Juego)
                  ("SprCOCasilla", [("casilla", "casilla.png")], *fuera, [4, 55], 2),  # casillero del premio: panel y ventana
-                 ("SprCOPanelOso", [("oso", "jefe_oso.png")], *fuera, [5, 56], 2),  # retrato del oso: panel y ventana
+                 ("SprCOPanelOso", [("oso", "jefe_oso.png")], *fuera, 5),  # retrato del oso en el panel
                  ("SprCOBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),  # botón Huir
-                 ("SprCOResVentana", [("ventana", "ventana_premio.png")], *fuera, 52),  # ventana de premios (la de la tienda sin los botones)
+                 ("SprCOResDestello", [("destello", "destello_premio.png")], *fuera, 52),  # destello dorado detrás de la cinta (lo dibuja Agustin)
+                 ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprCOResBrillo", [("brillo", "brillo_miel.png")], *fuera, 56, 6),
                  ("SprCOBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprCOBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
                  ("SprCORelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
