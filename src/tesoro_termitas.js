@@ -90,7 +90,7 @@ else if (E.fase === "pelea") {
   const peleaJefe = E.entra >= ENTRA && E.muere <= 0; // el jefe ya llegó y está vivo
   if (E.entra < ENTRA) E.entra += dt;
   // la abeja tira un golpe por ciclo de animación; el daño entra cuando el tiro llega al jefe
-  const largo = GOLPE.length / FPS;
+  const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1)); // un golpe por ataque: la velocidad de ataque de la abeja (como la pelea); si es lenta, espera entre golpes
   E.ciclo += dt;
   if (peleaJefe && E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
   if (E.ciclo >= largo) { E.ciclo -= largo; E.tiroSalio = false; }
