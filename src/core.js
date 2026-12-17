@@ -1577,9 +1577,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   // Un golpe durante el desafío (cada "seg" segundos): el daño por segundo de todo (abeja, compañeros, habilidades y poder),
   // con daño a jefe, un poco de azar y críticos (el promedio queda igual al daño por segundo).
-  j.jefeInfGolpe = function (seg) {
+  // base: daño por segundo a usar (por defecto el de todo junto; las mazmorras pasan solo el de la abeja porque
+  // ahí los compañeros, habilidades y poder pegan aparte, src/pelea_extras.js)
+  j.jefeInfGolpe = function (seg, base) {
     const st = j.stats, p = Math.min(1, Math.max(0, st.critico || 0)), dc = Math.max(1, st.danoCritico || 1);
-    const medio = j.dpsTotal() * seg * (1 + (st.danoJefe || 0));
+    const medio = (base === undefined ? j.dpsTotal() : base) * seg * (1 + (st.danoJefe || 0));
     const critico = azar() < p;
     const dano = medio / (1 + p * (dc - 1)) * (critico ? dc : 1) * (0.85 + 0.3 * azar());
     return { dano: Math.max(1, Math.round(dano)), critico: critico };

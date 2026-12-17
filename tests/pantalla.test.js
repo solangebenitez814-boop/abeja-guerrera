@@ -637,6 +637,21 @@ tocar("BtnReiniciar"); frame();
     for (let k = 0; k < 280; k++) frame();
     check(E.fase === "pelea" && !actual.objetos.SprTTJefe[0].oculto && txt("TxtTTContador") === "1 / 5" && /^01:\d\d$/.test(txt("TxtTTReloj")), "pelea: jefe 1/5 y reloj " + txt("TxtTTReloj"));
     check(E.vida < E.vidaMax && E.abeja < E.abejaMax, "la abeja le pega al jefe y el jefe le pega a la abeja (vida abeja " + Math.round(E.abeja) + "/" + Math.round(E.abejaMax) + ")");
+    { // habilidades y compañeros equipados también pelean en la mazmorra (pedido de Agustin)
+      const gg = jo.guardado, h0 = gg.equipados.habilidades.slice(), c0 = gg.equipados.companeros.slice(), em = gg.etapaMaxima, au = gg.autoHabilidades;
+      gg.equipados.habilidades = h0.map((x, i) => (i === 0 ? 0 : -1)); gg.equipados.companeros = c0.map((x, i) => (i === 0 ? 0 : -1)); gg.etapaMaxima = Math.max(em, 10); gg.autoHabilidades = true;
+      E.extras = null; const vMax = E.vidaMax;
+      for (let k = 0; k < 900 && !(E.extras && E.extras.lanzadas && E.extras.golpesComp); k++) { E.vida = vMax; E.abeja = E.abejaMax; frame(); }
+      const vis = (n) => actual.objetos[n].filter((o) => !o.oculto).length;
+      check(vis("SprPXAuto") === 1 && vis("SprPXHab") === 1 && vis("SprPXComp") === 1 && E.extras.lanzadas > 0 && E.extras.golpesComp > 0,
+        "en la mazmorra se ven el AUTO, la habilidad y el compañero equipados, y pegan solos (" + (E.extras.lanzadas || 0) + " habilidades, " + (E.extras.golpesComp || 0) + " golpes de compañero)");
+      gg.autoHabilidades = false; const n0 = E.extras.lanzadas; E.extras.hab[0] = 999;
+      tocarEn(52 + 102 * 2, 728 + 40); frame();
+      check(E.extras.lanzadas === n0 + 1, "con AUTO apagado la habilidad se usa tocándola");
+      tocarEn(52, 728 + 40); frame();
+      check(gg.autoHabilidades === true, "el botón AUTO de la fila prende y apaga el AUTO");
+      gg.equipados.habilidades = h0; gg.equipados.companeros = c0; gg.etapaMaxima = em; gg.autoHabilidades = au; E.extras = null;
+    }
     check(jo.termJefe(1, 0) === "soldado" && jo.termJefe(1, 3) === "soldado" && jo.termJefe(1, 4) === "rey", "los jefes 1 a 4 son el Soldado Termita y el 5.º el Rey Termita");
     check(/(j\d\d|jsol)_(caminar|golpe)_\d\.png$/.test(actual.objetos.SprTTJefe[0].__cuadro || "") || actual.objetos.SprTTJefe[0].anim === "soldado", "el Soldado Termita (o un jefe de zona mientras falte su dibujo): " + (actual.objetos.SprTTJefe[0].__cuadro || actual.objetos.SprTTJefe[0].anim));
     E.vida = 0; for (let k = 0; k < 60; k++) frame();

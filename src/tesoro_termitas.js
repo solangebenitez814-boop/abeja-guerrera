@@ -70,7 +70,7 @@ const nuevoJefe = function (k) {
 };
 const empezar = function () {
   const hp = Math.max(1, j.stats.hp);
-  Object.assign(E, { fase: "vs", t: 0, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], sacudida: 0, sacudidaAbeja: 0,
+  Object.assign(E, { extras: null, fase: "vs", t: 0, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], sacudida: 0, sacudidaAbeja: 0,
     abeja: hp, abejaMax: hp, res: null, aviso: "" });
   nuevoJefe(0);
 };
@@ -81,7 +81,7 @@ if (E.fase === "derrota" && toque) return volver();
 // ---------- Pelea: reloj, golpes de la abeja y de los jefes ----------
 const numero = function (texto, x, y, color) {
   E.numeros.push({ texto: texto, t: 0, x: x, y: y, color: color });
-  if (E.numeros.length > 8) E.numeros.shift();
+  if (E.numeros.length > 14) E.numeros.shift();
 };
 const zonaJefe = function () { return "j" + String(j.termJefeZona(E.dif, E.jefe)).padStart(2, "0"); };
 if (E.fase === "vs") { E.t += dt; if (E.t >= VS_SEG) { E.fase = "pelea"; E.t = 0; } }
@@ -99,7 +99,7 @@ else if (E.fase === "pelea") {
     if (E.tiro.t >= VUELA) {
       E.tiro = null;
       if (E.muere <= 0) {
-        const gp = j.jefeInfGolpe(largo); // el daño por segundo de todo (abeja, compañeros, habilidades y poder), con críticos
+        const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
         numero((gp.critico ? "Crítico " : "") + f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
       }
@@ -149,6 +149,7 @@ E.sacudidaAbeja = Math.max(0, (E.sacudidaAbeja || 0) - dt);
 if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 
 // ---------- Todo lo que se prende y se apaga según la fase ----------
+A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
 [todos("TxtTTDano"), todos("SprTTFondo")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
 ["TxtTTTitulo", "TxtTTContador", "TxtTTReloj", "TxtTTPanel", "TxtTTPanelDif", "TxtTTHuir", "TxtTTHuirNota", "TxtTTResTitulo", "TxtTTResTexto", "TxtTTResCerrar",
   "SprTTResCinta", "SprTTPanel", "SprTTPanelIcono", "SprTTBotonRojo", "SprTTJefe", "SprTTAbeja", "SprTTTiro", "SprTTVs", "SprTTCalavera",
@@ -237,6 +238,18 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
     R(cx - an / 2 - 2, y - 2, cx + an / 2 + 2, y + al + 2, "30;30;30"); R(cx - an / 2, y, cx + an / 2, y + al, "60;40;40");
     R(cx - an / 2, y, cx - an / 2 + an * frac, y + al, "90;210;80"); R(cx - an / 2, y, cx - an / 2 + an * frac, y + al / 2, "170;250;150", 120);
   }
+  // habilidades, poder y compañeros (src/pelea_extras.js): la fila abajo de la pelea, con el mismo AUTO de la pelea
+  if (E.fase === "pelea" || E.fase === "vs") {
+    const qE = esRey ? REY_ESC : JEFE_ESC, qX = (esRey ? REY_X : JEFE_X) + 200 * qE;
+    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, pintor: pintor, tapa: obj("DibujoPX") || arriba,
+      activo: E.fase === "pelea" && E.entra >= ENTRA && E.muere <= 0 && E.vida > 0,
+      blanco: { x: qX, y: PISO - 200 * qE, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },
+      pegar: function (gp) {
+        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
+        const col = gp.critico ? "255;220;60" : gp.tipo === "companero" ? "160;225;255" : "255;170;60";
+        numero((gp.critico ? "Crítico " : "") + f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);
+      } });
+  } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: ABEJA_X, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
   // el tiro (una versión chiquita del arma, como la pelea)
   const tiro = obj("SprTTTiro");
   if (tiro && E.tiro) {

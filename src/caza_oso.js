@@ -88,7 +88,7 @@ const aviso = function (s) { E.aviso = s; E.timerAviso = 0; };
 // ---------- Toques ----------
 const empezar = function () {
   const vida = j.osoVida(E.dif);
-  Object.assign(E, { fase: "vs", t: 0, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], vida: vida, vidaMax: vida, lento: 1, espera: 0,
+  Object.assign(E, { extras: null, fase: "vs", t: 0, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], vida: vida, vidaMax: vida, lento: 1, espera: 0,
     sacudida: 0, colmenitas: [], fondoX: 0, res: null, aviso: "" });
 };
 if (E.fase === "empezar") empezar();
@@ -114,10 +114,10 @@ else if (E.fase === "pelea") {
     E.tiro.t += dt;
     if (E.tiro.t >= VUELA) {
       E.tiro = null;
-      const gp = j.jefeInfGolpe(largo); // el daño por segundo de todo (abeja, compañeros, habilidades y poder), con críticos
+      const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
       E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
       E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });
-      if (E.numeros.length > 8) E.numeros.shift();
+      if (E.numeros.length > 14) E.numeros.shift();
       suelta(2 + Math.floor(Math.random() * 3));
     }
   }
@@ -150,6 +150,7 @@ if (E.timerAviso > 3) E.aviso = "";
 const peleando = E.fase === "vs" || E.fase === "pelea";
 
 // ---------- Todo lo que se prende y se apaga según la fase ----------
+A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
 [todos("TxtCODano"), todos("SprCOColmena"), todos("SprCOFondo")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
 ["TxtCOPeleaTitulo", "TxtCOReloj", "TxtCOPanel", "TxtCOPanelDif", "TxtCOPanelPremio", "TxtCOPanelCant", "TxtCOHuir", "TxtCOHuirNota",
   "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResDif", "TxtCOResCant", "TxtCOResCerrar",
@@ -233,6 +234,17 @@ const ponerOso = function (spr, t, corre) {
     const esc = 230 / alto, salto = ok && alto === 320 && E.fase === "pelea" ? Math.abs(Math.sin(E.ciclo * Math.PI / (GOLPE.length / FPS))) * 10 : 0;
     ubicar(abeja, 40, PISO - 230 - salto, esc);
   }
+  // habilidades, poder y compañeros (src/pelea_extras.js): la fila abajo de la pelea, con el mismo AUTO de la pelea
+  if (E.fase === "pelea" || E.fase === "vs") {
+    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, pintor: pintor, tapa: obj("DibujoPX") || arriba,
+      activo: E.fase === "pelea" && E.vida > 0, blanco: { x: OSO_X + 125, y: PISO - 150, piso: PISO }, abeja: { x: 40, piso: PISO },
+      pegar: function (gp) {
+        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
+        E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,
+          color: gp.tipo === "companero" ? "160;225;255" : "255;170;60" });
+        if (E.numeros.length > 14) E.numeros.shift();
+      } });
+  } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: 40, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
   // el tiro (una versión chiquita del arma, como la pelea)
   const tiro = obj("SprCOTiro");
   if (tiro && E.tiro) {
@@ -248,7 +260,7 @@ const ponerOso = function (spr, t, corre) {
   const nums = todos("TxtCODano");
   (E.numeros || []).forEach(function (n, i) {
     const t = nums[i]; if (!t) return;
-    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;220;60" : "255;255;255");
+    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;220;60" : n.color || "255;255;255");
     U.centrarEn(t, n.texto, n.x, n.y - n.t * 70);
   });
   // VS al empezar

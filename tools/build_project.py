@@ -56,6 +56,7 @@ CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", 
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
               "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtTTTitulo", "TxtTTContador", "TxtTTReloj", "TxtTTDano", "TxtTTHuir", "TxtTTResTitulo", "TxtTTResTexto", "TxtTTPanelDif"}  # Tesoro de las Termitas
+CON_BORDE |= {"TxtPXCarga"}  # segundos de espera de habilidades y poder en las mazmorras (src/pelea_extras.js)
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -292,6 +293,17 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name in ("CazaOso", "TesoroTermitas"):  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
+    PELEA_EXTRAS = ("CazaOso", "TesoroTermitas", "JefeInfinito")  # con habilidades, poder y compañeros (src/pelea_extras.js)
+    if name in PELEA_EXTRAS:  # sombra de espera encima de los íconos de habilidades
+        objects.append(painter("DibujoPX"))
+        instances.append(instance("DibujoPX", 0, 0, 9))
+        sprites = list(sprites) + [
+            ("SprPXAuto", [("on", "auto_on.png")], -500, -500, 8),
+            ("SprPXPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], -500, -500, 8),
+            ("SprPXHab", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 8, 5),
+            ("SprPXComp", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 7, 5),
+            ("SprPXFx", efectos_habilidades(), -500, -500, 12, 14)]
+        texts = list(texts) + [("TxtPXCarga", "", 30, "255;255;255", True, "left", [(-500, -500)] * 6)]
     if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras", "TesoroTermitas"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
@@ -319,6 +331,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         guarded("balance.js", "gdjs.abeja.BALANCE"),
         guarded("core.js", "gdjs.abeja.crearJuego"),
         guarded("comun.js", "gdjs.abeja.ui"),
+        guarded("pelea_extras.js", "gdjs.abeja.peleaExtras"),
         js_event(["if (!gdjs.abeja.CUADROS_SKINS) gdjs.abeja.CUADROS_SKINS = " + json.dumps(tabla_cuadros(), separators=(",", ":")) + ";"]),
         js_event(["if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = " + json.dumps(tabla_bichos(), separators=(",", ":")) + ";"]),
         comment("Esta pantalla (se ejecuta en cada frame)"),
@@ -563,7 +576,7 @@ def main():
         ("TxtCDRareza", "", 30, W, True, "left", [fuera]),
         ("TxtCDNivel", "", 22, "100;70;45", True, "left", [fuera]),
         ("TxtCDCopias", "0/1", 22, W, True, "left", [fuera]),
-        ("TxtCDStat", "", 21, "100;65;35", True, "left", [fuera] * 8),
+        ("TxtCDStat", "", 21, "100;65;35", True, "left", [fuera] * 14),
         ("TxtCDEfecto", "", 22, "90;60;30", True, "left", [fuera]),
         ("TxtCDPosTitulo", "Posesión", 24, "110;60;20", True, "left", [fuera]),
         ("TxtCDPosesion", "", 22, "90;60;30", True, "left", [fuera]),
@@ -665,8 +678,8 @@ def main():
         ("TxtProbTitulo", "Probabilidades", 30, W, True, "left", [fuera]),
         ("TxtProbNivel", "Nivel 1", 26, W, True, "left", [fuera]),
         ("TxtProbSub", "Probabilidad de obtención en cada nivel", 20, "90;55;25", True, "left", [fuera]),
-        ("TxtProbNombre", "Normal", 26, W, True, "left", [fuera] * 8),
-        ("TxtProbValor", "0%", 26, "90;55;25", True, "left", [fuera] * 8),
+        ("TxtProbNombre", "Normal", 26, W, True, "left", [fuera] * 14),
+        ("TxtProbValor", "0%", 26, "90;55;25", True, "left", [fuera] * 14),
         ("TxtProbPie", "", 17, "120;90;60", True, "center", [fuera]),
     ], {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo", "TxtAvisoTienda", "TxtProbTitulo", "TxtProbNivel", "TxtProbSub",
         "TxtProbNombre", "TxtProbValor", "TxtProbPie"}, "tienda.js",
@@ -891,7 +904,7 @@ def main():
         ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
         ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
         ("TxtJISegun", "", 20, "210;110;30", True, "left", [fuera]),
-        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 8),
+        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 14),
         ("TxtJIBoton", "", 30, W, True, "left", [fuera] * 2),
         ("TxtJIIntentos", "2", 20, W, True, "left", [fuera]),
         ("TxtJINota", "", 17, "110;70;40", True, "center", [fuera]),
@@ -899,7 +912,7 @@ def main():
         ("TxtJIPeleaTitulo", "", 22, "255;225;120", True, "left", [fuera]),
         ("TxtJIReloj", "00:30", 20, W, True, "left", [fuera]),
         ("TxtJINivel", "Nv.1", 24, W, True, "left", [fuera]),
-        ("TxtJIDano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtJIDano", "", 30, W, True, "left", [fuera] * 14),
         ("TxtJIDanoTotal", "", 28, "110;40;30", True, "left", [fuera]),
         ("TxtJIMejor", "", 22, "110;70;40", True, "left", [fuera]),
         ("TxtJIPremiosAhora", "", 20, "210;110;30", True, "left", [fuera]),
@@ -962,7 +975,7 @@ def main():
         ("TxtCOAviso", "", 22, "255;240;200", True, "left", [fuera]),
         ("TxtCOPeleaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
         ("TxtCOReloj", "00:30", 20, W, True, "left", [fuera]),
-        ("TxtCODano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtCODano", "", 30, W, True, "left", [fuera] * 14),
         ("TxtCOPanel", "", 22, "90;60;35", True, "center", [fuera]),
         ("TxtCOPanelDif", "", 22, W, True, "left", [fuera]),
         ("TxtCOPanelPremio", "Premio:", 22, "110;70;40", True, "left", [fuera]),
@@ -1008,7 +1021,7 @@ def main():
         ("TxtTTTitulo", "", 24, "255;225;120", True, "left", [fuera]),
         ("TxtTTContador", "1 / 5", 24, W, True, "left", [fuera]),
         ("TxtTTReloj", "01:20", 20, W, True, "left", [fuera]),
-        ("TxtTTDano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtTTDano", "", 30, W, True, "left", [fuera] * 14),
         ("TxtTTPanel", "", 22, "90;60;35", True, "center", [fuera]),
         ("TxtTTPanelDif", "", 22, W, True, "left", [fuera]),
         ("TxtTTHuir", "Huir", 30, W, True, "left", [fuera]),
