@@ -782,6 +782,7 @@ def main():
                  ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
+                 ("SprMazReloj", [("reloj", "reloj_jefe.png")], *fuera, 5),  # reloj de arena del cartel de llaves (el mismo del jefe)
                  ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),  # ventana Seleccionar Dificultad (dibujo de Agustin)
                  ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
                  ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),

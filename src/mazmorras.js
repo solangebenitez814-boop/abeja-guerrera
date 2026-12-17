@@ -121,11 +121,13 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
   const ti = obj("TxtMazInfo");
   U.texto(ti, "Las llaves de entrada a la mazmorra\nse reponen al máximo cada día.");
   if (ti) { ti.setX(INFO.x1 + 22); ti.setY(INFO.y1 + 14); }
-  // reloj de arena (dibujado) y tiempo hasta la medianoche (hora del celular)
-  const hx = 456, hy = (INFO.y1 + INFO.y2) / 2;
-  R(hx - 11, hy - 24, hx + 11, hy - 19, "200;150;80"); R(hx - 11, hy + 19, hx + 11, hy + 24, "200;150;80");
-  R(hx - 8, hy - 19, hx + 8, hy - 4, "230;220;200"); R(hx - 3, hy - 4, hx + 3, hy + 4, "230;220;200"); R(hx - 8, hy + 4, hx + 8, hy + 19, "230;220;200");
-  R(hx - 5, hy - 12, hx + 5, hy - 4, "255;200;60"); R(hx - 6, hy + 10, hx + 6, hy + 18, "255;200;60");
+  // reloj de arena (el mismo dibujo del reloj del jefe) y tiempo hasta la medianoche (hora del celular)
+  const hx = 456, hy = (INFO.y1 + INFO.y2) / 2, rel = obj("SprMazReloj"), eR = 60 / 186;
+  if (rel) ubicar(rel, hx - 103 * eR / 2, hy - 186 * eR / 2, eR);
+  else {
+    R(hx - 11, hy - 24, hx + 11, hy - 19, "200;150;80"); R(hx - 11, hy + 19, hx + 11, hy + 24, "200;150;80");
+    R(hx - 8, hy - 19, hx + 8, hy - 4, "230;220;200"); R(hx - 3, hy - 4, hx + 3, hy + 4, "230;220;200"); R(hx - 8, hy + 4, hx + 8, hy + 19, "230;220;200");
+  }
   const ahora = new Date(), manana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1);
   const s = Math.max(0, Math.floor((manana - ahora) / 1000)), dos = function (n) { return String(n).padStart(2, "0"); };
   const te = obj("TxtMazRelojEtiqueta"), tr = obj("TxtMazReloj");
