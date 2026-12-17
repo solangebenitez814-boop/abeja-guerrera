@@ -946,12 +946,12 @@ def main():
         ("TxtCOPeleaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
         ("TxtCOReloj", "00:30", 20, W, True, "left", [fuera]),
         ("TxtCODano", "", 30, W, True, "left", [fuera] * 8),
-        ("TxtCOPanel", "", 22, "110;70;40", True, "center", [fuera]),
+        ("TxtCOPanel", "", 22, "90;60;35", True, "center", [fuera]),
         ("TxtCOPanelDif", "", 22, W, True, "left", [fuera]),
         ("TxtCOPanelPremio", "Premio:", 22, "110;70;40", True, "left", [fuera]),
         ("TxtCOPanelCant", "0", 20, W, True, "left", [fuera]),
         ("TxtCOHuir", "Huir", 30, W, True, "left", [fuera]),
-        ("TxtCOHuirNota", "", 17, "110;70;40", True, "left", [fuera]),
+        ("TxtCOHuirNota", "", 18, "90;60;35", True, "center", [fuera]),
         ("TxtCOResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
         ("TxtCOResTexto", "", 24, W, True, "center", [fuera]),
         ("TxtCOResDif", "", 22, W, True, "left", [fuera]),
@@ -972,8 +972,7 @@ def main():
                  ("SprCOAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprCOTiro", tiros_basicos(), *fuera, 7),
                  ("SprCOPremio", [("colmena", "colmena.png")], *fuera, [5, 56], 2),  # colmena del premio: panel de abajo y ventana de premios
-                 ("SprCOPanel", [("panel", "fondo_panel.png")], *fuera, 2),  # panel de abajo (el mismo de la pantalla Juego)
-                 ("SprCOPanelOso", [("oso", "jefe_oso.png")], *fuera, 5),  # retrato del oso en el panel
+                 ("SprCOPanel", [("panel", "panel_caza.png")], *fuera, 2),  # panel crema de abajo, como LoM (lo dibuja Agustin; si falta, se dibuja con formas)
                  ("SprCOBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),  # botón Huir
                  ("SprCOResDestello", [("destello", "destello_premio.png")], *fuera, 52),  # destello dorado detrás de la cinta (lo dibuja Agustin)
                  ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),

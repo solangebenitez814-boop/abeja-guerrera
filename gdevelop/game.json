@@ -207968,36 +207968,6 @@
           "customSize": false,
           "height": 0,
           "layer": "",
-          "name": "SprCOPanel",
-          "persistentUuid": "b939b418-be99-5723-9319-2bd97db695b7",
-          "width": 0,
-          "x": -500,
-          "y": -500,
-          "zOrder": 2,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "layer": "",
-          "name": "SprCOPanelOso",
-          "persistentUuid": "3af96e6d-e576-52dc-9caa-42d0294f0dbb",
-          "width": 0,
-          "x": -500,
-          "y": -500,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "layer": "",
           "name": "SprCOBotonRojo",
           "persistentUuid": "13c28561-0fbd-5aa6-83c4-1e10d2d543ad",
           "width": 0,
@@ -210997,92 +210967,6 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
-          "name": "SprCOPanel",
-          "tags": "",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [],
-          "animations": [
-            {
-              "name": "panel",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.08,
-                  "metadata": "",
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "arte/fondo_panel.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "centerPoint": {
-                        "automatic": true,
-                        "name": "centre",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "adaptCollisionMaskAutomatically": false,
-          "assetStoreId": "",
-          "name": "SprCOPanelOso",
-          "tags": "",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [],
-          "animations": [
-            {
-              "name": "oso",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.08,
-                  "metadata": "",
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "arte/jefe_oso.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "centerPoint": {
-                        "automatic": true,
-                        "name": "centre",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "adaptCollisionMaskAutomatically": false,
-          "assetStoreId": "",
           "name": "SprCOBotonRojo",
           "tags": "",
           "type": "Sprite",
@@ -213298,9 +213182,9 @@
           "textAlignment": "center",
           "characterSize": 22,
           "color": {
-            "b": 40,
-            "g": 70,
-            "r": 110
+            "b": 35,
+            "g": 60,
+            "r": 90
           },
           "content": {
             "bold": true,
@@ -213322,7 +213206,7 @@
             "verticalTextAlignment": "top",
             "characterSize": 22,
             "lineHeight": 0,
-            "color": "110;70;40"
+            "color": "90;60;35"
           }
         },
         {
@@ -213510,12 +213394,12 @@
           "behaviors": [],
           "string": "",
           "font": "",
-          "textAlignment": "left",
-          "characterSize": 17,
+          "textAlignment": "center",
+          "characterSize": 18,
           "color": {
-            "b": 40,
-            "g": 70,
-            "r": 110
+            "b": 35,
+            "g": 60,
+            "r": 90
           },
           "content": {
             "bold": true,
@@ -213533,11 +213417,11 @@
             "underlined": false,
             "text": "",
             "font": "",
-            "textAlignment": "left",
+            "textAlignment": "center",
             "verticalTextAlignment": "top",
-            "characterSize": 17,
+            "characterSize": 18,
             "lineHeight": 0,
-            "color": "110;70;40"
+            "color": "90;60;35"
           }
         },
         {
@@ -213926,12 +213810,6 @@
           },
           {
             "objectName": "SprCOPremio"
-          },
-          {
-            "objectName": "SprCOPanel"
-          },
-          {
-            "objectName": "SprCOPanelOso"
           },
           {
             "objectName": "SprCOBotonRojo"
@@ -216968,10 +216846,8 @@
             "};",
             "",
             "// ---------- Zonas ----------",
-            "const HUIR = { x1: 255, y1: 1120, x2: 465, y2: 1190 };              // botón Huir (dibujo boton_rojo.png), sobre la madera del panel",
-            "const PANEL = { y: 820, escY: 460 / 578, cx: 240,                     // panel de abajo: fondo_panel.png (720x578) aplastado a 460 de alto",
-            "  oso: { x: 486, y: 850, tam: 210 },                                  // retrato del oso, a la derecha de la línea de puntos",
-            "  casilla: { x: 250, y: 1004, tam: 74 } };                             // casillero del premio",
+            "const HUIR = { x1: 265, y1: 1100, x2: 455, y2: 1162 };              // botón Huir (dibujo boton_rojo.png)",
+            "const PANEL = { y: 820, caja: { x1: 40, y1: 870, x2: 680, y2: 1050 } }; // panel de abajo (como LoM) y su recuadro con el mensaje",
             "// ventana de premios como la de LoM: cinta roja (cinta_titulo.png 1160x220), destello dorado atrás (destello_premio.png 512x512, si existe),",
             "// el casillero del premio en el medio y brillitos (brillo_miel.png) que titilan: [x, y, tamaño]",
             "const PREMIO = { cintaY: 230, cinta: 0.56, cx: 360, cy: 470, destelloY: 300, destello: 680, casilla: 140, textoY: 400, cerrarY: 960,",
@@ -217155,27 +217031,31 @@
             "    const vs = obj(\"SprCOVs\"), esc = 0.9 - 0.4 * Math.min(1, E.t / 0.3);",
             "    if (vs) ubicar(vs, 360 - 300 * esc, 400 - 285 * esc, esc);",
             "  }",
-            "  // panel de abajo (el mismo dibujo del panel de la pantalla Juego): el mensaje, la dificultad, el premio, el oso y Huir",
+            "  // panel de abajo, como el de LoM: fondo crema (panel_caza.png de Agustin; mientras, dibujado), un recuadro con el mensaje",
+            "  // y la dificultad en una franja, y abajo Huir con su aviso",
             "  const enRes = (E.fase === \"premios\" || E.fase === \"derrota\") && E.res; // con la ventana de resultado, los textos del panel se esconden (si no, se ven por encima)",
-            "  const panel = obj(\"SprCOPanel\");",
-            "  if (panel) { ubicar(panel, 0, PANEL.y, 1); panel.setScaleY(PANEL.escY); }",
-            "  else { R(0, 820, 720, 1280, \"95;60;30\"); R(8, 830, 712, 1272, \"235;225;195\"); }",
-            "  const casillas = todos(\"SprCOCasilla\"), colmenas = todos(\"SprCOPremio\"), osos = todos(\"SprCOPanelOso\");",
-            "  if (osos[0]) ubicar(osos[0], PANEL.oso.x, PANEL.oso.y, PANEL.oso.tam / 400); // a la derecha de la línea de puntos",
+            "  const panel = obj(\"SprCOPanel\"), dp = obj(\"DibujoPanel\") || pintor;",
+            "  const rr = function (x1, y1, x2, y2, r, c, op) {",
+            "    if (!dp) return; dp.setFillColor(c); dp.setFillOpacity(op === undefined ? 255 : op);",
+            "    if (dp.drawRoundedRectangle) dp.drawRoundedRectangle(x1, y1, x2, y2, r); else dp.drawRectangle(x1, y1, x2, y2);",
+            "  };",
+            "  if (panel) ubicar(panel, 0, PANEL.y, 720 / 1440); // dibujo de 1440x920",
+            "  else { R(0, 820, 720, 1280, \"190;160;120\"); R(0, 824, 720, 1280, \"246;234;210\"); }",
+            "  const C = PANEL.caja;",
+            "  rr(C.x1 - 2, C.y1 - 2, C.x2 + 2, C.y2 + 2, 14, \"205;185;150\");  // recuadro: borde",
+            "  rr(C.x1, C.y1, C.x2, C.y2, 12, \"240;229;205\");                  // y adentro",
             "  if (!enRes) {",
             "    const tpa = obj(\"TxtCOPanel\"); U.mostrar(tpa, true);",
-            "    U.centrarEn(tpa, \"¡El Oso Mielero se escapa\\ncon la miel! Pegale antes\\nde que se acabe el tiempo!\", PANEL.cx, 900);",
-            "    pildora(obj(\"DibujoPanel\"), obj(\"TxtCOPanelDif\"), \"Dificultad \" + E.dif, PANEL.cx, 974);",
-            "    // el premio: \"Premio:\" y el casillero con la colmena y la cantidad (como los premios de LoM)",
-            "    const c = PANEL.casilla, tp = obj(\"TxtCOPanelPremio\");",
-            "    U.mostrar(tp, true); U.centrarEn(tp, \"Premio:\", c.x - 70, c.y + c.tam / 2);",
-            "    casillero(casillas[0], colmenas[0], obj(\"TxtCOPanelCant\"), obj(\"DibujoPanel\"), c.x, c.y, c.tam, f(j.osoPremio(E.dif).colmenas));",
+            "    U.centrarEn(tpa, \"¡El Oso Mielero se escapa con la miel!\\n¡Pegale duro antes de que se acabe el tiempo!\", 360, C.y1 + 52);",
+            "    // franja oscura que se desvanece a los costados, con la dificultad (como \"Desafío Actual\" de LoM)",
+            "    const td = obj(\"TxtCOPanelDif\"); U.mostrar(td, true); U.centrarEn(td, \"Dificultad \" + E.dif, 360, C.y1 + 128);",
+            "    for (let k = 0; k < 24; k++) { const w = 150 - k * 5; U.rect(dp, 360 - w - 40, C.y1 + 110, 360 + w + 40, C.y1 + 146, \"60;40;25\", 8); }",
             "  }",
             "  const br = obj(\"SprCOBotonRojo\");",
             "  if (br) ubicar(br, HUIR.x1 - 12, HUIR.y1 - 14, (HUIR.x2 - HUIR.x1 + 24) / 320);",
             "  else { R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, \"100;20;15\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, \"210;55;45\"); }",
             "  const th = obj(\"TxtCOHuir\"); U.mostrar(th, !enRes); U.centrarEn(th, \"Huir\", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);",
-            "  const thn = obj(\"TxtCOHuirNota\"); U.mostrar(thn, !enRes); U.centrarEn(thn, \"Huir no gasta la llave, pero no da colmenas\", 360, 1218);",
+            "  const thn = obj(\"TxtCOHuirNota\"); U.mostrar(thn, !enRes); U.centrarEn(thn, \"No se gasta la llave, pero tampoco recibís\\nlas colmenas de la Caza del Oso.\", 360, 1222);",
             "}",
             "{",
             "  // ---------- \"Enhorabuena por conseguir\" o \"Derrota\" ----------",
