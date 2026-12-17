@@ -27681,6 +27681,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/fondo_tecnologia.jpg",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/fondo_tecnologia.jpg",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/fondo_tienda_companeros.png",
         "kind": "image",
         "metadata": "",
@@ -29037,6 +29045,334 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/reloj_rojo_20.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_01.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_03.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_04.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_05.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_06.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_07.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_08.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_09.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_10.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_11.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_11.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_12.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_12.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_13.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_13.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_14.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_14.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_15.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_15.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_16.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_16.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_17.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_17.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_18.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_18.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_19.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_19.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_20.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_20.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_21.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_21.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_22.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_22.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_23.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_23.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_24.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_24.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_25.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_25.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_26.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_26.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_27.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_27.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_28.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_28.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_29.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_29.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_30.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_30.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_31.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_31.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_32.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_32.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_33.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_33.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_34.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_34.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_35.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_35.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_36.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_36.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_37.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_37.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_marco_abierta.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_marco_abierta.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_marco_bloqueada.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_marco_bloqueada.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_marco_max.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_marco_max.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/tecnologia_panel.jpg",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/tecnologia_panel.jpg",
         "smoothed": true,
         "userAdded": true
       },
@@ -195871,10 +196207,490 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprFondoTec",
+          "persistentUuid": "8b85b1d6-8ec4-5681-926d-9c587ce12d7b",
+          "width": 0,
+          "x": 0,
+          "y": 0,
+          "zOrder": 0,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprTecBoton",
           "persistentUuid": "7613835b-249e-5d89-b98a-feb5a8da7a3a",
           "width": 0,
           "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecPanel",
+          "persistentUuid": "6eef8d17-fd24-5d37-a679-da7da3833def",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 0,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "549df53d-b9f6-583c-983e-d369fe360363",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "785029c6-4156-5ea5-ae4c-489ddbf39e4c",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "09b91e52-6b40-5b1b-8035-9c9b5270608e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "db50ec82-b705-5b11-ba1d-c9533c6b6a5b",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "8f0c19be-8611-528f-a9d8-12ff26f76bfb",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "4ffee881-d3f4-5005-8b1d-eb3d47c77d61",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "87250629-d74a-5b0d-a2ab-d1e22deee824",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "5f52eab2-9d66-5918-9a1f-52a9632c4793",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "ba87e347-f41a-5ea7-98eb-c18952ad96ba",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "2b8b4b67-eddf-55d2-b94c-8152705ff7f4",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "a10fd378-df1f-54e2-b547-2826e6483b9f",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "22444bc2-16ef-5ceb-ac30-d8dca0087857",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "3ba32299-d7db-5c5d-9187-cbe2903b006b",
+          "width": 0,
+          "x": -488,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "88a9cf69-bb80-5b32-9139-1f859417d215",
+          "width": 0,
+          "x": -487,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecMarco",
+          "persistentUuid": "5395509b-65ed-5c4c-a149-5947df3add24",
+          "width": 0,
+          "x": -486,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "ef644318-e944-55e1-96b1-a10be7a7e598",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "f5344c5c-00f8-569f-ab6f-f9b21101c163",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "222f0014-57a6-50f3-9534-aeae7394b238",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "85930a47-4e69-595e-9509-a67ffcc7d17f",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "8b92b267-37ad-5d38-b0fe-49934a6d7bc3",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "46e13d84-ed1f-5996-a816-15147b597291",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "15ed4a63-62fb-5967-a6ac-abb788fee8db",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "5193bd48-705c-5cda-a0cb-210bdece051f",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "c5a9f1db-4613-5788-867c-23496e734fdb",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "1c2fd1cc-e107-5ac0-befb-bd2d63dbac44",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "609f12d9-4781-5c96-a915-db966edb5a93",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "7f2a1e64-8fba-5506-b7fe-046d9c68a18c",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "bc5257bd-e301-5b87-99da-3bf8abca7dd9",
+          "width": 0,
+          "x": -488,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "72f4d7a0-86af-579b-945c-0b3a302abbac",
+          "width": 0,
+          "x": -487,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecIcono",
+          "persistentUuid": "f68aaa43-5f93-5716-a320-40112769cf16",
+          "width": 0,
+          "x": -486,
           "y": -500,
           "zOrder": 5,
           "numberProperties": [],
@@ -196712,6 +197528,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprFondoTec",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "fondo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/fondo_tecnologia.jpg",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprTecBoton",
           "tags": "",
           "type": "Sprite",
@@ -196762,6 +197621,1275 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/boton_gris.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprTecPanel",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "panel",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_panel.jpg",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprTecMarco",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "bloqueada",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_marco_bloqueada.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "abierta",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_marco_abierta.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "max",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_marco_max.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprTecIcono",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "t01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_20.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t21",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_21.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t22",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_22.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t23",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_23.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t24",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_24.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t25",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_25.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t26",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_26.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t27",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_27.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t28",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_28.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t29",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_29.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t30",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_30.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t31",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_31.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t32",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_32.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t33",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_33.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t34",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_34.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t35",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_35.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t36",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_36.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t37",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/tecnologia_37.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -197223,7 +199351,19 @@
             "objectName": "DibujoArriba"
           },
           {
+            "objectName": "SprFondoTec"
+          },
+          {
             "objectName": "SprTecBoton"
+          },
+          {
+            "objectName": "SprTecPanel"
+          },
+          {
+            "objectName": "SprTecMarco"
+          },
+          {
+            "objectName": "SprTecIcono"
           },
           {
             "objectName": "SprCerrar"
@@ -200145,7 +202285,7 @@
             "//   medio:   el árbol de mejoras (37, como el de LoM), unidas por líneas. Se arrastra para abajo con el dedo.",
             "//   abajo:   la ficha de la mejora tocada y el botón Mejorar",
             "// Los números salen de la hoja Tecnologia. El ámbar se junta en la Mina de las Termitas.",
-            "// Arte: si existen fondo_tecnologia.jpg (720x300) y tecnologia_01..37.png (128x128, uno por fila de la hoja) se usan.",
+            "// Arte (dibujos de Agustin): fondo_tecnologia.jpg (720x300), tecnologia_panel.jpg (688x650), tecnologia_marco_<bloqueada|abierta|max>.png y tecnologia_01..37.png (256, uno por fila de la hoja).",
             "// Medidas en píxeles de la pantalla de 720 x 1280.",
             "// =====================================================================",
             "const A = gdjs.abeja, U = A.ui;",
@@ -200234,7 +202374,10 @@
             "// =====================================================================",
             "// Máquina de arriba (el dibujo o una cúpula hecha con formas) y ámbar",
             "// =====================================================================",
-            "R(0, 0, 720, 1280, \"215;190;150\"); // fondo de toda la pantalla",
+            "// fondo de toda la pantalla (sin tapar los dibujos de arriba y del pergamino, que están debajo del pintor)",
+            "const sprPanel = obj(\"SprTecPanel\");",
+            "if (sprPanel) { R(0, 300, 720, PANEL.y1, \"215;190;150\"); R(0, PANEL.y1, PANEL.x1, PANEL.y2, \"215;190;150\"); R(PANEL.x2, PANEL.y1, 720, PANEL.y2, \"215;190;150\"); R(0, PANEL.y2, 720, 1280, \"215;190;150\"); }",
+            "else R(0, obj(\"SprFondoTec\") ? 300 : 0, 720, 1280, \"215;190;150\");",
             "if (!obj(\"SprFondoTec\")) { // lugar libre para el dibujo de la máquina (fondo_tecnologia.jpg): mientras, un marco liso",
             "  R(0, 0, 720, 300, \"120;95;65\"); R(10, 10, 710, 290, \"170;140;100\");",
             "}",
@@ -200253,7 +202396,8 @@
             "// =====================================================================",
             "{",
             "  const P = PANEL;",
-            "  R(P.x1, P.y1, P.x2, P.y2, \"150;120;80\"); R(P.x1 + 6, P.y1 + 6, P.x2 - 6, P.y2 - 6, \"240;228;200\");",
+            "  if (sprPanel) ubicar(sprPanel, P.x1, P.y1, 1); // tecnologia_panel.jpg ya viene del tamaño del panel (688x650)",
+            "  else { R(P.x1, P.y1, P.x2, P.y2, \"150;120;80\"); R(P.x1 + 6, P.y1 + 6, P.x2 - 6, P.y2 - 6, \"240;228;200\"); }",
             "  // líneas: de cada mejora a las que pide (doradas si la de arriba está al máximo), recortadas al panel",
             "  const grosor = 5, Y1 = P.y1 + 8, Y2 = P.y2 - 8;",
             "  const L = function (x1, y1, x2, y2, col) { const a = Math.max(Y1, Math.min(y1, y2)), b = Math.min(Y2, Math.max(y1, y2)); if (b > a) R(x1, a, x2, b, col); };",
@@ -200267,25 +202411,33 @@
             "      L(b.cx - grosor, ym - grosor, b.cx + grosor, b.cy, col);",
             "    });",
             "  });",
-            "  const niveles = todos(\"TxtTecNivel\"), maxs = todos(\"TxtTecMax\"), nombres = todos(\"TxtTecNombre\"), iconos = runtimeScene.getObjects(\"SprTecIcono\") || [];",
-            "  [niveles, maxs, nombres, iconos].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });",
+            "  const niveles = todos(\"TxtTecNivel\"), maxs = todos(\"TxtTecMax\"), nombres = todos(\"TxtTecNombre\"), iconos = runtimeScene.getObjects(\"SprTecIcono\") || [], marcos = runtimeScene.getObjects(\"SprTecMarco\") || [];",
+            "  [niveles, maxs, nombres, iconos, marcos].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });",
             "  let i = 0;",
             "  mejoras.forEach(function (t) {",
             "    const c = nodo(t), n = j.nivelTec(t), lleno = n >= t.niveles, abierta = j.tecAbierta(t);",
             "    if (!seVe(c) || i >= niveles.length) return;",
-            "    if (estado.tecElegida === t.n) circulo(c.cx, c.cy, RADIO + 10, \"255;255;255\");",
-            "    circulo(c.cx, c.cy, RADIO, lleno ? \"245;175;40\" : abierta ? \"60;120;200\" : \"150;145;140\");",
-            "    circulo(c.cx, c.cy, RADIO - 8, abierta || lleno ? \"150;90;50\" : \"110;105;100\");",
+            "    const mc = marcos[i], invest = j.investigando() === t;",
+            "    if (estado.tecElegida === t.n || invest) circulo(c.cx, c.cy, RADIO + (mc ? 14 : 10), invest ? \"90;200;70\" : \"255;255;255\"); // elegida en blanco, investigando en verde",
+            "    if (mc) { // marcos dibujados: piedra con candado (bloqueada), madera con miel (abierta), dorado (al máximo)",
+            "      const am = lleno ? \"max\" : abierta ? \"abierta\" : \"bloqueada\";",
+            "      if (mc.__anim !== am) { mc.__anim = am; mc.setAnimationName(am); }",
+            "      const lado = RADIO * 2 * 1.25; ubicar(mc, c.cx - lado / 2, c.cy - lado / 2, lado / 256);",
+            "    } else {",
+            "      circulo(c.cx, c.cy, RADIO, lleno ? \"245;175;40\" : abierta ? \"60;120;200\" : \"150;145;140\");",
+            "      circulo(c.cx, c.cy, RADIO - 8, abierta || lleno ? \"150;90;50\" : \"110;105;100\");",
+            "      if (invest) circulo(c.cx, c.cy, RADIO - 8, \"90;170;60\");",
+            "    }",
             "    const ic = iconos[i], fila = mejoras.indexOf(t) + 1;",
             "    if (ic) {",
             "      const anim = \"t\" + String(fila).padStart(2, \"0\");",
             "      if (ic.__anim !== anim) { ic.__anim = anim; ic.setAnimationName(anim); }",
-            "      ubicar(ic, c.cx - 40, c.cy - 46, 80 / 128);",
+            "      const li = mc ? RADIO * 1.5 : 80; ubicar(ic, c.cx - li / 2, c.cy - li / 2 - (mc ? 4 : 6), li / 256);",
+            "      if (ic.setOpacity) ic.setOpacity(abierta || lleno ? 255 : 150); // bloqueada: el ícono apagado",
             "    } else { circulo(c.cx, c.cy - 8, 22, abierta || lleno ? \"250;235;200\" : \"180;175;170\"); }",
-            "    if (j.investigando() === t) { circulo(c.cx, c.cy, RADIO - 8, \"90;170;60\"); } // la que se está investigando, en verde",
-            "    U.mostrar(niveles[i], true); U.centrarEn(niveles[i], n + \"/\" + t.niveles, c.cx, c.cy + 28);",
+            "    U.mostrar(niveles[i], true); U.centrarEn(niveles[i], n + \"/\" + t.niveles, c.cx, c.cy + (marcos[i] ? RADIO - 4 : 28));",
             "    U.mostrar(maxs[i], lleno); if (lleno) U.centrarEn(maxs[i], \"MAX\", c.cx, c.cy - RADIO - 6);",
-            "    U.mostrar(nombres[i], true); U.centrarEn(nombres[i], t.nombre, c.cx, c.cy + RADIO + 16);",
+            "    U.mostrar(nombres[i], true); U.centrarEn(nombres[i], t.nombre, c.cx, c.cy + RADIO + (marcos[i] ? 24 : 16));",
             "    i++;",
             "  });",
             "  // barrita de arrastre a la derecha",

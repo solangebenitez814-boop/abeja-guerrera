@@ -4,7 +4,7 @@
 //   medio:   el árbol de mejoras (37, como el de LoM), unidas por líneas. Se arrastra para abajo con el dedo.
 //   abajo:   la ficha de la mejora tocada y el botón Mejorar
 // Los números salen de la hoja Tecnologia. El ámbar se junta en la Mina de las Termitas.
-// Arte: si existen fondo_tecnologia.jpg (720x300) y tecnologia_01..37.png (128x128, uno por fila de la hoja) se usan.
+// Arte (dibujos de Agustin): fondo_tecnologia.jpg (720x300), tecnologia_panel.jpg (688x650), tecnologia_marco_<bloqueada|abierta|max>.png y tecnologia_01..37.png (256, uno por fila de la hoja).
 // Medidas en píxeles de la pantalla de 720 x 1280.
 // =====================================================================
 const A = gdjs.abeja, U = A.ui;
@@ -93,7 +93,10 @@ const efecto = function (t, valor) {
 // =====================================================================
 // Máquina de arriba (el dibujo o una cúpula hecha con formas) y ámbar
 // =====================================================================
-R(0, 0, 720, 1280, "215;190;150"); // fondo de toda la pantalla
+// fondo de toda la pantalla (sin tapar los dibujos de arriba y del pergamino, que están debajo del pintor)
+const sprPanel = obj("SprTecPanel");
+if (sprPanel) { R(0, 300, 720, PANEL.y1, "215;190;150"); R(0, PANEL.y1, PANEL.x1, PANEL.y2, "215;190;150"); R(PANEL.x2, PANEL.y1, 720, PANEL.y2, "215;190;150"); R(0, PANEL.y2, 720, 1280, "215;190;150"); }
+else R(0, obj("SprFondoTec") ? 300 : 0, 720, 1280, "215;190;150");
 if (!obj("SprFondoTec")) { // lugar libre para el dibujo de la máquina (fondo_tecnologia.jpg): mientras, un marco liso
   R(0, 0, 720, 300, "120;95;65"); R(10, 10, 710, 290, "170;140;100");
 }
@@ -112,7 +115,8 @@ U.centrarEn(obj("TxtTecTitulo"), "Centro de Tecnología de la Reina Abeja", 360,
 // =====================================================================
 {
   const P = PANEL;
-  R(P.x1, P.y1, P.x2, P.y2, "150;120;80"); R(P.x1 + 6, P.y1 + 6, P.x2 - 6, P.y2 - 6, "240;228;200");
+  if (sprPanel) ubicar(sprPanel, P.x1, P.y1, 1); // tecnologia_panel.jpg ya viene del tamaño del panel (688x650)
+  else { R(P.x1, P.y1, P.x2, P.y2, "150;120;80"); R(P.x1 + 6, P.y1 + 6, P.x2 - 6, P.y2 - 6, "240;228;200"); }
   // líneas: de cada mejora a las que pide (doradas si la de arriba está al máximo), recortadas al panel
   const grosor = 5, Y1 = P.y1 + 8, Y2 = P.y2 - 8;
   const L = function (x1, y1, x2, y2, col) { const a = Math.max(Y1, Math.min(y1, y2)), b = Math.min(Y2, Math.max(y1, y2)); if (b > a) R(x1, a, x2, b, col); };
@@ -126,25 +130,33 @@ U.centrarEn(obj("TxtTecTitulo"), "Centro de Tecnología de la Reina Abeja", 360,
       L(b.cx - grosor, ym - grosor, b.cx + grosor, b.cy, col);
     });
   });
-  const niveles = todos("TxtTecNivel"), maxs = todos("TxtTecMax"), nombres = todos("TxtTecNombre"), iconos = runtimeScene.getObjects("SprTecIcono") || [];
-  [niveles, maxs, nombres, iconos].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+  const niveles = todos("TxtTecNivel"), maxs = todos("TxtTecMax"), nombres = todos("TxtTecNombre"), iconos = runtimeScene.getObjects("SprTecIcono") || [], marcos = runtimeScene.getObjects("SprTecMarco") || [];
+  [niveles, maxs, nombres, iconos, marcos].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
   let i = 0;
   mejoras.forEach(function (t) {
     const c = nodo(t), n = j.nivelTec(t), lleno = n >= t.niveles, abierta = j.tecAbierta(t);
     if (!seVe(c) || i >= niveles.length) return;
-    if (estado.tecElegida === t.n) circulo(c.cx, c.cy, RADIO + 10, "255;255;255");
-    circulo(c.cx, c.cy, RADIO, lleno ? "245;175;40" : abierta ? "60;120;200" : "150;145;140");
-    circulo(c.cx, c.cy, RADIO - 8, abierta || lleno ? "150;90;50" : "110;105;100");
+    const mc = marcos[i], invest = j.investigando() === t;
+    if (estado.tecElegida === t.n || invest) circulo(c.cx, c.cy, RADIO + (mc ? 14 : 10), invest ? "90;200;70" : "255;255;255"); // elegida en blanco, investigando en verde
+    if (mc) { // marcos dibujados: piedra con candado (bloqueada), madera con miel (abierta), dorado (al máximo)
+      const am = lleno ? "max" : abierta ? "abierta" : "bloqueada";
+      if (mc.__anim !== am) { mc.__anim = am; mc.setAnimationName(am); }
+      const lado = RADIO * 2 * 1.25; ubicar(mc, c.cx - lado / 2, c.cy - lado / 2, lado / 256);
+    } else {
+      circulo(c.cx, c.cy, RADIO, lleno ? "245;175;40" : abierta ? "60;120;200" : "150;145;140");
+      circulo(c.cx, c.cy, RADIO - 8, abierta || lleno ? "150;90;50" : "110;105;100");
+      if (invest) circulo(c.cx, c.cy, RADIO - 8, "90;170;60");
+    }
     const ic = iconos[i], fila = mejoras.indexOf(t) + 1;
     if (ic) {
       const anim = "t" + String(fila).padStart(2, "0");
       if (ic.__anim !== anim) { ic.__anim = anim; ic.setAnimationName(anim); }
-      ubicar(ic, c.cx - 40, c.cy - 46, 80 / 128);
+      const li = mc ? RADIO * 1.5 : 80; ubicar(ic, c.cx - li / 2, c.cy - li / 2 - (mc ? 4 : 6), li / 256);
+      if (ic.setOpacity) ic.setOpacity(abierta || lleno ? 255 : 150); // bloqueada: el ícono apagado
     } else { circulo(c.cx, c.cy - 8, 22, abierta || lleno ? "250;235;200" : "180;175;170"); }
-    if (j.investigando() === t) { circulo(c.cx, c.cy, RADIO - 8, "90;170;60"); } // la que se está investigando, en verde
-    U.mostrar(niveles[i], true); U.centrarEn(niveles[i], n + "/" + t.niveles, c.cx, c.cy + 28);
+    U.mostrar(niveles[i], true); U.centrarEn(niveles[i], n + "/" + t.niveles, c.cx, c.cy + (marcos[i] ? RADIO - 4 : 28));
     U.mostrar(maxs[i], lleno); if (lleno) U.centrarEn(maxs[i], "MAX", c.cx, c.cy - RADIO - 6);
-    U.mostrar(nombres[i], true); U.centrarEn(nombres[i], t.nombre, c.cx, c.cy + RADIO + 16);
+    U.mostrar(nombres[i], true); U.centrarEn(nombres[i], t.nombre, c.cx, c.cy + RADIO + (marcos[i] ? 24 : 16));
     i++;
   });
   // barrita de arrastre a la derecha

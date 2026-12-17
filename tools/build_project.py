@@ -866,6 +866,8 @@ def main():
         sprites=[("SprFondoTec", [("fondo", "fondo_tecnologia.jpg")], 0, 0, 0),
                  ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
                  ("SprTecBoton", [("verde", "boton_verde.png"), ("gris", "boton_gris.png")], *fuera, 5),  # Mejorar (dibujo verde o gris)
+                 ("SprTecPanel", [("panel", "tecnologia_panel.jpg")], *fuera, 0),  # pergamino del árbol (dibujo de Agustin)
+                 ("SprTecMarco", [("bloqueada", "tecnologia_marco_bloqueada.png"), ("abierta", "tecnologia_marco_abierta.png"), ("max", "tecnologia_marco_max.png")], *fuera, 4, 15),
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
     # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
