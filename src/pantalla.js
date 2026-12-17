@@ -525,6 +525,7 @@ const MOV = {
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
   vsDur: 2.2, vsJunta: 0.35, vsDestello: 0.3, vsRebote: 0.4,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha (desde 540 + entradaDist)
+  esperaQueLleguen: true,                                         // la abeja y los compañeros disparan recién cuando el bicho llegó
   caminaBicho: 190, cercaBicho: 330, cercaJefe: 385,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)
   colaPaso: 62, colaAlto: 4, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
@@ -786,7 +787,7 @@ const enPelea = j.descansando <= 0;
 if (enPelea && an.enPeleaAntes === false) { an.entrada = 0; an.posX = 540 + MOV.entradaDist; } // empieza la oleada nueva: el monstruo entra caminando
 an.enPeleaAntes = enPelea;
 // Los bichos caminan hacia la abeja (pedido de Agustin 17-dic): los de cuerpo a cuerpo hasta pegarle al lado; los que tiran
-// (polvo, gas, fuego) se quedan lejos. Mientras caminan no pegan: al principio muchos mueren antes de llegar.
+// (polvo, gas, fuego) se quedan lejos. Mientras caminan nadie pega (MOV.esperaQueLleguen).
 const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, m11: 1, m12: 1, m13: 1, m14: 1, m15: 1, m18: 1, m20: 1, j08: 1, j09: 1 };
 const lugarBicho = (function () {
   const b = j.bicho(j.frente()), nm = (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0");
@@ -796,7 +797,12 @@ if (an.posX === undefined) { an.posX = 540 + MOV.entradaDist; an.entrada = 0; } 
 // Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).
 if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;
 const caminando = enPelea && an.posX > lugarBicho + 0.5;
-if (caminando) { an.posX = Math.max(lugarBicho, an.posX - MOV.caminaBicho * dt); if (j._timerMonstruo !== undefined) j._timerMonstruo = 0; }
+if (caminando) {
+  an.posX = Math.max(lugarBicho, an.posX - MOV.caminaBicho * dt);
+  // mientras camina nadie pega: ni el bicho ni la abeja ni los compañeros (pedido de Agustin: si no, llegaban casi muertos)
+  if (j._timerMonstruo !== undefined) j._timerMonstruo = 0;
+  if (MOV.esperaQueLleguen) { j._timerAbeja = 0; (j._timerCompaneros || []).forEach(function (t, i) { j._timerCompaneros[i] = 0; }); }
+}
 an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)
 const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
 const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba
