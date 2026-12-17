@@ -123,8 +123,10 @@ else if (E.fase === "pelea") {
     }
   }
   if (E.vida <= 0) { // ¡vencido! gasta la llave y da las colmenas
-    E.res = j.osoGanar(E.dif) || { dificultad: E.dif, premios: { colmenas: 0 }, sinLlave: true };
-    E.fase = "premios"; E.tRes = 0; U.guardar();
+    const r = j.osoGanar(E.dif); U.guardar();
+    // el cartel de premio aparece de vuelta en la Cámara de Mazmorras (como LoM, pedido de Agustin)
+    estado.mazPremio = { colmenas: r && r.premios ? r.premios.colmenas : 0, t: 0 };
+    return volver();
   } else if (E.t >= SEGUNDOS) { E.fase = "derrota"; E.res = { dificultad: E.dif }; } // se escapó: no gasta la llave
 }
 if (E.fase === "pelea" || E.fase === "vs") {

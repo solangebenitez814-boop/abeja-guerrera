@@ -45,7 +45,7 @@ CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtM
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
 CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
-CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
+CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
 CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
@@ -290,7 +290,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name == "CazaOso":  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
-    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
+    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     for spr in sprites:
@@ -774,12 +774,15 @@ def main():
         ("TxtMDBoton", "", 19, W, True, "center", [fuera] * 2),
         ("TxtMDNota", "", 15, "120;80;40", True, "left", [fuera]),
         ("TxtMDAviso", "", 19, "255;240;200", True, "left", [fuera]),
+        ("TxtMazResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtMazResCant", "0", 22, W, True, "left", [fuera]),
+        ("TxtMazResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
     ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton", "TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDVida", "TxtMDPremio",
-        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso"}, "mazmorras.js",
+        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar"}, "mazmorras.js",
         "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -789,7 +792,11 @@ def main():
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
                  ("SprMazReloj", [("reloj", "reloj_jefe.png")], *fuera, 5),  # reloj de arena del cartel de llaves (el mismo del jefe)
-                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),  # ventana Seleccionar Dificultad (dibujo de Agustin)
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),
+                 ("SprMazResDestello", [("destello", "destello_premio.png")], *fuera, 53),  # cartel de premio de la Caza del Oso (destello: lo dibuja Agustin)
+                 ("SprMazResCinta", [("cinta", "cinta_titulo.png")], *fuera, 56),
+                 ("SprMazResBrillo", [("brillo", "brillo_miel.png")], *fuera, 57, 6),
+                 ("SprMazResPremio", [("colmena", "colmena.png")], *fuera, 57),  # ventana Seleccionar Dificultad (dibujo de Agustin)
                  ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
                  ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),

@@ -72,7 +72,8 @@ const entera = function (y) { return y >= LISTA.y1 - 1 && y + TARJETA.alto <= LI
 // ---------- Toques ----------
 const NOTI = { x1: 50, y1: 380, x2: 670, y2: 860, aceptar: { x1: 230, y1: 740, x2: 490, y2: 830 } };
 const INFO_BTN = function (y) { return { x1: LISTA.x2 - 92, y1: y + 14, x2: LISTA.x2 - 30, y2: y + 76 }; };
-if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
+if (estado.mazPremio && toque) estado.mazPremio = null; // el cartel de premio: tocar en cualquier lado lo cierra
+else if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
   // ventana "Notificación": Aceptar o tocar afuera la cierra
   if (dentro(NOTI.aceptar) || !dentro(NOTI)) estado.mazInfo = null;
 } else if (estado.mazDif && toque) {
@@ -89,7 +90,7 @@ if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
   } else if (dentro(VD_SUPERAR)) {
     if (M.llaves <= 0) avisoD("No te quedan llaves: se reponen cada día");
     else if (!(M.mejor > 0)) avisoD("Primero vencé al oso una vez con Acceso");
-    else { estado.cazaOso = { fase: "premios", dif: M.mejor, res: j.osoSuperar() }; estado.mazDif = null; U.guardar(); return U.irA(runtimeScene, "CazaOso"); }
+    else { const r = j.osoSuperar(); estado.mazPremio = { colmenas: r && r.premios ? r.premios.colmenas : 0, t: 0 }; U.guardar(); } // Superar: el premio sale acá mismo
   } else if (!dentro(VD_VENT)) estado.mazDif = null;
 } else if (toque && !arrastro) {
   estado.avisoMaz = "";
@@ -190,7 +191,7 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 // Ventana "Seleccionar Dificultad" (Caza del Oso Mielero), encima de la Cámara
 // =====================================================================
 {
-  const D = estado.mazDif, ver = !!D && (estado.mazInfo === undefined || estado.mazInfo === null);
+  const D = estado.mazDif, ver = !!D && (estado.mazInfo === undefined || estado.mazInfo === null) && !estado.mazPremio; // con el cartel de premio encima se esconde
   const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena"];
   nombresVD.forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
   if (ver) {
@@ -242,6 +243,47 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     if (sb) ubicar(sb, B.x1, B.y1, (B.x2 - B.x1) / 320);
     else { RA(B.x1, B.y1, B.x2, B.y2, "60;110;30"); RA(B.x1 + 4, B.y1 + 4, B.x2 - 4, B.y2 - 4, "110;180;60"); }
     U.centrarEn(tb, "Aceptar", (B.x1 + B.x2) / 2, (B.y1 + B.y2) / 2);
+  }
+}
+
+// =====================================================================
+// Cartel de premio de la Caza del Oso (como LoM: aparece en la Cámara después de vencerlo)
+// sin ventana: todo oscuro, cinta roja con un destello dorado atrás, brillitos y el premio violeta en el medio
+// =====================================================================
+{
+  const PZ = { cintaY: 230, cinta: 0.56, cx: 360, cy: 470, destelloY: 300, destello: 680, casilla: 140, cerrarY: 960,
+    brillos: [[150, 220, 46], [580, 210, 40], [250, 420, 30], [500, 430, 34], [120, 380, 26], [610, 370, 28]] };
+  const P = estado.mazPremio, fx = obj("DibujoFicha");
+  ["SprMazResDestello", "SprMazResCinta", "SprMazResBrillo", "SprMazResPremio", "TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar"]
+    .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
+  if (P && fx) {
+    P.t = (P.t || 0) + Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+    U.rect(obj("DibujoArriba") || fx, 0, 0, 720, 1280, "0;0;0", 215); // debajo del destello
+    const pulso = 1 + 0.04 * Math.sin(P.t * 3), de = obj("SprMazResDestello");
+    if (de) { const esc = PZ.destello * pulso / 512; ubicar(de, PZ.cx - 256 * esc, PZ.destelloY - 256 * esc, esc); de.setOpacity(Math.min(255, Math.round(P.t * 900))); }
+    else if (fx.drawCircle) [[230, 25], [170, 40], [110, 60], [60, 90]].forEach(function (c) { fx.setFillColor("255;200;80"); fx.setFillOpacity(c[1]); fx.drawCircle(PZ.cx, PZ.destelloY, c[0] * pulso); });
+    todos("SprMazResBrillo").forEach(function (b, i) {
+      const q = PZ.brillos[i]; if (!q) return;
+      const v = 0.5 + 0.5 * Math.sin(P.t * 4 + i * 1.7), esc = (q[2] / 64) * (0.6 + 0.4 * v);
+      ubicar(b, q[0] - 32 * esc, q[1] - 32 * esc, esc); b.setOpacity(Math.round(120 + 135 * v));
+    });
+    const rc = obj("SprMazResCinta");
+    if (rc) ubicar(rc, 360 - 1160 * PZ.cinta / 2, PZ.cintaY, PZ.cinta);
+    else { U.rect(fx, 80, PZ.cintaY + 8, 640, PZ.cintaY + 98, "120;30;25"); U.rect(fx, 86, PZ.cintaY + 14, 634, PZ.cintaY + 92, "200;55;40"); }
+    const rt = obj("TxtMazResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, "Enhorabuena por conseguir", 360, PZ.cintaY + 52);
+    // casillero violeta como el de la lámpara de LoM, con la colmena; salta al aparecer
+    const u = Math.min(1, P.t / 0.3), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tam = Math.max(4, PZ.casilla * k);
+    const x = PZ.cx - tam / 2, y = PZ.cy - tam / 2, b = Math.max(2, tam * 0.04);
+    const rr = function (x1, y1, x2, y2, r, c, op) { fx.setFillColor(c); fx.setFillOpacity(op === undefined ? 255 : op); if (fx.drawRoundedRectangle) fx.drawRoundedRectangle(x1, y1, x2, y2, r); else fx.drawRectangle(x1, y1, x2, y2); };
+    rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, "70;30;100");
+    rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, "205;150;245");
+    rr(x, y, x + tam, y + tam, tam * 0.07, "130;70;185");
+    rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, "160;100;215", 200);
+    rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45);
+    const col = obj("SprMazResPremio"); if (col) ubicar(col, x + tam * 0.12, y + tam * 0.1, tam * 0.76 / 440);
+    const t = obj("TxtMazResCant");
+    if (t) { U.mostrar(t, true); U.texto(t, j.formato(P.colmenas || 0)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 4 - (a.max[1] - a.min[1]))); }
+    const rcz = obj("TxtMazResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, PZ.cerrarY);
   }
 }
 

@@ -645,12 +645,14 @@ tocar("BtnReiniciar"); frame();
     check(actual.nombre === "Mazmorras" && es.mazDif && !oculto("SprMDVentana"), "al cerrar vuelve a la Cámara con la ventana de dificultad abierta");
     tocarEn(455, 917); frame(); for (let k = 0; k < 100; k++) frame();
     const E2 = es.cazaOso, taps = jo.guardado.taps; E2.vida = 1; for (let k = 0; k < 60; k++) frame();
-    check(E2.fase === "premios" && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtCOResTitulo") === "Enhorabuena por conseguir",
-      "vencerlo gasta 1 llave y da " + jo.osoPremio(1).colmenas + " colmenas (llaves " + M.llaves + ")");
+    frame();
+    check(actual.nombre === "Mazmorras" && es.mazPremio && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtMazResTitulo") === "Enhorabuena por conseguir" && txt("TxtMazResCant") === String(jo.osoPremio(1).colmenas),
+      "vencerlo gasta 1 llave, da " + jo.osoPremio(1).colmenas + " colmenas y el cartel de premio sale en la Cámara (llaves " + M.llaves + ")");
+    check(oculto("SprMDVentana"), "con el cartel de premio, la ventana de dificultad se esconde");
     tocarEn(360, 600); frame();
-    check(actual.nombre === "Mazmorras" && txt("TxtMDNum") === "2", "después se abre la dificultad siguiente (" + txt("TxtMDNum") + ")");
+    check(!es.mazPremio && actual.nombre === "Mazmorras" && txt("TxtMDNum") === "2", "tocar cierra el cartel y queda la dificultad siguiente (" + txt("TxtMDNum") + ")");
     tocarEn(266, 917); frame();
-    check(actual.nombre === "CazaOso" && es.cazaOso.fase === "premios" && es.cazaOso.res.superar && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
+    check(actual.nombre === "Mazmorras" && es.mazPremio && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear, con el mismo cartel (llaves " + M.llaves + ")");
     tocarEn(360, 600); frame();
     tocarEn(360, 1052); frame();
     check(actual.nombre === "Mazmorras" && !es.mazDif && actual.objetos.TxtMazLlaves.some((o) => !o.oculto && o.texto === "1/3"), "la X cierra la ventana; la Cámara muestra las llaves que quedan (1/3)");
