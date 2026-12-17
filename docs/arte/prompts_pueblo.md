@@ -39,3 +39,9 @@ Mismo estilo (chibi, contorno marrón grueso, colores vivos). Un chat nuevo por 
 
 - `zona_09.png`: la guarida del Escarabajo Titán, con el mismo comienzo de los edificios:
   > … una arena de pelea redonda excavada en roca volcánica oscura, con grietas de lava naranja brillante, columnas de piedra con cuernos de escarabajo arriba, una puerta grande de hierro con forma de caparazón y un estandarte rojo con un escarabajo dibujado.
+
+## Cartel de madera de los lugares: `cartel_pueblo.png` (600 x 200)
+
+Pedido de Agustin: un cartel como el de los lugares del pueblo de LoM, para todos los edificios. Va sin texto: el nombre lo escribe el juego encima.
+
+> Cartel de madera horizontal para un juego de celular, estilo caricatura chibi: una tabla de madera marrón clara, ancha y con los bordes bien redondeados, con un marco de madera más oscura alrededor, vetas suaves y un brillo arriba. Abajo, dos patitas cortas de madera clavadas en el piso. Visto de frente, centrado, ocupando casi todo el ancho. Tabla lisa y VACÍA, sin letras ni dibujos encima. Contorno marrón grueso. Fondo blanco liso, sin sombra, sin texto.
