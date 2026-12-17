@@ -668,11 +668,14 @@ tocar("BtnReiniciar"); frame();
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 9 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "9 lugares (con el Escarabajo Titán), cada uno con su cartel y Próximamente");
+  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Titán), cada uno con su cartel");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
-  tocarEn(360, 358);
-  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Teatro"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
-  check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 6, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
+  check(!actual.objetos.TxtPueZona.some((o) => !o.oculto && o.texto === "Teatro de las Flores"), "el Teatro (sin dibujo) no aparece");
+  tocarEn(360, 358); frame();
+  check(oculto("TxtPueAviso") || !txt("TxtPueAviso"), "tocar donde iría el Teatro no hace nada");
+  tocarEn(468, 1052);
+  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Estatua"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
+  check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 2, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
   { // Mina de las Termitas
     const jm = global.gdjs.abeja.estado.juego, mm = jm.mina();
     tocarEn(152, 462); frame();
