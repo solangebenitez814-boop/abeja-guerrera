@@ -277,11 +277,17 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     check(jm.oleada.monstruos === 5 && bichoSm() === "m01" && cola().join() === "m01", "oleada de 5 menores: salen 2 primero (" + [bichoSm()].concat(cola()).join(" ") + ")");
     { // cuadros de bichos (grillas de Gemini): quieto = golpe_0, pega con el golpe y entra caminando
       const an = gdjs.abeja.estado.anim, cu = () => (sm().__cuadro || "").replace(/^.*\//, "");
-      ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.ataque = 9; frame(); const quieto = cu();
+      ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.posX = 0; an.ataque = 9; frame(); const quieto = cu();
       jm._timerMonstruo = 0; an.ataque = 0.2; frame(); const pega = cu();
-      jm._timerMonstruo = 0; an.ataque = 9; an.entrada = 0; frame(); const camina = cu();
+      jm._timerMonstruo = 0; an.ataque = 9; an.posX = 820; frame(); const camina = cu();
       check(!gdjs.abeja.CUADROS_BICHOS.m02 || (quieto === "m02_golpe_0.png" && /^m02_golpe_[2-4]\.png$/.test(pega) && /^m02_caminar_\d\.png$/.test(camina) && sm().anim === "v364"),
         "el bicho se anima por cuadros (la hormiga): quieto " + quieto + ", pega " + pega + ", entra " + camina);
+      // camina hacia la abeja y, mientras camina, no pega; la polilla (tira polvo) se queda lejos
+      an.posX = 820; jm._timerMonstruo = 0.5; frame(); const x1 = an.posX, tim = jm._timerMonstruo;
+      for (let k = 0; k < 200; k++) frame();
+      const cerca = an.posX;
+      ver(56, 1); an.posX = 0; frame(); const polilla = an.posX;
+      check(x1 < 820 && tim === 0 && cerca < 400 && polilla === 540, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino) y la polilla se queda lejos (" + polilla + ")");
     }
     ver(1, 1, 4);
     check(cola().length === 0, "cae el 2.º de la 1.ª tanda: no queda nadie esperando");
