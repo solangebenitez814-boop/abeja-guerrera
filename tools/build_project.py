@@ -973,6 +973,7 @@ def main():
                  ("SprCOTiro", tiros_basicos(), *fuera, 7),
                  ("SprCOPremio", [("colmena", "colmena.png")], *fuera, [5, 56], 2),  # colmena del premio: panel de abajo y ventana de premios
                  ("SprCOPanel", [("panel", "panel_caza.png")], *fuera, 2),  # panel crema de abajo, como LoM (lo dibuja Agustin; si falta, se dibuja con formas)
+                 ("SprCOPanelIcono", [("sol", "efecto_sol.png")], *fuera, 4),  # iconito que gira al lado de "Desafío Actual"
                  ("SprCOBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),  # botón Huir
                  ("SprCOResDestello", [("destello", "destello_premio.png")], *fuera, 52),  # destello dorado detrás de la cinta (lo dibuja Agustin)
                  ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),

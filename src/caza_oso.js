@@ -72,6 +72,7 @@ const volver = function () { // a la Cámara de Mazmorras, con la ventana de dif
 
 // ---------- Zonas ----------
 const HUIR = { x1: 265, y1: 1100, x2: 455, y2: 1162 };              // botón Huir (dibujo boton_rojo.png)
+const ICONO_LADO = 256; // lado del dibujo del iconito que gira (efecto_sol.png)
 const PANEL = { y: 820, caja: { x1: 40, y1: 870, x2: 680, y2: 1050 } }; // panel de abajo (como LoM) y su recuadro con el mensaje
 // ventana de premios como la de LoM: cinta roja (cinta_titulo.png 1160x220), destello dorado atrás (destello_premio.png 512x512, si existe),
 // el casillero del premio en el medio y brillitos (brillo_miel.png) que titilan: [x, y, tamaño]
@@ -152,7 +153,7 @@ const peleando = E.fase === "vs" || E.fase === "pelea";
 [todos("TxtCODano"), todos("SprCOColmena"), todos("SprCOFondo")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
 ["TxtCOPeleaTitulo", "TxtCOReloj", "TxtCOPanel", "TxtCOPanelDif", "TxtCOPanelPremio", "TxtCOPanelCant", "TxtCOHuir", "TxtCOHuirNota",
   "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResDif", "TxtCOResCant", "TxtCOResCerrar",
-  "SprCOResDestello", "SprCOResBrillo", "SprCOResCinta", "SprCOPremio", "SprCOCasilla", "SprCOPanelOso", "SprCOBotonRojo", "SprCOPanel", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOResPremio"]
+  "SprCOResDestello", "SprCOResBrillo", "SprCOResCinta", "SprCOPremio", "SprCOCasilla", "SprCOPanelOso", "SprCOBotonRojo", "SprCOPanel", "SprCOPanelIcono", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOResPremio"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // el oso con sus cuadros (correr / revolear la miel); si todavía no cargaron, el dibujo quieto
@@ -273,7 +274,10 @@ const ponerOso = function (spr, t, corre) {
     const tpa = obj("TxtCOPanel"); U.mostrar(tpa, true);
     U.centrarEn(tpa, "¡El Oso Mielero se escapa con la miel!\n¡Pegale duro antes de que se acabe el tiempo!", 360, C.y1 + 52);
     // franja oscura que se desvanece a los costados, con la dificultad (como "Desafío Actual" de LoM)
-    const td = obj("TxtCOPanelDif"); U.mostrar(td, true); U.centrarEn(td, "Dificultad " + E.dif, 360, C.y1 + 128);
+    const td = obj("TxtCOPanelDif"); U.mostrar(td, true); U.centrarEn(td, "Desafío Actual", 376, C.y1 + 128);
+    // iconito que gira al lado del texto, como en LoM (provisorio: el sol de miel de efecto_sol.png)
+    const ic = obj("SprCOPanelIcono");
+    if (ic && td) { const a = td.getAABB(), lado = 36, esc = lado / ICONO_LADO; ubicar(ic, a.min[0] - lado - 8, C.y1 + 128 - lado / 2, esc); if (ic.setAngle) ic.setAngle((estado.tiempo || 0) * 120 % 360); }
     for (let k = 0; k < 24; k++) { const w = 150 - k * 5; U.rect(dp, 360 - w - 40, C.y1 + 110, 360 + w + 40, C.y1 + 146, "60;40;25", 8); }
   }
   const br = obj("SprCOBotonRojo");
