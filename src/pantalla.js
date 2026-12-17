@@ -1920,7 +1920,7 @@ if (sprPoder) {
     }
     if (tp) { U.centrarEn(tp, String(Math.ceil(pod.espera * (1 - carga) / (j.stats.energia || 1))), c.cx, cy); U.ponerColor(tp, "255;255;255"); }
   } else if (tp) U.texto(tp, "");
-  if (pod && carga >= 1 && !g.autoHabilidades) R(c.x1 - 4, c.y2 + 2, c.x2 + 4, c.y2 + 10, "255;235;90"); // listo: tocalo
+  // listo: se ve limpio, sin sombra ni segundos (nada por fuera del borde dorado, pedido de Agustin)
 }
 // Habilidades: "+" si el lugar está vacío (tocalo para equipar); si no, el ícono de la habilidad.
 // La carga se ve sobre el mismo ícono (pedido de Macarena): una sombra que se va despejando y los segundos que faltan.
@@ -1953,13 +1953,7 @@ if (sprPoder) {
           if (t && t.setCharacterSize && t.__tam !== 30) { t.__tam = 30; t.setCharacterSize(30); }
           U.centrarEn(t, String(faltan), h.cx, h.y1 + 40); U.ponerColor(t, "255;255;255");
         } else U.texto(t, "");
-        if (carga >= 1 && !g.autoHabilidades) { // lista: brillo amarillo redondo detrás del ícono para tocarla
-          const cy = h.y1 + 40, rad = 47;
-          for (let y = cy - rad; y < cy + rad; y += 3) {
-            const dy = Math.min(Math.abs(y - cy), Math.abs(y + 3 - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
-            R(h.cx - mitad, y, h.cx + mitad, y + 3, "255;235;90");
-          }
-        }
+        // lista: se ve limpia, sin sombra ni segundos (sin aro amarillo: Agustin no quiere nada por fuera del borde dorado)
         continue;
       }
     }
