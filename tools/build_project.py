@@ -10,7 +10,7 @@ Uso:  python tools/build_project.py
 - src/tienda.js    pantalla "Tienda"
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
-- src/mina.js      pantalla "Mina" (Mina de las Termitas)
+- src/mina.js      pantalla "Mina" (Mina de las Termitas: 2 cuevas al azar)
 - src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Infinito, jefe de vida infinita)
 - src/caza_oso.js pantalla "CazaOso" (mazmorra Caza del Oso Mielero: elegir dificultad y pelea de 30 s)
 - src/tesoro_termitas.js pantalla "TesoroTermitas" (mazmorra Tesoro de las Termitas: 5 jefes seguidos en 1:20)
@@ -48,7 +48,7 @@ CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso"
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
-CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
@@ -293,7 +293,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name in ("CazaOso", "TesoroTermitas"):  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
-    PELEA_EXTRAS = ("CazaOso", "TesoroTermitas", "JefeInfinito")  # con habilidades, poder y compañeros (src/pelea_extras.js)
+    PELEA_EXTRAS = ("CazaOso", "TesoroTermitas", "JefeInfinito", "Mina")  # con habilidades, poder y compañeros (src/pelea_extras.js)
     if name in PELEA_EXTRAS:  # sombra de espera encima de los íconos de habilidades
         objects.append(painter("DibujoPX"))
         instances.append(instance("DibujoPX", 0, 0, 9))
@@ -849,26 +849,43 @@ def main():
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
-    # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
+    # Mina de las Termitas (modo de Agustin, 17-dic: 2 cuevas al azar): se entra desde el Pueblo
+    def existe_m(f):
+        return os.path.exists(os.path.join(ARTE, f))
+    premios_mina = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("colmenas", "colmena.png"), ("ambar", "ambar.png")] if existe_m(f)]
+    iconos_items_mina = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    rivales_mina = [(n, f) for n, f in [("soldado", "jefe_soldado_termita.png"), ("rey", "jefe_rey_termita.png"), ("oso", "jefe_oso.png")] if existe_m(f)]
     mina = scene("Mina", [
-        ("TxtMinaTitulo", "Mina de las Termitas", 34, "255;225;120", True, "left", [fuera]),
-        ("TxtMinaAmbar", "0", 22, W, True, "left", [fuera]),
-        ("TxtMinaPiquetas", "0/0", 22, W, True, "left", [fuera]),
-        ("TxtMinaProxima", "", 16, "200;255;160", True, "left", [fuera]),
-        ("TxtMinaMetros", "0 m", 24, W, True, "left", [fuera]),
-        ("TxtMinaAuto", "", 18, W, True, "center", [fuera]),
-        ("TxtMinaHerr", "0", 22, W, True, "left", [fuera] * 3),
+        ("TxtMinaTitulo", "Mina de las Termitas", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaVida", "100 %", 20, W, True, "left", [fuera]),
+        ("TxtMinaPicos", "15/15", 24, W, True, "left", [fuera]),
+        ("TxtMinaAmbar", "0", 24, W, True, "left", [fuera]),
+        ("TxtMinaCueva", "?", 90, "255;225;120", True, "left", [fuera] * 2),
+        ("TxtMinaMsg", "", 26, W, True, "center", [fuera]),
+        ("TxtMinaDano", "", 30, W, True, "left", [fuera] * 14),
+        ("TxtMinaListaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaLista", "", 22, "90;55;30", True, "left", [fuera] * 4),
+        ("TxtMinaListaInfo", "", 16, "110;75;45", True, "left", [fuera] * 4),
+        ("TxtMinaDecidir", "", 24, W, True, "center", [fuera]),
+        ("TxtMinaBoton", "", 34, W, True, "left", [fuera] * 2),
         ("TxtMinaAviso", "", 22, "255;240;200", True, "left", [fuera]),
-    ], {"TxtMinaAviso"}, "mina.js",
-        "PANTALLA MINA DE LAS TERMITAS (como la mina de Legend of Mushroom): se cavan bloques con piqueta, taladro o dinamita\n"
-        "y se junta ámbar para el Centro de Tecnología. Números en las hojas Mina y Parametros.",
-        sprites=[("SprFondoMina", [("fondo", "fondo_mina.jpg")], 0, 0, 0),
-                 ("SprMinaBloque", [(f"b{k:02d}", f"mina_bloque_{k:02d}.png") for k in range(1, 6)], *fuera, 2, 36),
-                 ("SprMinaAmbar", [("ambar", "ambar.png")], *fuera, 5),
-                 ("SprMinaPiquetaChica", [("piqueta", "mina_piqueta.png")], *fuera, 5),
-                 ("SprMinaTaladro", [("taladro", "mina_taladro.png")], *fuera, 5),
-                 ("SprMinaPiqueta", [("piqueta", "mina_piqueta.png")], *fuera, 5),
-                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")], *fuera, 5)])
+        ("TxtMinaResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaResTexto", "", 24, W, True, "center", [fuera]),
+        ("TxtMinaResCant", "0", 20, W, True, "left", [fuera] * 6),
+        ("TxtMinaResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
+    ], {"TxtMinaDecidir", "TxtMinaBoton", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
+        "PANTALLA MINA DE LAS TERMITAS (modo de Agustin): elegís 1 de 2 cuevas; adentro sale al azar un Soldado Termita,\n"
+        "una mena, el Rey Termita o el Oso Mielero. Vida y picos por día. Números en la hoja Mina.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprMinaFondo", [("dentro", "fondo_termitero.jpg")], *fuera, 0),  # adentro del termitero (dibujo de Agustin)
+                 ("SprMinaFlecha", [("flecha", "flecha_mejora.png")], *fuera, 5, 2),  # las flechas verdes del dibujo de Agustin
+                 ("SprMinaRival", rivales_mina + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
+                 ("SprMinaAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
+                 ("SprMinaTiro", tiros_basicos(), *fuera, 7),
+                 ("SprMinaLista", rivales_mina, *fuera, 5, 4),
+                 ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
+                 ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprMinaPremio", premios_mina + iconos_items_mina, *fuera, 56, 6)])
 
     # Centro de Tecnología de la Reina Abeja (como el de LoM): se entra desde el Pueblo
     tecnologia = scene("Tecnologia", [

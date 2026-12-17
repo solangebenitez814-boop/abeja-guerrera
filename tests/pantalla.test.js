@@ -733,28 +733,37 @@ tocar("BtnReiniciar"); frame();
   tocarEn(468, 1052);
   check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Estatua"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
   check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 2, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
-  { // Mina de las Termitas
+  { // Mina de las Termitas (modo de Agustin: 2 cuevas al azar)
     const jm = global.gdjs.abeja.estado.juego, mm = jm.mina();
     tocarEn(152, 462); frame();
-    check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPiquetas")), "el cartel de la mina abre la Mina: piquetas " + txt("TxtMinaPiquetas"));
-    check(actual.objetos.TxtMinaHerr.map((o) => o.texto).join(",") === "3," + mm.piquetas + ",3", "herramientas: taladro, piqueta y dinamita con su cantidad");
-    tocarEn(60, 460);
-    check(txt("TxtMinaAviso").includes("abierto"), "tocar la entrada abierta avisa: " + txt("TxtMinaAviso"));
-    const pq = mm.piquetas; let b = jm.minaElegir();
-    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
-    check(mm.piquetas === pq - 1, "tocar un bloque lo golpea con la piqueta (gasta 1)");
-    tocarEn(200, 1200); b = jm.minaElegir(); const td = mm.taladros;
-    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
-    check(mm.taladros <= td && mm.metros > 0, "con el taladro rompe para abajo: " + txt("TxtMinaMetros")); // (un cofre puede devolver un taladro)
-    tocarEn(620, 330);
-    check(mm.auto && txt("TxtMinaAuto").includes("ON"), "Excavación automática se prende");
-    const a = mm.ambar; for (let k = 0; k < 60; k++) frame();
-    check(mm.ambar > a, "y cava sola: ámbar " + txt("TxtMinaAmbar"));
-    tocarEn(620, 330);
-    check(!mm.auto, "y se apaga");
-    mm.ambar = 100000;
-    tocarEn(650, 1207); frame();
-    check(actual.nombre === "Pueblo", "la puerta roja vuelve al Pueblo");
+    check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPicos")) && txt("TxtMinaVida") === "100 %", "el cartel de la mina abre la Mina: picos " + txt("TxtMinaPicos") + ", vida " + txt("TxtMinaVida"));
+    check(actual.objetos.TxtMinaCueva.every((o) => !o.oculto && o.texto === "?") && txt("TxtMinaMsg") === "Elegí una cueva", "2 cuevas tapadas con ?");
+    check(actual.objetos.TxtMinaLista.map((o) => o.texto.split("   ")[0]).join(",") === "Soldado Termita,Mena de ámbar,Rey Termita,Oso Mielero", "abajo la lista de lo que puede salir");
+    // la mena: se pica sola y da ámbar
+    mm.cuevas = ["mena", "soldado"]; const pq = mm.picos, a0 = mm.ambar;
+    tocarEn(190, 430);
+    check(mm.elegida === 0, "tocar la cueva de la izquierda la elige");
+    for (let k = 0; k < 900 && !(gdjs.abeja.estado.minaE.fase === "premio"); k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pq - 1 && mm.ambar > a0 && txt("TxtMinaResTexto").includes("Soldado Termita"), "la mena se pica: +" + (mm.ambar - a0) + " ámbar, gasta 1 pico y dice qué había en la otra cueva");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.elegida === -1, "tocar cierra el cartel y salen 2 cuevas nuevas");
+    // el soldado: primero Pelear o Huir
+    mm.cuevas = ["mena", "soldado"]; tocarEn(530, 430);
+    for (let k = 0; k < 60; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "decidir" && !oculto("TxtMinaDecidir") && actual.objetos.TxtMinaBoton.map((o) => o.texto).join(",") === "Pelear,Huir", "antes de pelear: Pelear o Huir");
+    const vida0 = mm.vida; tocarEn(520, 1105); frame();
+    check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.vida === vida0 && mm.elegida === -1, "Huir no cuesta nada");
+    mm.cuevas = ["soldado", "mena"]; tocarEn(190, 430); for (let k = 0; k < 60; k++) frame();
+    const o0 = jm.guardado.oro; tocarEn(200, 1105);
+    for (let k = 0; k < 1500 && gdjs.abeja.estado.minaE.fase !== "premio"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && Math.abs(mm.vida - (vida0 - 0.25)) < 1e-9 && jm.guardado.oro > o0, "Pelear: se le gana al Soldado Termita, da oro y quita un cuarto de la vida");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    check(txt("TxtMinaVida") === Math.round(mm.vida * 100) + " %", "la vida de arriba baja: " + txt("TxtMinaVida"));
+    mm.vida = 0; frame();
+    check(txt("TxtMinaMsg").includes("se terminó") && actual.objetos.TxtMinaCueva.every((o) => o.oculto), "sin vida: por hoy se terminó la mina");
+    mm.ambar = 100000; mm.vida = 1;
+    tocarEn(668, 52); frame();
+    check(actual.nombre === "Pueblo", "la X vuelve al Pueblo");
   }
   { // Centro de Tecnología de la Reina Abeja
     const jm = global.gdjs.abeja.estado.juego, T = jm.TECNOLOGIA;

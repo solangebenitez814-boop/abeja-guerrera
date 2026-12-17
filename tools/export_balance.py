@@ -84,12 +84,7 @@ PARAMS = [
     ("Nivel desde el que la experiencia crece de a poco", "experienciaQuiebre", "Hasta acá cada nivel pide un % más; después, en línea recta"),
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
     ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
-    ("Piquetas máximas de la mina", "piquetasMaximas", "Mina de las Termitas"),
-    ("Minutos por piqueta", "minutosPorPiqueta", "Se recarga 1 cada tantos minutos"),
-    ("Piquetas por jefe", "piquetasJefe", ""),
-    ("Taladros iniciales", "taladrosIniciales", "Rompe 4 bloques para abajo"),
-    ("Dinamitas iniciales", "dinamitasIniciales", "Rompe 3x3 bloques"),
-    ("Diamantes de un cofre de la mina", "diamantesCofre", ""),
+    ("Picos por día de la mina", "picosPorDia", "Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)"),
     ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
@@ -338,17 +333,26 @@ def main(xlsx_path):
             evento.append({"texto": texto, "etapa": etapa, "premio": r[4], "premioCantidad": num(r[5])})
     table("eventoApertura", "Evento de apertura: superar etapas da premios (como LoM)", "Evento apertura",
           "texto, n° de etapa a superar (Normal 2-5 = 15, Medio 2-10 = 120…), premio y cuánto", evento)
-    # Mina de las Termitas (como la mina de LoM): bloques
+    # Mina de las Termitas (modo de Agustin, 17-dic): 2 cuevas y en cada una una opción al azar
+    rnombres = [x["nombre"] for x in gacha]
     mina = []
     for r in wb["Mina"].iter_rows(min_row=2, values_only=True):
         if not isinstance(r[0], int):
             break
-        mina.append({"nombre": r[1], "golpes": num(r[2]), "ambar": num(r[3]), "prob0": num(r[4]), "prob500": num(r[5])})
-    for k in ("prob0", "prob500"):
-        if abs(sum(b[k] for b in mina) - 1) > 1e-6:
-            sys.exit(f"Mina: la columna de probabilidad ({k}) no suma 100 %")
-    table("mina", "Mina de las Termitas: bloques (como la mina de LoM)", "Mina",
-          "bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m", mina)
+        rar = []
+        for v in (r[11], r[12]):
+            if v and v not in rnombres:
+                sys.exit(f"Mina: la rareza '{v}' de {r[1]} no existe ({', '.join(rnombres)})")
+            rar.append(rnombres.index(v) if v else 0)
+        mina.append({"nombre": r[1], "codigo": r[2], "prob": num(r[3]), "oro": num(r[4] or 0), "ambar": num(r[5] or 0), "colmenas": num(r[6] or 0),
+                     "vida": num(r[7] or 0), "picos": num(r[8] or 0), "companeros": num(r[9] or 0), "habilidades": num(r[10] or 0),
+                     "rarezaMin": rar[0], "rarezaMax": rar[1], "segundos": num(r[13] or 1)})
+    if abs(sum(b["prob"] for b in mina) - 1) > 1e-6:
+        sys.exit("Mina: la columna Probabilidad no suma 100 %")
+    if sorted(b["codigo"] for b in mina) != ["mena", "oso", "rey", "soldado"]:
+        sys.exit("Mina: los códigos tienen que ser soldado, mena, rey y oso")
+    table("mina", "Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin)", "Mina",
+          "opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), segundos de pelea", mina)
     # Centro de Tecnología de la Reina Abeja (como el de LoM): un árbol largo de mejoras
     codigos = {a["codigo"] for a in atrs} | {"piquetasMax", "ambarExtra", "piquetaVelocidad", "oroExtra", "hpBasica", "atkBasica", "defBasica", "velInvestigacion", "velCompaneros", "offlineExtra", "offlineHoras"}
     tec = []

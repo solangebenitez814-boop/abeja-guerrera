@@ -71,12 +71,7 @@ gdjs.abeja.BALANCE = {
     experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
-    piquetasMaximas: 100,  // Mina de las Termitas
-    minutosPorPiqueta: 3,  // Se recarga 1 cada tantos minutos
-    piquetasJefe: 2,
-    taladrosIniciales: 3,  // Rompe 4 bloques para abajo
-    dinamitasIniciales: 3,  // Rompe 3x3 bloques
-    diamantesCofre: 20,
+    picosPorDia: 15,  // Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
     jefeInfSegundos: 30,
     jefeInfVida: 300,
@@ -547,14 +542,13 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Infinito 7-10 (2.ª vuelta)", "etapa": 1070, "premio": "ticketsHabilidad", "premioCantidad": 90},
     {"texto": "Superar Infinito 10-10 (2.ª vuelta)", "etapa": 1100, "premio": "ticketsCompanero", "premioCantidad": 90},
   ],
-  // ---- Mina de las Termitas: bloques (como la mina de LoM) (hoja Mina) ----
-  // bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m
+  // ---- Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin) (hoja Mina) ----
+  // opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), segundos de pelea
   mina: [
-    {"nombre": "Tierra", "golpes": 1, "ambar": 1, "prob0": 0.6, "prob500": 0.3},
-    {"nombre": "Piedra", "golpes": 2, "ambar": 2, "prob0": 0.25, "prob500": 0.35},
-    {"nombre": "Roca dura", "golpes": 3, "ambar": 4, "prob0": 0.05, "prob500": 0.22},
-    {"nombre": "Veta de ámbar", "golpes": 1, "ambar": 25, "prob0": 0.08, "prob500": 0.1},
-    {"nombre": "Cofre", "golpes": 1, "ambar": 0, "prob0": 0.02, "prob500": 0.03},
+    {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.3, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "segundos": 5},
+    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.6, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 1, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "segundos": 2.5},
+    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.08, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "segundos": 8},
+    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.02, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "segundos": 8},
   ],
   // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
   // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)
@@ -562,7 +556,7 @@ gdjs.abeja.BALANCE = {
     {"n": 1, "nombre": "Mil Patitas", "codigo": "bonusVelocidad", "valor": 0.15, "niveles": 1, "costo": 40, "crecimiento": 0.25, "minutos": 2, "pide": [], "fila": 0, "x": 360, "efecto": "Mil Brazos: Vel. ATK +15%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 2, "nombre": "Turnos de Obreras", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 2, "costo": 46, "crecimiento": 0.25, "minutos": 2, "pide": [1], "fila": 1, "x": 470, "efecto": "Legislación Laboral: Vel. obtención piqueta +20%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 3, "nombre": "Recetas de Miel", "codigo": "hpBasica", "valor": 0.2, "niveles": 5, "costo": 53, "crecimiento": 0.25, "minutos": 3, "pide": [1], "fila": 1, "x": 250, "efecto": "Mejora de Recetas: Vida básica +100%", "sumaCosto": 0, "sumaMinutos": 0},
-    {"n": 4, "nombre": "Depósito de Cera", "codigo": "piquetasMax", "valor": 5, "niveles": 2, "costo": 61, "crecimiento": 0.25, "minutos": 4, "pide": [2], "fila": 2, "x": 580, "efecto": "Ampliar Almacenes: Límite máximo de piquetas +10", "sumaCosto": 0, "sumaMinutos": 0},
+    {"n": 4, "nombre": "Depósito de Cera", "codigo": "piquetasMax", "valor": 1, "niveles": 2, "costo": 61, "crecimiento": 0.25, "minutos": 4, "pide": [2], "fila": 2, "x": 580, "efecto": "Ampliar Almacenes: Límite máximo de piquetas +10", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 5, "nombre": "Aguijón Afilado", "codigo": "atkBasica", "valor": 0.2, "niveles": 5, "costo": 70, "crecimiento": 0.25, "minutos": 5, "pide": [3], "fila": 2, "x": 140, "efecto": "Hongo Caníbal: Ataque básico +100%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 6, "nombre": "Caparazón de Cera", "codigo": "defBasica", "valor": 0.2, "niveles": 5, "costo": 80, "crecimiento": 0.25, "minutos": 6, "pide": [3], "fila": 2, "x": 360, "efecto": "Prueba de Dureza: Defensa básica +100%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 7, "nombre": "Doma de Bichos", "codigo": "atributo", "valor": 0.15, "niveles": 1, "costo": 93, "crecimiento": 0.25, "minutos": 8, "pide": [5, 6], "fila": 3, "x": 360, "efecto": "Doma de Bestias: Daño comp. +15%", "sumaCosto": 0, "sumaMinutos": 0},
@@ -577,7 +571,7 @@ gdjs.abeja.BALANCE = {
     {"n": 16, "nombre": "Siesta en la Flor", "codigo": "offlineExtra", "valor": 0.2, "niveles": 1, "costo": 325, "crecimiento": 0.25, "minutos": 57, "pide": [15], "fila": 8, "x": 580, "efecto": "Plan de Vacaciones: Recompensas en modo desconectado +20%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 17, "nombre": "Zumbido Universal", "codigo": "defBasica", "valor": 3, "niveles": 10, "costo": 374, "crecimiento": 0.25, "minutos": 71, "pide": [15], "fila": 8, "x": 360, "efecto": "Palabras Universales: Defensa básica +3000%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 18, "nombre": "Mordida de Mandíbula", "codigo": "atkBasica", "valor": 3, "niveles": 10, "costo": 430, "crecimiento": 0.25, "minutos": 89, "pide": [15], "fila": 8, "x": 140, "efecto": "Prueba de Mordedura: Ataque básico +3000%", "sumaCosto": 0, "sumaMinutos": 0},
-    {"n": 19, "nombre": "Bolsa de Polen", "codigo": "piquetasMax", "valor": 6, "niveles": 5, "costo": 495, "crecimiento": 0.25, "minutos": 111, "pide": [16], "fila": 9, "x": 580, "efecto": "Bolsa Ilimitada: Límite máximo de piquetas +30", "sumaCosto": 0, "sumaMinutos": 0},
+    {"n": 19, "nombre": "Bolsa de Polen", "codigo": "piquetasMax", "valor": 1, "niveles": 5, "costo": 495, "crecimiento": 0.25, "minutos": 111, "pide": [16], "fila": 9, "x": 580, "efecto": "Bolsa Ilimitada: Límite máximo de piquetas +30", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 20, "nombre": "Trabajo por Turnos", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 5, "costo": 569, "crecimiento": 0.25, "minutos": 139, "pide": [16, 17], "fila": 9, "x": 360, "efecto": "Trabajo por Turnos: Vel. obtención piqueta +50%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 21, "nombre": "Sinergia", "codigo": "atributo", "valor": 0.3, "niveles": 1, "costo": 655, "crecimiento": 0.25, "minutos": 173, "pide": [17, 18], "fila": 9, "x": 140, "efecto": "Sinergia: Daño comp. +30%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 22, "nombre": "Prospección de Vetas", "codigo": "ambarExtra", "valor": 0.15, "niveles": 10, "costo": 753, "crecimiento": 0.25, "minutos": 217, "pide": [19], "fila": 10, "x": 580, "efecto": "Prospección de Vetas: Cantidad de mineral en la mina +150%", "sumaCosto": 0, "sumaMinutos": 0},
