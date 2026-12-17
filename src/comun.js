@@ -251,6 +251,16 @@ gdjs.abeja.ui = {
     const xy = rs.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
     return { x: xy[0], y: xy[1] };
   },
+  // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.
+  // Devuelve true si lo dibujó. Si se pasa el texto "X" viejo, lo deja invisible (sigue sirviendo para el toque).
+  cerrarX: function (escena, cx, cy, lado, textoX) {
+    const s = escena.getObjects("SprCerrar")[0];
+    if (!s) return false;
+    s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);
+    if (textoX && textoX.setOpacity) textoX.setOpacity(0);
+    return true;
+  },
+  ocultarCerrarX: function (escena) { const s = escena.getObjects("SprCerrar")[0]; if (s) s.hide(true); },
   tocado: function (toque, o) {
     if (!toque || !o || o.isHidden()) return false;
     const c = gdjs.abeja.ui.caja(o, 14);

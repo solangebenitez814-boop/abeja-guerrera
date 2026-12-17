@@ -172,14 +172,20 @@ U.centrarEn(obj("TxtTecTitulo"), "Centro de Tecnología de la Reina Abeja", 360,
   else if (!t || j.nivelTec(t) >= t.niveles) { texto = "MAX"; activo = false; }
   else if (!j.tecAbierta(t)) { texto = "Bloqueada"; activo = false; }
   else { const costo = j.costoTec(t); texto = "Mejorar\n" + f(costo) + " ámbar"; activo = m.ambar >= costo; }
-  R(b.x1, b.y1, b.x2, b.y2, "90;60;20"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? "245;180;40" : "150;150;150");
-  R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, activo ? "255;215;110" : "180;180;180");
+  const sb = obj("SprTecBoton"); // el botón dibujado de siempre: verde si se puede, gris si no
+  if (sb) { U.mostrar(sb, true); sb.setAnimationName(activo ? "verde" : "gris"); sb.setScale((b.x2 - b.x1) / 320); sb.setX(b.x1); sb.setY((b.y1 + b.y2) / 2 - 64 * (b.x2 - b.x1) / 320); }
+  else {
+    R(b.x1, b.y1, b.x2, b.y2, "90;60;20"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? "245;180;40" : "150;150;150");
+    R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, activo ? "255;215;110" : "180;180;180");
+  }
   U.centrarEn(obj("TxtTecBoton"), texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
   // salir (puerta roja, como LoM)
   const c = SALIR, cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;
-  circulo(cx, cy, 46, "120;20;20"); circulo(cx, cy, 41, "220;60;50");
-  R(cx - 22, cy - 22, cx + 4, cy + 22, "255;255;255"); R(cx - 16, cy - 16, cx - 2, cy + 16, "220;60;50");
-  R(cx - 4, cy - 5, cx + 18, cy + 5, "255;255;255"); R(cx + 14, cy - 12, cx + 22, cy + 12, "255;255;255");
+  if (!U.cerrarX(runtimeScene, cx, cy, 92)) { // salir: la X de las ventanas (dibujo)
+    circulo(cx, cy, 46, "120;20;20"); circulo(cx, cy, 41, "220;60;50");
+    R(cx - 22, cy - 22, cx + 4, cy + 22, "255;255;255"); R(cx - 16, cy - 16, cx - 2, cy + 16, "220;60;50");
+    R(cx - 4, cy - 5, cx + 18, cy + 5, "255;255;255"); R(cx + 14, cy - 12, cx + 22, cy + 12, "255;255;255");
+  }
 }
 // ---------- Aviso (se borra solo a los 2,5 segundos) ----------
 {

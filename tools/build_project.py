@@ -293,6 +293,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
+    sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -864,6 +865,7 @@ def main():
         "con ámbar de la mina y suben la ficha de la abeja. Números en la hoja Tecnologia.",
         sprites=[("SprFondoTec", [("fondo", "fondo_tecnologia.jpg")], 0, 0, 0),
                  ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprTecBoton", [("verde", "boton_verde.png"), ("gris", "boton_gris.png")], *fuera, 5),  # Mejorar (dibujo verde o gris)
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
     # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
@@ -917,6 +919,11 @@ def main():
                  ("SprJIPremio", premios_ji, *fuera, 5, 6),
                  ("SprJIBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprJIBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
+                 ("SprJIBotonGris", [("gris", "boton_gris.png")], *fuera, 5, 2),   # Superar / Desafío sin intentos
+                 ("SprJIBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 5),     # Huir
+                 ("SprJIRelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
+                 ("SprJIRelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
+                 ("SprJIRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprJIVs", [("vs", "letras_vs.png")], *fuera, 55),
                  ("SprJIResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprJIResPremio", premios_ji, *fuera, 56, 6),

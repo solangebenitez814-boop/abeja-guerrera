@@ -148,4 +148,5 @@ for (let i = ZONAS.length; i < textos.length; i++) U.mostrar(textos[i], false);
 // título con la dificultad, y la X para volver (no durante el viaje)
 U.centrarEn(obj("TxtMapaTitulo"), "Mapa · " + MAPA[Math.min(dificultad, MAPA.length - 1)], 360, 34);
 U.mostrar(btnVolver, !V);
-if (!V) { U.centrarEn(btnVolver, "X", 682, 34); U.fondoBoton(pintor, btnVolver, true, "255;209;26"); }
+if (!V) { U.centrarEn(btnVolver, "X", 682, 34); if (!U.cerrarX(runtimeScene, 682, 34, 60, btnVolver)) U.fondoBoton(pintor, btnVolver, true, "255;209;26"); }
+else U.ocultarCerrarX(runtimeScene);

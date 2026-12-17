@@ -130,7 +130,7 @@ const iconosRes = todos("SprJIResPremio"), cantsRes = todos("TxtJIResCant");
 ["TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIRecompensas", "TxtJISegun", "TxtJIBoton", "TxtJIIntentos", "TxtJINota", "TxtJIAviso",
   "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel", "TxtJIDanoTotal", "TxtJIMejor", "TxtJIPremiosAhora", "TxtJIHuir", "TxtJIHuirNota",
   "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton",
-  "SprFondoMadera", "SprJIFondo", "SprJICuadro", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIInfo", "SprNotBoton"]
+  "SprFondoMadera", "SprJIFondo", "SprJICuadro", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIBotonGris", "SprJIBotonRojo", "SprJIRelojJefe", "SprJIRelojBarra", "SprJIRelojRelleno", "SprCerrar", "SprJIInfo", "SprNotBoton"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // Fila de premios: ícono (si hay dibujo) sobre una casilla de color, y la cantidad abajo a la derecha
@@ -188,8 +188,9 @@ if (!peleando) {
   const ts = obj("TxtJISegun"); U.mostrar(ts, true); U.centrarEn(ts, "(según el nivel del jefe: Nv. " + nivelPremios + ")", 360, 780);
   filaPremios(j.jefeInfPremios(nivelPremios), 66, FILA_PREMIOS, 100, 88, iconos, cants, pintor);
   // botones Superar y Desafío (con los intentos que quedan)
-  const botones = todos("TxtJIBoton");
+  const botones = todos("TxtJIBoton"), gris = todos("SprJIBotonGris");
   const boton = function (b, spr, activo, color, texto, k) {
+    if (!activo && gris[k]) spr = gris[k], activo = true; // sin intentos: el mismo botón dibujado, en gris (boton_gris.png)
     if (spr && activo) ubicar(spr, b.x1, b.y1, (b.x2 - b.x1) / 320);
     else { R(b.x1, b.y1, b.x2, b.y2, activo ? "40;60;30" : "60;60;60"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? color : "140;140;140"); }
     const t = botones[k]; U.mostrar(t, true); U.centrarEn(t, texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
@@ -201,8 +202,8 @@ if (!peleando) {
   const tno = obj("TxtJINota"); U.mostrar(tno, true);
   U.centrarEn(tno, "Superar da los premios de tu daño más alto sin pelear.\nIntentos de hoy: " + X.intentos + "/" + (P.jefeInfIntentos || 2) + " (se reponen a la medianoche)", 360, 1062);
   // X para cerrar (vuelve a la pelea)
-  circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, "90;20;15"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, "215;60;45");
-  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, "255;255;255"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, "255;255;255"); }
+  if (!U.cerrarX(runtimeScene, CERRAR.x, CERRAR.y, CERRAR.r * 2 + 4)) { circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, "90;20;15"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, "215;60;45");
+  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, "255;255;255"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, "255;255;255"); } }
   // aviso (se borra solo a los 3 segundos)
   const av = obj("TxtJIAviso");
   if (av && E.aviso) { U.mostrar(av, true); U.centrarEn(av, E.aviso, 360, 575); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 190); }
@@ -269,9 +270,20 @@ if (!peleando) {
   R(150, 18, 570, 62, "60;35;20", 220);
   const tp = obj("TxtJIPeleaTitulo"); U.mostrar(tp, true); U.centrarEn(tp, "Desafío del " + NOMBRE, 360, 40);
   const resta = E.fase === "vs" ? SEGUNDOS : Math.max(0, SEGUNDOS - E.t);
-  R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
-  circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
-  const trj = obj("TxtJIReloj"); U.mostrar(trj, true); U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  const trj = obj("TxtJIReloj"); U.mostrar(trj, true);
+  const rlj = obj("SprJIRelojJefe"), rba = obj("SprJIRelojBarra"), rre = obj("SprJIRelojRelleno");
+  if (rlj && rba && rre) { // los mismos dibujos del reloj del jefe de la pantalla Juego (reloj de arena + barra de madera), como en la Caza del Oso
+    const s = 0.9, x0 = 224, y0 = 70; // la barra mide 358x55 en el dibujo
+    ubicar(rlj, x0 - 56 * s, y0 - 20 * s, s / 2); ubicar(rba, x0, y0, s);
+    const paso = Math.ceil(20 * resta / SEGUNDOS), an = (resta < 10 ? "r" : "c") + String(Math.max(1, paso)).padStart(2, "0");
+    ubicar(rre, x0 + 13 * s, y0 + 11 * s, s); U.mostrar(rre, paso > 0);
+    if (rre.__anim !== an) { rre.__anim = an; rre.setAnimationName(an); }
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), x0 + 180 * s, y0 + 26 * s);
+  } else {
+    R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
+    circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  }
   const nv = j.jefeInfNivel(E.dano);
   if (nv.nivel !== E.nivelVisto) { E.nivelVisto = nv.nivel; E.vista = 0; } // subió de nivel: barra nueva
   E.vista = E.vista + (nv.barra - E.vista) * Math.min(1, dt * 6);       // la parte amarilla baja más despacio
@@ -334,7 +346,9 @@ if (!peleando) {
   const tm = obj("TxtJIMejor"); U.mostrar(tm, true); U.centrarEn(tm, "Daño más alto: " + f(Math.max(X.mejorDano || 0, 0)), 360, 916);
   const tpa = obj("TxtJIPremiosAhora"); U.mostrar(tpa, true); U.centrarEn(tpa, "Premios del Nv. " + nv.nivel + " (los ganás al terminar)", 360, 960);
   filaPremios(j.jefeInfPremios(nv.nivel), 66, 990, 100, 88, iconos, cants, pintor);
-  R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75");
+  const br = obj("SprJIBotonRojo"); // el botón rojo dibujado (el mismo de la Caza del Oso)
+  if (br) ubicar(br, HUIR.x1 - 12, HUIR.y1 - 14, (HUIR.x2 - HUIR.x1 + 24) / 320);
+  else { R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75"); }
   const th = obj("TxtJIHuir"); U.mostrar(th, true); U.centrarEn(th, "Huir", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);
   const thn = obj("TxtJIHuirNota"); U.mostrar(thn, true); U.centrarEn(thn, "Si huís no se gasta el intento, pero tampoco recibís premios", 360, 1246);
 }

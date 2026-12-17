@@ -165,4 +165,4 @@ if (pedActual && !hayActual) U.mostrar(pedActual, false);
 for (let i = T.pj.length; i < skins.length; i++) U.mostrar(skins[i], false);
 
 U.centrarEn(btnVolver, "X", 682, 34); // arriba a la derecha (abajo está la última fila del árbol)
-U.fondoBoton(pintor, btnVolver, true, "255;209;26");
+if (!U.cerrarX(runtimeScene, 682, 34, 60, btnVolver)) U.fondoBoton(pintor, btnVolver, true, "255;209;26");

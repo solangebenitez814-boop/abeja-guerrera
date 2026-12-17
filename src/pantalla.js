@@ -2711,6 +2711,7 @@ if (eligiendo) {
   }
   // ---- ventana ----
   ["TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX"].forEach(function (n) { U.mostrar(obj(n), ver); });
+  if (!ver) U.ocultarCerrarX(runtimeScene);
   [titulos, barras, cantidades, estados].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
   estado.evtFilas = [];
   if (ver) {
@@ -2728,8 +2729,8 @@ if (eligiendo) {
     U.centrarEn(obj("TxtEvtReloj"), "Termina en " + d + "d " + h + "h " + mi + "m " + se + "s", cx, V.y1 + 112);
     // botón cerrar
     const C = EVT.cerrar, ccx = (C.x1 + C.x2) / 2, ccy = (C.y1 + C.y2) / 2;
-    circulo(encima, ccx, ccy, 30, "95;45;20"); circulo(encima, ccx, ccy, 26, "220;60;45");
-    U.centrarEn(obj("TxtEvtX"), "X", ccx, ccy);
+    if (U.cerrarX(runtimeScene, ccx, ccy, 72)) U.mostrar(obj("TxtEvtX"), false); // la X dibujada de las ventanas
+    else { circulo(encima, ccx, ccy, 30, "95;45;20"); circulo(encima, ccx, ccy, 26, "220;60;45"); U.centrarEn(obj("TxtEvtX"), "X", ccx, ccy); }
     // filas: listas para reclamar, después las que faltan, al final las cobradas
     const orden = [];
     ["listo", "falta", "cobrado"].forEach(function (e) { for (let i = 0; i < j.eventoApertura.length; i++) if (j.estadoEvento(i) === e) orden.push(i); });

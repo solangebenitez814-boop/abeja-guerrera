@@ -20065,10 +20065,26 @@
         "userAdded": true
       },
       {
+        "file": "arte/boton_cerrar.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/boton_cerrar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/boton_desafiar.png",
         "kind": "image",
         "metadata": "",
         "name": "arte/boton_desafiar.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/boton_gris.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/boton_gris.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -32549,6 +32565,21 @@
           "x": 56,
           "y": 720,
           "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -99290,6 +99321,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -102897,6 +102971,9 @@
             "objectName": "SprIcono"
           },
           {
+            "objectName": "SprCerrar"
+          },
+          {
             "objectName": "TxtAvatarNivel"
           },
           {
@@ -105915,6 +105992,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -108674,6 +108761,7 @@
             "  }",
             "  // ---- ventana ----",
             "  [\"TxtEvtTitulo\", \"TxtEvtSub\", \"TxtEvtReloj\", \"TxtEvtX\"].forEach(function (n) { U.mostrar(obj(n), ver); });",
+            "  if (!ver) U.ocultarCerrarX(runtimeScene);",
             "  [titulos, barras, cantidades, estados].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });",
             "  estado.evtFilas = [];",
             "  if (ver) {",
@@ -108691,8 +108779,8 @@
             "    U.centrarEn(obj(\"TxtEvtReloj\"), \"Termina en \" + d + \"d \" + h + \"h \" + mi + \"m \" + se + \"s\", cx, V.y1 + 112);",
             "    // botón cerrar",
             "    const C = EVT.cerrar, ccx = (C.x1 + C.x2) / 2, ccy = (C.y1 + C.y2) / 2;",
-            "    circulo(encima, ccx, ccy, 30, \"95;45;20\"); circulo(encima, ccx, ccy, 26, \"220;60;45\");",
-            "    U.centrarEn(obj(\"TxtEvtX\"), \"X\", ccx, ccy);",
+            "    if (U.cerrarX(runtimeScene, ccx, ccy, 72)) U.mostrar(obj(\"TxtEvtX\"), false); // la X dibujada de las ventanas",
+            "    else { circulo(encima, ccx, ccy, 30, \"95;45;20\"); circulo(encima, ccx, ccy, 26, \"220;60;45\"); U.centrarEn(obj(\"TxtEvtX\"), \"X\", ccx, ccy); }",
             "    // filas: listas para reclamar, después las que faltan, al final las cobradas",
             "    const orden = [];",
             "    [\"listo\", \"falta\", \"cobrado\"].forEach(function (e) { for (let i = 0; i < j.eventoApertura.length; i++) if (j.estadoEvento(i) === e) orden.push(i); });",
@@ -112919,6 +113007,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -126702,6 +126805,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -128849,6 +128995,9 @@
           },
           {
             "objectName": "SprCDVerde"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtTitulo"
@@ -131779,6 +131928,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -135102,6 +135261,21 @@
           "x": 450,
           "y": 1215,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -141605,6 +141779,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -143006,6 +143223,9 @@
           },
           {
             "objectName": "SprNavPueblo"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtTitulo"
@@ -145885,6 +146105,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -147378,6 +147608,21 @@
           "x": 450,
           "y": 1215,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -152372,6 +152617,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -153420,6 +153708,9 @@
           },
           {
             "objectName": "SprNavPueblo"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtMonedaNombre"
@@ -156275,6 +156566,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -160233,6 +160534,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtEvoNivel",
           "persistentUuid": "997db56d-4cbc-5d56-ba37-fef69659f7cc",
           "width": 0,
@@ -162901,6 +163217,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -163062,6 +163421,9 @@
           },
           {
             "objectName": "SprEvoCandado"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtEvoNivel"
@@ -165857,6 +166219,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -166070,7 +166442,7 @@
             "for (let i = T.pj.length; i < skins.length; i++) U.mostrar(skins[i], false);",
             "",
             "U.centrarEn(btnVolver, \"X\", 682, 34); // arriba a la derecha (abajo está la última fila del árbol)",
-            "U.fondoBoton(pintor, btnVolver, true, \"255;209;26\");"
+            "if (!U.cerrarX(runtimeScene, 682, 34, 60, btnVolver)) U.fondoBoton(pintor, btnVolver, true, \"255;209;26\");"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -166286,6 +166658,21 @@
           "x": -496,
           "y": -500,
           "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -169916,6 +170303,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -170667,6 +171097,9 @@
           },
           {
             "objectName": "SprClasePasiva"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtClaseNivel"
@@ -173504,6 +173937,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -173706,7 +174149,7 @@
             "U.centrarEn(obj(\"TxtClaseTab\"), \"Clase\", 174, 1196);",
             "U.centrarEn(obj(\"TxtClaseTabHab\"), \"Habilidad\", 545, 1196);",
             "U.centrarEn(btnCerrar, \"X\", 682, 40);",
-            "U.fondoBoton(pintor, btnCerrar, true, \"255;209;26\");"
+            "if (!U.cerrarX(runtimeScene, 682, 40, 64, btnCerrar)) U.fondoBoton(pintor, btnCerrar, true, \"255;209;26\");"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -174042,6 +174485,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 7,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -176076,6 +176534,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -176234,6 +176735,9 @@
           },
           {
             "objectName": "SprMapaAbeja"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtZona"
@@ -179029,6 +179533,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -179225,7 +179739,8 @@
             "// título con la dificultad, y la X para volver (no durante el viaje)",
             "U.centrarEn(obj(\"TxtMapaTitulo\"), \"Mapa · \" + MAPA[Math.min(dificultad, MAPA.length - 1)], 360, 34);",
             "U.mostrar(btnVolver, !V);",
-            "if (!V) { U.centrarEn(btnVolver, \"X\", 682, 34); U.fondoBoton(pintor, btnVolver, true, \"255;209;26\"); }"
+            "if (!V) { U.centrarEn(btnVolver, \"X\", 682, 34); if (!U.cerrarX(runtimeScene, 682, 34, 60, btnVolver)) U.fondoBoton(pintor, btnVolver, true, \"255;209;26\"); }",
+            "else U.ocultarCerrarX(runtimeScene);"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -179831,6 +180346,21 @@
           "x": 450,
           "y": 1215,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -181649,6 +182179,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -182921,6 +183494,9 @@
           },
           {
             "objectName": "SprNavPueblo"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtMazTitulo"
@@ -185791,6 +186367,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -186450,6 +187036,21 @@
           "x": 450,
           "y": 1215,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -187490,6 +188091,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -187927,6 +188571,9 @@
           },
           {
             "objectName": "SprNavPueblo"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtPueOro"
@@ -190740,6 +191387,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -191036,6 +191693,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMinaTitulo",
           "persistentUuid": "02f0292b-8c17-515e-a6a7-c327154be1f5",
           "width": 0,
@@ -191228,6 +191900,49 @@
           },
           "absoluteCoordinates": true,
           "clearBetweenFrames": true
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "assetStoreId": "",
@@ -191582,6 +192297,9 @@
           },
           {
             "objectName": "DibujoArriba"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtMinaTitulo"
@@ -194392,6 +195110,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -194602,10 +195330,12 @@
             "    U.centrarEn(cant[i], f(cuantos[h.id]), h.x2 - 26, h.y2 - 18);",
             "  });",
             "  const c = SALIR, cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;",
-            "  circulo(pintor, cx, cy, 46, \"120;20;20\"); circulo(pintor, cx, cy, 41, \"220;60;50\");",
-            "  if (!pintor || !pintor.drawCircle) R(c.x1, c.y1, c.x2, c.y2, \"220;60;50\");",
-            "  R(cx - 22, cy - 22, cx + 4, cy + 22, \"255;255;255\"); R(cx - 16, cy - 16, cx - 2, cy + 16, \"220;60;50\"); // puerta",
-            "  R(cx - 4, cy - 5, cx + 18, cy + 5, \"255;255;255\"); R(cx + 14, cy - 12, cx + 22, cy + 12, \"255;255;255\");  // flecha",
+            "  if (!U.cerrarX(runtimeScene, cx, cy, 92)) { // salir: la X de las ventanas (dibujo)",
+            "    circulo(pintor, cx, cy, 46, \"120;20;20\"); circulo(pintor, cx, cy, 41, \"220;60;50\");",
+            "    if (!pintor || !pintor.drawCircle) R(c.x1, c.y1, c.x2, c.y2, \"220;60;50\");",
+            "    R(cx - 22, cy - 22, cx + 4, cy + 22, \"255;255;255\"); R(cx - 16, cy - 16, cx - 2, cy + 16, \"220;60;50\"); // puerta",
+            "    R(cx - 4, cy - 5, cx + 18, cy + 5, \"255;255;255\"); R(cx + 14, cy - 12, cx + 22, cy + 12, \"255;255;255\");  // flecha",
+            "  }",
             "}"
           ],
           "parameterObjects": "",
@@ -194702,6 +195432,36 @@
           "x": 0,
           "y": 0,
           "zOrder": 50,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprTecBoton",
+          "persistentUuid": "7613835b-249e-5d89-b98a-feb5a8da7a3a",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -195520,6 +196280,122 @@
           "clearBetweenFrames": true
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprTecBoton",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "verde",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_verde.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "gris",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_gris.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -195915,6 +196791,12 @@
           },
           {
             "objectName": "DibujoArriba"
+          },
+          {
+            "objectName": "SprTecBoton"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtTecAmbar"
@@ -198728,6 +199610,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -198948,14 +199840,20 @@
             "  else if (!t || j.nivelTec(t) >= t.niveles) { texto = \"MAX\"; activo = false; }",
             "  else if (!j.tecAbierta(t)) { texto = \"Bloqueada\"; activo = false; }",
             "  else { const costo = j.costoTec(t); texto = \"Mejorar\\n\" + f(costo) + \" ámbar\"; activo = m.ambar >= costo; }",
-            "  R(b.x1, b.y1, b.x2, b.y2, \"90;60;20\"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? \"245;180;40\" : \"150;150;150\");",
-            "  R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, activo ? \"255;215;110\" : \"180;180;180\");",
+            "  const sb = obj(\"SprTecBoton\"); // el botón dibujado de siempre: verde si se puede, gris si no",
+            "  if (sb) { U.mostrar(sb, true); sb.setAnimationName(activo ? \"verde\" : \"gris\"); sb.setScale((b.x2 - b.x1) / 320); sb.setX(b.x1); sb.setY((b.y1 + b.y2) / 2 - 64 * (b.x2 - b.x1) / 320); }",
+            "  else {",
+            "    R(b.x1, b.y1, b.x2, b.y2, \"90;60;20\"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? \"245;180;40\" : \"150;150;150\");",
+            "    R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, activo ? \"255;215;110\" : \"180;180;180\");",
+            "  }",
             "  U.centrarEn(obj(\"TxtTecBoton\"), texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);",
             "  // salir (puerta roja, como LoM)",
             "  const c = SALIR, cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;",
-            "  circulo(cx, cy, 46, \"120;20;20\"); circulo(cx, cy, 41, \"220;60;50\");",
-            "  R(cx - 22, cy - 22, cx + 4, cy + 22, \"255;255;255\"); R(cx - 16, cy - 16, cx - 2, cy + 16, \"220;60;50\");",
-            "  R(cx - 4, cy - 5, cx + 18, cy + 5, \"255;255;255\"); R(cx + 14, cy - 12, cx + 22, cy + 12, \"255;255;255\");",
+            "  if (!U.cerrarX(runtimeScene, cx, cy, 92)) { // salir: la X de las ventanas (dibujo)",
+            "    circulo(cx, cy, 46, \"120;20;20\"); circulo(cx, cy, 41, \"220;60;50\");",
+            "    R(cx - 22, cy - 22, cx + 4, cy + 22, \"255;255;255\"); R(cx - 16, cy - 16, cx - 2, cy + 16, \"220;60;50\");",
+            "    R(cx - 4, cy - 5, cx + 18, cy + 5, \"255;255;255\"); R(cx + 14, cy - 12, cx + 22, cy + 12, \"255;255;255\");",
+            "  }",
             "}",
             "// ---------- Aviso (se borra solo a los 2,5 segundos) ----------",
             "{",
@@ -199309,6 +200207,96 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprJIBotonGris",
+          "persistentUuid": "aa2bf61e-c68b-5817-9895-2c0407010887",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprJIBotonGris",
+          "persistentUuid": "5cb48485-14c5-5cec-bb73-692866b0095f",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprJIBotonRojo",
+          "persistentUuid": "44e85a37-9dd7-5e2e-b39b-b5e2cf8c34ed",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprJIRelojJefe",
+          "persistentUuid": "3e4d836b-10df-59f6-8428-766ce728d76c",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprJIRelojBarra",
+          "persistentUuid": "8e799233-9876-55c1-816e-57b0db65076d",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 8,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprJIRelojRelleno",
+          "persistentUuid": "1cf1eda9-4a8e-5411-99cb-24615f67258e",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprJIVs",
           "persistentUuid": "c420d8d0-7aa3-5345-b351-0bbd83d166f9",
           "width": 0,
@@ -199510,6 +200498,21 @@
           "x": 450,
           "y": 1215,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -202618,6 +203621,1391 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprJIBotonGris",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "gris",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_gris.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprJIBotonRojo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "rojo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_rojo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprJIRelojJefe",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "reloj",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_jefe.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprJIRelojBarra",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "vacia",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_barra_vacia.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprJIRelojRelleno",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "c01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_celeste_20.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r01",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r02",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r03",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r04",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r05",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r06",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r07",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r08",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r09",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r10",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/reloj_rojo_20.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprJIVs",
           "tags": "",
           "type": "Sprite",
@@ -203102,6 +205490,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -204456,6 +206887,21 @@
             "objectName": "SprJIBotonAzul"
           },
           {
+            "objectName": "SprJIBotonGris"
+          },
+          {
+            "objectName": "SprJIBotonRojo"
+          },
+          {
+            "objectName": "SprJIRelojJefe"
+          },
+          {
+            "objectName": "SprJIRelojBarra"
+          },
+          {
+            "objectName": "SprJIRelojRelleno"
+          },
+          {
             "objectName": "SprJIVs"
           },
           {
@@ -204481,6 +206927,9 @@
           },
           {
             "objectName": "SprNavPueblo"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtJITitulo"
@@ -207357,6 +209806,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
@@ -207535,7 +209994,7 @@
             "[\"TxtJITitulo\", \"TxtJIRecNivel\", \"TxtJIRecord\", \"TxtJIRecompensas\", \"TxtJISegun\", \"TxtJIBoton\", \"TxtJIIntentos\", \"TxtJINota\", \"TxtJIAviso\",",
             "  \"TxtJIPeleaTitulo\", \"TxtJIReloj\", \"TxtJINivel\", \"TxtJIDanoTotal\", \"TxtJIMejor\", \"TxtJIPremiosAhora\", \"TxtJIHuir\", \"TxtJIHuirNota\",",
             "  \"TxtJIResTitulo\", \"TxtJIResTexto\", \"TxtJIResCerrar\", \"TxtNotTitulo\", \"TxtNotTexto\", \"TxtNotBoton\",",
-            "  \"SprFondoMadera\", \"SprJIFondo\", \"SprJICuadro\", \"SprCinta\", \"SprJIResCinta\", \"SprJIJefe\", \"SprJIAbeja\", \"SprJIVs\", \"SprJIBoton\", \"SprJIBotonAzul\", \"SprJIInfo\", \"SprNotBoton\"]",
+            "  \"SprFondoMadera\", \"SprJIFondo\", \"SprJICuadro\", \"SprCinta\", \"SprJIResCinta\", \"SprJIJefe\", \"SprJIAbeja\", \"SprJIVs\", \"SprJIBoton\", \"SprJIBotonAzul\", \"SprJIBotonGris\", \"SprJIBotonRojo\", \"SprJIRelojJefe\", \"SprJIRelojBarra\", \"SprJIRelojRelleno\", \"SprCerrar\", \"SprJIInfo\", \"SprNotBoton\"]",
             "  .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });",
             "",
             "// Fila de premios: ícono (si hay dibujo) sobre una casilla de color, y la cantidad abajo a la derecha",
@@ -207593,8 +210052,9 @@
             "  const ts = obj(\"TxtJISegun\"); U.mostrar(ts, true); U.centrarEn(ts, \"(según el nivel del jefe: Nv. \" + nivelPremios + \")\", 360, 780);",
             "  filaPremios(j.jefeInfPremios(nivelPremios), 66, FILA_PREMIOS, 100, 88, iconos, cants, pintor);",
             "  // botones Superar y Desafío (con los intentos que quedan)",
-            "  const botones = todos(\"TxtJIBoton\");",
+            "  const botones = todos(\"TxtJIBoton\"), gris = todos(\"SprJIBotonGris\");",
             "  const boton = function (b, spr, activo, color, texto, k) {",
+            "    if (!activo && gris[k]) spr = gris[k], activo = true; // sin intentos: el mismo botón dibujado, en gris (boton_gris.png)",
             "    if (spr && activo) ubicar(spr, b.x1, b.y1, (b.x2 - b.x1) / 320);",
             "    else { R(b.x1, b.y1, b.x2, b.y2, activo ? \"40;60;30\" : \"60;60;60\"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? color : \"140;140;140\"); }",
             "    const t = botones[k]; U.mostrar(t, true); U.centrarEn(t, texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);",
@@ -207606,8 +210066,8 @@
             "  const tno = obj(\"TxtJINota\"); U.mostrar(tno, true);",
             "  U.centrarEn(tno, \"Superar da los premios de tu daño más alto sin pelear.\\nIntentos de hoy: \" + X.intentos + \"/\" + (P.jefeInfIntentos || 2) + \" (se reponen a la medianoche)\", 360, 1062);",
             "  // X para cerrar (vuelve a la pelea)",
-            "  circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, \"90;20;15\"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, \"215;60;45\");",
-            "  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, \"255;255;255\"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, \"255;255;255\"); }",
+            "  if (!U.cerrarX(runtimeScene, CERRAR.x, CERRAR.y, CERRAR.r * 2 + 4)) { circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, \"90;20;15\"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, \"215;60;45\");",
+            "  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, \"255;255;255\"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, \"255;255;255\"); } }",
             "  // aviso (se borra solo a los 3 segundos)",
             "  const av = obj(\"TxtJIAviso\");",
             "  if (av && E.aviso) { U.mostrar(av, true); U.centrarEn(av, E.aviso, 360, 575); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, \"0;0;0\", 190); }",
@@ -207674,9 +210134,20 @@
             "  R(150, 18, 570, 62, \"60;35;20\", 220);",
             "  const tp = obj(\"TxtJIPeleaTitulo\"); U.mostrar(tp, true); U.centrarEn(tp, \"Desafío del \" + NOMBRE, 360, 40);",
             "  const resta = E.fase === \"vs\" ? SEGUNDOS : Math.max(0, SEGUNDOS - E.t);",
-            "  R(200, 76, 540, 106, \"30;30;50\"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, \"80;190;255\");",
-            "  circulo(pintor, 200, 91, 20, \"40;40;60\"); circulo(pintor, 200, 91, 16, \"240;240;250\"); R(199, 79, 201, 92, \"40;40;60\"); R(199, 90, 210, 92, \"40;40;60\");",
-            "  const trj = obj(\"TxtJIReloj\"); U.mostrar(trj, true); U.centrarEn(trj, \"00:\" + String(Math.ceil(resta)).padStart(2, \"0\"), 370, 91);",
+            "  const trj = obj(\"TxtJIReloj\"); U.mostrar(trj, true);",
+            "  const rlj = obj(\"SprJIRelojJefe\"), rba = obj(\"SprJIRelojBarra\"), rre = obj(\"SprJIRelojRelleno\");",
+            "  if (rlj && rba && rre) { // los mismos dibujos del reloj del jefe de la pantalla Juego (reloj de arena + barra de madera), como en la Caza del Oso",
+            "    const s = 0.9, x0 = 224, y0 = 70; // la barra mide 358x55 en el dibujo",
+            "    ubicar(rlj, x0 - 56 * s, y0 - 20 * s, s / 2); ubicar(rba, x0, y0, s);",
+            "    const paso = Math.ceil(20 * resta / SEGUNDOS), an = (resta < 10 ? \"r\" : \"c\") + String(Math.max(1, paso)).padStart(2, \"0\");",
+            "    ubicar(rre, x0 + 13 * s, y0 + 11 * s, s); U.mostrar(rre, paso > 0);",
+            "    if (rre.__anim !== an) { rre.__anim = an; rre.setAnimationName(an); }",
+            "    U.centrarEn(trj, \"00:\" + String(Math.ceil(resta)).padStart(2, \"0\"), x0 + 180 * s, y0 + 26 * s);",
+            "  } else {",
+            "    R(200, 76, 540, 106, \"30;30;50\"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, \"80;190;255\");",
+            "    circulo(pintor, 200, 91, 20, \"40;40;60\"); circulo(pintor, 200, 91, 16, \"240;240;250\"); R(199, 79, 201, 92, \"40;40;60\"); R(199, 90, 210, 92, \"40;40;60\");",
+            "    U.centrarEn(trj, \"00:\" + String(Math.ceil(resta)).padStart(2, \"0\"), 370, 91);",
+            "  }",
             "  const nv = j.jefeInfNivel(E.dano);",
             "  if (nv.nivel !== E.nivelVisto) { E.nivelVisto = nv.nivel; E.vista = 0; } // subió de nivel: barra nueva",
             "  E.vista = E.vista + (nv.barra - E.vista) * Math.min(1, dt * 6);       // la parte amarilla baja más despacio",
@@ -207739,7 +210210,9 @@
             "  const tm = obj(\"TxtJIMejor\"); U.mostrar(tm, true); U.centrarEn(tm, \"Daño más alto: \" + f(Math.max(X.mejorDano || 0, 0)), 360, 916);",
             "  const tpa = obj(\"TxtJIPremiosAhora\"); U.mostrar(tpa, true); U.centrarEn(tpa, \"Premios del Nv. \" + nv.nivel + \" (los ganás al terminar)\", 360, 960);",
             "  filaPremios(j.jefeInfPremios(nv.nivel), 66, 990, 100, 88, iconos, cants, pintor);",
-            "  R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, \"100;20;15\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, \"210;55;45\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, \"230;90;75\");",
+            "  const br = obj(\"SprJIBotonRojo\"); // el botón rojo dibujado (el mismo de la Caza del Oso)",
+            "  if (br) ubicar(br, HUIR.x1 - 12, HUIR.y1 - 14, (HUIR.x2 - HUIR.x1 + 24) / 320);",
+            "  else { R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, \"100;20;15\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, \"210;55;45\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, \"230;90;75\"); }",
             "  const th = obj(\"TxtJIHuir\"); U.mostrar(th, true); U.centrarEn(th, \"Huir\", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);",
             "  const thn = obj(\"TxtJIHuirNota\"); U.mostrar(thn, true); U.centrarEn(thn, \"Si huís no se gasta el intento, pero tampoco recibís premios\", 360, 1246);",
             "}"
@@ -208633,6 +211106,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCerrar",
+          "persistentUuid": "cc8a7a9f-4347-5be7-ab3c-3137e1eb2b11",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 57,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -213085,6 +215573,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCerrar",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_cerrar.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -214323,6 +216854,9 @@
           },
           {
             "objectName": "SprNotBoton"
+          },
+          {
+            "objectName": "SprCerrar"
           },
           {
             "objectName": "TxtCOTitulo"
@@ -217190,6 +219724,16 @@
             "      const xy = rs.getLayer(\"\").convertCoords(entrada.getCursorX(), entrada.getCursorY());",
             "      return { x: xy[0], y: xy[1] };",
             "    },",
+            "    // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.",
+            "    // Devuelve true si lo dibujó. Si se pasa el texto \"X\" viejo, lo deja invisible (sigue sirviendo para el toque).",
+            "    cerrarX: function (escena, cx, cy, lado, textoX) {",
+            "      const s = escena.getObjects(\"SprCerrar\")[0];",
+            "      if (!s) return false;",
+            "      s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);",
+            "      if (textoX && textoX.setOpacity) textoX.setOpacity(0);",
+            "      return true;",
+            "    },",
+            "    ocultarCerrarX: function (escena) { const s = escena.getObjects(\"SprCerrar\")[0]; if (s) s.hide(true); },",
             "    tocado: function (toque, o) {",
             "      if (!toque || !o || o.isHidden()) return false;",
             "      const c = gdjs.abeja.ui.caja(o, 14);",
