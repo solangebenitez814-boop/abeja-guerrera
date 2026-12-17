@@ -28457,6 +28457,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/nav_mazmorras.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/nav_mazmorras.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/nav_tienda.png",
         "kind": "image",
         "metadata": "",
@@ -31912,6 +31920,21 @@
           "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
           "width": 0,
           "x": 190,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -98487,6 +98510,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprPanel",
           "tags": "",
           "type": "Sprite",
@@ -102684,6 +102750,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "SprPanel"
@@ -112627,6 +112696,21 @@
           "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
           "width": 0,
           "x": 190,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -122588,6 +122672,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprCDCinta",
           "tags": "",
           "type": "Sprite",
@@ -128527,6 +128654,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "SprCDCinta"
@@ -134780,6 +134910,21 @@
           "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
           "width": 0,
           "x": 190,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -141199,6 +141344,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -142594,6 +142782,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "TxtTitulo"
@@ -146951,6 +147142,21 @@
           "persistentUuid": "9f6cd049-75ba-5ae9-b214-6caf94d48dce",
           "width": 0,
           "x": 190,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -151861,6 +152067,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -152903,6 +153152,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "TxtMonedaNombre"
@@ -179226,6 +179478,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMazTitulo",
           "persistentUuid": "60e9b183-172a-5d93-b77d-d54dc2c7b5a2",
           "width": 0,
@@ -180752,6 +181019,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -181877,6 +182187,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "TxtMazTitulo"
@@ -185247,6 +185560,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtPueOro",
           "persistentUuid": "118c83df-d183-5e0d-a151-da5374cb9df0",
           "width": 0,
@@ -185911,6 +186239,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -186321,6 +186692,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "TxtPueOro"
@@ -197923,6 +198297,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavMazmorras",
+          "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
+          "width": 0,
+          "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtJITitulo",
           "persistentUuid": "aff7a578-18ec-54bb-9ecf-947c981abc20",
           "width": 0,
@@ -201368,6 +201757,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavMazmorras",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "mazmorras",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_mazmorras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -202717,6 +203149,9 @@
           },
           {
             "objectName": "SprNavCompaneros"
+          },
+          {
+            "objectName": "SprNavMazmorras"
           },
           {
             "objectName": "TxtJITitulo"
