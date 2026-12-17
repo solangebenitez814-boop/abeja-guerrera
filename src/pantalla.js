@@ -792,7 +792,7 @@ const lugarBicho = (function () {
   const b = j.bicho(j.frente()), nm = (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0");
   return A_DISTANCIA[nm] ? 540 : b.jefe ? MOV.cercaJefe : MOV.cercaBicho;
 })();
-if (an.posX === undefined) an.posX = lugarBicho;
+if (an.posX === undefined) { an.posX = 540 + MOV.entradaDist; an.entrada = 0; } // al abrir el juego los bichos entran caminando desde la derecha (pedido de Agustin)
 // Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).
 if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;
 const caminando = enPelea && an.posX > lugarBicho + 0.5;
