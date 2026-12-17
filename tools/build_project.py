@@ -48,7 +48,7 @@ CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso"
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
-CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
@@ -868,12 +868,13 @@ def main():
         ("TxtMinaListaInfo", "", 16, "110;75;45", True, "left", [fuera] * 4),
         ("TxtMinaDecidir", "", 24, W, True, "center", [fuera]),
         ("TxtMinaBoton", "", 34, W, True, "left", [fuera] * 2),
+        ("TxtMinaJackpot", "¡JACKPOT!", 96, "255;215;40", True, "left", [fuera]),
         ("TxtMinaAviso", "", 22, "255;240;200", True, "left", [fuera]),
         ("TxtMinaResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
         ("TxtMinaResTexto", "", 24, W, True, "center", [fuera]),
         ("TxtMinaResCant", "0", 20, W, True, "left", [fuera] * 6),
         ("TxtMinaResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
-    ], {"TxtMinaDecidir", "TxtMinaBoton", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
+    ], {"TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
         "PANTALLA MINA DE LAS TERMITAS (modo de Agustin): elegís 1 de 2 cuevas; adentro sale al azar un Soldado Termita,\n"
         "una mena, el Rey Termita o el Oso Mielero. Vida y picos por día. Números en la hoja Mina.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),

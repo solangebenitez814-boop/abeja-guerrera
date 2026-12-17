@@ -6,7 +6,8 @@
 //              Mena de ámbar    → se pica: ámbar; gasta 1 pico
 //              Rey Termita      → (pocas chances) pelea: más ámbar, más oro y un compañero; quita la mitad de la vida
 //              Oso Mielero      → (jackpot) se lo persigue: más oro, más ámbar, colmenas, un compañero y una habilidad
-//            Antes de cada pelea (soldado, rey, oso) se elige Pelear o Huir (pedido de Agustin); huir no cuesta nada.
+//            Antes de pelear con el soldado o el rey se elige Pelear o Huir (pedido de Agustin); huir no cuesta nada.
+//            El oso no pregunta: sale un cartel de ¡JACKPOT! y se lo persigue directo (pedido de Agustin).
 //            Las peleas usan habilidades, poder y compañeros (src/pelea_extras.js) y la abeja pega a su velocidad de ataque.
 //            Al terminar sale el cartel de premios (casilleros con el color de su rareza) y se abren 2 cuevas nuevas.
 //   abajo:   la lista de lo que puede salir. El día se termina sin picos o sin vida; todo vuelve al otro día.
@@ -60,7 +61,7 @@ const FONDO_ESC = 820 / 702;                                         // fondo_te
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
 const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 3; // el rival pega 3 veces (cada una, un tercio de lo que quita)
-const ENTRA = 0.8, APARECE = 0.7;                                     // segundos que tarda en entrar el rival / en abrirse la cueva
+const ENTRA = 0.8, APARECE = 0.7, JACKPOT_SEG = 2.2;          // ... / cuánto dura el cartel ¡JACKPOT! del oso                                     // segundos que tarda en entrar el rival / en abrirse la cueva
 const LISTA = { y: 860, alto: 86 };                                   // lista de abajo (qué puede salir)
 const BOTONES = { pelear: { x1: 70, y1: 1060, x2: 330, y2: 1150 }, huir: { x1: 390, y1: 1060, x2: 650, y2: 1150 } }; // Pelear o Huir
 const CHANCES = function (p) { return p >= 0.25 ? "Común" : p >= 0.05 ? "Raro" : "¡Muy raro!"; };
@@ -99,8 +100,12 @@ const numero = function (texto, x, y, color) {
   if (E.numeros.length > 14) E.numeros.shift();
 };
 E.t = (E.t || 0) + dt;
-if (E.fase === "aparece" && E.t >= APARECE) { empezarAccion(); if (opcion().codigo !== "mena") E.fase = "decidir"; } // antes de pelear: Pelear o Huir
-if (E.fase === "decidir" && E.entra < ENTRA) E.entra += dt;
+if (E.fase === "aparece" && E.t >= APARECE) { // antes de pelear: Pelear o Huir; el oso es ¡JACKPOT! y va directo
+  empezarAccion(); const c = opcion().codigo;
+  if (c === "oso") { E.fase = "jackpot"; E.t = 0; } else if (c !== "mena") E.fase = "decidir";
+}
+if ((E.fase === "decidir" || E.fase === "jackpot") && E.entra < ENTRA) E.entra += dt;
+if (E.fase === "jackpot" && E.t >= JACKPOT_SEG) { E.fase = "accion"; E.t = 0; E.ciclo = 0; }
 if (E.fase === "accion") {
   const o = opcion(), pelea = o.codigo !== "mena";
   const listo = E.entra >= ENTRA && E.muere <= 0;
@@ -152,7 +157,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 // ---------- Todo lo que se prende y se apaga ----------
 A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
 ["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
-  "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir"]
+  "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir", "TxtMinaJackpot"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // =====================================================================
@@ -303,6 +308,23 @@ if (E.fase === "decidir") {
     else { RA(b.x1, b.y1, b.x2, b.y2, d[2] === "verde" ? "40;120;40" : "120;30;25"); RA(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, d[2] === "verde" ? "90;190;70" : "210;60;45"); }
     U.mostrar(ts[i], true); U.centrarEn(ts[i], d[1], (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
   });
+}
+
+// ---------- ¡JACKPOT! (salió el Oso Mielero): destello dorado, rayos y letras que laten ----------
+if (E.fase === "jackpot") {
+  const t = E.t, entra = Math.min(1, t / 0.25), late = 1 + Math.sin(t * 14) * 0.06 * entra;
+  if (t < 0.35) RA(0, 0, 720, 1280, "255;240;180", Math.round(220 * (1 - t / 0.35)));       // destello
+  RA(0, 0, 720, 1280, "0;0;0", 110);
+  const cx = 360, cy = 430;
+  for (let k = 0; k < 16; k++) { // rayos que giran
+    const a = k * Math.PI / 8 + t * 1.2, w = 18;
+    for (let r = 60; r < 420; r += 22) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; RA(x - w / 2, y - w / 2, x + w / 2, y + w / 2, k % 2 ? "255;210;60" : "255;160;40", Math.round(120 * entra * (1 - r / 460))); }
+  }
+  circulo(arriba, cx, cy, 150 * entra, "255;200;60", 90); circulo(arriba, cx, cy, 100 * entra, "255;240;170", 110);
+  const tj = obj("TxtMinaJackpot"); U.mostrar(tj, true);
+  if (tj && tj.setCharacterSize) tj.setCharacterSize(Math.round(96 * (0.4 + 0.6 * entra) * late));
+  U.centrarEn(tj, "¡JACKPOT!", cx, cy - 20);
+  const td = obj("TxtMinaDecidir"); U.mostrar(td, t > 0.4); U.centrarEn(td, "¡Salió el Oso Mielero!\nAtrapalo antes de que se escape", cx, cy + 90);
 }
 
 // barra de vida del rival (como la de los jefes de las mazmorras)
