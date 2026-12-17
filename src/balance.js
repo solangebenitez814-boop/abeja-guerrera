@@ -12,7 +12,7 @@ gdjs.abeja.BALANCE = {
     abejaCritico: 0,  // 0.05 = 5 %
     abejaDanoCritico: 2,  // 1.5 = el crítico pega 50 % más
     nivelElegirClase: 30,  // Al llegar a este nivel de abeja se elige clase
-    monstruoHp: 240,
+    monstruoHp: 360,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
     monstruoAtk: 54,
     monstruoAtkCrecimiento: 0.035,
