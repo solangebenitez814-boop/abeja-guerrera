@@ -10,7 +10,8 @@
 //            El oso no pregunta: sale un cartel de ¡JACKPOT! y se lo persigue directo (pedido de Agustin).
 //            Las peleas usan habilidades, poder y compañeros (src/pelea_extras.js) y la abeja pega a su velocidad de ataque.
 //            Al terminar sale el cartel de premios (casilleros con el color de su rareza) y se abren 2 cuevas nuevas.
-//   profundidad (pedido de Agustin): ganar o picar baja 1 capa, huir sube 1 a 5, el oso baja 2 a 5 de golpe; más abajo, más premios.
+//   profundidad (pedido de Agustin): ganar o picar baja 1 capa, huir sube 1 a 5, el oso baja 2 a 5 de golpe; más abajo, más
+//            premios (+1 % por capa) y compañeros y habilidades de mejor rareza (cada 5 capas, hasta un tope).
 //   abajo:   la lista de lo que puede salir. El día se termina sin picos o sin vida; todo vuelve al otro día.
 // La lógica (sorteo, premios, vida y picos) está en src/core.js (j.mina, j.minaElegir, j.minaCobrar...).
 // Arte reusado: fondo_termitero.jpg (adentro de la mina), Soldado y Rey Termita, Oso Mielero, flecha_mejora (flechas
@@ -380,7 +381,7 @@ function ponerAbeja(peleando) {
     const partes = [];
     if (o.oro) partes.push("oro"); if (o.ambar) partes.push("ámbar"); if (o.colmenas) partes.push("colmenas");
     if (o.companeros) partes.push("compañero" + (o.companeros > 1 ? "s" : "")); if (o.habilidades) partes.push("habilidad" + (o.habilidades > 1 ? "es" : ""));
-    const rar = o.companeros || o.habilidades ? " (" + A.BALANCE.rarezasGacha[o.rarezaMin].nombre + " a " + A.BALANCE.rarezasGacha[o.rarezaMax].nombre + ")" : "";
+    const rz = j.minaRarezas(o), rar = o.companeros || o.habilidades ? " (" + A.BALANCE.rarezasGacha[rz.min].nombre + (rz.max > rz.min ? " a " + A.BALANCE.rarezasGacha[rz.max].nombre : "") + ")" : ""; // según la capa
     const costo = o.vida ? "quita " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida" : o.picos ? "gasta " + o.picos + " pico" : "no quita nada";
     const tn = noms[i]; U.texto(tn, o.nombre + "   ·   " + CHANCES(o.prob)); if (tn) { tn.setX(122); tn.setY(y + 4); }
     const ti = info[i]; U.texto(ti, "Da " + partes.join(", ") + "\n" + (rar ? rar.slice(2, -1) + "  ·  " : "") + costo.charAt(0).toUpperCase() + costo.slice(1)); if (ti) { ti.setX(122); ti.setY(y + 32); }

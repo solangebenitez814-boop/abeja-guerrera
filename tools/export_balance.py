@@ -85,7 +85,8 @@ PARAMS = [
     ("Experiencia extra por nivel después de ese", "experienciaExtraPorNivel", "Nivel N pide lo del quiebre + esto × (N − quiebre)"),
     ("Días que dura el evento de apertura", "eventoAperturaDias", "Desde la primera vez que se juega"),
     ("Picos por día de la mina", "picosPorDia", "Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)"),
-    ("Premios extra por profundidad de la mina", "minaPorCapa", "0.1 = cada capa más abajo da 10 % más de todo"),
+    ("Premios extra por profundidad de la mina", "minaPorCapa", "0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas"),
+    ("Capas para subir 1 rareza en la mina", "minaCapasRareza", "compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope"),
     ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
@@ -341,13 +342,13 @@ def main(xlsx_path):
         if not isinstance(r[0], int):
             break
         rar = []
-        for v in (r[11], r[12]):
+        for v in (r[11], r[12], r[15] if len(r) > 15 else None):
             if v and v not in rnombres:
                 sys.exit(f"Mina: la rareza '{v}' de {r[1]} no existe ({', '.join(rnombres)})")
             rar.append(rnombres.index(v) if v else 0)
         mina.append({"nombre": r[1], "codigo": r[2], "prob": num(r[3]), "oro": num(r[4] or 0), "ambar": num(r[5] or 0), "colmenas": num(r[6] or 0),
                      "vida": num(r[7] or 0), "picos": num(r[8] or 0), "companeros": num(r[9] or 0), "habilidades": num(r[10] or 0),
-                     "rarezaMin": rar[0], "rarezaMax": rar[1], "segundos": num(r[13] or 1)})
+                     "rarezaMin": rar[0], "rarezaMax": rar[1], "rarezaTope": max(rar[1], rar[2]), "segundos": num(r[13] or 1)})
     if abs(sum(b["prob"] for b in mina) - 1) > 1e-6:
         sys.exit("Mina: la columna Probabilidad no suma 100 %")
     if sorted(b["codigo"] for b in mina) != ["mena", "oso", "rey", "soldado"]:
@@ -371,7 +372,7 @@ def main(xlsx_path):
     lines.append("  minaHuirSube: " + json.dumps(sube) + ",")
     lines.append("  minaOsoBaja: " + json.dumps(baja) + ",")
     table("mina", "Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin)", "Mina",
-          "opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), segundos de pelea", mina)
+          "opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), rareza tope con la profundidad, segundos de pelea", mina)
     # Centro de Tecnología de la Reina Abeja (como el de LoM): un árbol largo de mejoras
     codigos = {a["codigo"] for a in atrs} | {"piquetasMax", "ambarExtra", "piquetaVelocidad", "oroExtra", "hpBasica", "atkBasica", "defBasica", "velInvestigacion", "velCompaneros", "offlineExtra", "offlineHoras"}
     tec = []

@@ -519,6 +519,9 @@ for (let c = 1; c < B.clases.length; c++) {
     check(e.minaHuir().subio === 0 && m.capa === 1, "en la capa 1 huir no sube más");
     const bajadas = []; for (let k = 0; k < 40; k++) { m.vida = 1; m.capa = 5; const ro = cobrar("oso"); bajadas.push(ro.bajo); }
     check(bajadas.every((b) => b >= 2 && b <= 5) && new Set(bajadas).size >= 3, "el oso baja de golpe 2 a 5 capas (" + [...new Set(bajadas)].sort().join(", ") + ")");
+    const rey = e.minaOpcion("rey"), N = P.minaCapasRareza, r1c = e.minaRarezas(rey, 1), r2c = e.minaRarezas(rey, 1 + N), rTope = e.minaRarezas(rey, 1000);
+    check(r2c.min === r1c.min + 1 && r2c.max === r1c.max + 1 && rTope.max === rey.rarezaTope && rTope.min === rey.rarezaTope, "Rey: cada " + N + " capas 1 rareza mejor, hasta " + B.rarezasGacha[rey.rarezaTope].nombre);
+    m.capa = 1000; m.vida = 1; const rr = cobrar("rey"); check(rr.items[0].rareza === rey.rarezaTope, "muy abajo el Rey da " + B.rarezasGacha[rr.items[0].rareza].nombre);
     m.vida = 1; m.picos = P.picosPorDia;
   }
   m.picos = 1; cobrar("mena");

@@ -1386,9 +1386,9 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Supuestos míos: el oro es "tantas oleadas" de la etapa actual; las 2 cuevas se ven tapadas (se descubren al elegir);
   // huir no cuesta nada.
   // Profundidad (pedido de Agustin): ganar una pelea o picar una mena baja 1 capa; huir sube 1 a 5 capas; el oso baja 2 a 5
-  // de golpe (tabla Capas de la hoja Mina). A más capa, más premios: +minaPorCapa por capa (supuesto mío: 10 %).
-  // Supuestos míos: la profundidad vuelve a la capa 1 cada día (se guarda la más honda); los compañeros y habilidades
-  // no cambian de rareza con la profundidad (solo suben oro, ámbar y colmenas).
+  // de golpe (tabla Capas de la hoja Mina). A más capa, más premios: +minaPorCapa por capa (Agustin: 1 %), y cada
+  // minaCapasRareza capas los compañeros y habilidades salen 1 rareza mejor, hasta la rareza tope de la hoja Mina.
+  // Supuestos míos: la profundidad vuelve a la capa 1 cada día (se guarda la más honda); 1 rareza cada 5 capas.
   const MINA = B.mina || [];
   const minaOpcion = function (codigo) { return MINA.filter(function (o) { return o.codigo === codigo; })[0]; };
   j.minaOpcion = minaOpcion;
@@ -1432,6 +1432,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     m.capa = Math.max(1, m.capa - k); m.cuevas = null; j.mina();
     return { subio: antes - m.capa, capa: m.capa };
   };
+  // rarezas de compañeros y habilidades de una opción en esa capa: { min, max } (suben con la profundidad hasta el tope)
+  j.minaRarezas = function (o, capa) {
+    const sube = Math.floor((Math.max(1, capa || j.mina().capa) - 1) / Math.max(1, P.minaCapasRareza || 5)), tope = Math.max(o.rarezaMax || 0, o.rarezaTope || 0);
+    return { min: Math.min((o.rarezaMin || 0) + sube, tope), max: Math.min((o.rarezaMax || 0) + sube, tope) };
+  };
   // una rareza entre la mínima y la máxima, con las chances de la tienda (las bajas salen más)
   function rarezaMina(tipo, min, max) {
     const prob = B.rarezasGacha.map(function (x) { return tipo === "companeros" ? x.probCompanero : x.probHabilidad; });
@@ -1450,7 +1455,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     g.oro += pr.oro; m.ambar += pr.ambar; g.taps += pr.colmenas;
     [["companeros", o.companeros || 0], ["habilidades", o.habilidades || 0]].forEach(function (d) {
       for (let n = 0; n < d[1]; n++) {
-        const r = rarezaMina(d[0], o.rarezaMin || 0, o.rarezaMax || 0), k = deRareza(d[0], r);
+        const rz = j.minaRarezas(o, capa), r = rarezaMina(d[0], rz.min, rz.max), k = deRareza(d[0], r);
         if (k < 0) continue;
         const nuevo = !j.tiene(d[0], k);
         g.coleccion[d[0]][r]++; recibir(d[0], k);
