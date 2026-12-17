@@ -544,7 +544,7 @@ console.log("Animación de habilidades y poderes:");
   check(!(actual.objetos.SprNavJefe || []).some((o) => !o.oculto), "ya no hay ícono del jefe en la barra de abajo");
   if (actual.nombre === "Pueblo") { tocarEn(480, 1246); frame(); }
   tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
-  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el lugar Escarabajo Titán del Pueblo abre el jefe infinito");
+  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Infinito", "el lugar Escarabajo Infinito del Pueblo abre el jefe infinito");
   const E = () => global.gdjs.abeja.estado.ji, X = () => global.gdjs.abeja.estado.juego.jefeInf();
   check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 7), "botones Superar y Desafío, 2 intentos y 8 premios (con compañeros y habilidades)");
   tocarEn(200, 980);
@@ -613,15 +613,55 @@ tocar("BtnReiniciar"); frame();
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Mazmorras" && txt("TxtMazTitulo") === "Cámara de Mazmorras", "el ícono entre Compañeros y Clase abre la Cámara de Mazmorras");
   const visibles = () => actual.objetos.TxtMazNombre.filter((o) => !o.oculto);
-  check(visibles().length === 2 && txt("TxtMazNombre") === "Caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Acceso" && txt("TxtMazBoton", 1) === "Próximamente", "2 mazmorras: nombre, llaves 3/3, Acceso (oso) y Próximamente");
-  check(!actual.objetos.SprMazArte1[0].oculto && actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 1, "la Caza del Oso Mielero muestra su cartel (el dibujo de Agustin) y la otra, un jefe provisorio");
+  check(visibles().length === 2 && txt("TxtMazNombre") === "Caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Acceso" && txt("TxtMazBoton", 1) === "Acceso", "2 mazmorras: nombre, llaves 3/3 y Acceso en las dos");
+  check(!actual.objetos.SprMazArte1[0].oculto && !actual.objetos.SprMazArte2[0].oculto && actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 0, "las 2 mazmorras muestran su cartel (dibujos de Agustin)");
   tocarEn(LISTA_X2 - 60, 244 + 45);
   check(!oculto("TxtNotTitulo") && txt("TxtNotTexto").includes("Oso Mielero") && txt("TxtNotTexto").includes("es 150"), "la (i) abre la Notificación: " + txt("TxtNotTexto").split("\n")[0]);
   tocarEn(360, 785);
   check(oculto("TxtNotTitulo") && est.mazInfo === null, "Aceptar la cierra");
   check(/^\d\d:\d\d:\d\d$/.test(txt("TxtMazReloj")), "reloj hasta que se reponen las llaves: " + txt("TxtMazReloj"));
-  tocarEn(570, 244 + 236 + 158);
-  check(!oculto("TxtMazAviso") && txt("TxtMazAviso").includes("Muy pronto"), "tocar Próximamente avisa: " + txt("TxtMazAviso"));
+  { // Tesoro de las Termitas: ventana con los 3 premios de LoM, 5 jefes en 1:20, los jefes pegan, ganar da diamantes y tickets
+    const jo = gdjs.abeja.estado.juego, M = jo.mazmorra("termitas"), es = gdjs.abeja.estado;
+    const p1 = jo.termPremio(1), p50 = jo.termPremio(50), p100 = jo.termPremio(100), p108 = jo.termPremio(108);
+    check(p1.diamantes === 40 && p1.ticketsHabilidad === 3 && p50.diamantes === 138 && p50.ticketsCompanero === 15 && p100.diamantes === 240 && p100.ticketsHabilidad === 28 && p108.diamantes === 272 && p108.ticketsCompanero === 30,
+      "premios iguales a los del video de LoM (1: 40/3/3, 50: 138/15/15, 100: 240/28/28, 108: 272/30/30)");
+    check(jo.termVida(1, 4) > jo.termVida(1, 0) && jo.termVida(60, 0) > jo.termVida(1, 0) && jo.termGolpe(1, 4) > jo.termGolpe(1, 0), "cada jefe tiene más vida y pega más fuerte que el anterior, y suben con la dificultad");
+    tocarEn(570, 244 + 236 + 158); frame();
+    check(es.mazDif && es.mazDif.id === "termitas" && !oculto("SprMDVentana") && txt("TxtMDTitulo") === "Tesoro de las Termitas" && txt("TxtMDNum") === "1",
+      "Acceso abre la ventana de dificultad del Tesoro");
+    check(actual.objetos.TxtMDFila.filter((o) => !o.oculto).length === 3 && txt("TxtMDCant") === "40" && actual.objetos.SprMDIcono.filter((o) => !o.oculto).length === 3,
+      "3 filas de premios con su ícono: " + actual.objetos.TxtMDCant.map((o) => o.texto).join(" / "));
+    tocarEn(455, 917); frame();
+    check(actual.nombre === "TesoroTermitas" && es.tesoro.fase === "vs" && es.tesoro.jefe === 0, "Acceso va a la pelea contra 5 jefes");
+    const E = es.tesoro;
+    for (let k = 0; k < 280; k++) frame();
+    check(E.fase === "pelea" && !actual.objetos.SprTTJefe[0].oculto && txt("TxtTTContador") === "1 / 5" && /^01:\d\d$/.test(txt("TxtTTReloj")), "pelea: jefe 1/5 y reloj " + txt("TxtTTReloj"));
+    check(E.vida < E.vidaMax && E.abeja < E.abejaMax, "la abeja le pega al jefe y el jefe le pega a la abeja (vida abeja " + Math.round(E.abeja) + "/" + Math.round(E.abejaMax) + ")");
+    check(jo.termJefe(1, 0) === "soldado" && jo.termJefe(1, 3) === "soldado" && jo.termJefe(1, 4) === "rey", "los jefes 1 a 4 son el Soldado Termita y el 5.º el Rey Termita");
+    check(/(j\d\d|jsol)_(caminar|golpe)_\d\.png$/.test(actual.objetos.SprTTJefe[0].__cuadro || "") || actual.objetos.SprTTJefe[0].anim === "soldado", "el Soldado Termita (o un jefe de zona mientras falte su dibujo): " + (actual.objetos.SprTTJefe[0].__cuadro || actual.objetos.SprTTJefe[0].anim));
+    E.vida = 0; for (let k = 0; k < 60; k++) frame();
+    check(E.jefe === 1 && txt("TxtTTContador") === "2 / 5" && E.vidaMax === jo.termVida(1, 1), "al caer el jefe entra el siguiente (2/5)");
+    E.jefe = 3; E.vida = 0; for (let k = 0; k < 60; k++) frame();
+    check(E.jefe === 4 && txt("TxtTTContador") === "5 / 5" && (/jrey_/.test(actual.objetos.SprTTJefe[0].__cuadro || "") || actual.objetos.SprTTJefe[0].anim === "rey"), "el 5.º es el Rey Termita (su dibujo)");
+    E.abeja = 0; frame();
+    check(E.fase === "derrota" && M.llaves === 3 && txt("TxtTTResTitulo") === "Derrota", "si la abeja cae: Derrota y no se gasta la llave");
+    tocarEn(360, 600); frame();
+    check(actual.nombre === "Mazmorras" && es.mazDif && es.mazDif.id === "termitas", "al cerrar vuelve a la Cámara con la ventana abierta");
+    tocarEn(455, 917); frame();
+    const E2 = es.tesoro, dia = jo.guardado.diamantes, th = jo.guardado.tickets.habilidades;
+    for (let k = 0; k < 100; k++) frame();
+    E2.abeja = E2.abejaMax = 1e12;
+    for (let n = 0; n < 5; n++) { E2.vida = 0; for (let k = 0; k < 60 && actual.nombre === "TesoroTermitas"; k++) frame(); }
+    frame();
+    check(actual.nombre === "Mazmorras" && M.llaves === 2 && M.mejor === 1 && jo.guardado.diamantes === dia + 40 && jo.guardado.tickets.habilidades === th + 3 && txt("TxtMazResTitulo") === "Enhorabuena por conseguir"
+      && actual.objetos.TxtMazResCant.map((o) => o.texto).join(",") === "40,3,3", "vencer a los 5 gasta 1 llave y da 40 diamantes y 3 + 3 tickets, con el cartel de premio en la Cámara");
+    tocarEn(360, 600); frame();
+    tocarEn(266, 917); frame();
+    check(es.mazPremio && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
+    tocarEn(360, 600); frame();
+    tocarEn(360, 1052); frame();
+    check(!es.mazDif, "la X cierra la ventana");
+  }
   tocarEn(600, 1246); frame();
   check(actual.nombre === "Tienda", "desde la Cámara se va a la Tienda");
   tocarEn(240, 1246); frame();
@@ -670,7 +710,7 @@ tocar("BtnReiniciar"); frame();
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Titán), cada uno con su cartel");
+  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Infinito") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Infinito), cada uno con su cartel");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
   check(!actual.objetos.TxtPueZona.some((o) => !o.oculto && o.texto === "Teatro de las Flores"), "el Teatro (sin dibujo) no aparece");
   tocarEn(360, 358); frame();
@@ -742,7 +782,7 @@ console.log("Solo la skin en uso queda cargada:");
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
   const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB);
-  check(bichos.length === 31 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
+  check(bichos.length === 33 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }

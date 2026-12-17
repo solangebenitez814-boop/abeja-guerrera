@@ -66,7 +66,7 @@ const M = j.mazmorra("oso");
 if (!estado.cazaOso) estado.cazaOso = { fase: "empezar", dif: j.osoMaxElegible() };
 const E = estado.cazaOso;
 const volver = function () { // a la Cámara de Mazmorras, con la ventana de dificultad abierta
-  estado.cazaOso = null; estado.mazDif = { dif: j.osoMaxElegible() };
+  estado.cazaOso = null; estado.mazDif = { id: "oso", dif: j.osoMaxElegible() };
   return U.irA(runtimeScene, "Mazmorras");
 };
 
@@ -106,7 +106,7 @@ if (E.fase === "vs") { E.t += dt; if (E.t >= VS_SEG) { E.fase = "pelea"; E.t = 0
 else if (E.fase === "pelea") {
   E.t += dt; E.fondoX += VEL_FONDO * dt;
   // la abeja tira un golpe por ciclo de animación; el daño entra cuando el tiro llega al oso
-  const largo = GOLPE.length / FPS;
+  const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1)); // un golpe por ataque: la velocidad de ataque de la abeja (como la pelea); si es lenta, espera entre golpes
   E.ciclo += dt;
   if (E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
   if (E.ciclo >= largo) { E.ciclo -= largo; E.tiroSalio = false; }
@@ -124,7 +124,7 @@ else if (E.fase === "pelea") {
   if (E.vida <= 0) { // ¡vencido! gasta la llave y da las colmenas
     const r = j.osoGanar(E.dif); U.guardar();
     // el cartel de premio aparece de vuelta en la Cámara de Mazmorras (como LoM, pedido de Agustin)
-    estado.mazPremio = { colmenas: r && r.premios ? r.premios.colmenas : 0, t: 0 };
+    estado.mazPremio = { premios: [{ que: "colmena", cant: r && r.premios ? r.premios.colmenas : 0 }], t: 0 };
     return volver();
   } else if (E.t >= SEGUNDOS) { E.fase = "derrota"; E.res = { dificultad: E.dif }; } // se escapó: no gasta la llave
 }

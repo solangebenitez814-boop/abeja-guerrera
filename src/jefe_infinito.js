@@ -1,5 +1,5 @@
 // =====================================================================
-// PANTALLA "JefeInfinito": el Escarabajo Titán, un jefe de vida "infinita"
+// PANTALLA "JefeInfinito": el Escarabajo Infinito, un jefe de vida "infinita"
 // (como "Combate contra las Bestias de Lava" de Legend of Mushroom, del video que mandó Agustin).
 //   entrada:  ventana con el jefe, tu récord, los premios (según el nivel del jefe) y los botones Superar y Desafío
 //   VS:       el cartel VS un ratito
@@ -19,7 +19,7 @@ const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.
 
 U.avanzar(runtimeScene); // la pelea de siempre sigue corriendo
 const dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);
-// respiración del Escarabajo Titán (pedido de Agustin: que parezca vivo): la panza se infla y se desinfla, los pies quedan en el piso
+// respiración del Escarabajo Infinito (pedido de Agustin: que parezca vivo): la panza se infla y se desinfla, los pies quedan en el piso
 estado.jiResp = ((estado.jiResp || 0) + dt) % 1000;
 const respirar = function (spr, cx, piso, esc) {
   const r = Math.sin(estado.jiResp * 2.4), ex = esc * (1 + 0.018 * r), ey = esc * (1 + 0.035 * r) * (1 + 0.012 * Math.sin(estado.jiResp * 7.1) * Math.max(0, r));
@@ -40,7 +40,7 @@ const animar = function (spr, nombre) { // cambia la animación si existe; devue
   if (spr.getAnimationName() !== nombre) return false;
   spr.__anim = nombre; return true;
 };
-const NOMBRE = "Escarabajo Titán"; // supuesto mío (en LoM: Bestias de Lava); Agustin le pone el suyo
+const NOMBRE = "Escarabajo Infinito"; // supuesto mío (en LoM: Bestias de Lava); Agustin le pone el suyo
 const SEGUNDOS = P.jefeInfSegundos || 30, VS_SEG = 1.2;
 
 // ---------- Estado de esta pantalla ----------
@@ -109,7 +109,7 @@ if (E.fase === "vs") { E.t += dt; if (E.t >= VS_SEG) { E.fase = "pelea"; E.t = 0
 else if (E.fase === "pelea") {
   E.t += dt;
   // la abeja tira un golpe por ciclo de animación; el daño entra cuando el tiro llega al jefe
-  const largo = GOLPE.length / FPS;
+  const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1)); // un golpe por ataque: la velocidad de ataque de la abeja (como la pelea); si es lenta, espera entre golpes
   E.ciclo += dt;
   if (E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
   if (E.ciclo >= largo) { E.ciclo -= largo; E.tiroSalio = false; }

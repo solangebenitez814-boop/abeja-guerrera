@@ -90,7 +90,7 @@ PARAMS = [
     ("Taladros iniciales", "taladrosIniciales", "Rompe 4 bloques para abajo"),
     ("Dinamitas iniciales", "dinamitasIniciales", "Rompe 3x3 bloques"),
     ("Diamantes de un cofre de la mina", "diamantesCofre", ""),
-    ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Titán (como las Bestias de Lava de LoM)"),
+    ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
     ("Crecimiento de vida por nivel del jefe infinito", "jefeInfCrecimiento", "0.12 = cada nivel tiene 12 % más vida"),
@@ -364,7 +364,7 @@ def main(xlsx_path):
                     "sumaMinutos": num(r[13]) if len(r) > 13 and r[13] is not None else 0})
     table("tecnologia", "Centro de Tecnología de la Reina Abeja: mejoras (como LoM)", "Tecnologia",
           "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)", tec)
-    # Jefe infinito (Escarabajo Titán, como las Bestias de Lava de LoM): premios según el nivel del jefe al que llegaste
+    # Jefe infinito (Escarabajo Infinito, como las Bestias de Lava de LoM): premios según el nivel del jefe al que llegaste
     jefe_inf = []
     for r in wb["Jefe infinito"].iter_rows(min_row=2, values_only=True):
         if not isinstance(r[0], int):

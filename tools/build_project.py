@@ -11,8 +11,9 @@ Uso:  python tools/build_project.py
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
 - src/mina.js      pantalla "Mina" (Mina de las Termitas)
-- src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Titán, jefe de vida infinita)
+- src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Infinito, jefe de vida infinita)
 - src/caza_oso.js pantalla "CazaOso" (mazmorra Caza del Oso Mielero: elegir dificultad y pelea de 30 s)
+- src/tesoro_termitas.js pantalla "TesoroTermitas" (mazmorra Tesoro de las Termitas: 5 jefes seguidos en 1:20)
 - src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
@@ -54,6 +55,7 @@ CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJ
 CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
               "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
+CON_BORDE |= {"TxtTTTitulo", "TxtTTContador", "TxtTTReloj", "TxtTTDano", "TxtTTHuir", "TxtTTResTitulo", "TxtTTResTexto", "TxtTTPanelDif"}  # Tesoro de las Termitas
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -191,7 +193,7 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero (Caza del Oso Mielero)
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
                 c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
@@ -287,10 +289,10 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name == "Pueblo":  # carteles de los lugares encima de los edificios (z 5), debajo de los textos
         objects.append(painter("DibujoCartel"))
         instances.append(instance("DibujoCartel", 0, 0, 6))
-    if name == "CazaOso":  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
+    if name in ("CazaOso", "TesoroTermitas"):  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
-    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
+    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras", "TesoroTermitas"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
@@ -750,6 +752,7 @@ def main():
                  ("SprMapaAbeja", skins_abeja() + [("cuerpo", "abeja_cuerpo.png")], *fuera, 7)])
 
     # Cámara de Mazmorras (como la "Cámara del Oro" de LoM): se entra por el ícono entre Compañeros y Clase
+    PREMIOS_MAZ = [("colmena", "colmena.png"), ("diamante", "diamante.png"), ("ticket_habilidades", "ticket_habilidades.png"), ("ticket_companeros", "ticket_companeros.png")]
     mazmorras = scene("Mazmorras", [
         ("TxtMazTitulo", "Cámara de Mazmorras", 40, "255;225;120", True, "left", [fuera]),
         ("TxtMazInfo", "", 19, W, True, "left", [fuera]),
@@ -772,29 +775,34 @@ def main():
         ("TxtMDBoton", "", 19, W, True, "center", [fuera] * 2),
         ("TxtMDNota", "", 15, "120;80;40", True, "left", [fuera]),
         ("TxtMDAviso", "", 19, "255;240;200", True, "left", [fuera]),
+        ("TxtMDFila", "", 17, "110;70;40", True, "left", [fuera] * 3),  # premios del Tesoro de las Termitas (3 filas, como LoM)
+        ("TxtMDCant", "0", 19, "110;70;40", True, "left", [fuera] * 3),
         ("TxtMazResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
-        ("TxtMazResCant", "0", 22, W, True, "left", [fuera]),
+        ("TxtMazResCant", "0", 22, W, True, "left", [fuera] * 3),
         ("TxtMazResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
     ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton", "TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDVida", "TxtMDPremio",
-        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar"}, "mazmorras.js",
+        "TxtMDFila", "TxtMDCant", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar"}, "mazmorras.js",
         "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
-                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
+                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png"), ("rey", "jefe_rey_termita.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
                  ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
                  ("SprMazReloj", [("reloj", "reloj_jefe.png")], *fuera, 5),  # reloj de arena del cartel de llaves (el mismo del jefe)
-                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png"), ("termitas", "ventana_dificultad_termitas.png")], *fuera, 52),  # termitas: sin la llave dorada (va la suya)
+                 ("SprMazLlave", [("termitas", "llave_termitas.png"), ("oso", "llave_oso.png")], *fuera, 4, 2),  # llave de cada mazmorra en su tarjeta (dibujos de Agustin)
+                 ("SprMDLlave", [("termitas", "llave_termitas.png")], *fuera, 53),  # y en su ventana de dificultad
                  ("SprMazResDestello", [("destello", "destello_premio.png")], *fuera, 53),  # cartel de premio de la Caza del Oso (destello: lo dibuja Agustin)
                  ("SprMazResCinta", [("cinta", "cinta_titulo.png")], *fuera, 56),
                  ("SprMazResBrillo", [("brillo", "brillo_miel.png")], *fuera, 57, 6),
-                 ("SprMazResPremio", [("colmena", "colmena.png")], *fuera, 57),  # ventana Seleccionar Dificultad (dibujo de Agustin)
+                 ("SprMazResPremio", PREMIOS_MAZ, *fuera, 57, 3),  # premios del cartel (colmenas, diamantes, tickets)
+                 ("SprMDIcono", PREMIOS_MAZ, *fuera, 53, 3),  # íconos de los premios en la ventana de dificultad (Tesoro de las Termitas)
                  ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
                  ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
@@ -870,7 +878,7 @@ def main():
                  ("SprTecMarco", [("bloqueada", "tecnologia_marco_bloqueada.png"), ("abierta", "tecnologia_marco_abierta.png"), ("max", "tecnologia_marco_max.png")], *fuera, 4, 15),
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
-    # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
+    # Jefe infinito: Escarabajo Infinito (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
     def existe(f):
         return os.path.exists(os.path.join(ARTE, f))
     premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
@@ -878,7 +886,7 @@ def main():
                                        ("ambar", "ambar.png"), ("companeros", "nav_companeros.png"), ("habilidades", "nav_habilidades.png")] if existe(f)]
     iconos_items_ji = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
     jefe_infinito = scene("JefeInfinito", [
-        ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtJITitulo", "Desafío del Escarabajo Infinito", 30, "255;225;120", True, "left", [fuera]),
         ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
         ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
         ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
@@ -912,7 +920,7 @@ def main():
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
     ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResSub", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
-        "PANTALLA JEFE INFINITO: el Escarabajo Titán (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
+        "PANTALLA JEFE INFINITO: el Escarabajo Infinito (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
         "30 s pegándole; cada vez que se le vacía la barra sube de nivel. Premios según el nivel (hoja Jefe infinito).",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprJIFondo", [("fondo", "fondo_jefe_infinito.jpg" if existe("fondo_jefe_infinito.jpg") else "fondo_mapa_10.jpg")], *fuera, 0),
@@ -996,7 +1004,37 @@ def main():
                  ("SprCOResPremio", [("colmena", "colmena.png")], *fuera, 56),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia, jefe_infinito, caza_oso]
+    tesoro = scene("TesoroTermitas", [
+        ("TxtTTTitulo", "", 24, "255;225;120", True, "left", [fuera]),
+        ("TxtTTContador", "1 / 5", 24, W, True, "left", [fuera]),
+        ("TxtTTReloj", "01:20", 20, W, True, "left", [fuera]),
+        ("TxtTTDano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtTTPanel", "", 22, "90;60;35", True, "center", [fuera]),
+        ("TxtTTPanelDif", "", 22, W, True, "left", [fuera]),
+        ("TxtTTHuir", "Huir", 30, W, True, "left", [fuera]),
+        ("TxtTTHuirNota", "", 18, "90;60;35", True, "center", [fuera]),
+        ("TxtTTResTitulo", "Derrota", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtTTResTexto", "", 24, W, True, "center", [fuera]),
+        ("TxtTTResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
+    ], {"TxtTTResTitulo", "TxtTTResTexto", "TxtTTResCerrar"}, "tesoro_termitas.js",
+        "PANTALLA TESORO DE LAS TERMITAS (como Ruinas Llameantes de Legend of Mushroom): 5 jefes seguidos con un solo reloj\n"
+        "de 1:20. Los jefes también pegan. Si ganás gasta 1 llave y da diamantes y tickets.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprTTFondo", [("f01", "fondo_mapa_01.jpg")] + ([("dentro", "fondo_termitero.jpg")] if os.path.exists(os.path.join(ARTE, "fondo_termitero.jpg")) else []), *fuera, 0),  # adentro del termitero (dibujo de Agustin); mientras falte, el campo con termiteros
+                 ("SprTTJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [(n, f"jefe_{n}_termita.png") for n in ("soldado", "rey") if os.path.exists(os.path.join(ARTE, f"jefe_{n}_termita.png"))]
+                  + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),  # Soldado Termita (jefes 1-4) y Rey Termita (jefe final)
+                 ("SprTTAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
+                 ("SprTTTiro", tiros_basicos(), *fuera, 7),
+                 ("SprTTCalavera", [("jefe", "oleada_jefe.png")], *fuera, 9),  # contador de jefes 1/5 (el ícono de jefe de la barra de oleadas)
+                 ("SprTTPanelIcono", [("sol", "efecto_sol.png")], *fuera, 4),
+                 ("SprTTBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),
+                 ("SprTTResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprTTRelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
+                 ("SprTTRelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
+                 ("SprTTRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
+                 ("SprTTVs", [("vs", "letras_vs.png")], *fuera, 55)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia, jefe_infinito, caza_oso, tesoro]
 
     project = {
         "firstLayout": "Juego",

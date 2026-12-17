@@ -127,6 +127,8 @@ def main():
     carpeta, nombre = args
     jefe = nombre[0] == "j"
     ref = os.path.join(ARTE, ("jefe_" if jefe else "monstruo_") + nombre[1:] + ".png")
+    if not os.path.exists(ref):  # jrey / jsol = Rey y Soldado Termita (jefe_rey_termita.png, jefe_soldado_termita.png)
+        ref = os.path.join(ARTE, {"jrey": "jefe_rey_termita.png", "jsol": "jefe_soldado_termita.png"}.get(nombre, ""))
     base = 400 if jefe else 280
     lado = round(base * MARGEN)  # lienzo más grande que el dibujo quieto: lugar para el golpe estirado, la cola, las alas
     R = masc(Image.open(ref).convert("RGBA"))
