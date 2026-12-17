@@ -19,6 +19,14 @@ const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.
 
 U.avanzar(runtimeScene); // la pelea de siempre sigue corriendo
 const dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+// respiración del Escarabajo Titán (pedido de Agustin: que parezca vivo): la panza se infla y se desinfla, los pies quedan en el piso
+estado.jiResp = ((estado.jiResp || 0) + dt) % 1000;
+const respirar = function (spr, cx, piso, esc) {
+  const r = Math.sin(estado.jiResp * 2.4), ex = esc * (1 + 0.018 * r), ey = esc * (1 + 0.035 * r) * (1 + 0.012 * Math.sin(estado.jiResp * 7.1) * Math.max(0, r));
+  U.mostrar(spr, true);
+  if (spr.setScaleX) { spr.setScaleX(ex); spr.setScaleY(ey); } else spr.setScale(ex);
+  spr.setX(cx - 240 * ex); spr.setY(piso - 480 * ey);
+};
 
 const pintor = obj("Dibujo"), arriba = obj("DibujoArriba");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
@@ -162,7 +170,7 @@ if (!peleando) {
   for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
   const jefe = obj("SprJIJefe");
   if (jefe) {
-    if (animar(jefe, "propio")) ubicar(jefe, 360 - 216, C.y2 - 18 - 432, 0.9); // su dibujo (480, gordo y ancho): bien grande, apoyado en el piso de la cueva
+    if (animar(jefe, "propio")) respirar(jefe, 360, C.y2 - 18, 0.9); // su dibujo (480, gordo y ancho): bien grande, apoyado en el piso de la cueva
     else { animar(jefe, "j10"); ubicar(jefe, 160, C.y1 + 8, 1); }
   }
   // récord: nivel más alto y daño más alto
@@ -275,7 +283,7 @@ if (!peleando) {
   if (jefe) {
     const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
     // no se mueve (pedido de Agustin: tan gordo que no puede caminar); solo se sacude al recibir
-    if (animar(jefe, "propio")) ubicar(jefe, 250 + sac, PISO - 490 + 16, 1.02); // su dibujo de 480 → ~490 px
+    if (animar(jefe, "propio")) respirar(jefe, 250 + 245 + sac, PISO + 16, 1.02); // su dibujo de 480 → ~490 px, respirando
     else { animar(jefe, "j10"); ubicar(jefe, 330 + sac, PISO - 380, 0.95); }
     if (jefe.setOpacity) jefe.setOpacity(E.sacudida > 0.09 ? 170 : 255);
   }
