@@ -1927,7 +1927,9 @@ if (sprPoder) {
 // Con AUTO apagado, cuando está lista se marca con un borde y se toca para usarla.
 {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
-  const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
+  const iconosFila = runtimeScene.getObjects("SprHabFila") || [], aros = runtimeScene.getObjects("SprHabAro") || [];
+  const ICONO_ESC = 0.325; // el ícono (224) se achica para que su borde quede debajo del aro dorado del lugar
+  aros.forEach(function (a) { U.mostrar(a, false); });
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
   const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || !!estado.verEvento || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
@@ -1939,12 +1941,14 @@ if (sprPoder) {
       if (!vacia) {
         const anim = "h" + (r < 9 ? "0" : "") + (r + 1);
         if (ic.__anim !== anim) { ic.__anim = anim; ic.setAnimationName(anim); }
-        ic.setScale(84 / 224); ic.setX(h.cx - 42); ic.setY(h.y1 - 2);
+        // el ícono va adentro del aro dorado del lugar (habilidad_aro.png, encima): así no sobresale del borde (pedido de Agustin)
+        const LADO_IC = 224 * ICONO_ESC; ic.setScale(ICONO_ESC); ic.setX(h.cx - LADO_IC / 2); ic.setY(h.y1 + 40 - LADO_IC / 2);
+        const aro = aros[i]; if (aro) { U.mostrar(aro, true); aro.setScale(0.5); aro.setX(h.x1); aro.setY(h.y1); }
         U.mostrar(m, false); m = null; // el ícono reemplaza al marco redondo
         const carga = j.cargaHabilidad(i), hab = A.BALANCE.habilidades[r];
         if (carga < 1 && !ventanaAbierta) {
           // sombra redonda (en franjas) que se va despejando de arriba hacia abajo a medida que carga
-          const cy = h.y1 + 40, rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
+          const cy = h.y1 + 40, rad = 29, hasta = cy - rad + 2 * rad * (1 - carga); // adentro del aro dorado
           for (let y = cy - rad; y < hasta; y += 4) {
             const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
             if (mitad > 0) U.rect(tapa, h.cx - mitad, y, h.cx + mitad, yy, "0;0;0", 150);

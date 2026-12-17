@@ -40,7 +40,7 @@ gdjs.abeja.peleaExtras = {
 
   // esconde todo (cada pantalla lo llama al principio del frame; paso() vuelve a mostrar lo que va)
   ocultar: function (rs) {
-    ["SprPXAuto", "SprPXPoder", "SprPXHab", "SprPXComp", "SprPXFx", "TxtPXCarga"].forEach(function (n) { (rs.getObjects(n) || []).forEach(function (x) { x.hide(true); }); });
+    ["SprPXAuto", "SprPXPoder", "SprPXHab", "SprPXAro", "SprPXComp", "SprPXFx", "TxtPXCarga"].forEach(function (n) { (rs.getObjects(n) || []).forEach(function (x) { x.hide(true); }); });
   },
 
   paso: function (rs, E, o) {
@@ -162,9 +162,10 @@ gdjs.abeja.peleaExtras = {
     for (; n < scomp.length; n++) U.mostrar(scomp[n], false);
     // fila: AUTO, poder y habilidades (igual que la pelea)
     const auto = rs.getObjects("SprPXAuto")[0], spod = rs.getObjects("SprPXPoder")[0];
-    const shab = rs.getObjects("SprPXHab") || [], tcar = rs.getObjects("TxtPXCarga") || [];
-    const sombra = function (cx, cy, carga) {
-      const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
+    const shab = rs.getObjects("SprPXHab") || [], saro = rs.getObjects("SprPXAro") || [], tcar = rs.getObjects("TxtPXCarga") || [];
+    saro.forEach(function (a) { U.mostrar(a, false); });
+    const sombra = function (cx, cy, carga, r) {
+      const rad = r || 38, hasta = cy - rad + 2 * rad * (1 - carga);
       for (let y = cy - rad; y < hasta; y += 4) {
         const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), m = Math.sqrt(Math.max(0, rad * rad - dy * dy));
         if (m > 0) U.rect(o.tapa, cx - m, y, cx + m, yy, "0;0;0", 150);
@@ -172,7 +173,7 @@ gdjs.abeja.peleaExtras = {
     };
     const numero = function (t, txt, cx, cy) { if (!t) return; U.mostrar(t, true); U.centrarEn(t, txt, cx, cy); U.ponerColor(t, "255;255;255"); };
     tcar.forEach(function (t) { U.mostrar(t, false); });
-    if (!ver) { [auto, spod].concat(shab).forEach(function (sp) { U.mostrar(sp, false); }); return res; }
+    if (!ver) { [auto, spod].concat(shab, saro).forEach(function (sp) { U.mostrar(sp, false); }); return res; }
     if (auto) { const c = fila(0); ubicar(auto, c.x1, c.y1, 0.5); U.ponerColor(auto, g.autoHabilidades ? "255;255;255" : "110;110;110"); }
     if (spod) {
       const c = fila(1); anim(spod, ["abeja", "mago", "arquero", "espadachin"][g.clase] || "abeja"); ubicar(spod, c.x1, c.y1, 0.5);
@@ -183,9 +184,10 @@ gdjs.abeja.peleaExtras = {
     for (let i = 0; i < shab.length; i++) {
       const sp = shab[i], k = habs[i], c = fila(i + 2);
       if (i >= nHab || k === undefined || k < 0) { U.mostrar(sp, false); continue; }
-      anim(sp, "h" + String(k + 1).padStart(2, "0")); ubicar(sp, c.cx - 42, c.y1 - 2, 84 / 224);
+      anim(sp, "h" + String(k + 1).padStart(2, "0")); ubicar(sp, c.cx - 224 * 0.325 / 2, c.y1 + 40 - 224 * 0.325 / 2, 0.325); // adentro del aro dorado
+      if (saro[i]) ubicar(saro[i], c.x1, c.y1, 0.5);
       const enfr = B.habilidades[k].enfriamiento, carga = Math.min(1, (X.hab[i] || 0) / enfr);
-      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
+      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga, 29); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
 
     }
     return res;
