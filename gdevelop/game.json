@@ -28593,6 +28593,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/mazmorra_02.jpg",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mazmorra_02.jpg",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/moneda_oro.png",
         "kind": "image",
         "metadata": "",
@@ -181221,6 +181229,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprMazArte2",
+          "persistentUuid": "57d2a2c9-712e-5e5c-ad39-4a4efb110a7d",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 2,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMazInfo",
           "persistentUuid": "f9517785-7543-55fe-bc54-fc6814463e41",
           "width": 0,
@@ -183007,6 +183030,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/mazmorra_01.jpg",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMazArte2",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "arte",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mazmorra_02.jpg",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -185358,6 +185424,9 @@
           },
           {
             "objectName": "SprMazArte1"
+          },
+          {
+            "objectName": "SprMazArte2"
           },
           {
             "objectName": "SprMazInfo"
