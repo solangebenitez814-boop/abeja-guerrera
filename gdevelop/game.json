@@ -183450,7 +183450,7 @@
             "// arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, el jefe (jefe_NN.png, o el nombre: \"oso\" = jefe_oso.png).",
             "// color = fondo de la tarjeta; llave = color de la llave; texto = lo que dice la (i)",
             "const MAZMORRAS = [",
-            "  { nombre: \"A la caza del Oso Mielero\", jefe: \"oso\", color: \"150;100;30\", llave: \"255;205;50\", maxima: 150,",
+            "  { nombre: \"Caza del Oso Mielero\", jefe: \"oso\", color: \"150;100;30\", llave: \"255;205;50\", maxima: 150,",
             "    texto: \"¡Derrota al Oso Mielero en el menor\\ntiempo posible y recupera la miel!\" },",
             "  { nombre: \"Tesoro de las Termitas\", jefe: 1, color: \"120;60;40\", llave: \"255;150;50\", maxima: 150,",
             "    texto: \"¡Derrota a los jefes de cada nivel\\ny consigue el tesoro de las termitas!\" },",
