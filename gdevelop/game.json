@@ -29135,6 +29135,14 @@
         "name": "arte/zona_06.png",
         "smoothed": true,
         "userAdded": true
+      },
+      {
+        "file": "arte/zona_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/zona_09.png",
+        "smoothed": true,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -186307,6 +186315,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprPueZona9",
+          "persistentUuid": "0925ce16-195a-533d-be9c-3762c6996860",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMonedaOro",
           "persistentUuid": "a5e27f86-2f58-505d-a9c8-64acd58bff89",
           "width": 0,
@@ -187101,6 +187124,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprPueZona9",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "arte",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/zona_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprMonedaOro",
           "tags": "",
           "type": "Sprite",
@@ -187813,6 +187879,9 @@
           },
           {
             "objectName": "SprPueZona6"
+          },
+          {
+            "objectName": "SprPueZona9"
           },
           {
             "objectName": "SprMonedaOro"

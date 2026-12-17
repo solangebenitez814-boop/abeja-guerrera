@@ -5,7 +5,9 @@ Mientras no estén, el juego usa el jefe de la zona 10 y su fondo.
 
 ## 1. El jefe: `jefe_infinito.png` (400 x 400)
 
-> Dibujo estilo caricatura chibi para un juego de celular: un escarabajo rinoceronte gigante y enojado, hecho de roca volcánica con grietas de lava brillante, con un cuerno enorme, coronita de piedra y puños grandes. Cuerpo entero, parado, mirando hacia la IZQUIERDA. Cabeza grande, ojos enormes, colores vivos, contorno marrón grueso. Fondo blanco liso, sin sombra en el piso, sin texto.
+Pedido de Agustin: más grande, más grotesco y más gordo, que no se pueda mover.
+
+> Dibujo estilo caricatura chibi para un juego de celular: un escarabajo rinoceronte GIGANTE, enorme y obeso, tan gordo que no se puede mover. Panza redonda e hinchada que se desparrama sobre el piso, patitas cortas y finitas aplastadas por su peso, caparazón de roca volcánica con grietas de lava brillante, verrugas y bultos por todo el cuerpo, baba de lava que le chorrea de la boca, colmillos torcidos y un cuerno enorme y desparejo. Ojos chiquitos, rojos y enojados en una cabeza gorda. Grotesco pero gracioso, no de terror. Cuerpo entero, sentado o tirado en el piso, mirando hacia la IZQUIERDA, que ocupe casi todo el dibujo. Colores vivos, contorno marrón grueso. Fondo blanco liso, sin sombra en el piso, sin texto.
 
 ## 2. El fondo de la pelea: `fondo_jefe_infinito.jpg` (1398 x 702)
 
