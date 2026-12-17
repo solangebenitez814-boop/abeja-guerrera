@@ -53,7 +53,7 @@ CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJ
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
 CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
-              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar"}  # Caza del Oso Mielero
+              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -284,7 +284,10 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name == "Mazmorras":  # encima del dibujo de la tarjeta (llaves y botón), debajo de los textos
         objects.append(painter("DibujoTarjeta"))
         instances.append(instance("DibujoTarjeta", 0, 0, 3))
-    if name in ("Habilidades", "Companeros", "Tienda", "Juego"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
+    if name == "CazaOso":  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
+        objects.append(painter("DibujoPanel"))
+        instances.append(instance("DibujoPanel", 0, 0, 3))
+    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     for spr in sprites:
@@ -933,17 +936,21 @@ def main():
         ("TxtCOPeleaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
         ("TxtCOReloj", "00:30", 20, W, True, "left", [fuera]),
         ("TxtCODano", "", 30, W, True, "left", [fuera] * 8),
-        ("TxtCOPanel", "", 24, "110;70;40", True, "center", [fuera]),
+        ("TxtCOPanel", "", 22, "110;70;40", True, "center", [fuera]),
+        ("TxtCOPanelDif", "", 22, W, True, "left", [fuera]),
+        ("TxtCOPanelPremio", "Premio:", 22, "110;70;40", True, "left", [fuera]),
+        ("TxtCOPanelCant", "0", 20, W, True, "left", [fuera]),
         ("TxtCOHuir", "Huir", 30, W, True, "left", [fuera]),
         ("TxtCOHuirNota", "", 17, "110;70;40", True, "left", [fuera]),
-        ("TxtCOResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
-        ("TxtCOResTexto", "", 26, W, True, "left", [fuera]),
+        ("TxtCOResTitulo", "Enhorabuena por conseguir", 26, "255;225;120", True, "left", [fuera]),
+        ("TxtCOResTexto", "", 24, "110;70;40", True, "center", [fuera]),
+        ("TxtCOResDif", "", 22, W, True, "left", [fuera]),
         ("TxtCOResCant", "0", 22, W, True, "left", [fuera]),
-        ("TxtCOResCerrar", "", 22, W, True, "left", [fuera]),
+        ("TxtCOResCerrar", "", 19, "130;90;50", True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
         ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
-    ], {"TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "caza_oso.js",
+    ], {"TxtCOResTitulo", "TxtCOResTexto", "TxtCOResDif", "TxtCOResCant", "TxtCOResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "caza_oso.js",
         "PANTALLA CAZA DEL OSO MIELERO (como A la caza del ladrón de lámparas de Legend of Mushroom): elegís la dificultad\n"
         "y tenés 30 s para vencer al oso, que escapa con la miel. Si lo vencés gasta 1 llave y da colmenas.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -954,14 +961,18 @@ def main():
                  ("SprCOOso", [("quieto", "jefe_oso.png"), ("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
                  ("SprCOAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprCOTiro", tiros_basicos(), *fuera, 7),
-                 ("SprCOPremio", [("colmena", "colmena.png")], *fuera, 5),
+                 ("SprCOPremio", [("colmena", "colmena.png")], *fuera, [5, 56], 2),  # colmena del premio: panel de abajo y ventana de premios
+                 ("SprCOPanel", [("panel", "fondo_panel.png")], *fuera, 2),  # panel de abajo (el mismo de la pantalla Juego)
+                 ("SprCOCasilla", [("casilla", "casilla.png")], *fuera, [4, 55], 2),  # casillero del premio: panel y ventana
+                 ("SprCOPanelOso", [("oso", "jefe_oso.png")], *fuera, [5, 56], 2),  # retrato del oso: panel y ventana
+                 ("SprCOBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),  # botón Huir
+                 ("SprCOResVentana", [("ventana", "ventana_premio.png")], *fuera, 52),  # ventana de premios (la de la tienda sin los botones)
                  ("SprCOBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprCOBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
                  ("SprCORelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
                  ("SprCORelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
                  ("SprCORelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprCOVs", [("vs", "letras_vs.png")], *fuera, 55),
-                 ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprCOResPremio", [("colmena", "colmena.png")], *fuera, 56),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55)])
 

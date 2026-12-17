@@ -20081,6 +20081,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/boton_rojo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/boton_rojo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/boton_verde.png",
         "kind": "image",
         "metadata": "",
@@ -29021,6 +29029,14 @@
         "kind": "image",
         "metadata": "",
         "name": "arte/ventana_dificultad.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/ventana_premio.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/ventana_premio.png",
         "smoothed": true,
         "userAdded": true
       },
@@ -206028,6 +206044,36 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "DibujoPanel",
+          "persistentUuid": "6faa02dd-7c63-594f-b95d-bbd943f89705",
+          "width": 0,
+          "x": 0,
+          "y": 0,
+          "zOrder": 3,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "DibujoFicha",
+          "persistentUuid": "c16d1701-f928-53ff-a9eb-21fa9380cdd2",
+          "width": 0,
+          "x": 0,
+          "y": 0,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprFondoMadera",
           "persistentUuid": "340395ea-ec7d-5f68-879d-ca9f73ead7d1",
           "width": 0,
@@ -206523,6 +206569,126 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprCOPremio",
+          "persistentUuid": "2b155261-ee6c-5868-b182-84c574541067",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOPanel",
+          "persistentUuid": "b939b418-be99-5723-9319-2bd97db695b7",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 2,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOCasilla",
+          "persistentUuid": "ad892f2c-aa25-5bcb-b172-161f4f34ef87",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOCasilla",
+          "persistentUuid": "0265aeb5-c20e-528a-9763-3b97e19122f3",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOPanelOso",
+          "persistentUuid": "3af96e6d-e576-52dc-9caa-42d0294f0dbb",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOPanelOso",
+          "persistentUuid": "f79af8b2-476c-5f9d-82e4-ad732c34479c",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 56,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOBotonRojo",
+          "persistentUuid": "13c28561-0fbd-5aa6-83c4-1e10d2d543ad",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCOResVentana",
+          "persistentUuid": "6f12985d-c33a-5d4e-af0c-50e7c3e0af85",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 52,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprCOBoton",
           "persistentUuid": "59d4ee40-cc23-50c5-b5ce-f8cfeecb005b",
           "width": 0,
@@ -206600,21 +206766,6 @@
           "layer": "",
           "name": "SprCOVs",
           "persistentUuid": "150b1c48-5c5a-5ba3-ac41-d8ddcfc3004d",
-          "width": 0,
-          "x": -500,
-          "y": -500,
-          "zOrder": 55,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "layer": "",
-          "name": "SprCOResCinta",
-          "persistentUuid": "a98f6786-e34f-5839-bae8-ef47dccdda9d",
           "width": 0,
           "x": -500,
           "y": -500,
@@ -207003,6 +207154,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "TxtCOPanelDif",
+          "persistentUuid": "5c010410-1016-58f3-b22f-fb35b8150585",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCOPanelPremio",
+          "persistentUuid": "d04f86b3-3d51-514f-838f-eff1a710b6c3",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCOPanelCant",
+          "persistentUuid": "bf5c550d-6916-5392-98d5-1f3bbcec054e",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtCOHuir",
           "persistentUuid": "49882a64-e1fe-5d9d-9c2a-9a632a214ef3",
           "width": 0,
@@ -207050,6 +207246,21 @@
           "layer": "",
           "name": "TxtCOResTexto",
           "persistentUuid": "c753658a-cbea-5074-9df2-8d149e507a43",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtCOResDif",
+          "persistentUuid": "0e7b2dd4-86f2-528a-a554-48be4ebf5401",
           "width": 0,
           "x": -500,
           "y": -500,
@@ -207160,6 +207371,52 @@
         },
         {
           "name": "DibujoArriba",
+          "tags": "",
+          "type": "PrimitiveDrawing::Drawer",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "fillOpacity": 255,
+          "outlineSize": 0,
+          "outlineOpacity": 255,
+          "fillColor": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "outlineColor": {
+            "b": 0,
+            "g": 0,
+            "r": 0
+          },
+          "absoluteCoordinates": true,
+          "clearBetweenFrames": true
+        },
+        {
+          "name": "DibujoPanel",
+          "tags": "",
+          "type": "PrimitiveDrawing::Drawer",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "fillOpacity": 255,
+          "outlineSize": 0,
+          "outlineOpacity": 255,
+          "fillColor": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "outlineColor": {
+            "b": 0,
+            "g": 0,
+            "r": 0
+          },
+          "absoluteCoordinates": true,
+          "clearBetweenFrames": true
+        },
+        {
+          "name": "DibujoFicha",
           "tags": "",
           "type": "PrimitiveDrawing::Drawer",
           "variables": [],
@@ -209311,6 +209568,221 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprCOPanel",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "panel",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/fondo_panel.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCOCasilla",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "casilla",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/casilla.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCOPanelOso",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "oso",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/jefe_oso.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCOBotonRojo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "rojo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/boton_rojo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCOResVentana",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "ventana",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/ventana_premio.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprCOBoton",
           "tags": "",
           "type": "Sprite",
@@ -210739,49 +211211,6 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
-          "name": "SprCOResCinta",
-          "tags": "",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [],
-          "animations": [
-            {
-              "name": "cinta",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.08,
-                  "metadata": "",
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "arte/cinta_titulo.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "centerPoint": {
-                        "automatic": true,
-                        "name": "centre",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "adaptCollisionMaskAutomatically": false,
-          "assetStoreId": "",
           "name": "SprCOResPremio",
           "tags": "",
           "type": "Sprite",
@@ -211438,7 +211867,7 @@
           "string": "",
           "font": "",
           "textAlignment": "center",
-          "characterSize": 24,
+          "characterSize": 22,
           "color": {
             "b": 40,
             "g": 70,
@@ -211462,9 +211891,138 @@
             "font": "",
             "textAlignment": "center",
             "verticalTextAlignment": "top",
-            "characterSize": 24,
+            "characterSize": 22,
             "lineHeight": 0,
             "color": "110;70;40"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCOPanelDif",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 22,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 22,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCOPanelPremio",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "Premio:",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 22,
+          "color": {
+            "b": 40,
+            "g": 70,
+            "r": 110
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "Premio:",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 22,
+            "lineHeight": 0,
+            "color": "110;70;40"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCOPanelCant",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "0",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 20,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "0",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 20,
+            "lineHeight": 0,
+            "color": "255;255;255"
           }
         },
         {
@@ -211567,7 +212125,7 @@
           "string": "Enhorabuena por conseguir",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 32,
+          "characterSize": 26,
           "color": {
             "b": 120,
             "g": 225,
@@ -211591,7 +212149,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 32,
+            "characterSize": 26,
             "lineHeight": 0,
             "color": "255;225;120"
           }
@@ -211609,8 +212167,51 @@
           "behaviors": [],
           "string": "",
           "font": "",
+          "textAlignment": "center",
+          "characterSize": 24,
+          "color": {
+            "b": 40,
+            "g": 70,
+            "r": 110
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "center",
+            "verticalTextAlignment": "top",
+            "characterSize": 24,
+            "lineHeight": 0,
+            "color": "110;70;40"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TxtCOResDif",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
           "textAlignment": "left",
-          "characterSize": 26,
+          "characterSize": 22,
           "color": {
             "b": 255,
             "g": 255,
@@ -211634,7 +212235,7 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 26,
+            "characterSize": 22,
             "lineHeight": 0,
             "color": "255;255;255"
           }
@@ -211696,19 +212297,19 @@
           "string": "",
           "font": "",
           "textAlignment": "left",
-          "characterSize": 22,
+          "characterSize": 19,
           "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
+            "b": 50,
+            "g": 90,
+            "r": 130
           },
           "content": {
             "bold": true,
-            "isOutlineEnabled": true,
+            "isOutlineEnabled": false,
             "isShadowEnabled": false,
             "italic": false,
-            "outlineColor": "0;0;0",
-            "outlineThickness": 4,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
             "shadowAngle": 90,
             "shadowBlurRadius": 2,
             "shadowColor": "0;0;0",
@@ -211720,9 +212321,9 @@
             "font": "",
             "textAlignment": "left",
             "verticalTextAlignment": "top",
-            "characterSize": 22,
+            "characterSize": 19,
             "lineHeight": 0,
-            "color": "255;255;255"
+            "color": "130;90;50"
           }
         },
         {
@@ -211865,6 +212466,12 @@
             "objectName": "DibujoArriba"
           },
           {
+            "objectName": "DibujoPanel"
+          },
+          {
+            "objectName": "DibujoFicha"
+          },
+          {
             "objectName": "SprFondoMadera"
           },
           {
@@ -211892,6 +212499,21 @@
             "objectName": "SprCOPremio"
           },
           {
+            "objectName": "SprCOPanel"
+          },
+          {
+            "objectName": "SprCOCasilla"
+          },
+          {
+            "objectName": "SprCOPanelOso"
+          },
+          {
+            "objectName": "SprCOBotonRojo"
+          },
+          {
+            "objectName": "SprCOResVentana"
+          },
+          {
             "objectName": "SprCOBoton"
           },
           {
@@ -211908,9 +212530,6 @@
           },
           {
             "objectName": "SprCOVs"
-          },
-          {
-            "objectName": "SprCOResCinta"
           },
           {
             "objectName": "SprCOResPremio"
@@ -211961,6 +212580,15 @@
             "objectName": "TxtCOPanel"
           },
           {
+            "objectName": "TxtCOPanelDif"
+          },
+          {
+            "objectName": "TxtCOPanelPremio"
+          },
+          {
+            "objectName": "TxtCOPanelCant"
+          },
+          {
             "objectName": "TxtCOHuir"
           },
           {
@@ -211971,6 +212599,9 @@
           },
           {
             "objectName": "TxtCOResTexto"
+          },
+          {
+            "objectName": "TxtCOResDif"
           },
           {
             "objectName": "TxtCOResCant"
@@ -214869,6 +215500,23 @@
             "  if (spr.getAnimationName() !== nombre) return false;",
             "  spr.__anim = nombre; return true;",
             "};",
+            "// cartelito redondeado oscuro con un texto blanco (dificultad)",
+            "const pildora = function (p, t, s, cx, cy) {",
+            "  if (!t) return;",
+            "  U.mostrar(t, true); U.centrarEn(t, s, cx, cy);",
+            "  const a = t.getAABB(), x1 = a.min[0] - 22, x2 = a.max[0] + 22, y1 = cy - 21, y2 = cy + 21;",
+            "  if (p && p.drawRoundedRectangle) {",
+            "    p.setFillColor(\"90;55;25\"); p.setFillOpacity(255); p.drawRoundedRectangle(x1 - 3, y1 - 3, x2 + 3, y2 + 3, 22);",
+            "    p.setFillColor(\"60;38;20\"); p.drawRoundedRectangle(x1, y1, x2, y2, 19);",
+            "  } else if (p) U.rect(p, x1, y1, x2, y2, \"60;38;20\");",
+            "};",
+            "// casillero de premio: el casillero, un marco dorado, la colmena y la cantidad abajo a la derecha",
+            "const casillero = function (cas, col, t, p, x, y, tam, cant) {",
+            "  if (p && p.drawRoundedRectangle) { p.setFillColor(\"200;140;40\"); p.setFillOpacity(255); p.drawRoundedRectangle(x - 4, y - 4, x + tam + 4, y + tam + 4, 12); }",
+            "  if (cas) ubicar(cas, x, y, tam / 150);",
+            "  if (col) ubicar(col, x + tam * 0.12, y + tam * 0.1, tam * 0.76 / 440);",
+            "  if (t) { U.mostrar(t, true); U.texto(t, cant); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 4 - (a.max[1] - a.min[1]))); }",
+            "};",
             "const NOMBRE = \"Caza del Oso Mielero\";",
             "const SEGUNDOS = MAZ.osoSegundos, VS_SEG = 1.2;",
             "",
@@ -214882,7 +215530,11 @@
             "};",
             "",
             "// ---------- Zonas ----------",
-            "const HUIR = { x1: 250, y1: 1110, x2: 470, y2: 1180 };",
+            "const HUIR = { x1: 255, y1: 1120, x2: 465, y2: 1190 };              // botón Huir (dibujo boton_rojo.png), sobre la madera del panel",
+            "const PANEL = { y: 820, escY: 460 / 578, cx: 240,                     // panel de abajo: fondo_panel.png (720x578) aplastado a 460 de alto",
+            "  oso: { x: 486, y: 850, tam: 210 },                                  // retrato del oso, a la derecha de la línea de puntos",
+            "  casilla: { x: 250, y: 1004, tam: 74 } };                             // casillero del premio",
+            "const VENTANA = { x: 95, y: 235, esc: 0.8 };                          // ventana de premios (ventana_premio.png, 662x994)",
             "const PISO = 712, OSO_X = 360, OSO_ESC = 0.62;                        // el oso: cuadros de 520 px (lienzo 1,3x de 400)",
             "const FONDO_ANCHO = 1398 * 820 / 702, VEL_FONDO = 150;                // fondo de la granja (fondo_mapa_07), se corre: el oso escapa",
             "const TIRO_CLASE = { mago: \"esfera\", mago_luz: \"sol\", mago_oscuridad: \"luna\", arquero: \"flecha\", arquero_luz: \"flecha_dorada\", arquero_oscuridad: \"virote\" };",
@@ -214954,8 +215606,9 @@
             "",
             "// ---------- Todo lo que se prende y se apaga según la fase ----------",
             "[todos(\"TxtCODano\"), todos(\"SprCOColmena\"), todos(\"SprCOFondo\")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });",
-            "[\"TxtCOPeleaTitulo\", \"TxtCOReloj\", \"TxtCOPanel\", \"TxtCOHuir\", \"TxtCOHuirNota\", \"TxtCOResTitulo\", \"TxtCOResTexto\", \"TxtCOResCant\", \"TxtCOResCerrar\",",
-            "  \"SprCOResCinta\", \"SprCOOso\", \"SprCOAbeja\", \"SprCOTiro\", \"SprCOVs\", \"SprCOResPremio\"]",
+            "[\"TxtCOPeleaTitulo\", \"TxtCOReloj\", \"TxtCOPanel\", \"TxtCOPanelDif\", \"TxtCOPanelPremio\", \"TxtCOPanelCant\", \"TxtCOHuir\", \"TxtCOHuirNota\",",
+            "  \"TxtCOResTitulo\", \"TxtCOResTexto\", \"TxtCOResDif\", \"TxtCOResCant\", \"TxtCOResCerrar\",",
+            "  \"SprCOResVentana\", \"SprCOPremio\", \"SprCOCasilla\", \"SprCOPanelOso\", \"SprCOBotonRojo\", \"SprCOPanel\", \"SprCOOso\", \"SprCOAbeja\", \"SprCOTiro\", \"SprCOVs\", \"SprCOResPremio\"]",
             "  .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });",
             "",
             "// el oso con sus cuadros (correr / revolear la miel); si todavía no cargaron, el dibujo quieto",
@@ -215059,36 +215712,50 @@
             "    const vs = obj(\"SprCOVs\"), esc = 0.9 - 0.4 * Math.min(1, E.t / 0.3);",
             "    if (vs) ubicar(vs, 360 - 300 * esc, 400 - 285 * esc, esc);",
             "  }",
-            "  // panel de abajo: el mensaje, la dificultad y Huir",
-            "  R(0, 820, 720, 1280, \"95;60;30\"); R(8, 830, 712, 1272, \"235;225;195\");",
-            "  R(40, 870, 680, 1060, \"120;85;45\"); R(44, 874, 676, 1056, \"245;235;210\");",
+            "  // panel de abajo (el mismo dibujo del panel de la pantalla Juego): el mensaje, la dificultad, el premio, el oso y Huir",
             "  const enRes = (E.fase === \"premios\" || E.fase === \"derrota\") && E.res; // con la ventana de resultado, los textos del panel se esconden (si no, se ven por encima)",
-            "  const tpa = obj(\"TxtCOPanel\"); U.mostrar(tpa, !enRes);",
-            "  U.centrarEn(tpa, \"¡El Oso Mielero se escapa con la miel!\\n¡Pegale antes de que se acabe el tiempo!\\n\\nDificultad \" + E.dif + \"  ·  Premio: \" + f(j.osoPremio(E.dif).colmenas) + \" colmenas\", 360, 965);",
-            "  R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, \"100;20;15\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, \"210;55;45\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, \"230;90;75\");",
+            "  const panel = obj(\"SprCOPanel\");",
+            "  if (panel) { ubicar(panel, 0, PANEL.y, 1); panel.setScaleY(PANEL.escY); }",
+            "  else { R(0, 820, 720, 1280, \"95;60;30\"); R(8, 830, 712, 1272, \"235;225;195\"); }",
+            "  const casillas = todos(\"SprCOCasilla\"), colmenas = todos(\"SprCOPremio\"), osos = todos(\"SprCOPanelOso\");",
+            "  if (osos[0]) ubicar(osos[0], PANEL.oso.x, PANEL.oso.y, PANEL.oso.tam / 400); // a la derecha de la línea de puntos",
+            "  if (!enRes) {",
+            "    const tpa = obj(\"TxtCOPanel\"); U.mostrar(tpa, true);",
+            "    U.centrarEn(tpa, \"¡El Oso Mielero se escapa\\ncon la miel! Pegale antes\\nde que se acabe el tiempo!\", PANEL.cx, 900);",
+            "    pildora(obj(\"DibujoPanel\"), obj(\"TxtCOPanelDif\"), \"Dificultad \" + E.dif, PANEL.cx, 974);",
+            "    // el premio: \"Premio:\" y el casillero con la colmena y la cantidad (como los premios de LoM)",
+            "    const c = PANEL.casilla, tp = obj(\"TxtCOPanelPremio\");",
+            "    U.mostrar(tp, true); U.centrarEn(tp, \"Premio:\", c.x - 70, c.y + c.tam / 2);",
+            "    casillero(casillas[0], colmenas[0], obj(\"TxtCOPanelCant\"), obj(\"DibujoPanel\"), c.x, c.y, c.tam, f(j.osoPremio(E.dif).colmenas));",
+            "  }",
+            "  const br = obj(\"SprCOBotonRojo\");",
+            "  if (br) ubicar(br, HUIR.x1 - 12, HUIR.y1 - 14, (HUIR.x2 - HUIR.x1 + 24) / 320);",
+            "  else { R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, \"100;20;15\"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, \"210;55;45\"); }",
             "  const th = obj(\"TxtCOHuir\"); U.mostrar(th, !enRes); U.centrarEn(th, \"Huir\", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);",
-            "  const thn = obj(\"TxtCOHuirNota\"); U.mostrar(thn, !enRes); U.centrarEn(thn, \"Si huís no se gasta la llave, pero tampoco recibís las colmenas\", 360, 1220);",
+            "  const thn = obj(\"TxtCOHuirNota\"); U.mostrar(thn, !enRes); U.centrarEn(thn, \"Huir no gasta la llave, pero no da colmenas\", 360, 1218);",
             "}",
             "{",
             "  // ---------- \"Enhorabuena por conseguir\" o \"Derrota\" ----------",
             "  if ((E.fase === \"premios\" || E.fase === \"derrota\") && E.res) {",
             "    const r = E.res, gano = E.fase === \"premios\";",
             "    RA(0, 0, 720, 1280, \"0;0;0\", 170);",
-            "    const rc = obj(\"SprCOResCinta\");",
-            "    if (rc) ubicar(rc, 70, 250, 0.5); else { RA(80, 258, 640, 348, gano ? \"120;30;25\" : \"40;50;110\"); RA(86, 264, 634, 342, gano ? \"200;55;40\" : \"70;90;170\"); }",
-            "    const rt = obj(\"TxtCOResTitulo\"); U.mostrar(rt, true); U.centrarEn(rt, gano ? \"Enhorabuena por conseguir\" : \"Derrota\", 360, 302);",
-            "    RA(60, 380, 660, 860, \"60;35;20\", 235); RA(66, 386, 654, 854, \"90;55;30\", 235);",
+            "    const V = VENTANA, vx = function (x) { return V.x + x * V.esc; }, vy = function (y) { return V.y + y * V.esc; };",
+            "    const ve = obj(\"SprCOResVentana\");",
+            "    if (ve) ubicar(ve, V.x, V.y, V.esc); else { RA(vx(40), vy(120), vx(622), vy(900), \"245;225;185\"); }",
+            "    const rt = obj(\"TxtCOResTitulo\"); U.mostrar(rt, true); U.centrarEn(rt, gano ? \"Enhorabuena por conseguir\" : \"Derrota\", vx(331), vy(64));",
+            "    const osos = todos(\"SprCOPanelOso\"), tamOso = 200;",
+            "    if (osos[1]) ubicar(osos[1], 360 - tamOso / 2, vy(170), tamOso / 400);",
             "    const rx = obj(\"TxtCOResTexto\"); U.mostrar(rx, true);",
-            "    U.texto(rx, gano ? (r.superar ? \"Superar (sin pelear)\\n\" : \"¡Venciste al Oso Mielero!\\n\") + \"Dificultad \" + r.dificultad + (r.sinLlave ? \"\\n(sin llaves: no hay premios)\" : \"\")",
-            "      : \"Se te escapó el Oso Mielero.\\nNo se gastó la llave.\\n\\nPara hacerte más fuerte:\\n- Abrí la colmena para conseguir\\n  mejor equipo\\n- Conseguí habilidades y compañeros\\n  en la Tienda\");",
-            "    if (rx) { rx.setX(100); rx.setY(410); }",
+            "    const textoRes = gano ? (r.superar ? \"Superar (sin pelear)\" : \"¡Venciste al Oso Mielero!\") + (r.sinLlave ? \"\\n(sin llaves: no hay premios)\" : \"\")",
+            "      : \"Se te escapó el Oso Mielero.\\nNo se gastó la llave.\\n\\nPara hacerte más fuerte:\\nabrí la colmena para conseguir\\nmejor equipo y conseguí habilidades\\ny compañeros en la Tienda.\";",
+            "    U.centrarEn(rx, textoRes, 360, vy(170) + tamOso + 20 + (textoRes.split(\"\\n\").length * 29) / 2);",
+            "    const yDif = vy(170) + tamOso + 40 + textoRes.split(\"\\n\").length * 29;",
+            "    pildora(obj(\"DibujoFicha\"), obj(\"TxtCOResDif\"), \"Dificultad \" + r.dificultad, 360, yDif);",
             "    if (gano && !r.sinLlave) {",
-            "      const x = 300, y = 600, tam = 120;",
-            "      RA(x, y, x + tam, y + tam, \"120;80;30\"); RA(x + 3, y + 3, x + tam - 3, y + tam - 3, \"255;190;80\");",
-            "      const s = obj(\"SprCOResPremio\"); if (s) ubicar(s, x + tam * 0.12, y + tam * 0.08, tam * 0.76 / 440);",
-            "      const t = obj(\"TxtCOResCant\"); if (t) { U.mostrar(t, true); U.texto(t, f(r.premios.colmenas)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 6 - (a.max[1] - a.min[1]))); }",
+            "      const tam = 130;",
+            "      casillero(todos(\"SprCOCasilla\")[1], todos(\"SprCOPremio\")[1], obj(\"TxtCOResCant\"), obj(\"DibujoFicha\"), 360 - tam / 2, yDif + 45, tam, f(r.premios.colmenas));",
             "    }",
-            "    const rcz = obj(\"TxtCOResCerrar\"); U.mostrar(rcz, true); U.centrarEn(rcz, \"Tocá en cualquier lado para cerrar\", 360, 820); // adentro de la ventana",
+            "    const rcz = obj(\"TxtCOResCerrar\"); U.mostrar(rcz, true); U.centrarEn(rcz, \"Tocá en cualquier lado para cerrar\", 360, vy(860)); // adentro de la ventana, arriba de la cruz",
             "  }",
             "}"
           ],
