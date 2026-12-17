@@ -40,6 +40,13 @@ const INFO = { x1: 24, y1: 150, x2: 696, y2: 226 };              // cartel de la
 const LISTA = { x1: 24, y1: 244, x2: 696, y2: 1196 };            // donde van las tarjetas
 const TARJETA = { alto: 220, paso: 236 };
 const BOTON = function (y) { return { x1: LISTA.x2 - 250, y1: y + 120, x2: LISTA.x2 - 22, y2: y + 196 }; };
+// Ventana "Seleccionar Dificultad" de la Caza del Oso Mielero (dibujo de Agustin ventana_dificultad.png, 681x1181,
+// como la de LoM: chica, se ve la Cámara detrás). Las zonas se miden en el dibujo original (zv) y se pasan a la pantalla.
+const VD = { S: 0.82, X0: 81, Y0: 140, ox: 43, oy: 58 };
+const pv = function (ox, oy) { return [VD.X0 + (ox - VD.ox) * VD.S, VD.Y0 + (oy - VD.oy) * VD.S]; };
+const zv = function (x1, y1, x2, y2) { const a = pv(x1, y1), b = pv(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }; };
+const VD_MENOS = zv(200, 540, 285, 640), VD_MAS = zv(482, 540, 567, 640), VD_SUPERAR = zv(165, 967, 372, 1045), VD_ACCESO = zv(395, 967, 602, 1045);
+const VD_INFO = zv(578, 282, 638, 342), VD_X = zv(328, 1112, 438, 1228), VD_VENT = zv(95, 250, 670, 1230);
 const NAV = function (i) { return i === 0 ? { x1: -999, y1: -999, x2: -998, y2: -998 } : { x1: 240 * (i - 1) + 30, y1: 1214, x2: 240 * (i - 1) + 210, y2: 1280 }; };
 
 // ---------- Arrastre de la lista (dedo o ruedita) ----------
@@ -48,7 +55,7 @@ let arrastro = false;
   const entrada = runtimeScene.getGame().getInputManager();
   const xy = runtimeScene.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
   if (entrada.isMouseButtonPressed && entrada.isMouseButtonPressed(0)) {
-    if (!estado.arrastreMaz && xy[1] >= LISTA.y1 && xy[1] <= LISTA.y2) estado.arrastreMaz = { y: xy[1], scroll: estado.mazScroll || 0, movio: false };
+    if (!estado.arrastreMaz && !estado.mazDif && xy[1] >= LISTA.y1 && xy[1] <= LISTA.y2) estado.arrastreMaz = { y: xy[1], scroll: estado.mazScroll || 0, movio: false };
     if (estado.arrastreMaz) {
       const d = xy[1] - estado.arrastreMaz.y;
       if (Math.abs(d) > 12) estado.arrastreMaz.movio = true;
@@ -68,12 +75,28 @@ const INFO_BTN = function (y) { return { x1: LISTA.x2 - 92, y1: y + 14, x2: LIST
 if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
   // ventana "Notificación": Aceptar o tocar afuera la cierra
   if (dentro(NOTI.aceptar) || !dentro(NOTI)) estado.mazInfo = null;
+} else if (estado.mazDif && toque) {
+  // ventana de dificultad abierta: flechas, Superar, Acceso, (i) y X (o tocar afuera) para cerrar
+  const D = estado.mazDif, M = j.mazmorra("oso"), maxE = j.osoMaxElegible();
+  const avisoD = function (t) { D.aviso = t; D.timer = 0; };
+  if (dentro(VD_X)) estado.mazDif = null;
+  else if (dentro(VD_INFO)) estado.mazInfo = 0;
+  else if (dentro(VD_MENOS)) { if (D.dif > 1) D.dif--; }
+  else if (dentro(VD_MAS)) { if (D.dif < maxE) D.dif++; else avisoD(D.dif >= j.MAZ.maxima ? "Es la dificultad máxima" : "Primero vencé la dificultad " + D.dif); }
+  else if (dentro(VD_ACCESO)) {
+    if (M.llaves > 0) { estado.cazaOso = { fase: "empezar", dif: D.dif }; estado.mazDif = null; return U.irA(runtimeScene, "CazaOso"); }
+    avisoD("No te quedan llaves: se reponen cada día");
+  } else if (dentro(VD_SUPERAR)) {
+    if (M.llaves <= 0) avisoD("No te quedan llaves: se reponen cada día");
+    else if (!(M.mejor > 0)) avisoD("Primero vencé al oso una vez con Acceso");
+    else { estado.cazaOso = { fase: "premios", dif: M.mejor, res: j.osoSuperar() }; estado.mazDif = null; U.guardar(); return U.irA(runtimeScene, "CazaOso"); }
+  } else if (!dentro(VD_VENT)) estado.mazDif = null;
 } else if (toque && !arrastro) {
   estado.avisoMaz = "";
   let boton = -1, info = -1;
   MAZMORRAS.forEach(function (m, i) { const y = yTarjeta(i); if (entera(y) && dentro(BOTON(y))) boton = i; if (entera(y) && dentro(INFO_BTN(y))) info = i; });
   if (info >= 0) estado.mazInfo = info;
-  else if (boton >= 0 && MAZMORRAS[boton].escena) { estado.cazaOso = null; return U.irA(runtimeScene, MAZMORRAS[boton].escena); } // abierta: a su pantalla
+  else if (boton >= 0 && MAZMORRAS[boton].escena) estado.mazDif = { dif: j.osoMaxElegible() }; // abierta: ventana de dificultad
   else if (boton >= 0) { estado.avisoMaz = "¡Muy pronto! " + MAZMORRAS[boton].nombre + " todavía no está abierta."; estado.timerMaz = 0; }
   else if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); } // jefe infinito (esquina de abajo a la derecha)
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarla de nuevo vuelve a la pelea
@@ -159,6 +182,43 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
   const av = obj("TxtMazAviso");
   U.mostrar(av, !!estado.avisoMaz);
   if (av && estado.avisoMaz) { U.centrarEn(av, estado.avisoMaz, 360, 1168); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 190); }
+}
+
+// =====================================================================
+// Ventana "Seleccionar Dificultad" (Caza del Oso Mielero), encima de la Cámara
+// =====================================================================
+{
+  const D = estado.mazDif, ver = !!D && (estado.mazInfo === undefined || estado.mazInfo === null);
+  const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena"];
+  nombresVD.forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
+  if (ver) {
+    const M = j.mazmorra("oso"), maxE = j.osoMaxElegible();
+    D.dif = Math.max(1, Math.min(maxE, D.dif || 1));
+    D.timer = (D.timer || 0) + runtimeScene.getTimeManager().getElapsedTime() / 1000;
+    if (D.timer > 3) D.aviso = "";
+    const arriba = obj("DibujoArriba");
+    U.rect(arriba, 0, 0, 720, 1280, "0;0;0", 150);                         // oscurece la Cámara de atrás
+    const ve = obj("SprMDVentana");
+    if (ve) ubicar(ve, VD.X0, VD.Y0, VD.S);
+    else { U.rect(arriba, VD_VENT.x1, VD_VENT.y1, VD_VENT.x2, VD_VENT.y2, "120;80;40"); U.rect(arriba, VD_VENT.x1 + 8, VD_VENT.y1 + 8, VD_VENT.x2 - 8, VD_VENT.y2 - 8, "245;230;200"); }
+    const t = function (n, texto, ox, oy, k) { const o = todos(n)[k || 0]; if (!o) return null; U.mostrar(o, true); const p = pv(ox, oy); U.centrarEn(o, texto, p[0], p[1]); return o; };
+    t("TxtMDTitulo", MAZMORRAS[0].nombre, 392, 314);
+    t("TxtMDSel", "Seleccionar Dificultad", 383, 437);
+    t("TxtMDNum", String(D.dif), 383, 572);
+    t("TxtMDDif", "Dificultad", 383, 630);
+    t("TxtMDVida", "Vida del oso: " + j.formato(j.osoVida(D.dif)), 383, 712);
+    const tp = t("TxtMDPremio", "Colmenas  " + j.formato(j.osoPremio(D.dif).colmenas), 405, 772);
+    const sc = obj("SprMDColmena"); if (sc && tp) { const a = tp.getAABB(); ubicar(sc, a.min[0] - 40, a.min[1] - 4, 34 / 440); }
+    t("TxtMDLlaves", M.llaves + "/" + j.MAZ.llavesPorDia, 400, 895);
+    t("TxtMDBoton", "Superar la\ndificultad anterior", 268, 1004, 0);
+    t("TxtMDBoton", "Acceso", 498, 1004, 1);
+    t("TxtMDNota", M.mejor > 0 ? "Más alta vencida: " + M.mejor : "Vencé una dificultad para abrir la siguiente", 383, 1080);
+    const fl = todos("SprMDFlecha");
+    const flecha = function (spr, anim, z) { if (!spr) return; spr.setAnimationName(anim); ubicar(spr, z.x1 + (z.x2 - z.x1 - 60 * VD.S) / 2, z.y1 + (z.y2 - z.y1 - 82 * VD.S) / 2, VD.S); };
+    if (D.dif > 1) flecha(fl[0], "izq", VD_MENOS);
+    if (D.dif < maxE) flecha(fl[1], "der", VD_MAS);
+    if (D.aviso) { const av = t("TxtMDAviso", D.aviso, 383, 512); if (av) { const c = U.caja(av, 10); U.rect(arriba, c.x1, c.y1, c.x2, c.y2, "0;0;0", 0); } }
+  }
 }
 
 // =====================================================================

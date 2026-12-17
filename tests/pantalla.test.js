@@ -614,17 +614,18 @@ tocar("BtnReiniciar"); frame();
   check(actual.nombre === "Tienda", "desde la Cámara se va a la Tienda");
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Mazmorras", "desde la Tienda se vuelve a la Cámara");
-  { // Caza del Oso Mielero: elegir dificultad, pelear 30 s, ganar (gasta llave, da colmenas) o perder (no gasta)
-    const jo = gdjs.abeja.estado.juego, M = jo.mazmorra("oso");
+  { // Caza del Oso Mielero: ventana de dificultad (en la Cámara), pelea de 30 s, ganar (gasta llave, da colmenas) o perder (no gasta)
+    const jo = gdjs.abeja.estado.juego, M = jo.mazmorra("oso"), es = gdjs.abeja.estado;
     tocarEn(570, 244 + 158); frame();
-    check(actual.nombre === "CazaOso" && txt("TxtCOSel") === "Seleccionar Dificultad" && txt("TxtCONum") === "1" && txt("TxtCOLlaves") === "3/3",
-      "Acceso abre Seleccionar Dificultad (dificultad " + txt("TxtCONum") + ", llaves " + txt("TxtCOLlaves") + ")");
+    check(actual.nombre === "Mazmorras" && es.mazDif && !oculto("SprMDVentana") && txt("TxtMDSel") === "Seleccionar Dificultad" && txt("TxtMDNum") === "1" && txt("TxtMDLlaves") === "3/3",
+      "Acceso abre la ventana Seleccionar Dificultad encima de la Cámara (dificultad " + txt("TxtMDNum") + ", llaves " + txt("TxtMDLlaves") + ")");
     check(jo.osoVida(2) > jo.osoVida(1) && jo.osoVida(100) > jo.osoVida(50) && jo.osoPremio(116).colmenas > jo.osoPremio(1).colmenas, "a más dificultad, más vida del oso y más colmenas");
-    tocarEn(520, 390); frame();
-    check(txt("TxtCONum") === "1" && txt("TxtCOAviso").includes("vencé"), "no se puede subir sin vencer la anterior: " + txt("TxtCOAviso"));
-    tocarEn(510, 1025); frame();
-    const E = gdjs.abeja.estado.cazaOso;
-    check(E.fase === "vs" && E.vidaMax === jo.osoVida(1), "Acceso: VS y el oso con la vida de la dificultad 1");
+    tocarEn(476, 576); frame();
+    check(txt("TxtMDNum") === "1" && es.mazDif.aviso.includes("vencé"), "no se puede subir sin vencer la anterior: " + es.mazDif.aviso);
+    tocarEn(455, 917); frame();
+    check(actual.nombre === "CazaOso", "Acceso de la ventana va a la pelea");
+    const E = es.cazaOso;
+    check(E.fase === "vs" && E.vidaMax === jo.osoVida(1), "VS y el oso con la vida de la dificultad 1");
     for (let k = 0; k < 140; k++) frame();
     check(E.fase === "pelea" && !actual.objetos.SprCOOso[0].oculto && txt("TxtCOPeleaTitulo") === "Caza del Oso Mielero 1" && E.vida < E.vidaMax,
       "pelea: el oso corre, la abeja le pega (vida " + Math.round(E.vida) + "/" + E.vidaMax + ")");
@@ -633,17 +634,18 @@ tocar("BtnReiniciar"); frame();
     E.t = 31; frame();
     check(E.fase === "derrota" && M.llaves === 3 && txt("TxtCOResTitulo") === "Derrota", "si se acaba el tiempo: Derrota y no se gasta la llave");
     tocarEn(360, 600); frame();
-    tocarEn(510, 1025); for (let k = 0; k < 100; k++) frame();
-    const taps = jo.guardado.taps; E.vida = 1; for (let k = 0; k < 60; k++) frame();
-    check(E.fase === "premios" && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtCOResTitulo") === "Enhorabuena por conseguir",
+    check(actual.nombre === "Mazmorras" && es.mazDif && !oculto("SprMDVentana"), "al cerrar vuelve a la Cámara con la ventana de dificultad abierta");
+    tocarEn(455, 917); frame(); for (let k = 0; k < 100; k++) frame();
+    const E2 = es.cazaOso, taps = jo.guardado.taps; E2.vida = 1; for (let k = 0; k < 60; k++) frame();
+    check(E2.fase === "premios" && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtCOResTitulo") === "Enhorabuena por conseguir",
       "vencerlo gasta 1 llave y da " + jo.osoPremio(1).colmenas + " colmenas (llaves " + M.llaves + ")");
     tocarEn(360, 600); frame();
-    check(E.fase === "dificultad" && txt("TxtCONum") === "2", "después se abre la dificultad siguiente (" + txt("TxtCONum") + ")");
-    tocarEn(205, 1025); frame();
-    check(E.fase === "premios" && E.res.superar && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
+    check(actual.nombre === "Mazmorras" && txt("TxtMDNum") === "2", "después se abre la dificultad siguiente (" + txt("TxtMDNum") + ")");
+    tocarEn(266, 917); frame();
+    check(actual.nombre === "CazaOso" && es.cazaOso.fase === "premios" && es.cazaOso.res.superar && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
     tocarEn(360, 600); frame();
-    tocarEn(360, 1190); frame();
-    check(actual.nombre === "Mazmorras" && txt("TxtMazLlaves") === "1/3", "la X vuelve a la Cámara, que muestra las llaves que quedan (" + txt("TxtMazLlaves") + ")");
+    tocarEn(360, 1052); frame();
+    check(actual.nombre === "Mazmorras" && !es.mazDif && actual.objetos.TxtMazLlaves.some((o) => !o.oculto && o.texto === "1/3"), "la X cierra la ventana; la Cámara muestra las llaves que quedan (1/3)");
   }
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Juego", "tocar de nuevo la Cámara vuelve a la pelea");

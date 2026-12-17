@@ -51,6 +51,7 @@ CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxim
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
+CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
               "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
@@ -757,11 +758,22 @@ def main():
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 24, "90;65;40", True, "left", [fuera]),
         ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
+        ("TxtMDTitulo", "", 26, "255;235;150", True, "left", [fuera]),
+        ("TxtMDSel", "Seleccionar Dificultad", 26, W, True, "left", [fuera]),
+        ("TxtMDNum", "1", 50, W, True, "left", [fuera]),
+        ("TxtMDDif", "Dificultad", 18, W, True, "left", [fuera]),
+        ("TxtMDVida", "", 16, "120;80;40", True, "left", [fuera]),
+        ("TxtMDPremio", "", 21, "110;70;40", True, "left", [fuera]),
+        ("TxtMDLlaves", "3/3", 22, W, True, "left", [fuera]),
+        ("TxtMDBoton", "", 19, W, True, "center", [fuera] * 2),
+        ("TxtMDNota", "", 15, "120;80;40", True, "left", [fuera]),
+        ("TxtMDAviso", "", 19, "255;240;200", True, "left", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-    ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "mazmorras.js",
+    ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton", "TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDVida", "TxtMDPremio",
+        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso"}, "mazmorras.js",
         "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -770,6 +782,9 @@ def main():
                  ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),  # ventana Seleccionar Dificultad (dibujo de Agustin)
+                 ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
+                 ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),

@@ -1,8 +1,7 @@
 // =====================================================================
 // PANTALLA "CazaOso": la mazmorra "Caza del Oso Mielero" de la Cámara de Mazmorras
 // (como "A la caza del ladrón de lámparas" de Legend of Mushroom, del video que mandó Agustin).
-//   dificultad: ventana "Seleccionar Dificultad" con ‹ N ›, el oso, las colmenas que da, las llaves y los botones
-//               "Superar la dificultad anterior" (premios sin pelear) y "Acceso" (pelear)
+//   (la ventana "Seleccionar Dificultad" está en la Cámara de Mazmorras, src/mazmorras.js: de ahí se llega acá)
 //   VS:         el cartel VS un ratito
 //   pelea:      30 s para vencer al oso, que corre asustado con la miel y suelta colmenitas con cada golpe.
 //               Abajo: el mensaje, la dificultad y el botón Huir (no gasta la llave, pero no da premios)
@@ -38,21 +37,15 @@ const SEGUNDOS = MAZ.osoSegundos, VS_SEG = 1.2;
 
 // ---------- Estado de esta pantalla ----------
 const M = j.mazmorra("oso");
-if (!estado.cazaOso) estado.cazaOso = { fase: "dificultad", dif: j.osoMaxElegible() };
+if (!estado.cazaOso) estado.cazaOso = { fase: "empezar", dif: j.osoMaxElegible() };
 const E = estado.cazaOso;
-E.dif = Math.max(1, Math.min(j.osoMaxElegible(), E.dif || 1));
+const volver = function () { // a la Cámara de Mazmorras, con la ventana de dificultad abierta
+  estado.cazaOso = null; estado.mazDif = { dif: j.osoMaxElegible() };
+  return U.irA(runtimeScene, "Mazmorras");
+};
 
 // ---------- Zonas ----------
-const VENT = { x1: 40, y1: 150, x2: 680, y2: 1130 };                 // ventana "Seleccionar Dificultad"
-const CINTA = { x: 70, y: 82, esc: 0.5 };                             // cinta_titulo.png (1160x220) → 580x110
-const INFO_BTN = { x1: 590, y1: 108, x2: 646, y2: 164 };
-const NUM = { x: 360, y: 390, r: 92 };                                // octágono con la dificultad
-const MENOS = { x1: 160, y1: 330, x2: 250, y2: 450 }, MAS = { x1: 470, y1: 330, x2: 560, y2: 450 };
-const PREMIO_Y = 812, LLAVES = { x1: 250, y1: 900, x2: 470, y2: 950 };
-const BTN_SUPERAR = { x1: 70, y1: 980, x2: 345, y2: 1070 }, BTN_ACCESO = { x1: 375, y1: 980, x2: 650, y2: 1070 };
-const CERRAR = { x: 360, y: 1190, r: 40 };
 const HUIR = { x1: 250, y1: 1110, x2: 470, y2: 1180 };
-const NOTI = { x1: 50, y1: 330, x2: 670, y2: 950, aceptar: { x1: 230, y1: 840, x2: 490, y2: 930 } };
 const PISO = 712, OSO_X = 360, OSO_ESC = 0.62;                        // el oso: cuadros de 520 px (lienzo 1,3x de 400)
 const FONDO_ANCHO = 1398 * 820 / 702, VEL_FONDO = 150;                // fondo de la granja (fondo_mapa_07), se corre: el oso escapa
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
@@ -66,23 +59,10 @@ const empezar = function () {
   Object.assign(E, { fase: "vs", t: 0, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], vida: vida, vidaMax: vida, lento: 1, espera: 0,
     sacudida: 0, colmenitas: [], fondoX: 0, res: null, aviso: "" });
 };
-if (E.fase === "dificultad" && toque) {
-  if (E.info) { if (dentro(NOTI.aceptar) || !dentro(NOTI)) E.info = false; }
-  else if (dentro(INFO_BTN)) E.info = true;
-  else if (dentro(MENOS)) { if (E.dif > 1) E.dif--; }
-  else if (dentro(MAS)) { if (E.dif < j.osoMaxElegible()) E.dif++; else aviso(E.dif >= MAZ.maxima ? "Es la dificultad máxima" : "Primero vencé la dificultad " + E.dif); }
-  else if (dentro(BTN_ACCESO)) { if (M.llaves > 0) empezar(); else aviso("No te quedan llaves: se reponen cada día"); }
-  else if (dentro(BTN_SUPERAR)) {
-    if (M.llaves <= 0) aviso("No te quedan llaves: se reponen cada día");
-    else if (!(M.mejor > 0)) aviso("Primero vencé al oso una vez con Acceso");
-    else { E.res = j.osoSuperar(); E.fase = "premios"; U.guardar(); }
-  }
-  else if (Math.hypot(toque.x - CERRAR.x, toque.y - CERRAR.y) <= CERRAR.r) { estado.cazaOso = null; return U.irA(runtimeScene, "Mazmorras"); }
-} else if (E.fase === "pelea" && toque && dentro(HUIR)) {
-  E.fase = "dificultad"; aviso("Huiste: no se gastó la llave");
-} else if ((E.fase === "premios" || E.fase === "derrota") && toque) {
-  E.fase = "dificultad"; E.res = null; E.dif = j.osoMaxElegible();
-}
+if (E.fase === "empezar") empezar();
+if (E.fase === "pelea" && toque && dentro(HUIR)) return volver(); // no gasta la llave
+
+if ((E.fase === "premios" || E.fase === "derrota") && toque) return volver();
 
 // ---------- Pelea: reloj, golpes, vida del oso y colmenitas ----------
 const suelta = function (n) { // colmenitas que se le caen de la bolsa y quedan al lado de sus patas
@@ -136,12 +116,9 @@ if (E.timerAviso > 3) E.aviso = "";
 const peleando = E.fase === "vs" || E.fase === "pelea";
 
 // ---------- Todo lo que se prende y se apaga según la fase ----------
-[todos("TxtCODano"), todos("SprCOColmena"), todos("SprCOFondo"), todos("TxtCOBoton"), todos("TxtCOFlecha")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
-["TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOPremio", "TxtCOLlaves", "TxtCONota", "TxtCOAviso",
-  "TxtCOPeleaTitulo", "TxtCOReloj", "TxtCOPanel", "TxtCOHuir", "TxtCOHuirNota", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar",
-  "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton",
-  "SprFondoMadera", "SprCinta", "SprCOResCinta", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOBoton", "SprCOBotonAzul", "SprCOInfo",
-  "SprCOPremio", "SprCOResPremio", "SprNotBoton"]
+[todos("TxtCODano"), todos("SprCOColmena"), todos("SprCOFondo")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+["TxtCOPeleaTitulo", "TxtCOReloj", "TxtCOPanel", "TxtCOHuir", "TxtCOHuirNota", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar",
+  "SprCOResCinta", "SprCOOso", "SprCOAbeja", "SprCOTiro", "SprCOVs", "SprCOResPremio"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // el oso con sus cuadros (correr / revolear la miel); si todavía no cargaron, el dibujo quieto
@@ -157,94 +134,9 @@ const ponerOso = function (spr, t, corre) {
 };
 
 // =====================================================================
-// SELECCIONAR DIFICULTAD (y las ventanas de premios o derrota encima)
+// PELEA (y, al terminar, las ventanas de premios o derrota encima)
 // =====================================================================
-if (!peleando) {
-  const fondo = obj("SprFondoMadera");
-  if (fondo) ubicar(fondo, 0, 0, 1); else R(0, 0, 720, 1280, "70;45;25");
-  R(VENT.x1, VENT.y1, VENT.x2, VENT.y2, "95;60;30"); R(VENT.x1 + 8, VENT.y1 + 8, VENT.x2 - 8, VENT.y2 - 8, "235;225;195");
-  const cinta = obj("SprCinta");
-  if (cinta) ubicar(cinta, CINTA.x, CINTA.y, CINTA.esc); else { R(80, 90, 640, 180, "120;30;25"); R(86, 96, 634, 174, "200;55;40"); }
-  const tt = obj("TxtCOTitulo"); U.mostrar(tt, true); U.centrarEn(tt, NOMBRE, 340, CINTA.y + 52);
-  const si = obj("SprCOInfo");
-  if (si) ubicar(si, INFO_BTN.x1, INFO_BTN.y1, (INFO_BTN.x2 - INFO_BTN.x1) / 96);
-  else { circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 28, "120;80;30"); circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 24, "240;220;170"); }
-  // "Seleccionar Dificultad"
-  R(VENT.x1 + 8, 222, VENT.x2 - 8, 274, "200;180;140");
-  const ts = obj("TxtCOSel"); U.mostrar(ts, true); U.centrarEn(ts, "Seleccionar Dificultad", 360, 248);
-  // octágono (de círculos) con el número, y las flechas para bajar o subir
-  circulo(pintor, NUM.x, NUM.y, NUM.r, "230;170;60"); circulo(pintor, NUM.x, NUM.y, NUM.r - 8, "120;55;30"); circulo(pintor, NUM.x, NUM.y, NUM.r - 22, "150;75;40");
-  const tn = obj("TxtCONum"); U.mostrar(tn, true); U.centrarEn(tn, String(E.dif), NUM.x, NUM.y - 14);
-  const td = obj("TxtCODif"); U.mostrar(td, true); U.centrarEn(td, "Dificultad", NUM.x, NUM.y + 44);
-  const flechas = todos("TxtCOFlecha");
-  if (E.dif > 1 && flechas[0]) { U.mostrar(flechas[0], true); U.centrarEn(flechas[0], "‹", (MENOS.x1 + MENOS.x2) / 2, (MENOS.y1 + MENOS.y2) / 2 - 8); }
-  if (E.dif < j.osoMaxElegible() && flechas[1]) { U.mostrar(flechas[1], true); U.centrarEn(flechas[1], "›", (MAS.x1 + MAS.x2) / 2, (MAS.y1 + MAS.y2) / 2 - 8); }
-  // el oso, y cuánta vida tiene en esta dificultad
-  const oso = obj("SprCOOso");
-  if (oso) { animar(oso, "quieto"); ubicar(oso, 360 - 130, 500, 260 / 400); }
-  // premio: colmenas
-  R(VENT.x1 + 8, PREMIO_Y - 26, VENT.x2 - 8, PREMIO_Y + 26, "200;180;140");
-  const tp = obj("TxtCOPremio"); U.mostrar(tp, true); U.centrarEn(tp, "Premio: " + f(j.osoPremio(E.dif).colmenas) + " colmenas   ·   Vida del oso: " + f(j.osoVida(E.dif)), 384, PREMIO_Y);
-  const sp = obj("SprCOPremio"); if (sp && tp) { const a = tp.getAABB(); ubicar(sp, a.min[0] - 50, PREMIO_Y - 22, 44 / 440); }
-  // llaves
-  R(LLAVES.x1, LLAVES.y1, LLAVES.x2, LLAVES.y2, "70;60;50"); R(LLAVES.x1 + 3, LLAVES.y1 + 3, LLAVES.x2 - 3, LLAVES.y2 - 3, "110;100;85");
-  circulo(pintor, LLAVES.x1 + 40, LLAVES.y1 + 20, 11, "255;205;50"); circulo(pintor, LLAVES.x1 + 40, LLAVES.y1 + 20, 5, "110;100;85");
-  R(LLAVES.x1 + 36, LLAVES.y1 + 28, LLAVES.x1 + 44, LLAVES.y1 + 42, "255;205;50"); R(LLAVES.x1 + 44, LLAVES.y1 + 33, LLAVES.x1 + 50, LLAVES.y1 + 37, "255;205;50");
-  const tl = obj("TxtCOLlaves"); U.mostrar(tl, true); U.centrarEn(tl, M.llaves + "/" + MAZ.llavesPorDia, (LLAVES.x1 + LLAVES.x2) / 2 + 18, (LLAVES.y1 + LLAVES.y2) / 2);
-  // botones
-  const botones = todos("TxtCOBoton");
-  const boton = function (b, spr, activo, color, texto, k) {
-    if (spr && activo) ubicar(spr, b.x1, b.y1, (b.x2 - b.x1) / 320);
-    else { R(b.x1, b.y1, b.x2, b.y2, activo ? "40;60;30" : "60;60;60"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? color : "140;140;140"); }
-    const t = botones[k]; U.mostrar(t, true); U.centrarEn(t, texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
-  };
-  boton(BTN_SUPERAR, obj("SprCOBotonAzul"), M.llaves > 0 && M.mejor > 0, "90;150;230", "Superar la\ndificultad anterior", 0);
-  boton(BTN_ACCESO, obj("SprCOBoton"), M.llaves > 0, "110;180;60", "Acceso", 1);
-  const tno = obj("TxtCONota"); U.mostrar(tno, true);
-  U.centrarEn(tno, M.mejor > 0 ? "Más alta vencida: " + M.mejor + ". Superar da sus colmenas sin pelear." : "Vencé al oso para desbloquear la dificultad siguiente", 360, 1100);
-  // X para cerrar (vuelve a la Cámara de Mazmorras)
-  circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, "90;20;15"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, "215;60;45");
-  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, "255;255;255"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, "255;255;255"); }
-  // aviso (se borra solo a los 3 segundos)
-  const av = obj("TxtCOAviso");
-  if (av && E.aviso) { U.mostrar(av, true); U.centrarEn(av, E.aviso, 360, 470); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 190); }
-
-  // ---------- Ventana "Notificación" de la (i) ----------
-  if (E.info && E.fase === "dificultad") {
-    const N = NOTI, B = N.aceptar, tt2 = obj("TxtNotTitulo"), tx = obj("TxtNotTexto"), tb = obj("TxtNotBoton"), sb = obj("SprNotBoton");
-    [tt2, tx, tb].forEach(function (o) { U.mostrar(o, true); });
-    RA(0, 0, 720, 1280, "0;0;0", 140);
-    RA(N.x1, N.y1, N.x2, N.y2, "95;60;30"); RA(N.x1 + 8, N.y1 + 8, N.x2 - 8, N.y2 - 8, "235;225;195");
-    RA(N.x1 + 110, N.y1 - 34, N.x2 - 110, N.y1 + 40, "70;40;20"); RA(N.x1 + 116, N.y1 - 28, N.x2 - 116, N.y1 + 34, "110;70;40");
-    U.centrarEn(tt2, "Notificación", 360, N.y1 + 3);
-    U.texto(tx, "¡El Oso Mielero se robó la miel!\nVencelo en " + SEGUNDOS + " segundos para recuperarla.\n\nA más dificultad, más vida tiene el oso\ny más colmenas te da.\nVencer una dificultad abre la siguiente.\n\nCada victoria gasta 1 llave (" + MAZ.llavesPorDia + " por día).\nSi perdés o huís no se gasta la llave.\n\nLa dificultad máxima es " + MAZ.maxima + ".");
-    if (tx) { tx.setX(N.x1 + 36); tx.setY(N.y1 + 64); }
-    if (sb) ubicar(sb, B.x1, B.y1, (B.x2 - B.x1) / 320);
-    else { RA(B.x1, B.y1, B.x2, B.y2, "60;110;30"); RA(B.x1 + 4, B.y1 + 4, B.x2 - 4, B.y2 - 4, "110;180;60"); }
-    U.centrarEn(tb, "Aceptar", (B.x1 + B.x2) / 2, (B.y1 + B.y2) / 2);
-  }
-
-  // ---------- "Enhorabuena por conseguir" o "Derrota" ----------
-  if ((E.fase === "premios" || E.fase === "derrota") && E.res) {
-    const r = E.res, gano = E.fase === "premios";
-    RA(0, 0, 720, 1280, "0;0;0", 170);
-    const rc = obj("SprCOResCinta");
-    if (rc) ubicar(rc, 70, 250, 0.5); else { RA(80, 258, 640, 348, gano ? "120;30;25" : "40;50;110"); RA(86, 264, 634, 342, gano ? "200;55;40" : "70;90;170"); }
-    const rt = obj("TxtCOResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, gano ? "Enhorabuena por conseguir" : "Derrota", 360, 302);
-    RA(60, 380, 660, 860, "60;35;20", 235); RA(66, 386, 654, 854, "90;55;30", 235);
-    const rx = obj("TxtCOResTexto"); U.mostrar(rx, true);
-    U.texto(rx, gano ? (r.superar ? "Superar (sin pelear)\n" : "¡Venciste al Oso Mielero!\n") + "Dificultad " + r.dificultad + (r.sinLlave ? "\n(sin llaves: no hay premios)" : "")
-      : "Se te escapó el Oso Mielero.\nNo se gastó la llave.\n\nPara hacerte más fuerte:\n- Abrí la colmena para conseguir\n  mejor equipo\n- Conseguí habilidades y compañeros\n  en la Tienda");
-    if (rx) { rx.setX(100); rx.setY(410); }
-    if (gano && !r.sinLlave) {
-      const x = 300, y = 600, tam = 120;
-      RA(x, y, x + tam, y + tam, "120;80;30"); RA(x + 3, y + 3, x + tam - 3, y + tam - 3, "255;190;80");
-      const s = obj("SprCOResPremio"); if (s) ubicar(s, x + tam * 0.12, y + tam * 0.08, tam * 0.76 / 440);
-      const t = obj("TxtCOResCant"); if (t) { U.mostrar(t, true); U.texto(t, f(r.premios.colmenas)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 6 - (a.max[1] - a.min[1]))); }
-    }
-    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 910);
-  }
-} else {
+{
   // =====================================================================
   // PELEA
   // =====================================================================
@@ -255,7 +147,7 @@ if (!peleando) {
   // cartel del título y reloj
   R(110, 18, 610, 62, "60;35;20", 220);
   const tp = obj("TxtCOPeleaTitulo"); U.mostrar(tp, true); U.centrarEn(tp, NOMBRE + " " + E.dif, 360, 40);
-  const resta = E.fase === "vs" ? SEGUNDOS : Math.max(0, SEGUNDOS - E.t);
+  const resta = E.fase === "vs" ? SEGUNDOS : Math.max(0, SEGUNDOS - (E.t || 0));
   R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
   circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
   const trj = obj("TxtCOReloj"); U.mostrar(trj, true); U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
@@ -327,4 +219,26 @@ if (!peleando) {
   R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75");
   const th = obj("TxtCOHuir"); U.mostrar(th, true); U.centrarEn(th, "Huir", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);
   const thn = obj("TxtCOHuirNota"); U.mostrar(thn, true); U.centrarEn(thn, "Si huís no se gasta la llave, pero tampoco recibís las colmenas", 360, 1220);
+}
+{
+  // ---------- "Enhorabuena por conseguir" o "Derrota" ----------
+  if ((E.fase === "premios" || E.fase === "derrota") && E.res) {
+    const r = E.res, gano = E.fase === "premios";
+    RA(0, 0, 720, 1280, "0;0;0", 170);
+    const rc = obj("SprCOResCinta");
+    if (rc) ubicar(rc, 70, 250, 0.5); else { RA(80, 258, 640, 348, gano ? "120;30;25" : "40;50;110"); RA(86, 264, 634, 342, gano ? "200;55;40" : "70;90;170"); }
+    const rt = obj("TxtCOResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, gano ? "Enhorabuena por conseguir" : "Derrota", 360, 302);
+    RA(60, 380, 660, 860, "60;35;20", 235); RA(66, 386, 654, 854, "90;55;30", 235);
+    const rx = obj("TxtCOResTexto"); U.mostrar(rx, true);
+    U.texto(rx, gano ? (r.superar ? "Superar (sin pelear)\n" : "¡Venciste al Oso Mielero!\n") + "Dificultad " + r.dificultad + (r.sinLlave ? "\n(sin llaves: no hay premios)" : "")
+      : "Se te escapó el Oso Mielero.\nNo se gastó la llave.\n\nPara hacerte más fuerte:\n- Abrí la colmena para conseguir\n  mejor equipo\n- Conseguí habilidades y compañeros\n  en la Tienda");
+    if (rx) { rx.setX(100); rx.setY(410); }
+    if (gano && !r.sinLlave) {
+      const x = 300, y = 600, tam = 120;
+      RA(x, y, x + tam, y + tam, "120;80;30"); RA(x + 3, y + 3, x + tam - 3, y + tam - 3, "255;190;80");
+      const s = obj("SprCOResPremio"); if (s) ubicar(s, x + tam * 0.12, y + tam * 0.08, tam * 0.76 / 440);
+      const t = obj("TxtCOResCant"); if (t) { U.mostrar(t, true); U.texto(t, f(r.premios.colmenas)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 6 - (a.max[1] - a.min[1]))); }
+    }
+    const rcz = obj("TxtCOResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 910);
+  }
 }
