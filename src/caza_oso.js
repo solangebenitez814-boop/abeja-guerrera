@@ -42,10 +42,19 @@ const pildora = function (p, t, s, cx, cy) {
     p.setFillColor("60;38;20"); p.drawRoundedRectangle(x1, y1, x2, y2, 19);
   } else if (p) U.rect(p, x1, y1, x2, y2, "60;38;20");
 };
-// casillero de premio: el casillero, un marco dorado, la colmena y la cantidad abajo a la derecha
+// casillero de premio: violeta como el de la lámpara de LoM (pedido de Agustin), con la colmena y la cantidad abajo a la derecha
 const casillero = function (cas, col, t, p, x, y, tam, cant) {
-  if (p && p.drawRoundedRectangle) { p.setFillColor("200;140;40"); p.setFillOpacity(255); p.drawRoundedRectangle(x - 4, y - 4, x + tam + 4, y + tam + 4, 12); }
-  if (cas) ubicar(cas, x, y, tam / 150);
+  const rr = function (x1, y1, x2, y2, r, c, op) {
+    if (!p) return; p.setFillColor(c); p.setFillOpacity(op === undefined ? 255 : op);
+    if (p.drawRoundedRectangle) p.drawRoundedRectangle(x1, y1, x2, y2, r); else p.drawRectangle(x1, y1, x2, y2);
+  };
+  const b = Math.max(2, tam * 0.04);
+  rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, "70;30;100");   // borde oscuro
+  rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, "205;150;245");                 // marco violeta claro
+  rr(x, y, x + tam, y + tam, tam * 0.07, "130;70;185");                                  // fondo violeta
+  rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, "160;100;215", 200);                      // más claro arriba
+  rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45); // brillito
+  if (cas) U.mostrar(cas, false);
   if (col) ubicar(col, x + tam * 0.12, y + tam * 0.1, tam * 0.76 / 440);
   if (t) { U.mostrar(t, true); U.texto(t, cant); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 4 - (a.max[1] - a.min[1]))); }
 };
