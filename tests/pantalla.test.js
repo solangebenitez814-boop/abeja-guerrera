@@ -274,7 +274,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     const ver = (e, ola, quedan) => { jm.descansando = 0; jm.oleada = jm.datosOla(e, ola || 1); jm.monstruosRestantes = quedan || jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; const an = gdjs.abeja.estado.anim; an.muerte = 9; an.claveOla = e + "-" + (ola || 1); an.vs = 99; frame(); };
     const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.__bicho || o.anim); // de la más cercana a la más lejana
     ver(1, 1);
-    check(jm.oleada.monstruos === 5 && bichoSm() === "m01" && cola().join() === "m01", "oleada de 5 menores: salen 2 primero (" + [bichoSm()].concat(cola()).join(" ") + ")");
+    check(jm.oleada.monstruos === 5 && bichoSm() === "m01" && cola().join() === "m11", "oleada de 5 menores: salen 2 primero, uno de cerca y uno de lejos (" + [bichoSm()].concat(cola()).join(" ") + ")");
     { // cuadros de bichos (grillas de Gemini): quieto = golpe_0, pega con el golpe y entra caminando
       const an = gdjs.abeja.estado.anim, cu = () => (sm().__cuadro || "").replace(/^.*\//, "");
       ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.posX = 0; an.ataque = 9; frame(); const quieto = cu();
@@ -286,7 +286,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
       an.posX = 820; jm._timerMonstruo = 0.5; frame(); const x1 = an.posX, tim = jm._timerMonstruo;
       for (let k = 0; k < 200; k++) frame();
       const cerca = an.posX;
-      ver(56, 1); an.posX = 0; frame(); const polilla = an.posX;
+      ver(56, 1); an.posX = 820; for (let k = 0; k < 200; k++) frame(); const polilla = an.posX;
       check(x1 < 820 && tim === 0 && cerca < 400 && polilla === 540, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino) y la polilla se queda lejos (" + polilla + ")");
     }
     ver(1, 1, 4);
@@ -692,7 +692,7 @@ console.log("Solo la skin en uso queda cargada:");
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
   const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB);
-  check(bichos.length === 20 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
+  check(bichos.length === 30 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }
