@@ -213709,7 +213709,7 @@
             "  U.centrarEn(obj(\"TxtMinaPicosT\"), fp > 0 ? \"+1 en \" + hms(fp) : \"Picos llenos\", px + 60, y + 53);",
             "  // dinamitas (pedido de Agustin: también arriba, siempre)",
             "  const dx = 412, spDA = obj(\"SprMinaDinamitaArriba\");",
-            "  if (spDA && animar(spDA, \"dinamita\")) ubicar(spDA, dx + 6, y + 1, 60 / 400);",
+            "  if (spDA && animar(spDA, \"dinamita\")) ubicar(spDA, dx + 16, y + 1, 60 / 400);",
             "  const fdA = j.minaFaltaDinamita(), hA = Math.ceil(fdA);",
             "  U.centrarEn(obj(\"TxtMinaDinamitasArriba\"), \"x\" + m.dinamitas, dx + 76, y + 27);",
             "  U.centrarEn(obj(\"TxtMinaDinamitaT\"), m.dinamitas === 0 && fdA > 0 ? \"+1 en \" + Math.floor(hA / 3600) + \":\" + String(Math.floor(hA / 60) % 60).padStart(2, \"0\") : \"\", dx + 52, y + 53);",
