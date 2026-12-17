@@ -1598,7 +1598,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const items = [];
     [["companeros", pr.companeros || 0], ["habilidades", pr.habilidades || 0]].forEach(function (d) {
       for (let n = 0; n < d[1]; n++) {
-        const r = rarezaComoTienda(d[0]), k = deRareza(d[0], r);
+        // tope de rareza (pedido de Agustin: las últimas rarezas son muy preciadas para darlas acá)
+        const r = Math.min(rarezaComoTienda(d[0]), Math.max(1, P.jefeInfRarezaMax || 4) - 1), k = deRareza(d[0], r);
         if (k < 0) continue;
         const nuevo = !j.tiene(d[0], k);
         g.coleccion[d[0]][r]++; recibir(d[0], k);

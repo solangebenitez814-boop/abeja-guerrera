@@ -81,6 +81,7 @@ gdjs.abeja.BALANCE = {
     jefeInfSegundos: 30,
     jefeInfVida: 300,
     jefeInfCrecimiento: 0.12,  // 0.12 = cada nivel tiene 12 % más vida
+    jefeInfRarezaMax: 4,  // 1 Normal ... 4 Mítico ... 8 Exótico
     colmenaNivelMaximo: 30,
   },
   // ---- Probabilidad de cada rareza por nivel de colmena (hoja Colmena; niveles 1-3 son datos de Macarena) ----

@@ -94,6 +94,7 @@ PARAMS = [
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
     ("Crecimiento de vida por nivel del jefe infinito", "jefeInfCrecimiento", "0.12 = cada nivel tiene 12 % más vida"),
+    ("Rareza máxima de compañeros y habilidades del jefe infinito", "jefeInfRarezaMax", "1 Normal ... 4 Mítico ... 8 Exótico"),
 ]
 
 

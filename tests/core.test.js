@@ -554,6 +554,7 @@ for (let c = 1; c < B.clases.length; c++) {
   check(r.nivel === 3 && x.intentos === P.jefeInfIntentos - 1 && x.mejorDano === Math.round(dano) && x.mejorNivel === 3, "terminar: gasta 1 intento y guarda el récord (Nv. 3)");
   check(g.oro - antes.oro === pr.oro && g.diamantes - antes.d === pr.diamantes && g.taps - antes.t === pr.colmenas && g.tickets.companeros - antes.tc === pr.ticketsCompanero && e.mina().ambar - antes.am === pr.ambar, "da oro, diamantes, colmenas, tickets y ámbar");
   check(r.items.length === pr.companeros + pr.habilidades && pr.companeros > 0 && r.items.every((it) => e.tiene(it.tipo, it.k)) && r.items.some((it) => it.tipo === "habilidades"), "también da compañeros y habilidades al azar (" + r.items.length + ")");
+  check(r.items.every((it) => it.rareza <= P.jefeInfRarezaMax - 1), "sin las últimas rarezas (hasta la rareza " + P.jefeInfRarezaMax + ")");
   e.jefeInfTerminar(10);
   check(x.mejorDano === Math.round(dano) && x.intentos === 0, "un daño más chico no pisa el récord");
   check(e.jefeInfTerminar(1e9) === null && e.jefeInfSuperar() === null, "sin intentos no hay premios");
