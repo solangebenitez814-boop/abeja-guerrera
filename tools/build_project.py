@@ -194,7 +194,7 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso|jsol|jrey|cueva)_(caminar|golpe|abre)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita; cueva_abre = la cueva de la mina que se abre (video de Agustin)
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey|cueva|pico)_(caminar|golpe|abre)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita; cueva_abre = la cueva de la mina que se abre (video de Agustin); pico_golpe = el pico que pica la mena (grilla de Agustin)
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
                 c[m.group(2)] = max(c.get(m.group(2), 0), int(m.group(3)) + 1)
@@ -890,7 +890,7 @@ def main():
                  ("SprMinaCueva", [("quieta", "mina_cueva.png"), ("v", "animacion/cuadro_vacio_cueva.png")] if existe_m("mina_cueva.png") else [("v", CUADRO_VACIO)], *fuera, 4, 2),
                  ("SprMinaMena", (mena_mina + [(n, f) for n, f in [("rajada", "mina_mena_rajada.png"), ("rota", "mina_mena_rota.png")] if existe_m(f)]) or [("v", CUADRO_VACIO)], *fuera, 5),  # la mena entera, rajada (1 toque) y rota (2 toques)
                  ("SprMinaPico", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 5),
-                 ("SprMinaPicoGolpe", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 7),  # el pico que pega en la mena con cada toque
+                 ("SprMinaPicoGolpe", ([("pico", "mina_pico.png")] if existe_m("mina_pico.png") else []) + [("v", "animacion/cuadro_vacio_pico.png")], *fuera, 7),  # cuadros animacion/bichos/pico_golpe_N (si faltan, el pico girado)  # el pico que pega en la mena con cada toque
                  ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
                  ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
                  ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),

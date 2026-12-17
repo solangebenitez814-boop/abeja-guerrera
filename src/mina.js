@@ -65,6 +65,7 @@ const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", ar
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
 const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 1; // el rival pega 1 vez (lo que quita la hoja)
 const GOLPES_ABEJA = 2, PRIMER_GOLPE_RIVAL = 0.5;
+const PICO_T = [0, 0.08, 0.16, 0.3, 0.42, 0.62, 0.8];                  // cuándo arranca cada cuadro del pico (el 5.º = pega) y cuándo termina
 const MENA = { x1: 380, y1: 430, x2: 710, y2: 730 }, GOLPES_MENA = 2;  // la mena se rompe con 2 toques tuyos (pedido de Agustin)                    // pedido de Agustin: las peleas duran 2 golpes de la abeja
 const CUEVA_FPS = 20, CUEVA_ESC = 0.88;                              // la cueva que se abre: cuadros por segundo y tamaño (dibujo de 461 x 353)
 const CUEVA_ABRE = ((A.CUADROS_BICHOS || {}).cueva || {}).abre || 0;  // cuántos cuadros tiene la animación (0 = sin dibujo)
@@ -85,7 +86,7 @@ const empezarAccion = function () {
   const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1));
   const v = mena ? Math.max(1, Math.round(j.stats.dps * (1 + (j.stats.danoJefe || 0)) * o.segundos)) : Math.max(1, Math.round(j.stats.dps * (1 + (j.stats.danoJefe || 0)) * largo * GOLPES_ABEJA));
   Object.assign(E, { fase: "accion", t: 0, extras: null, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], sacudida: 0, sacudidaAbeja: 0,
-    vida: v, vidaMax: v, entra: 0, golpeRival: -1, timerRival: CADA_GOLPE - PRIMER_GOLPE_RIVAL, golpes: 0, golpesAbeja: 0, perdida: 0, muere: 0 });
+    vida: v, vidaMax: v, entra: 0, golpeRival: -1, timerRival: CADA_GOLPE - PRIMER_GOLPE_RIVAL, golpes: 0, golpesAbeja: 0, perdida: 0, muere: 0, picoT: null, toques: 0, golpeando: false });
 };
 const avisar = function (s) { E.aviso = s; E.timerAviso = 0; };
 
@@ -126,7 +127,8 @@ if (E.fase === "accion") {
   const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1));
   if (!pelea) {
     // la mena: la abeja pica solo cuando tocás la mena (cada toque, 1 golpe; con 2 se rompe)
-    if (listo && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; }
+    if (listo && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; E.picoT = 0; }
+    if (typeof E.picoT === "number") E.picoT += dt;
     if (E.golpeando) {
       E.ciclo += dt;
       if (E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
@@ -230,7 +232,7 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
 const terminada = j.minaTerminada();
 if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   const cuevaAbierta = E.fase === "aparece" ? m.elegida : -1;
-  const op0 = opcion(), cuCueva = U.cuadrosBichos(runtimeScene, ["cueva"].concat(op0 && CUADROS[op0.codigo] ? [CUADROS[op0.codigo]] : [])).cueva; // ya carga al rival
+  const op0 = opcion(), cuCueva = U.cuadrosBichos(runtimeScene, ["cueva"].concat(op0 && CUADROS[op0.codigo] ? [CUADROS[op0.codigo]] : op0 && op0.codigo === "mena" ? ["pico"] : [])).cueva; // ya carga al rival (o el pico)
   const sprCuevas = todos("SprMinaCueva");
   CUEVAS.forEach(function (c, i) {
     const sc = sprCuevas[i];
@@ -285,12 +287,19 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   if (codigo === "mena" && spMena && (animar(spMena, etapaMena) || animar(spMena, etapaMena === "rota" ? "rajada" : "mena") || animar(spMena, "mena"))) {
     // la mena: el dibujo de Agustin (roca con cristales de ámbar); tiembla con cada golpe y se desvanece al romperse
     const cx = x + 160 + sac, frac = E.vidaMax ? E.vida / E.vidaMax : 1, op = E.muere > 0 ? Math.max(0, Math.round(255 * (1 - E.muere / 0.6))) : 255;
-    const esM = 300 / 400;
-    ubicar(spMena, cx - 200 * esM, PISO + 6 - 326 * esM, esM);
+    const esM = 0.58; // dibujos de 600 x 520 (entera, rajada y rota alineadas por el piso de tierra)
+    ubicar(spMena, cx - 300 * esM, PISO + 6 - 520 * esM, esM);
     if (spMena.setOpacity) spMena.setOpacity(spMena.__anim === "rota" ? Math.max(0, Math.round(255 * (1 - Math.max(0, E.muere - 0.3) / 0.3))) : E.sacudida > 0.09 ? Math.min(op, 170) : op);
     // el pico (dibujo de Agustin) pega en la mena con cada toque: se levanta y baja justo cuando entra el golpe
-    const pg = obj("SprMinaPicoGolpe");
-    if (pg && E.golpeando && animar(pg, "pico")) {
+    const pg = obj("SprMinaPicoGolpe"), cuPico = U.cuadrosBichos(runtimeScene, ["pico", "cueva"]).pico, finPico = PICO_T[PICO_T.length - 1];
+    if (pg && cuPico && cuPico.golpe && typeof E.picoT === "number" && E.picoT < finPico + 0.2) {
+      // la grilla de Agustin: se levanta, baja, pega (estallido justo cuando entra el golpe) y rebota
+      const t = E.picoT; let n = 0; while (n < PICO_T.length - 2 && t >= PICO_T[n + 1]) n++;
+      U.ponerDibujo(runtimeScene, pg, U.nombreCuadroBicho("pico", "golpe", Math.min(cuPico.golpe - 1, n)), "v"); pg.__anim = "v";
+      if (pg.setAngle) pg.setAngle(0); if (pg.flipX) pg.flipX(false);
+      const e = 0.62; ubicar(pg, cx - 30 - 202 * e, PISO - 226 - 360 * e, e); // el estallido (202, 360 del cuadro) cae arriba de la roca
+      if (pg.setOpacity) pg.setOpacity(t > finPico ? Math.max(0, Math.round(255 * (1 - (t - finPico) / 0.2))) : 255);
+    } else if (pg && E.golpeando && animar(pg, "pico")) {
       const ti = SALE_TIRO + VUELA, t = E.ciclo;
       const ang = t < ti * 0.6 ? -10 - 40 * (t / (ti * 0.6)) : t < ti ? -50 + 85 * ((t - ti * 0.6) / (ti * 0.4)) : 35; // espejado: mango a la izquierda, la punta baja sobre la roca
       const e = 0.62, w = 250 * e, h = 256 * e;
@@ -439,7 +448,7 @@ function ponerAbeja(peleando) {
     rr(pintor, 28, y, 692, y + LISTA.alto - 8, 12, i % 2 ? "245;232;205" : "236;220;188");
     U.casilleroPremio(pintor, o.codigo === "oso" ? 6 : o.codigo === "rey" ? 4 : o.codigo === "soldado" ? 1 : 2, 38, y + 6, 66);
     const s = sprs[i];
-    if (s && o.codigo === "mena" && animar(s, "mena")) ubicar(s, 40, y + 13, 62 / 400); // el dibujo de la mena es más bajito
+    if (s && o.codigo === "mena" && animar(s, "mena")) ubicar(s, 40 - 35 * 0.12, y + 14 - 97 * 0.12, 0.12); // la mena: lienzo de 600 x 520 con la roca en (35, 97)
     else if (!(s && animar(s, o.codigo))) { // sin dibujo: una piedrita con ámbar
       circulo(pintor, 71, y + 42, 26, "110;95;85"); circulo(pintor, 64, y + 36, 10, "255;170;40"); circulo(pintor, 82, y + 50, 7, "255;170;40");
       if (!pintor || !pintor.drawCircle) R(50, y + 20, 92, y + 62, "110;95;85");

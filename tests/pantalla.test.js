@@ -823,7 +823,8 @@ console.log("Solo la skin en uso queda cargada:");
   proyecto.layouts.forEach((l) => l.objects.forEach((ob) => (ob.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => usados.push(sp.image))))));
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
-  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB).filter((k) => k !== "cueva"); // cueva: la cueva de la mina que se abre
+  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB).filter((k) => k !== "cueva" && k !== "pico"); // cueva y pico: los de la mina
+  check(TB.pico && TB.pico.golpe === 6, "el pico tiene sus 6 cuadros para picar la mena");
   check(TB.cueva && TB.cueva.abre >= 30, "la cueva de la mina tiene sus cuadros para abrirse (" + (TB.cueva && TB.cueva.abre) + ")");
   check(bichos.length === 33 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
