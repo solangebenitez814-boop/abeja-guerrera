@@ -55,7 +55,7 @@ const PISO = 712, JEFE_X = 400, JEFE_ESC = 0.66, ENTRA = 1.2, ENTRA_DIST = 300; 
 const REY_ESC = 0.8, REY_X = 380;                                    // el Rey Termita (jefe final) es más grande
 const CUADROS_JEFE = { soldado: "jsol", rey: "jrey" };               // nombre de sus cuadros (animacion/bichos/jsol_caminar_0.png...)
 const FONDO = "dentro", FONDO_PROV = "f01";                         // adentro del termitero (fondo_termitero.jpg); mientras falte, el campo con termiteros
-const AVANCE = 180;                                                  // px que avanza el fondo mientras la abeja camina hacia cada jefe (5 x 180 entra en el dibujo)
+const AVANCE = 160;                                                  // px que avanza el fondo mientras la abeja camina hacia cada jefe (5 x 160 entra en el dibujo)
 const ABEJA_X = 40;
 const FONDO_ESC = 820 / 702;                                         // fondos de pelea fondo_mapa_NN.jpg (702 de alto)
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
