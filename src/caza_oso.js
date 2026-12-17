@@ -148,9 +148,20 @@ const ponerOso = function (spr, t, corre) {
   R(110, 18, 610, 62, "60;35;20", 220);
   const tp = obj("TxtCOPeleaTitulo"); U.mostrar(tp, true); U.centrarEn(tp, NOMBRE + " " + E.dif, 360, 40);
   const resta = E.fase === "vs" ? SEGUNDOS : Math.max(0, SEGUNDOS - (E.t || 0));
-  R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
-  circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
-  const trj = obj("TxtCOReloj"); U.mostrar(trj, true); U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  const trj = obj("TxtCOReloj"); U.mostrar(trj, true);
+  const rlj = obj("SprCORelojJefe"), rba = obj("SprCORelojBarra"), rre = obj("SprCORelojRelleno");
+  if (rlj && rba && rre) { // los mismos dibujos del reloj del jefe de la pantalla Juego (reloj de arena + barra de madera), más grandes
+    const s = 0.9, x0 = 224, y0 = 82; // la barra mide 358x55 en el dibujo
+    ubicar(rlj, x0 - 56 * s, y0 - 20 * s, s / 2); ubicar(rba, x0, y0, s);
+    const paso = Math.ceil(20 * resta / SEGUNDOS), an = (resta < 10 ? "r" : "c") + String(Math.max(1, paso)).padStart(2, "0");
+    ubicar(rre, x0 + 13 * s, y0 + 11 * s, s); U.mostrar(rre, paso > 0);
+    if (rre.__anim !== an) { rre.__anim = an; rre.setAnimationName(an); }
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), x0 + 180 * s, y0 + 26 * s);
+  } else {
+    R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
+    circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  }
   // colmenitas en el piso
   const cols = todos("SprCOColmena");
   (E.colmenitas || []).forEach(function (c, i) {
