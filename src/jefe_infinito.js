@@ -130,7 +130,7 @@ const iconosRes = todos("SprJIResPremio"), cantsRes = todos("TxtJIResCant");
 ["TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIRecompensas", "TxtJISegun", "TxtJIBoton", "TxtJIIntentos", "TxtJINota", "TxtJIAviso",
   "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel", "TxtJIDanoTotal", "TxtJIMejor", "TxtJIPremiosAhora", "TxtJIHuir", "TxtJIHuirNota",
   "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton",
-  "SprFondoMadera", "SprJIFondo", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIInfo", "SprNotBoton"]
+  "SprFondoMadera", "SprJIFondo", "SprJICuadro", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIInfo", "SprNotBoton"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // Fila de premios: ícono (si hay dibujo) sobre una casilla de color, y la cantidad abajo a la derecha
@@ -165,9 +165,11 @@ if (!peleando) {
   else { circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 28, "120;80;30"); circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 24, "240;220;170"); }
   // el jefe en su cueva de lava
   const C = CUADRO_JEFE;
-  R(C.x1, C.y1, C.x2, C.y2, "120;85;35"); R(C.x1 + 5, C.y1 + 5, C.x2 - 5, C.y2 - 5, "110;35;20");
-  R(C.x1 + 5, C.y1 + 260, C.x2 - 5, C.y2 - 5, "70;20;10");
-  for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
+  R(C.x1, C.y1, C.x2, C.y2, "120;85;35");
+  const cuadro = obj("SprJICuadro"); // el adentro de la arena (dibujo de Agustin), como el cuadro de las Bestias de Lava de LoM
+  if (cuadro) ubicar(cuadro, C.x1 + 5, C.y1 + 5, (C.x2 - C.x1 - 10) / 1180);
+  else { R(C.x1 + 5, C.y1 + 5, C.x2 - 5, C.y2 - 5, "110;35;20"); R(C.x1 + 5, C.y1 + 260, C.x2 - 5, C.y2 - 5, "70;20;10"); }
+  if (!cuadro) for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
   const jefe = obj("SprJIJefe");
   if (jefe) {
     if (animar(jefe, "propio")) respirar(jefe, 360, C.y2 - 18, 0.9); // su dibujo (480, gordo y ancho): bien grande, apoyado en el piso de la cueva

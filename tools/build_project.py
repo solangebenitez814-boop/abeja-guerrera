@@ -909,6 +909,7 @@ def main():
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprJIFondo", [("fondo", "fondo_jefe_infinito.jpg" if existe("fondo_jefe_infinito.jpg") else "fondo_mapa_10.jpg")], *fuera, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
+                 *([("SprJICuadro", [("cuadro", "fondo_jefe_infinito_cuadro.jpg")], *fuera, 2)] if existe("fondo_jefe_infinito_cuadro.jpg") else []),
                  ("SprJIInfo", [("info", "boton_info.png")], *fuera, 5),
                  ("SprJIJefe", ([("propio", "jefe_infinito.png")] if existe("jefe_infinito.png") else []) + [("j10", "jefe_10.png")], *fuera, 5),
                  ("SprJIAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
