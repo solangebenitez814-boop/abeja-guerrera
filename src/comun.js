@@ -138,7 +138,7 @@ gdjs.abeja.ui = {
     const C = A.cargaBichos = A.cargaBichos || { listas: {}, pidiendo: {} };
     const nombres = function (b) {
       const l = [];
-      ["caminar", "golpe"].forEach(function (t) { for (let n = 0; n < (T[b][t] || 0); n++) l.push(U.nombreCuadroBicho(b, t, n)); });
+      ["caminar", "golpe", "abre"].forEach(function (t) { for (let n = 0; n < (T[b][t] || 0); n++) l.push(U.nombreCuadroBicho(b, t, n)); }); // abre: la cueva de la mina
       return l;
     };
     let todos = true;

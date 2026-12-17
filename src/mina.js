@@ -15,8 +15,9 @@
 //   abajo:   la lista de lo que puede salir. El día se termina sin picos o sin vida; todo vuelve al otro día.
 // La lógica (sorteo, premios, vida y picos) está en src/core.js (j.mina, j.minaElegir, j.minaCobrar...).
 // Arte reusado: fondo_termitero.jpg (adentro de la mina), Soldado y Rey Termita, Oso Mielero, flecha_mejora (flechas
-// verdes del dibujo de Agustin), cinta_titulo, la X. Las cuevas y la mena todavía se dibujan con formas: cuando estén
-// los dibujos (mina_cueva.png y mina_mena.png, prompts en docs/arte/prompts_mina.md) se cambian por esos.
+// verdes del dibujo de Agustin), cinta_titulo, la X. Dibujos de Agustin (17-dic): la cueva (mina_cueva.png; al elegirla
+// se abre con los cuadros de su video, animacion/bichos/cueva_abre_N.png), la mena (mina_mena.png), el pico y el ámbar.
+// Si falta alguno, se dibuja con formas como antes.
 // Medidas en píxeles de la pantalla de 720 x 1280.
 // =====================================================================
 const A = gdjs.abeja, U = A.ui;
@@ -63,7 +64,9 @@ const FONDO_ESC = 820 / 702;                                         // fondo_te
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
 const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 3; // el rival pega 3 veces (cada una, un tercio de lo que quita)
-const ENTRA = 0.8, APARECE = 0.7, JACKPOT_SEG = 2.2;          // ... / cuánto dura el cartel ¡JACKPOT! del oso                                     // segundos que tarda en entrar el rival / en abrirse la cueva
+const CUEVA_FPS = 20, CUEVA_ESC = 0.88;                              // la cueva que se abre: cuadros por segundo y tamaño (dibujo de 461 x 353)
+const CUEVA_ABRE = ((A.CUADROS_BICHOS || {}).cueva || {}).abre || 0;  // cuántos cuadros tiene la animación (0 = sin dibujo)
+const ENTRA = 0.8, APARECE = CUEVA_ABRE ? CUEVA_ABRE / CUEVA_FPS : 0.7, JACKPOT_SEG = 2.2; // segundos que tarda en entrar el rival / en abrirse la cueva / el cartel ¡JACKPOT! del oso
 const LISTA = { y: 860, alto: 86 };                                   // lista de abajo (qué puede salir)
 const BOTONES = { pelear: { x1: 70, y1: 1060, x2: 330, y2: 1150 }, huir: { x1: 390, y1: 1060, x2: 650, y2: 1150 } }; // Pelear o Huir
 const CHANCES = function (p) { return p >= 0.25 ? "Común" : p >= 0.05 ? "Raro" : "¡Muy raro!"; };
@@ -161,7 +164,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 
 // ---------- Todo lo que se prende y se apaga ----------
 A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
-["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
+["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaCueva", "SprMinaMena", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
   "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir", "TxtMinaJackpot"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
@@ -187,13 +190,17 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   R(bx, y + 16, bx + bw * vidaVer, y + 38, vidaVer > 0.3 ? "90;200;80" : "230;80;60"); R(bx, y + 16, bx + bw * vidaVer, y + 26, "255;255;255", 60);
   U.centrarEn(obj("TxtMinaVida"), Math.round(vidaVer * 100) + " %", bx + bw / 2, y + 27);
   // picos (una piqueta dibujada)
-  const px = 300;
-  R(px + 14, y + 12, px + 20, y + 44, "140;85;40"); R(px, y + 8, px + 36, y + 16, "170;170;190"); R(px, y + 8, px + 6, y + 22, "170;170;190"); R(px + 30, y + 8, px + 36, y + 22, "170;170;190");
+  const px = 300, spPico = obj("SprMinaPico");
+  if (spPico && animar(spPico, "pico")) ubicar(spPico, px - 4, y + 2, 48 / 256);
+  else R(px + 14, y + 12, px + 20, y + 44, "140;85;40"); if (!(spPico && spPico.__anim === "pico")) { R(px, y + 8, px + 36, y + 16, "170;170;190"); R(px, y + 8, px + 6, y + 22, "170;170;190"); R(px + 30, y + 8, px + 36, y + 22, "170;170;190"); }
   U.centrarEn(obj("TxtMinaPicos"), f(m.picos) + "/" + f(j.minaPicosDia()), px + 90, y + 27);
   // ámbar
-  const ax = 500;
-  circulo(pintor, ax + 18, y + 26, 18, "150;80;10"); circulo(pintor, ax + 18, y + 26, 14, "255;170;40"); circulo(pintor, ax + 13, y + 21, 5, "255;230;150");
-  if (!pintor || !pintor.drawCircle) R(ax + 4, y + 12, ax + 32, y + 40, "255;170;40");
+  const ax = 500, spAmbar = obj("SprMinaAmbar");
+  if (spAmbar && animar(spAmbar, "ambar")) ubicar(spAmbar, ax, y + 3, 46 / 256);
+  else {
+    circulo(pintor, ax + 18, y + 26, 18, "150;80;10"); circulo(pintor, ax + 18, y + 26, 14, "255;170;40"); circulo(pintor, ax + 13, y + 21, 5, "255;230;150");
+    if (!pintor || !pintor.drawCircle) R(ax + 4, y + 12, ax + 32, y + 40, "255;170;40");
+  }
   U.centrarEn(obj("TxtMinaAmbar"), f(m.ambar), ax + 110, y + 27);
   // profundidad: la capa en la que estás y cuánto más dan los premios
   rr(pintor, 14, 146, 176, 206, 12, "40;24;14", 210);
@@ -206,9 +213,22 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
 const terminada = j.minaTerminada();
 if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   const cuevaAbierta = E.fase === "aparece" ? m.elegida : -1;
+  const op0 = opcion(), cuCueva = U.cuadrosBichos(runtimeScene, ["cueva"].concat(op0 && CUADROS[op0.codigo] ? [CUADROS[op0.codigo]] : [])).cueva; // ya carga al rival
+  const sprCuevas = todos("SprMinaCueva");
   CUEVAS.forEach(function (c, i) {
-    // la cueva: roca alrededor, boca oscura y un brillo adentro (con formas hasta que haya dibujo)
-    const sacude = cuevaAbierta === i ? Math.sin(E.t * 60) * 4 : 0, cx = c.cx + sacude, cy = c.cy;
+    const sc = sprCuevas[i];
+    const abre = cuevaAbierta === i && cuCueva && cuCueva.abre;
+    if (sc && (abre ? sc.__anim === "v" || animar(sc, "quieta") : animar(sc, "quieta"))) {
+      // el dibujo de Agustin; la elegida se abre con los cuadros de su video (polvo, miel, destello)
+      const an = 461 * CUEVA_ESC, al = 353 * CUEVA_ESC;
+      if (abre) { U.ponerDibujo(runtimeScene, sc, U.nombreCuadroBicho("cueva", "abre", Math.min(cuCueva.abre - 1, Math.floor(E.t * CUEVA_FPS))), "v"); sc.__anim = "v"; }
+      ubicar(sc, c.cx - an / 2, c.cy + 150 - al, CUEVA_ESC);
+      if (sc.setOpacity) sc.setOpacity(terminada ? 110 : 255);
+    }
+    const conDibujo = !!(sc && (sc.__anim === "quieta" || sc.__anim === "v"));
+    const sacude = cuevaAbierta === i && !conDibujo ? Math.sin(E.t * 60) * 4 : 0, cx = c.cx + sacude, cy = c.cy;
+    if (!conDibujo) {
+    // la cueva con formas (si falta el dibujo): roca alrededor, boca oscura y un brillo adentro
     elipse(pintor, cx, cy + 10, CUEVA.an + 56, CUEVA.al + 56, "90;58;36");
     elipse(pintor, cx, cy, CUEVA.an + 34, CUEVA.al + 28, "125;84;52");
     [[-104, -60, 40], [96, -70, 36], [-122, 36, 32], [120, 44, 30], [0, -104, 38]].forEach(function (p) { circulo(pintor, cx + p[0], cy + p[1], p[2], "140;96;60"); circulo(pintor, cx + p[0] - 8, cy + p[1] - 10, p[2] * 0.4, "170;125;85"); });
@@ -216,6 +236,7 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
     elipse(pintor, cx, cy + 18, CUEVA.an - 40, CUEVA.al - 44, "16;9;8");
     R(cx - CUEVA.an / 2 + 10, cy + CUEVA.al / 2 - 16, cx + CUEVA.an / 2 - 10, cy + CUEVA.al / 2 + 26, "110;74;46"); // piso de la entrada
     if (cuevaAbierta === i) elipse(pintor, cx, cy + 18, (CUEVA.an - 40) * Math.min(1, E.t / APARECE), (CUEVA.al - 44) * Math.min(1, E.t / APARECE), "255;220;120", 150);
+    }
     // el signo de pregunta (todas tapadas hasta elegir) y las flechas verdes del dibujo de Agustin
     const tq = todos("TxtMinaCueva")[i];
     if (!terminada && E.fase === "elegir") {
@@ -223,7 +244,7 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
       const fl = todos("SprMinaFlecha")[i], sube = Math.sin((estado.tiempo || 0) * 5) * 8;
       if (fl) { ubicar(fl, (i === 0 ? 292 : 428) - 48 + (i === 0 ? sube : -sube) * 0.6, 556 - sube, 1); if (fl.setAngle) fl.setAngle(i === 0 ? -40 : 40); } // apuntan a cada cueva, como el dibujo
     }
-    if (terminada || E.fase !== "elegir") elipse(pintor, cx, cy + 6, CUEVA.an, CUEVA.al, "0;0;0", terminada ? 150 : 0);
+    if (!conDibujo && (terminada || E.fase !== "elegir")) elipse(pintor, cx, cy + 6, CUEVA.an, CUEVA.al, "0;0;0", terminada ? 150 : 0);
   });
   const msg = obj("TxtMinaMsg"); U.mostrar(msg, E.fase !== "premio");
   if (terminada) {
@@ -242,8 +263,16 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   U.centrarEn(msg, codigo === "mena" ? "¡Una mena de ámbar! A picar" : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 175);
   const esc = ESC_RIVAL[codigo] || 0.8, camina = E.entra < ENTRA, x = RIVAL_X + (camina && codigo !== "mena" ? (1 - E.entra / ENTRA) * 260 : 0);
   const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
-  if (codigo === "mena") {
-    // la mena: una roca con vetas de ámbar que se va rajando (con formas hasta que haya dibujo)
+  const spMena = obj("SprMinaMena");
+  if (codigo === "mena" && spMena && animar(spMena, "mena")) {
+    // la mena: el dibujo de Agustin (roca con cristales de ámbar); tiembla con cada golpe y se desvanece al romperse
+    const cx = x + 160 + sac, frac = E.vidaMax ? E.vida / E.vidaMax : 1, op = E.muere > 0 ? Math.max(0, Math.round(255 * (1 - E.muere / 0.6))) : 255;
+    const esM = 300 / 400;
+    ubicar(spMena, cx - 200 * esM, PISO + 6 - 326 * esM, esM);
+    if (spMena.setOpacity) spMena.setOpacity(E.sacudida > 0.09 ? Math.min(op, 170) : op);
+    barraVida(cx, PISO - 270, frac);
+  } else if (codigo === "mena") {
+    // la mena con formas (si falta el dibujo): una roca con vetas de ámbar que se va rajando
     const cx = x + 160 + sac, piso = PISO, frac = E.vidaMax ? E.vida / E.vidaMax : 1, op = E.muere > 0 ? Math.max(0, Math.round(255 * (1 - E.muere / 0.6))) : 255;
     elipse(pintor, cx, piso - 8, 300, 40, "0;0;0", Math.round(op * 0.35));
     elipse(pintor, cx, piso - 110, 280, 220, "95;80;70", op); elipse(pintor, cx - 10, piso - 125, 240, 180, "130;112;98", op); elipse(pintor, cx - 30, piso - 160, 120, 70, "165;148;132", op);
@@ -254,7 +283,7 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   } else {
     const spr = obj("SprMinaRival");
     if (spr) {
-      const nb = CUADROS[codigo], cu = U.cuadrosBichos(runtimeScene, [nb])[nb];
+      const nb = CUADROS[codigo], cu = U.cuadrosBichos(runtimeScene, [nb, "cueva"])[nb]; // (la cueva queda cargada para la próxima)
       let lado = 400;
       if (cu) {
         let tipo = "caminar", n = Math.floor(E.t * 20) % (cu.caminar || 1);
@@ -374,7 +403,8 @@ function ponerAbeja(peleando) {
     rr(pintor, 28, y, 692, y + LISTA.alto - 8, 12, i % 2 ? "245;232;205" : "236;220;188");
     U.casilleroPremio(pintor, o.codigo === "oso" ? 6 : o.codigo === "rey" ? 4 : o.codigo === "soldado" ? 1 : 2, 38, y + 6, 66);
     const s = sprs[i];
-    if (o.codigo === "mena" || !(s && animar(s, o.codigo))) { // la mena (sin dibujo todavía): una piedrita con ámbar
+    if (s && o.codigo === "mena" && animar(s, "mena")) ubicar(s, 40, y + 13, 62 / 400); // el dibujo de la mena es más bajito
+    else if (!(s && animar(s, o.codigo))) { // sin dibujo: una piedrita con ámbar
       circulo(pintor, 71, y + 42, 26, "110;95;85"); circulo(pintor, 64, y + 36, 10, "255;170;40"); circulo(pintor, 82, y + 50, 7, "255;170;40");
       if (!pintor || !pintor.drawCircle) R(50, y + 20, 92, y + 62, "110;95;85");
     } else ubicar(s, 40, y + 7, 62 / 400);

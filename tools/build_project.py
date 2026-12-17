@@ -194,10 +194,10 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso|jsol|jrey)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey|cueva)_(caminar|golpe|abre)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita; cueva_abre = la cueva de la mina que se abre (video de Agustin)
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
-                c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
+                c[m.group(2)] = max(c.get(m.group(2), 0), int(m.group(3)) + 1)
     return t
 
 
@@ -854,6 +854,7 @@ def main():
         return os.path.exists(os.path.join(ARTE, f))
     premios_mina = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("colmenas", "colmena.png"), ("ambar", "ambar.png")] if existe_m(f)]
     iconos_items_mina = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    mena_mina = [("mena", "mina_mena.png")] if existe_m("mina_mena.png") else []
     rivales_mina = [(n, f) for n, f in [("soldado", "jefe_soldado_termita.png"), ("rey", "jefe_rey_termita.png"), ("oso", "jefe_oso.png")] if existe_m(f)]
     mina = scene("Mina", [
         ("TxtMinaTitulo", "Mina de las Termitas", 30, "255;225;120", True, "left", [fuera]),
@@ -884,7 +885,12 @@ def main():
                  ("SprMinaRival", rivales_mina + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
                  ("SprMinaAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprMinaTiro", tiros_basicos(), *fuera, 7),
-                 ("SprMinaLista", rivales_mina, *fuera, 5, 4),
+                 ("SprMinaLista", rivales_mina + mena_mina, *fuera, 5, 4),
+                 # dibujos de Agustin (17-dic): la cueva (quieta; al elegirla se abre con los cuadros animacion/bichos/cueva_abre_N), la mena, el pico y el ámbar
+                 ("SprMinaCueva", [("quieta", "mina_cueva.png"), ("v", "animacion/cuadro_vacio_cueva.png")] if existe_m("mina_cueva.png") else [("v", CUADRO_VACIO)], *fuera, 4, 2),
+                 ("SprMinaMena", mena_mina or [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaPico", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
                  ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
                  ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprMinaPremio", premios_mina + iconos_items_mina, *fuera, 56, 6)])
