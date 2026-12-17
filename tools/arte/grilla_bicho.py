@@ -24,6 +24,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 ARTE = os.path.join(ROOT, "gdevelop", "arte")
 CONTORNO = (22, 14, 10)
 RELATIVA = None
+DESVANECE = 60  # px de la celda en que se desvanece lo que toca el borde izquierdo
 MARGEN = 1.3  # tiene que coincidir con BICHO_MARGEN de src/pantalla.js
 
 
@@ -62,7 +63,10 @@ def celdas(ruta):
     out = []
     for i in range(8):
         f, c = divmod(i, 4)
-        out.append(Image.fromarray(quitar_fondo(rgb[f * H // 2:(f + 1) * H // 2, c * W // 4:(c + 1) * W // 4])))
+        a = quitar_fondo(rgb[f * H // 2:(f + 1) * H // 2, c * W // 4:(c + 1) * W // 4])
+        im = Image.fromarray(a)
+        im.cortado = int((a[:, :3, 3] > 0).any(1).sum()) > 40  # Gemini lo dibujó cortado en el borde izquierdo (la llamarada del golpe)
+        out.append(im)
     return out
 
 
@@ -180,6 +184,12 @@ def main():
         s = datos[tipo]["s"] * f
         for k, (im, (ax, ay, tx, ty)) in enumerate(zip(datos[tipo]["ims"], anclas(tipo, s))):
             c = contorno(poner(im, s, ax, ay, tx, ty, lado), lado)
+            if getattr(im, "cortado", False):  # lo cortado se desvanece (con contorno y todo): no queda un corte recto
+                a = np.array(c)
+                x0, n = max(0, round(tx - ax * s)), round(DESVANECE * s)
+                rampa = np.clip((np.arange(lado) - x0) / n, 0, 1) ** 1.5
+                a[..., 3] = (a[..., 3] * rampa[None, :]).astype(np.uint8)
+                c = Image.fromarray(a)
             c.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(
                 os.path.join(dst, f"{nombre}_{tipo}_{k}.png"), optimize=True)
         print(nombre, tipo, "escala", round(s, 3))
