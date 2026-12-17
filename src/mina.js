@@ -181,7 +181,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 
 // ---------- Todo lo que se prende y se apaga ----------
 A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va
-["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaCueva", "SprMinaMena", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
+["SprMinaAbeja", "SprMinaRival", "SprMinaTiro", "SprMinaCueva", "SprMinaMena", "SprMinaPicoGolpe", "SprMinaFlecha", "SprMinaCinta", "SprMinaPremio", "SprMinaLista",
   "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar", "TxtMinaAviso", "SprMinaBoton", "TxtMinaBoton", "TxtMinaDecidir", "TxtMinaJackpot"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
@@ -288,6 +288,17 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
     const esM = 300 / 400;
     ubicar(spMena, cx - 200 * esM, PISO + 6 - 326 * esM, esM);
     if (spMena.setOpacity) spMena.setOpacity(spMena.__anim === "rota" ? Math.max(0, Math.round(255 * (1 - Math.max(0, E.muere - 0.3) / 0.3))) : E.sacudida > 0.09 ? Math.min(op, 170) : op);
+    // el pico (dibujo de Agustin) pega en la mena con cada toque: se levanta y baja justo cuando entra el golpe
+    const pg = obj("SprMinaPicoGolpe");
+    if (pg && E.golpeando && animar(pg, "pico")) {
+      const ti = SALE_TIRO + VUELA, t = E.ciclo;
+      const ang = t < ti * 0.6 ? -10 - 40 * (t / (ti * 0.6)) : t < ti ? -50 + 85 * ((t - ti * 0.6) / (ti * 0.4)) : 35; // espejado: mango a la izquierda, la punta baja sobre la roca
+      const e = 0.62, w = 250 * e, h = 256 * e;
+      if (pg.flipX) pg.flipX(true);
+      ubicar(pg, cx - 60 - w / 2, PISO - 270 - h / 2, e);
+      if (pg.setAngle) pg.setAngle(ang);
+      if (pg.setOpacity) pg.setOpacity(t > ti + 0.15 ? Math.max(0, Math.round(255 * (1 - (t - ti - 0.15) / 0.2))) : 255);
+    }
     // aviso: tocá la mena (una manito que late encima mientras falten golpes)
     if (E.fase === "accion" && E.entra >= ENTRA && !E.golpeando && (E.toques || 0) < GOLPES_MENA && E.muere <= 0) {
       const late = 1 + Math.sin((estado.tiempo || 0) * 8) * 0.12;
@@ -335,7 +346,8 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   }
   // el tiro (una versión chiquita del arma, como la pelea)
   const tiro = obj("SprMinaTiro");
-  if (tiro && E.tiro) {
+  if (codigo === "mena") { /* en la mena pega el pico, sin tiro */ }
+  else if (tiro && E.tiro) {
     const fam = j.familiaArma();
     const anim = TIRO_CLASE[fam] ? "efecto_" + TIRO_CLASE[fam] : fam.indexOf("espadachin") === 0 ? "efecto_espada" : "efecto_aguijon";
     if (animar(tiro, anim) || animar(tiro, "efecto_aguijon")) {
