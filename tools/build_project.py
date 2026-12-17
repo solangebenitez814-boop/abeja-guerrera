@@ -888,7 +888,7 @@ def main():
                  ("SprMinaLista", rivales_mina + mena_mina, *fuera, 5, 4),
                  # dibujos de Agustin (17-dic): la cueva (quieta; al elegirla se abre con los cuadros animacion/bichos/cueva_abre_N), la mena, el pico y el ámbar
                  ("SprMinaCueva", [("quieta", "mina_cueva.png"), ("v", "animacion/cuadro_vacio_cueva.png")] if existe_m("mina_cueva.png") else [("v", CUADRO_VACIO)], *fuera, 4, 2),
-                 ("SprMinaMena", mena_mina or [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaMena", (mena_mina + [(n, f) for n, f in [("rajada", "mina_mena_rajada.png"), ("rota", "mina_mena_rota.png")] if existe_m(f)]) or [("v", CUADRO_VACIO)], *fuera, 5),  # la mena entera, rajada (1 toque) y rota (2 toques)
                  ("SprMinaPico", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 5),
                  ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
                  ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),

@@ -746,8 +746,13 @@ tocar("BtnReiniciar"); frame();
     for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
     check(gdjs.abeja.estado.minaE.fase === "decidir" && actual.objetos.TxtMinaBoton.map((o) => o.texto).join(",") === "Picar,Huir", "la mena también pregunta: Picar o Huir");
     tocarEn(200, 1105); frame();
+    for (let k = 0; k < 120; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "accion" && !gdjs.abeja.estado.minaE.golpesAbeja, "la mena no se pica sola: espera que la toques (" + txt("TxtMinaMsg") + ")");
+    tocarEn(540, 600); for (let k = 0; k < 60; k++) frame();
+    check(gdjs.abeja.estado.minaE.golpesAbeja === 1 && gdjs.abeja.estado.minaE.fase === "accion", "1 toque: 1 golpe, la mena sigue entera a medias");
+    tocarEn(540, 600);
     for (let k = 0; k < 900 && !(gdjs.abeja.estado.minaE.fase === "premio"); k++) frame();
-    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pq - 1 && mm.ambar > a0 && txt("TxtMinaResTexto").includes("Soldado Termita"), "la mena se pica: +" + (mm.ambar - a0) + " ámbar, gasta 1 pico y dice qué había en la otra cueva");
+    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pq - 2 && mm.ambar > a0 && txt("TxtMinaResTexto").includes("Soldado Termita"), "la mena se pica: +" + (mm.ambar - a0) + " ámbar, gasta 2 picos y dice qué había en la otra cueva");
     for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
     check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.elegida === -1, "tocar cierra el cartel y salen 2 cuevas nuevas");
     // el soldado: primero Pelear o Huir

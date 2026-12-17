@@ -551,7 +551,7 @@ gdjs.abeja.BALANCE = {
   // opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), rareza tope con la profundidad, segundos de pelea
   mina: [
     {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.45, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 5},
-    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 1, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5},
+    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 2, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5},
     {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.09, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 5, "segundos": 8},
     {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.01, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 6, "segundos": 8},
   ],

@@ -494,7 +494,7 @@ for (let c = 1; c < B.clases.length; c++) {
   let r = cobrar("soldado");
   check(r.oro > 0 && g.oro - o0.oro === r.oro && Math.abs(m.vida - 0.75) < 1e-9 && m.picos === P.picosPorDia, "Soldado Termita: oro (" + r.oro + ") y quita un cuarto de la vida, no gasta pico");
   r = cobrar("mena");
-  check(r.ambar > 0 && m.ambar - o0.ambar === r.ambar && m.picos === P.picosPorDia - 1 && Math.abs(m.vida - 0.75) < 1e-9, "mena: ámbar (" + r.ambar + "), gasta 1 pico y no quita vida");
+  check(r.ambar > 0 && m.ambar - o0.ambar === r.ambar && m.picos === P.picosPorDia - B.mina[1].picos && Math.abs(m.vida - 0.75) < 1e-9, "mena: ámbar (" + r.ambar + "), gasta " + B.mina[1].picos + " picos y no quita vida");
   const comp0 = e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0);
   r = cobrar("rey");
   check(r.items.length === 1 && r.items[0].tipo === "companeros" && r.items[0].rareza <= 2 && Math.abs(m.vida - 0.25) < 1e-9 && e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0) === comp0 + 1,

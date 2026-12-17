@@ -64,7 +64,8 @@ const FONDO_ESC = 820 / 702;                                         // fondo_te
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
 const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 1; // el rival pega 1 vez (lo que quita la hoja)
-const GOLPES_ABEJA = 2, PRIMER_GOLPE_RIVAL = 0.5;                    // pedido de Agustin: las peleas duran 2 golpes de la abeja
+const GOLPES_ABEJA = 2, PRIMER_GOLPE_RIVAL = 0.5;
+const MENA = { x1: 380, y1: 430, x2: 710, y2: 730 }, GOLPES_MENA = 2;  // la mena se rompe con 2 toques tuyos (pedido de Agustin)                    // pedido de Agustin: las peleas duran 2 golpes de la abeja
 const CUEVA_FPS = 20, CUEVA_ESC = 0.88;                              // la cueva que se abre: cuadros por segundo y tamaño (dibujo de 461 x 353)
 const CUEVA_ABRE = ((A.CUADROS_BICHOS || {}).cueva || {}).abre || 0;  // cuántos cuadros tiene la animación (0 = sin dibujo)
 const ENTRA = 0.8, APARECE = CUEVA_ABRE ? CUEVA_ABRE / CUEVA_FPS : 0.7, JACKPOT_SEG = 2.2; // segundos que tarda en entrar el rival / en abrirse la cueva / el cartel ¡JACKPOT! del oso
@@ -123,9 +124,19 @@ if (E.fase === "accion") {
   if (E.entra < ENTRA) E.entra += dt;
   // la abeja tira un golpe por ataque (a su velocidad de ataque real); el daño entra cuando el tiro llega
   const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1));
-  E.ciclo += dt;
-  if (listo && E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
-  if (E.ciclo >= largo) { E.ciclo -= largo; E.tiroSalio = false; }
+  if (!pelea) {
+    // la mena: la abeja pica solo cuando tocás la mena (cada toque, 1 golpe; con 2 se rompe)
+    if (listo && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; }
+    if (E.golpeando) {
+      E.ciclo += dt;
+      if (E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
+      if (E.ciclo >= GOLPE.length / FPS) { E.ciclo = 0; E.golpeando = false; }
+    }
+  } else {
+    E.ciclo += dt;
+    if (listo && E.ciclo >= SALE_TIRO && !E.tiro && !E.tiroSalio) { E.tiro = { t: 0 }; E.tiroSalio = true; }
+    if (E.ciclo >= largo) { E.ciclo -= largo; E.tiroSalio = false; }
+  }
   if (E.tiro) {
     E.tiro.t += dt;
     if (E.tiro.t >= VUELA) {
@@ -135,6 +146,7 @@ if (E.fase === "accion") {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
         E.golpesAbeja = (E.golpesAbeja || 0) + 1;
         if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo
+        if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad
         numero((gp.critico ? "Crítico " : "") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
       }
     }
@@ -265,16 +277,22 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   const o = opcion(), codigo = o.codigo;
   rr(pintor, 190, 150, 706, 200, 12, "0;0;0", 120);
   const msg = obj("TxtMinaMsg"); U.mostrar(msg, true);
-  U.centrarEn(msg, codigo === "mena" ? "¡Una mena de ámbar! A picar" : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 175);
+  U.centrarEn(msg, codigo === "mena" ? (E.fase === "accion" ? "¡Tocá la mena para picarla! (" + Math.min(GOLPES_MENA, E.toques || 0) + "/" + GOLPES_MENA + ")" : "¡Una mena de ámbar! A picar") : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 175);
   const esc = ESC_RIVAL[codigo] || 0.8, camina = E.entra < ENTRA, x = RIVAL_X + (camina && codigo !== "mena" ? (1 - E.entra / ENTRA) * 260 : 0);
   const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
   const spMena = obj("SprMinaMena");
-  if (codigo === "mena" && spMena && animar(spMena, "mena")) {
+  const etapaMena = E.muere > 0 ? "rota" : (E.golpesAbeja || 0) >= 1 ? "rajada" : "mena"; // dibujos de Agustin: entera, rajada y rota (si faltan, la entera)
+  if (codigo === "mena" && spMena && (animar(spMena, etapaMena) || animar(spMena, etapaMena === "rota" ? "rajada" : "mena") || animar(spMena, "mena"))) {
     // la mena: el dibujo de Agustin (roca con cristales de ámbar); tiembla con cada golpe y se desvanece al romperse
     const cx = x + 160 + sac, frac = E.vidaMax ? E.vida / E.vidaMax : 1, op = E.muere > 0 ? Math.max(0, Math.round(255 * (1 - E.muere / 0.6))) : 255;
     const esM = 300 / 400;
     ubicar(spMena, cx - 200 * esM, PISO + 6 - 326 * esM, esM);
-    if (spMena.setOpacity) spMena.setOpacity(E.sacudida > 0.09 ? Math.min(op, 170) : op);
+    if (spMena.setOpacity) spMena.setOpacity(spMena.__anim === "rota" ? Math.max(0, Math.round(255 * (1 - Math.max(0, E.muere - 0.3) / 0.3))) : E.sacudida > 0.09 ? Math.min(op, 170) : op);
+    // aviso: tocá la mena (una manito que late encima mientras falten golpes)
+    if (E.fase === "accion" && E.entra >= ENTRA && !E.golpeando && (E.toques || 0) < GOLPES_MENA && E.muere <= 0) {
+      const late = 1 + Math.sin((estado.tiempo || 0) * 8) * 0.12;
+      circulo(arriba, cx, PISO - 130, 46 * late, "255;240;180", 70); circulo(arriba, cx, PISO - 130, 30 * late, "255;255;255", 60);
+    }
     barraVida(cx, PISO - 270, frac);
   } else if (codigo === "mena") {
     // la mena con formas (si falta el dibujo): una roca con vetas de ámbar que se va rajando
@@ -342,7 +360,7 @@ if (E.fase === "decidir") {
   const partes = []; if (o.oro) partes.push("oro"); if (o.ambar) partes.push("ámbar"); if (o.colmenas) partes.push("colmenas"); if (o.companeros) partes.push("compañero"); if (o.habilidades) partes.push("habilidad");
   RA(0, 820, 720, 1280, "20;12;8", 235);
   const td = obj("TxtMinaDecidir"); U.mostrar(td, true);
-  U.centrarEn(td, o.codigo === "mena" ? "¡Una mena de ámbar!\nSi la picás da " + partes.join(", ") + " y gastás " + (o.picos || 1) + " pico.\nSi huís no gastás pico,\npero subís de 1 a 5 capas."
+  U.centrarEn(td, o.codigo === "mena" ? "¡Una mena de ámbar!\nSi la picás da " + partes.join(", ") + " y gastás " + (o.picos || 1) + " pico" + ((o.picos || 1) > 1 ? "s" : "") + ".\nSe rompe con " + GOLPES_MENA + " toques.\nSi huís no gastás pico,\npero subís de 1 a 5 capas."
     : "¡Apareció el " + o.nombre + "!\nSi peleás, siempre ganás: da " + partes.join(", ") + ".\n" + costo + ". Si huís no perdés vida,\npero subís de 1 a 5 capas.", 360, 940);
   const bs = todos("SprMinaBoton"), ts = todos("TxtMinaBoton");
   [["pelear", o.codigo === "mena" ? "Picar" : "Pelear", "verde"], ["huir", "Huir", "rojo"]].forEach(function (d, i) {
@@ -418,7 +436,7 @@ function ponerAbeja(peleando) {
     if (o.oro) partes.push("oro"); if (o.ambar) partes.push("ámbar"); if (o.colmenas) partes.push("colmenas");
     if (o.companeros) partes.push("compañero" + (o.companeros > 1 ? "s" : "")); if (o.habilidades) partes.push("habilidad" + (o.habilidades > 1 ? "es" : ""));
     const rz = j.minaRarezas(o), rar = o.companeros || o.habilidades ? " (" + A.BALANCE.rarezasGacha[rz.min].nombre + (rz.max > rz.min ? " a " + A.BALANCE.rarezasGacha[rz.max].nombre : "") + ")" : ""; // según la capa
-    const costo = o.vida ? "quita " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida" : o.picos ? "gasta " + o.picos + " pico" : "no quita nada";
+    const costo = o.vida ? "quita " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida" : o.picos ? "gasta " + o.picos + " pico" + (o.picos > 1 ? "s" : "") : "no quita nada";
     const tn = noms[i]; U.texto(tn, o.nombre + "   ·   " + CHANCES(o.prob)); if (tn) { tn.setX(122); tn.setY(y + 4); }
     const ti = info[i]; U.texto(ti, "Da " + partes.join(", ") + "\n" + (rar ? rar.slice(2, -1) + "  ·  " : "") + costo.charAt(0).toUpperCase() + costo.slice(1)); if (ti) { ti.setX(122); ti.setY(y + 32); }
   });
@@ -463,7 +481,7 @@ if (E.fase === "premio" && E.res) {
     const tx = cants[i];
     if (tx && u >= 1) { U.mostrar(tx, true); U.texto(tx, d.item ? (d.item.nuevo ? "¡Nuevo!" : "") : f(d.cant)); const a = tx.getAABB(); tx.setX(Math.round(x + tt - 8 - (a.max[0] - a.min[0]))); tx.setY(Math.round(y + tt - 6 - (a.max[1] - a.min[1]))); }
   });
-  const costo = o.vida ? "Perdiste " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida." : o.picos ? "Gastaste " + o.picos + " pico." : "¡No perdiste nada!";
+  const costo = o.vida ? "Perdiste " + (o.vida === 0.25 ? "un cuarto" : o.vida === 0.5 ? "la mitad" : Math.round(o.vida * 100) + " %") + " de la vida." : o.picos ? "Gastaste " + o.picos + " pico" + (o.picos > 1 ? "s" : "") + "." : "¡No perdiste nada!";
   const rx = obj("TxtMinaResTexto"); U.mostrar(rx, true);
   U.centrarEn(rx, (r.codigo === "oso" ? "¡Jackpot! Atrapaste al Oso Mielero." : r.codigo === "mena" ? "Picaste la mena de ámbar." : "Venciste al " + o.nombre + ".") + "\n" + costo + "\n" +
     (r.bajo > 1 ? "¡El oso te hizo bajar " + r.bajo + " capas de golpe!\nAhora estás en la capa " + m.capa + "." : "Bajaste a la capa " + m.capa + ".") +

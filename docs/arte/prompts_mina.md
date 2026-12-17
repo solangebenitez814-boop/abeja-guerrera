@@ -17,3 +17,12 @@ Se usan 2 copias (izquierda y derecha), con un "?" encima mientras no se elige.
 > Ícono estilo caricatura chibi para un juego de celular: un trozo de ámbar naranja brillante, facetado como un cristal, con un brillo blanco arriba y contorno marrón grueso. Sin texto. Fondo blanco liso. Formato cuadrado.
 
 Sirve para el contador de arriba, los premios y el Centro de Tecnología.
+
+## Mena que se rompe (pedido de Agustin, 17-dic)
+
+La mena se rompe con 2 toques. Hacen falta 2 dibujos más, con la MISMA roca (`mina_mena.png`), mismo tamaño, mismo encuadre y fondo blanco liso. Subile a Gemini el dibujo de la mena y pedí uno por chat:
+
+1. **`mina_mena_rajada.png`** (después del 1.er toque):
+   "Usá esta imagen como base. Dibujá exactamente la misma roca gris con cristales de ámbar, mismo tamaño, misma posición y mismo estilo caricatura chibi con contorno marrón grueso, pero ahora muy rajada: grietas grandes y oscuras que la cruzan, algunos pedacitos de piedra saltando, un cristal de ámbar flojo y un brillo dorado saliendo por las grietas. Fondo blanco liso, sin sombras extra, sin texto."
+2. **`mina_mena_rota.png`** (al 2.º toque, cuando se rompe):
+   "Usá esta imagen como base. La misma roca gris con cristales de ámbar, mismo estilo, explotando en pedazos: la roca partida en 5 o 6 trozos que salen volando hacia afuera, polvo gris, chispas y destellos dorados, y los cristales de ámbar sueltos brillando en el medio. Que ocupe más o menos el mismo lugar que la roca entera. Fondo blanco liso, sin texto."
