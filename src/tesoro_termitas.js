@@ -51,10 +51,11 @@ const HUIR = { x1: 265, y1: 1100, x2: 455, y2: 1162 };              // botón Hu
 const ICONO_LADO = 256;                                               // lado del dibujo del iconito que gira (efecto_sol.png)
 const PANEL = { y: 820, caja: { x1: 40, y1: 870, x2: 680, y2: 1050 } }; // panel de abajo (como LoM) y su recuadro con el mensaje
 const PREMIO = { cintaY: 230, cinta: 0.56, cerrarY: 960, textoY: 470 };
-const PISO = 712, JEFE_X = 400, JEFE_ESC = 0.66, ENTRA = 0.9, ENTRA_DIST = 260; // el jefe: dibujo de 400, cuadros de 520 (1,3x)
+const PISO = 712, JEFE_X = 400, JEFE_ESC = 0.66, ENTRA = 1.2, ENTRA_DIST = 300; // el jefe: dibujo de 400, cuadros de 520 (1,3x)
 const REY_ESC = 0.8, REY_X = 380;                                    // el Rey Termita (jefe final) es más grande
 const CUADROS_JEFE = { soldado: "jsol", rey: "jrey" };               // nombre de sus cuadros (animacion/bichos/jsol_caminar_0.png...)
-const FONDO = "f01";                                                 // el campo con termiteros (fondo_mapa_01.jpg)
+const FONDO = "dentro", FONDO_PROV = "f01";                         // adentro del termitero (fondo_termitero.jpg); mientras falte, el campo con termiteros
+const AVANCE = 180;                                                  // px que avanza el fondo mientras la abeja camina hacia cada jefe (5 x 180 entra en el dibujo)
 const ABEJA_X = 40;
 const FONDO_ESC = 820 / 702;                                         // fondos de pelea fondo_mapa_NN.jpg (702 de alto)
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
@@ -161,7 +162,9 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
   const quien = j.termJefe(E.dif, E.jefe), esRey = quien === "rey";
   // fondo: el campo con termiteros
   const fo = todos("SprTTFondo")[0];
-  if (fo && animar(fo, FONDO)) ubicar(fo, -(1378 * FONDO_ESC - 720) / 2, 0, FONDO_ESC);
+  // mientras entra cada jefe la abeja camina y el fondo se corre a la izquierda (como LoM)
+  const avance = (E.jefe + Math.min(1, E.fase === "vs" ? 0 : E.entra / ENTRA)) * AVANCE;
+  if (fo && (animar(fo, FONDO) || animar(fo, FONDO_PROV))) ubicar(fo, -Math.min(avance, 1378 * FONDO_ESC - 720), 0, FONDO_ESC);
   else { R(0, 0, 720, 820, "150;100;60"); R(0, 600, 720, 820, "100;65;40"); }
   // cartel del título, contador de jefes (calavera + "1/5") y reloj
   R(110, 18, 610, 62, "60;35;20", 220);
@@ -214,9 +217,13 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
   const abeja = obj("SprTTAbeja");
   if (abeja) {
     const skin = j.skinAbeja();
+    const camina = E.fase === "pelea" && E.entra < ENTRA && E.muere <= 0, nCam = ((gdjs.abeja.CUADROS_SKINS || {})[skin] || {}).caminar || 0;
     const cuadro = GOLPE[Math.min(GOLPE.length - 1, Math.floor((E.fase === "pelea" ? E.ciclo : 0) * FPS))];
     let ok = !!U.cuadrosSkin(runtimeScene, skin) && animar(abeja, "v"), alto = 224; // solo la skin en uso queda cargada
-    if (ok) U.ponerCuadro(runtimeScene, abeja, skin, "golpe", cuadro);
+    if (ok) { // camina hacia el jefe que llega; después le pega
+      if (camina && nCam) U.ponerCuadro(runtimeScene, abeja, skin, "caminar", Math.floor((estado.tiempo || 0) * FPS) % nCam);
+      else U.ponerCuadro(runtimeScene, abeja, skin, "golpe", cuadro);
+    }
     if (!ok) {
       alto = 320;
       const probar = [skin].concat(j.skinsAlternativas ? j.skinsAlternativas() : []).concat(["base"]);

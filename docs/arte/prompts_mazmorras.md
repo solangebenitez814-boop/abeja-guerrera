@@ -21,3 +21,8 @@ Un chat nuevo por dibujo. Fondo blanco liso; después se limpia y se pone en `gd
 
 `panel_caza.png` (1440x920, se ve a 720x460 en la parte de abajo de la pantalla):
 > Fondo de panel para la parte de abajo de la pantalla de un juego de celular, estilo caricatura suave: una hoja de papel color crema claro, lisa, con una textura muy sutil de ondas o panales en un tono apenas más oscuro, un borde fino marrón claro arriba y las esquinas de abajo con un dibujito chiquito de hojas y flores. Rectangular y horizontal, que ocupe todo el cuadro. Sin recuadros, sin botones, sin texto, sin personajes.
+
+## Fondo de la pelea del Tesoro de las Termitas (adentro del termitero)
+
+`fondo_termitero.jpg` (horizontal, unos 1400x700). Pedido de Agustin: que la pelea sea adentro del termitero. Es largo a lo ancho porque la abeja camina hacia la derecha entre jefe y jefe y el fondo se va corriendo.
+> Fondo horizontal y bien ancho para un juego de celular estilo caricatura chibi, contorno marrón grueso, colores vivos: un túnel grande por dentro de un termitero gigante, visto de costado. Paredes de tierra rojiza con capas y celdas redondas como panal, raíces que cuelgan del techo, hongos que brillan suave en naranja y celeste, antorchas de ámbar colgadas, montoncitos de monedas de oro y gemas de ámbar tirados en el camino (el tesoro). Al fondo, a la derecha, una entrada más grande con una corona de madera tallada arriba. Piso de tierra plano que ocupe el tercio de abajo, de punta a punta, con el medio libre para los personajes. Que se vea igual de cargado de izquierda a derecha. Sin personajes, sin texto.

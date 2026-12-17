@@ -1020,7 +1020,7 @@ def main():
         "PANTALLA TESORO DE LAS TERMITAS (como Ruinas Llameantes de Legend of Mushroom): 5 jefes seguidos con un solo reloj\n"
         "de 1:20. Los jefes también pegan. Si ganás gasta 1 llave y da diamantes y tickets.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
-                 ("SprTTFondo", [("f01", "fondo_mapa_01.jpg")], *fuera, 0),  # el campo con termiteros
+                 ("SprTTFondo", [("f01", "fondo_mapa_01.jpg")] + ([("dentro", "fondo_termitero.jpg")] if os.path.exists(os.path.join(ARTE, "fondo_termitero.jpg")) else []), *fuera, 0),  # adentro del termitero (dibujo de Agustin); mientras falte, el campo con termiteros
                  ("SprTTJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [(n, f"jefe_{n}_termita.png") for n in ("soldado", "rey") if os.path.exists(os.path.join(ARTE, f"jefe_{n}_termita.png"))]
                   + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),  # Soldado Termita (jefes 1-4) y Rey Termita (jefe final)
                  ("SprTTAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
