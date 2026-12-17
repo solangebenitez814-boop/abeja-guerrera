@@ -29,10 +29,20 @@ const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true
 const MAZMORRAS = [
   { nombre: "Caza del Oso Mielero", id: "oso", escena: "CazaOso", jefe: "oso", color: "150;100;30", llave: "255;205;50", maxima: 150,
     texto: "¡Derrota al Oso Mielero en el menor\ntiempo posible y recupera la miel!" },
-  { nombre: "Tesoro de las Termitas", id: "termitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
+  { nombre: "Tesoro de las Termitas", id: "termitas", escena: "TesoroTermitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
     texto: "¡Derrota a los jefes de cada nivel\ny consigue el tesoro de las termitas!" },
 ];
 const LLAVES_POR_DIA = 3; // supuesto (como LoM: 3/3)
+// lo de cada mazmorra abierta: la dificultad más alta que se puede elegir, el "Superar" y cómo se entra a la pelea
+const DE = {
+  oso: { maxE: function () { return j.osoMaxElegible(); }, superar: function () { return j.osoSuperar(); },
+    entrar: function (d) { estado.cazaOso = { fase: "empezar", dif: d }; return "CazaOso"; },
+    premios: function (pr) { return [{ que: "colmena", cant: pr.colmenas }]; } },
+  termitas: { maxE: function () { return j.termMaxElegible(); }, superar: function () { return j.termSuperar(); },
+    entrar: function (d) { estado.tesoro = { fase: "empezar", dif: d }; return "TesoroTermitas"; },
+    premios: function (pr) { return [{ que: "diamante", cant: pr.diamantes }, { que: "ticket_habilidades", cant: pr.ticketsHabilidad }, { que: "ticket_companeros", cant: pr.ticketsCompanero }]; } },
+};
+const mazDe = function (id) { for (let i = 0; i < MAZMORRAS.length; i++) if (MAZMORRAS[i].id === id) return MAZMORRAS[i]; return MAZMORRAS[0]; };
 
 // ---------- Zonas ----------
 const CINTA = { x: 41, y: 18, esc: 0.55 };                        // cinta_titulo.png (1160x220) → 638x121
@@ -78,26 +88,26 @@ else if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
   if (dentro(NOTI.aceptar) || !dentro(NOTI)) estado.mazInfo = null;
 } else if (estado.mazDif && toque) {
   // ventana de dificultad abierta: flechas, Superar, Acceso, (i) y X (o tocar afuera) para cerrar
-  const D = estado.mazDif, M = j.mazmorra("oso"), maxE = j.osoMaxElegible();
+  const D = estado.mazDif, id = D.id || "oso", M = j.mazmorra(id), maxE = DE[id].maxE();
   const avisoD = function (t) { D.aviso = t; D.timer = 0; };
   if (dentro(VD_X)) estado.mazDif = null;
-  else if (dentro(VD_INFO)) estado.mazInfo = 0;
+  else if (dentro(VD_INFO)) estado.mazInfo = MAZMORRAS.indexOf(mazDe(id));
   else if (dentro(VD_MENOS)) { if (D.dif > 1) D.dif--; }
   else if (dentro(VD_MAS)) { if (D.dif < maxE) D.dif++; else avisoD(D.dif >= j.MAZ.maxima ? "Es la dificultad máxima" : "Primero vencé la dificultad " + D.dif); }
   else if (dentro(VD_ACCESO)) {
-    if (M.llaves > 0) { estado.cazaOso = { fase: "empezar", dif: D.dif }; estado.mazDif = null; return U.irA(runtimeScene, "CazaOso"); }
+    if (M.llaves > 0) { const escena = DE[id].entrar(D.dif); estado.mazDif = null; return U.irA(runtimeScene, escena); }
     avisoD("No te quedan llaves: se reponen cada día");
   } else if (dentro(VD_SUPERAR)) {
     if (M.llaves <= 0) avisoD("No te quedan llaves: se reponen cada día");
-    else if (!(M.mejor > 0)) avisoD("Primero vencé al oso una vez con Acceso");
-    else { const r = j.osoSuperar(); estado.mazPremio = { colmenas: r && r.premios ? r.premios.colmenas : 0, t: 0 }; U.guardar(); } // Superar: el premio sale acá mismo
+    else if (!(M.mejor > 0)) avisoD(id === "oso" ? "Primero vencé al oso una vez con Acceso" : "Primero vencé a los jefes una vez con Acceso");
+    else { const r = DE[id].superar(); estado.mazPremio = { premios: r && r.premios ? DE[id].premios(r.premios) : [], t: 0 }; U.guardar(); } // Superar: el premio sale acá mismo
   } else if (!dentro(VD_VENT)) estado.mazDif = null;
 } else if (toque && !arrastro) {
   estado.avisoMaz = "";
   let boton = -1, info = -1;
   MAZMORRAS.forEach(function (m, i) { const y = yTarjeta(i); if (entera(y) && dentro(BOTON(y))) boton = i; if (entera(y) && dentro(INFO_BTN(y))) info = i; });
   if (info >= 0) estado.mazInfo = info;
-  else if (boton >= 0 && MAZMORRAS[boton].escena) estado.mazDif = { dif: j.osoMaxElegible() }; // abierta: ventana de dificultad
+  else if (boton >= 0 && MAZMORRAS[boton].escena) estado.mazDif = { id: MAZMORRAS[boton].id, dif: DE[MAZMORRAS[boton].id].maxE() }; // abierta: ventana de dificultad
   else if (boton >= 0) { estado.avisoMaz = "¡Muy pronto! " + MAZMORRAS[boton].nombre + " todavía no está abierta."; estado.timerMaz = 0; }
   else if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); } // jefe infinito (esquina de abajo a la derecha)
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarla de nuevo vuelve a la pelea
@@ -188,14 +198,15 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 }
 
 // =====================================================================
-// Ventana "Seleccionar Dificultad" (Caza del Oso Mielero), encima de la Cámara
+// Ventana "Seleccionar Dificultad" de la mazmorra elegida, encima de la Cámara
 // =====================================================================
 {
   const D = estado.mazDif, ver = !!D && (estado.mazInfo === undefined || estado.mazInfo === null) && !estado.mazPremio; // con el cartel de premio encima se esconde
-  const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena"];
+  const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena",
+    "TxtMDFila", "TxtMDCant", "SprMDIcono"];
   nombresVD.forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
   if (ver) {
-    const M = j.mazmorra("oso"), maxE = j.osoMaxElegible();
+    const id = D.id || "oso", M = j.mazmorra(id), maxE = DE[id].maxE();
     D.dif = Math.max(1, Math.min(maxE, D.dif || 1));
     D.timer = (D.timer || 0) + runtimeScene.getTimeManager().getElapsedTime() / 1000;
     if (D.timer > 3) D.aviso = "";
@@ -205,13 +216,29 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     if (ve) ubicar(ve, VD.X0, VD.Y0, VD.S);
     else { U.rect(arriba, VD_VENT.x1, VD_VENT.y1, VD_VENT.x2, VD_VENT.y2, "120;80;40"); U.rect(arriba, VD_VENT.x1 + 8, VD_VENT.y1 + 8, VD_VENT.x2 - 8, VD_VENT.y2 - 8, "245;230;200"); }
     const t = function (n, texto, ox, oy, k) { const o = todos(n)[k || 0]; if (!o) return null; U.mostrar(o, true); const p = pv(ox, oy); U.centrarEn(o, texto, p[0], p[1]); return o; };
-    t("TxtMDTitulo", MAZMORRAS[0].nombre, 392, 314);
+    t("TxtMDTitulo", mazDe(id).nombre, 392, 314);
     t("TxtMDSel", "Seleccionar Dificultad", 383, 437);
     t("TxtMDNum", String(D.dif), 383, 572);
     t("TxtMDDif", "Dificultad", 383, 630);
-    t("TxtMDVida", "Vida del oso: " + j.formato(j.osoVida(D.dif)), 383, 712);
-    const tp = t("TxtMDPremio", "Colmenas  " + j.formato(j.osoPremio(D.dif).colmenas), 405, 772);
-    const sc = obj("SprMDColmena"); if (sc && tp) { const a = tp.getAABB(); ubicar(sc, a.min[0] - 40, a.min[1] - 4, 34 / 440); }
+    if (id === "oso") {
+      t("TxtMDVida", "Vida del oso: " + j.formato(j.osoVida(D.dif)), 383, 712);
+      const tp = t("TxtMDPremio", "Colmenas  " + j.formato(j.osoPremio(D.dif).colmenas), 405, 772);
+      const sc = obj("SprMDColmena"); if (sc && tp) { const a = tp.getAABB(); ubicar(sc, a.min[0] - 40, a.min[1] - 4, 34 / 440); }
+    } else {
+      // 3 filas como LoM: nombre del premio a la izquierda, ícono y cantidad a la derecha
+      const pr = j.termPremio(D.dif), raw = function (n) { return runtimeScene.getObjects(n) || []; };
+      const icos = raw("SprMDIcono"), filasT = raw("TxtMDFila"), cantsT = raw("TxtMDCant"); // en orden fijo (no por posición)
+      const filas = [["Diamantes", "diamante", pr.diamantes, 183], ["Tickets de Habilidades", "ticket_habilidades", pr.ticketsHabilidad, 224],
+        ["Tickets de Compañeros", "ticket_companeros", pr.ticketsCompanero, 224]];
+      filas.forEach(function (fi, k) {
+        const oy = 692 + k * 44;
+        const p = pv(470, oy), lado = 30, pf = pv(300, oy), pc = pv(522, oy), tf = filasT[k], tcn = cantsT[k];
+        if (tf) { U.mostrar(tf, true); U.centrarEn(tf, fi[0], pf[0], pf[1]); }
+        if (tcn) { U.mostrar(tcn, true); U.centrarEn(tcn, j.formato(fi[2]), pc[0], pc[1]); }
+        const ic = icos[k];
+        if (ic) { ic.setAnimationName(fi[1]); ubicar(ic, p[0] - lado / 2, p[1] - lado / 2, lado / fi[3]); }
+      });
+    }
     t("TxtMDLlaves", M.llaves + "/" + j.MAZ.llavesPorDia, 400, 895);
     t("TxtMDBoton", "Superar la\ndificultad anterior", 268, 1004, 0);
     t("TxtMDBoton", "Acceso", 498, 1004, 1);
@@ -247,7 +274,7 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 }
 
 // =====================================================================
-// Cartel de premio de la Caza del Oso (como LoM: aparece en la Cámara después de vencerlo)
+// Cartel de premio de las mazmorras (como LoM: aparece en la Cámara después de vencer)
 // sin ventana: todo oscuro, cinta roja con un destello dorado atrás, brillitos y el premio violeta en el medio
 // =====================================================================
 {
@@ -270,18 +297,26 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     if (rc) ubicar(rc, 360 - 1160 * PZ.cinta / 2, PZ.cintaY, PZ.cinta);
     else { U.rect(fx, 80, PZ.cintaY + 8, 640, PZ.cintaY + 98, "120;30;25"); U.rect(fx, 86, PZ.cintaY + 14, 634, PZ.cintaY + 92, "200;55;40"); }
     const rt = obj("TxtMazResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, "Enhorabuena por conseguir", 360, PZ.cintaY + 52);
-    // casillero violeta como el de la lámpara de LoM, con la colmena; salta al aparecer
-    const u = Math.min(1, P.t / 0.3), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tam = Math.max(4, PZ.casilla * k);
-    const x = PZ.cx - tam / 2, y = PZ.cy - tam / 2, b = Math.max(2, tam * 0.04);
+    // un casillero por premio (como LoM): violeta para colmenas y diamantes, dorado para los tickets; saltan al aparecer
+    const premios = P.premios || [{ que: "colmena", cant: P.colmenas || 0 }];
+    const LADO = { colmena: 440, diamante: 183, ticket_habilidades: 224, ticket_companeros: 224 };
+    const COLORES = { violeta: ["70;30;100", "205;150;245", "130;70;185", "160;100;215"], dorado: ["110;70;15", "255;225;120", "215;150;40", "240;185;70"] };
     const rr = function (x1, y1, x2, y2, r, c, op) { fx.setFillColor(c); fx.setFillOpacity(op === undefined ? 255 : op); if (fx.drawRoundedRectangle) fx.drawRoundedRectangle(x1, y1, x2, y2, r); else fx.drawRectangle(x1, y1, x2, y2); };
-    rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, "70;30;100");
-    rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, "205;150;245");
-    rr(x, y, x + tam, y + tam, tam * 0.07, "130;70;185");
-    rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, "160;100;215", 200);
-    rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45);
-    const col = obj("SprMazResPremio"); if (col) ubicar(col, x + tam * 0.12, y + tam * 0.1, tam * 0.76 / 440);
-    const t = obj("TxtMazResCant");
-    if (t) { U.mostrar(t, true); U.texto(t, j.formato(P.colmenas || 0)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 4 - (a.max[1] - a.min[1]))); }
+    const sprs = todos("SprMazResPremio"), cants = todos("TxtMazResCant"), n = premios.length, sep = n > 1 ? 24 : 0, ancho = PZ.casilla * n + sep * (n - 1);
+    premios.forEach(function (pr, i) {
+      const u = Math.min(1, Math.max(0, (P.t - i * 0.08) / 0.3)), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tam = Math.max(4, PZ.casilla * k);
+      const cx = 360 - ancho / 2 + PZ.casilla / 2 + i * (PZ.casilla + sep), x = cx - tam / 2, y = PZ.cy - tam / 2, b = Math.max(2, tam * 0.04);
+      const c = pr.que.indexOf("ticket") === 0 ? COLORES.dorado : COLORES.violeta;
+      rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, c[0]);
+      rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, c[1]);
+      rr(x, y, x + tam, y + tam, tam * 0.07, c[2]);
+      rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, c[3], 200);
+      rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45);
+      const sp = sprs[i];
+      if (sp) { sp.setAnimationName(pr.que); const l = tam * 0.76; ubicar(sp, x + (tam - l) / 2, y + tam * 0.08, l / (LADO[pr.que] || 224)); }
+      const t = cants[i];
+      if (t) { U.mostrar(t, true); U.texto(t, j.formato(pr.cant || 0)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y + tam - 4 - (a.max[1] - a.min[1]))); }
+    });
     const rcz = obj("TxtMazResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, PZ.cerrarY);
   }
 }

@@ -66,7 +66,7 @@ const M = j.mazmorra("oso");
 if (!estado.cazaOso) estado.cazaOso = { fase: "empezar", dif: j.osoMaxElegible() };
 const E = estado.cazaOso;
 const volver = function () { // a la Cámara de Mazmorras, con la ventana de dificultad abierta
-  estado.cazaOso = null; estado.mazDif = { dif: j.osoMaxElegible() };
+  estado.cazaOso = null; estado.mazDif = { id: "oso", dif: j.osoMaxElegible() };
   return U.irA(runtimeScene, "Mazmorras");
 };
 
@@ -124,7 +124,7 @@ else if (E.fase === "pelea") {
   if (E.vida <= 0) { // ¡vencido! gasta la llave y da las colmenas
     const r = j.osoGanar(E.dif); U.guardar();
     // el cartel de premio aparece de vuelta en la Cámara de Mazmorras (como LoM, pedido de Agustin)
-    estado.mazPremio = { colmenas: r && r.premios ? r.premios.colmenas : 0, t: 0 };
+    estado.mazPremio = { premios: [{ que: "colmena", cant: r && r.premios ? r.premios.colmenas : 0 }], t: 0 };
     return volver();
   } else if (E.t >= SEGUNDOS) { E.fase = "derrota"; E.res = { dificultad: E.dif }; } // se escapó: no gasta la llave
 }

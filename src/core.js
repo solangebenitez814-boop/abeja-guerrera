@@ -1667,6 +1667,45 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return { dificultad: m.mejor, premios: pr, superar: true };
   };
 
+  // ------------------------------------------------------------ Cámara de Mazmorras: Tesoro de las Termitas
+  // Como "Ruinas Llameantes" de LoM (video de Agustin, 17-dic): 5 jefes seguidos con un solo reloj de 1:20 para los 5.
+  // Los jefes también le pegan a la abeja; si se acaba el reloj o la abeja cae, es Derrota (no gasta la llave).
+  // Premios como LoM (leídos del video, dificultades 1 a 108):
+  //   diamantes: 40 en la 1 y +2 por dificultad hasta la 99; desde la 100, +4 (100 = 240, 108 = 272)
+  //   tickets de Habilidades = tickets de Compañeros = (dificultad + 13) / 4 sin decimales (1 = 3, 50 = 15, 100 = 28)
+  // Supuestos míos (Agustin los puede cambiar): los 5 jefes son los jefes de zona, rotando según la dificultad; la vida del
+  // jefe k es la del jefe de la etapa con ese número por termVida[k] y su ataque por termAtaque[k] (suben jefe a jefe).
+  Object.assign(MAZ, { termSegundos: 80, termJefes: 5, termVida: [1, 1.25, 1.5, 1.75, 2.5], termAtaque: [0.6, 0.7, 0.8, 0.9, 1.1], termCadaGolpe: 1.5 });
+  j.termJefe = function (d, k) { return (Math.max(1, d) - 1 + k) % 10 + 1; }; // número de jefe (1-10) del k-ésimo (0-4) de la dificultad d
+  j.termVida = function (d, k) { return Math.max(1, Math.round(j.datosOla(Math.max(1, d), OLAS_POR_ETAPA).hp * MAZ.termVida[k])); };
+  // daño de un golpe del jefe k a la abeja (con su defensa y su reducción contra jefes)
+  j.termGolpe = function (d, k) {
+    const atk = j.datosOla(Math.max(1, d), OLAS_POR_ETAPA).atk * MAZ.termAtaque[k];
+    return Math.max(1, Math.round(j.danoRecibido(atk) * Math.max(0, 1 - (j.stats.reducJefe || 0))));
+  };
+  j.termPremio = function (d) {
+    d = Math.max(1, d);
+    return { diamantes: d < 100 ? 38 + 2 * d : 4 * d - 160, ticketsHabilidad: Math.floor((d + 13) / 4), ticketsCompanero: Math.floor((d + 13) / 4) };
+  };
+  j.termMaxElegible = function () { return Math.min(MAZ.maxima, j.mazmorra("termitas").mejor + 1); };
+  function darPremioTerm(pr) { g.diamantes += pr.diamantes; g.tickets.habilidades += pr.ticketsHabilidad; g.tickets.companeros += pr.ticketsCompanero; }
+  // venciste a los 5 jefes en la dificultad d: gasta 1 llave, guarda la más alta y da los premios
+  j.termGanar = function (d) {
+    const m = j.mazmorra("termitas");
+    if (m.llaves <= 0) return null;
+    m.llaves--; m.mejor = Math.max(m.mejor, d);
+    const pr = j.termPremio(d); darPremioTerm(pr);
+    return { dificultad: d, premios: pr };
+  };
+  // "Superar": los premios de la dificultad más alta vencida, sin pelear (gasta 1 llave)
+  j.termSuperar = function () {
+    const m = j.mazmorra("termitas");
+    if (m.llaves <= 0 || !(m.mejor > 0)) return null;
+    m.llaves--;
+    const pr = j.termPremio(m.mejor); darPremioTerm(pr);
+    return { dificultad: m.mejor, premios: pr, superar: true };
+  };
+
   // ------------------------------------------------------------ Utilidades
   // ------------------------------------------------------------ Misiones (cadena de misiones como la de LoM)
   // Una misión a la vez (hoja Misiones). Derrotar enemigos y abrir colmena cuentan desde que empieza la misión;
