@@ -1673,10 +1673,12 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Premios como LoM (leídos del video, dificultades 1 a 108):
   //   diamantes: 40 en la 1 y +2 por dificultad hasta la 99; desde la 100, +4 (100 = 240, 108 = 272)
   //   tickets de Habilidades = tickets de Compañeros = (dificultad + 13) / 4 sin decimales (1 = 3, 50 = 15, 100 = 28)
-  // Supuestos míos (Agustin los puede cambiar): los 5 jefes son los jefes de zona, rotando según la dificultad; la vida del
-  // jefe k es la del jefe de la etapa con ese número por termVida[k] y su ataque por termAtaque[k] (suben jefe a jefe).
+  // Jefes (pedido de Agustin 17-dic): los 4 primeros son el mismo Soldado Termita y el 5.º, el jefe final, es el Rey Termita.
+  // Supuestos míos: la vida del jefe k es la del jefe de la etapa con ese número por termVida[k] y su ataque por termAtaque[k]
+  // (suben jefe a jefe).
   Object.assign(MAZ, { termSegundos: 80, termJefes: 5, termVida: [1, 1.25, 1.5, 1.75, 2.5], termAtaque: [0.6, 0.7, 0.8, 0.9, 1.1], termCadaGolpe: 1.5 });
-  j.termJefe = function (d, k) { return (Math.max(1, d) - 1 + k) % 10 + 1; }; // número de jefe (1-10) del k-ésimo (0-4) de la dificultad d
+  j.termJefe = function (d, k) { return k >= MAZ.termJefes - 1 ? "rey" : "soldado"; }; // qué jefe es el k-ésimo (0-4)
+  j.termJefeZona = function (d, k) { return (Math.max(1, d) - 1 + k) % 10 + 1; };        // jefe de zona provisorio mientras falte un dibujo
   j.termVida = function (d, k) { return Math.max(1, Math.round(j.datosOla(Math.max(1, d), OLAS_POR_ETAPA).hp * MAZ.termVida[k])); };
   // daño de un golpe del jefe k a la abeja (con su defensa y su reducción contra jefes)
   j.termGolpe = function (d, k) {

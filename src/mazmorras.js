@@ -29,7 +29,7 @@ const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true
 const MAZMORRAS = [
   { nombre: "Caza del Oso Mielero", id: "oso", escena: "CazaOso", jefe: "oso", color: "150;100;30", llave: "255;205;50", maxima: 150,
     texto: "¡Derrota al Oso Mielero en el menor\ntiempo posible y recupera la miel!" },
-  { nombre: "Tesoro de las Termitas", id: "termitas", escena: "TesoroTermitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
+  { nombre: "Tesoro de las Termitas", id: "termitas", escena: "TesoroTermitas", jefe: "rey", color: "120;60;40", llave: "255;150;50", maxima: 150,
     texto: "¡Derrota a los jefes de cada nivel\ny consigue el tesoro de las termitas!" },
 ];
 const LLAVES_POR_DIA = 3; // supuesto (como LoM: 3/3)

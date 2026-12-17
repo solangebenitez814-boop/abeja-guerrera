@@ -3,8 +3,9 @@
 // (como "Ruinas Llameantes" de Legend of Mushroom, del video que mandó Agustin el 17-dic).
 //   (la ventana "Seleccionar Dificultad" está en la Cámara de Mazmorras, src/mazmorras.js: de ahí se llega acá)
 //   VS:         el cartel VS un ratito
-//   pelea:      5 jefes seguidos (contador 1/5 … 5/5) con UN solo reloj de 1:20 para los 5. Cada jefe entra caminando,
-//               le pega a la abeja y tiene más vida y más fuerza que el anterior.
+//   pelea:      5 jefes seguidos (contador 1/5 … 5/5) con UN solo reloj de 1:20 para los 5: 4 veces el Soldado Termita
+//               y al final el Rey Termita (pedido de Agustin). Cada jefe entra caminando, le pega a la abeja y tiene más
+//               vida y más fuerza que el anterior. Mientras falte el dibujo de un jefe, sale un jefe de zona.
 //               Abajo: el mensaje, "Desafío Actual" y el botón Huir (no gasta la llave, pero no da premios)
 //   final:      ganar → vuelve a la Cámara con "Enhorabuena por conseguir" (diamantes y tickets; gasta 1 llave)
 //               reloj en 0 o abeja sin vida → "Derrota" (no gasta la llave)
@@ -51,6 +52,9 @@ const ICONO_LADO = 256;                                               // lado de
 const PANEL = { y: 820, caja: { x1: 40, y1: 870, x2: 680, y2: 1050 } }; // panel de abajo (como LoM) y su recuadro con el mensaje
 const PREMIO = { cintaY: 230, cinta: 0.56, cerrarY: 960, textoY: 470 };
 const PISO = 712, JEFE_X = 400, JEFE_ESC = 0.66, ENTRA = 0.9, ENTRA_DIST = 260; // el jefe: dibujo de 400, cuadros de 520 (1,3x)
+const REY_ESC = 0.8, REY_X = 380;                                    // el Rey Termita (jefe final) es más grande
+const CUADROS_JEFE = { soldado: "jsol", rey: "jrey" };               // nombre de sus cuadros (animacion/bichos/jsol_caminar_0.png...)
+const FONDO = "f01";                                                 // el campo con termiteros (fondo_mapa_01.jpg)
 const ABEJA_X = 40;
 const FONDO_ESC = 820 / 702;                                         // fondos de pelea fondo_mapa_NN.jpg (702 de alto)
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
@@ -78,7 +82,7 @@ const numero = function (texto, x, y, color) {
   E.numeros.push({ texto: texto, t: 0, x: x, y: y, color: color });
   if (E.numeros.length > 8) E.numeros.shift();
 };
-const nombreJefe = function () { return "j" + String(j.termJefe(E.dif, E.jefe)).padStart(2, "0"); };
+const zonaJefe = function () { return "j" + String(j.termJefeZona(E.dif, E.jefe)).padStart(2, "0"); };
 if (E.fase === "vs") { E.t += dt; if (E.t >= VS_SEG) { E.fase = "pelea"; E.t = 0; } }
 else if (E.fase === "pelea") {
   E.t += dt;
@@ -154,10 +158,10 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 // PELEA (y, al perder, el cartel de Derrota encima)
 // =====================================================================
 {
-  const nj = nombreJefe(), num = j.termJefe(E.dif, E.jefe);
-  // fondo de la zona del jefe que está peleando (fondo_mapa_NN.jpg)
+  const quien = j.termJefe(E.dif, E.jefe), esRey = quien === "rey";
+  // fondo: el campo con termiteros
   const fo = todos("SprTTFondo")[0];
-  if (fo && animar(fo, "f" + String(num).padStart(2, "0"))) ubicar(fo, -(1378 * FONDO_ESC - 720) / 2, 0, FONDO_ESC);
+  if (fo && animar(fo, FONDO)) ubicar(fo, -(1378 * FONDO_ESC - 720) / 2, 0, FONDO_ESC);
   else { R(0, 0, 720, 820, "150;100;60"); R(0, 600, 720, 820, "100;65;40"); }
   // cartel del título, contador de jefes (calavera + "1/5") y reloj
   R(110, 18, 610, 62, "60;35;20", 220);
@@ -183,21 +187,24 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
   // el jefe: entra caminando desde la derecha, pega cada tanto, parpadea al recibir y se desvanece al caer
   const jefe = obj("SprTTJefe");
   if (jefe) {
+    // sus cuadros si ya existen; si no, su dibujo quieto; si tampoco, un jefe de zona (provisorio)
+    const tieneDibujo = animar(jefe, quien), nj = tieneDibujo ? CUADROS_JEFE[quien] : zonaJefe();
     const cu = U.cuadrosBichos(runtimeScene, [nj])[nj];
-    const camina = E.entra < ENTRA, x = JEFE_X + (camina ? (1 - E.entra / ENTRA) * ENTRA_DIST : 0);
+    const ESC = esRey ? REY_ESC : JEFE_ESC, X0 = esRey ? REY_X : JEFE_X;
+    const camina = E.entra < ENTRA, x = X0 + (camina ? (1 - E.entra / ENTRA) * ENTRA_DIST : 0);
     let lado = 400;
     if (cu) {
       let tipo = "golpe", n = 0;
       if (E.golpeJefe >= 0 && cu.golpe) n = Math.min(cu.golpe - 1, Math.floor(E.golpeJefe * JEFE_FPS));
       else if (cu.caminar && (camina || VUELAN[nj])) { tipo = "caminar"; n = Math.floor((estado.tiempo || 0) * JEFE_FPS) % cu.caminar; }
       U.ponerDibujo(runtimeScene, jefe, U.nombreCuadroBicho(nj, tipo, n), "v520"); jefe.__anim = "v520"; lado = 520;
-    } else animar(jefe, nj);
+    } else if (!tieneDibujo) animar(jefe, nj);
     const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
-    ubicar(jefe, x + sac - (lado - 400) * JEFE_ESC / 2, PISO - lado * JEFE_ESC, JEFE_ESC);
+    ubicar(jefe, x + sac - (lado - 400) * ESC / 2, PISO - lado * ESC, ESC);
     if (jefe.setOpacity) jefe.setOpacity(E.muere > 0 ? Math.max(0, Math.round(255 * (1 - E.muere / 0.6))) : E.sacudida > 0.09 ? 150 : 255);
     // su barra de vida, arriba de la cabeza (como la del oso)
     if (E.muere <= 0) {
-      const frac = E.vidaMax ? E.vida / E.vidaMax : 1, cx = x + 132, y = PISO - 300, an = 180, al = 18;
+      const frac = E.vidaMax ? E.vida / E.vidaMax : 1, cx = x + 200 * ESC, y = PISO - 400 * ESC - 36, an = 180, al = 18;
       R(cx - an / 2 - 3, y - 3, cx + an / 2 + 3, y + al + 3, "45;26;14"); R(cx - an / 2, y, cx + an / 2, y + al, "22;14;12");
       R(cx - an / 2, y, cx - an / 2 + an * Math.max(frac, E.lento || 0), y + al, "255;196;45");
       R(cx - an / 2, y, cx - an / 2 + an * frac, y + al, "222;48;48"); R(cx - an / 2, y, cx - an / 2 + an * frac, y + al / 2, "255;135;120", 120);

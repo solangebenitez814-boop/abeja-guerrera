@@ -193,7 +193,7 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero (Caza del Oso Mielero)
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
                 c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
@@ -790,7 +790,7 @@ def main():
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
-                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
+                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png"), ("rey", "jefe_rey_termita.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
                  ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
@@ -1018,8 +1018,9 @@ def main():
         "PANTALLA TESORO DE LAS TERMITAS (como Ruinas Llameantes de Legend of Mushroom): 5 jefes seguidos con un solo reloj\n"
         "de 1:20. Los jefes también pegan. Si ganás gasta 1 llave y da diamantes y tickets.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
-                 ("SprTTFondo", [(f"f{k:02d}", f"fondo_mapa_{k:02d}.jpg") for k in range(1, 11)], *fuera, 0),
-                 ("SprTTJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
+                 ("SprTTFondo", [("f01", "fondo_mapa_01.jpg")], *fuera, 0),  # el campo con termiteros
+                 ("SprTTJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [(n, f"jefe_{n}_termita.png") for n in ("soldado", "rey") if os.path.exists(os.path.join(ARTE, f"jefe_{n}_termita.png"))]
+                  + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),  # Soldado Termita (jefes 1-4) y Rey Termita (jefe final)
                  ("SprTTAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprTTTiro", tiros_basicos(), *fuera, 7),
                  ("SprTTCalavera", [("jefe", "oleada_jefe.png")], *fuera, 9),  # contador de jefes 1/5 (el ícono de jefe de la barra de oleadas)
