@@ -795,7 +795,9 @@ def main():
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
                  ("SprMazReloj", [("reloj", "reloj_jefe.png")], *fuera, 5),  # reloj de arena del cartel de llaves (el mismo del jefe)
-                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png"), ("termitas", "ventana_dificultad_termitas.png")], *fuera, 52),  # termitas: sin la llave dorada (va la suya)
+                 ("SprMazLlave", [("termitas", "llave_termitas.png")], *fuera, 4),  # llave del Tesoro de las Termitas en su tarjeta (dibujo de Agustin)
+                 ("SprMDLlave", [("termitas", "llave_termitas.png")], *fuera, 53),  # y en su ventana de dificultad
                  ("SprMazResDestello", [("destello", "destello_premio.png")], *fuera, 53),  # cartel de premio de la Caza del Oso (destello: lo dibuja Agustin)
                  ("SprMazResCinta", [("cinta", "cinta_titulo.png")], *fuera, 56),
                  ("SprMazResBrillo", [("brillo", "brillo_miel.png")], *fuera, 57, 6),

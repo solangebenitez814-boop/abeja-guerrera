@@ -152,7 +152,8 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 {
   const jefes = runtimeScene.getObjects("SprMazJefe") || [], infos = runtimeScene.getObjects("SprMazInfo") || [];
   const nombres = todos("TxtMazNombre"), llaves = todos("TxtMazLlaves"), botones = todos("TxtMazBoton");
-  [jefes, infos, nombres, llaves, botones].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
+  const llaveDib = obj("SprMazLlave"); // llave dibujada (Tesoro de las Termitas); las demás se dibujan con código
+  [jefes, infos, nombres, llaves, botones, [llaveDib]].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
   let k = 0;
   MAZMORRAS.forEach(function (m, i) {
     const y = yTarjeta(i);
@@ -179,8 +180,11 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     // llaves: pastilla oscura con la llave del color de la mazmorra y "3/3"
     const lx1 = x2 - 250, lx2 = x2 - 22, ly = y + 78;
     RT(lx1, ly, lx2, ly + 34, "25;20;30"); RT(lx1 + 3, ly + 3, lx2 - 3, ly + 31, "45;40;60");
-    circulo(lx1 + 34, ly + 13, 9, m.llave, tarjeta); circulo(lx1 + 34, ly + 13, 4, "45;40;60", tarjeta);
-    RT(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); RT(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
+    if (m.id === "termitas" && llaveDib) { U.mostrar(llaveDib, true); ubicar(llaveDib, lx1 + 12, ly - 7, 48 / 256); }
+    else {
+      circulo(lx1 + 34, ly + 13, 9, m.llave, tarjeta); circulo(lx1 + 34, ly + 13, 4, "45;40;60", tarjeta);
+      RT(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); RT(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
+    }
     const tl = llaves[k]; U.mostrar(tl, true); U.centrarEn(tl, (m.id ? j.mazmorra(m.id).llaves : LLAVES_POR_DIA) + "/" + LLAVES_POR_DIA, (lx1 + lx2) / 2 + 16, ly + 17);
     // botón: verde "Acceso" si la mazmorra ya tiene pelea; gris "Próximamente" mientras no exista
     const b = BOTON(y);
@@ -202,7 +206,7 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
 // =====================================================================
 {
   const D = estado.mazDif, ver = !!D && (estado.mazInfo === undefined || estado.mazInfo === null) && !estado.mazPremio; // con el cartel de premio encima se esconde
-  const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena",
+  const nombresVD = ["TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDPremio", "TxtMDVida", "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "SprMDVentana", "SprMDFlecha", "SprMDColmena", "SprMDLlave",
     "TxtMDFila", "TxtMDCant", "SprMDIcono"];
   nombresVD.forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
   if (ver) {
@@ -213,7 +217,9 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     const arriba = obj("DibujoArriba");
     U.rect(arriba, 0, 0, 720, 1280, "0;0;0", 150);                         // oscurece la Cámara de atrás
     const ve = obj("SprMDVentana");
-    if (ve) ubicar(ve, VD.X0, VD.Y0, VD.S);
+    if (ve) { const an = id === "termitas" ? "termitas" : "ventana"; if (ve.getAnimationName && ve.getAnimationName() !== an) ve.setAnimationName(an); ubicar(ve, VD.X0, VD.Y0, VD.S); }
+    const ll = obj("SprMDLlave"); // llave propia de la mazmorra sobre la pastilla de llaves (la ventana de las termitas no trae la dorada)
+    if (ll && id === "termitas") { U.mostrar(ll, true); const p = pv(220 + 43, 790 + 58); ubicar(ll, p[0], p[1], 90 * VD.S / 256); }
     else { U.rect(arriba, VD_VENT.x1, VD_VENT.y1, VD_VENT.x2, VD_VENT.y2, "120;80;40"); U.rect(arriba, VD_VENT.x1 + 8, VD_VENT.y1 + 8, VD_VENT.x2 - 8, VD_VENT.y2 - 8, "245;230;200"); }
     const t = function (n, texto, ox, oy, k) { const o = todos(n)[k || 0]; if (!o) return null; U.mostrar(o, true); const p = pv(ox, oy); U.centrarEn(o, texto, p[0], p[1]); return o; };
     t("TxtMDTitulo", mazDe(id).nombre, 392, 314);
