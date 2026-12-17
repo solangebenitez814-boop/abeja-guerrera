@@ -28473,6 +28473,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/nav_pueblo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/nav_pueblo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/nav_tienda.png",
         "kind": "image",
         "metadata": "",
@@ -31967,6 +31975,21 @@
           "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
           "width": 0,
           "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -98585,6 +98608,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprPanel",
           "tags": "",
           "type": "Sprite",
@@ -102785,6 +102851,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "SprPanel"
@@ -112743,6 +112812,21 @@
           "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
           "width": 0,
           "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -122747,6 +122831,49 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
           "name": "SprCDCinta",
           "tags": "",
           "type": "Sprite",
@@ -128689,6 +128816,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "SprCDCinta"
@@ -134957,6 +135087,21 @@
           "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
           "width": 0,
           "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -141419,6 +141564,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -142817,6 +143005,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "TxtTitulo"
@@ -147189,6 +147380,21 @@
           "persistentUuid": "595c73df-eb74-5201-b8e7-aac75e3fbd95",
           "width": 0,
           "x": 210,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
           "y": 1215,
           "zOrder": 5,
           "numberProperties": [],
@@ -152142,6 +152348,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -153187,6 +153436,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "TxtMonedaNombre"
@@ -179660,6 +179912,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMazTitulo",
           "persistentUuid": "60e9b183-172a-5d93-b77d-d54dc2c7b5a2",
           "width": 0,
@@ -181426,6 +181693,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -182695,6 +183005,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "TxtMazTitulo"
@@ -186220,6 +186533,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtPueOro",
           "persistentUuid": "118c83df-d183-5e0d-a151-da5374cb9df0",
           "width": 0,
@@ -187165,6 +187493,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -187596,6 +187967,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "TxtPueOro"
@@ -199218,6 +199592,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavPueblo",
+          "persistentUuid": "b5922167-affb-5176-94cb-bcf02c53bfff",
+          "width": 0,
+          "x": 450,
+          "y": 1215,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtJITitulo",
           "persistentUuid": "aff7a578-18ec-54bb-9ecf-947c981abc20",
           "width": 0,
@@ -202706,6 +203095,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavPueblo",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "pueblo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/nav_pueblo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -204058,6 +204490,9 @@
           },
           {
             "objectName": "SprNavMazmorras"
+          },
+          {
+            "objectName": "SprNavPueblo"
           },
           {
             "objectName": "TxtJITitulo"
