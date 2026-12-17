@@ -151,7 +151,10 @@ if (E.fase === "accion") {
   if (!pelea) {
     // la mena: la abeja pica solo cuando tocás la mena (cada toque, 1 golpe; con 2 se rompe)
     if (E.dinamita) { // la explosión: en el cuadro más grande la mena se rompe
-      E.dinamita.t += dt;
+      // espera (hasta 1,5 s) a que estén cargados los cuadros de la explosión, así siempre se ve
+      const listaX = U.cuadrosBichos(runtimeScene, ["explosion", "pico", "cueva"]).explosion;
+      E.dinamita.espera = (E.dinamita.espera || 0) + dt;
+      if (listaX || !(A.CUADROS_BICHOS || {}).explosion || E.dinamita.espera > 1.5) E.dinamita.t += dt;
       if (E.dinamita.t * EXPLOSION_FPS >= EXPLOSION_PICO && E.muere <= 0) { E.vida = 0; E.sacudida = 0.3; }
     }
     if (listo && !E.dinamita && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; E.picoT = 0; }
@@ -272,7 +275,7 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
 const terminada = j.minaTerminada();
 if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   const cuevaAbierta = E.fase === "aparece" ? m.elegida : -1;
-  const op0 = opcion(), cuCueva = U.cuadrosBichos(runtimeScene, ["cueva"].concat(op0 && CUADROS[op0.codigo] ? [CUADROS[op0.codigo]] : op0 && op0.codigo === "mena" ? ["pico"] : [])).cueva; // ya carga al rival (o el pico)
+  const op0 = opcion(), cuCueva = U.cuadrosBichos(runtimeScene, ["cueva"].concat(op0 && CUADROS[op0.codigo] ? [CUADROS[op0.codigo]] : op0 && op0.codigo === "mena" ? ["pico", "explosion"] : [])).cueva; // ya carga al rival (o el pico)
   const sprCuevas = todos("SprMinaCueva");
   CUEVAS.forEach(function (c, i) {
     const sc = sprCuevas[i];
@@ -331,7 +334,8 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
     ubicar(spMena, cx - 300 * esM, PISO + 6 - 520 * esM, esM);
     if (spMena.setOpacity) spMena.setOpacity(spMena.__anim === "rota" ? Math.max(0, Math.round(255 * (1 - Math.max(0, E.muere - 0.3) / 0.3))) : E.sacudida > 0.09 ? Math.min(op, 170) : op);
     // el pico (dibujo de Agustin) pega en la mena con cada toque: se levanta y baja justo cuando entra el golpe
-    const pg = obj("SprMinaPicoGolpe"), cuPico = U.cuadrosBichos(runtimeScene, ["pico", "cueva"]).pico, finPico = PICO_T[PICO_T.length - 1];
+    // siempre con la explosión en la lista: si no, se suelta y no llega a verse
+    const pg = obj("SprMinaPicoGolpe"), cuPico = U.cuadrosBichos(runtimeScene, ["pico", "explosion", "cueva"]).pico; const finPico = PICO_T[PICO_T.length - 1];
     if (pg && cuPico && cuPico.golpe && typeof E.picoT === "number" && E.picoT < finPico + 0.2) {
       // la grilla de Agustin: se levanta, baja, pega (estallido justo cuando entra el golpe) y rebota
       const t = E.picoT; let n = 0; while (n < PICO_T.length - 2 && t >= PICO_T[n + 1]) n++;
