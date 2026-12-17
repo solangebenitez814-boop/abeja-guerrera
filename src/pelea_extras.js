@@ -53,7 +53,8 @@ gdjs.abeja.peleaExtras = {
     const res = { toco: false };
     X.t += dt;
     // esperas: arrancan escalonadas, como en la pelea
-    for (let i = 0; i < nHab; i++) if (X.hab[i] === undefined && habs[i] >= 0) X.hab[i] = (i * B.habilidades[habs[i]].enfriamiento) / Math.max(1, nHab);
+    // al entrar, todas las esperas arrancan de cero (pedido de Agustin: "cooldown reiniciados")
+    for (let i = 0; i < nHab; i++) if (X.hab[i] === undefined) X.hab[i] = 0;
     const pod = j.poder();
     const listoHab = function (i) { const k = habs[i]; return k >= 0 && (X.hab[i] || 0) >= B.habilidades[k].enfriamiento; };
     const listoPoder = function () { return !!pod && X.poder >= pod.espera; };
@@ -89,15 +90,19 @@ gdjs.abeja.peleaExtras = {
       else if (o.dentro(fila(1))) { if (o.activo && listoPoder()) lanzarPoder(); res.toco = true; }
       else for (let i = 0; i < nHab; i++) if (o.dentro(fila(i + 2))) { if (o.activo && listoHab(i)) lanzarHab(i); res.toco = true; }
     }
-    // ---------- esperas y lanzamientos (solo mientras hay un jefe al que pegarle) ----------
-    if (o.activo) {
+    // ---------- esperas: siguen cargando toda la pelea, también mientras la abeja camina al próximo jefe (pedido de Agustin) ----------
+    const carga = o.carga === undefined ? o.activo : o.carga;
+    if (carga) {
       for (let i = 0; i < nHab; i++) {
         if (habs[i] < 0) continue;
-        const enfr = B.habilidades[habs[i]].enfriamiento;
-        X.hab[i] = Math.min(enfr, (X.hab[i] || 0) + dt * energia);
-        if (X.hab[i] >= enfr && g.autoHabilidades) lanzarHab(i);
+        X.hab[i] = Math.min(B.habilidades[habs[i]].enfriamiento, (X.hab[i] || 0) + dt * energia);
       }
-      if (pod) { X.poder = Math.min(pod.espera, X.poder + dt * energia); if (listoPoder() && g.autoHabilidades) lanzarPoder(); }
+      if (pod) X.poder = Math.min(pod.espera, X.poder + dt * energia);
+    }
+    // ---------- lanzamientos (solo cuando hay un jefe al que pegarle; si no, esperan listas) ----------
+    if (o.activo) {
+      for (let i = 0; i < nHab; i++) if (habs[i] >= 0 && listoHab(i) && g.autoHabilidades) lanzarHab(i);
+      if (pod && listoPoder() && g.autoHabilidades) lanzarPoder();
       const velComp = 1 + ((j.bonosTecnologia && j.bonosTecnologia().velCompaneros) || 0);
       for (let i = 0; i < abiertos; i++) {
         const k = comps[i];

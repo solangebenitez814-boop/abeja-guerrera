@@ -361,7 +361,7 @@ if (!peleando) {
   }
   // habilidades, poder y compañeros (src/pelea_extras.js): la fila abajo de la pelea, con el mismo AUTO de la pelea
   if (E.fase === "pelea" || E.fase === "vs") {
-    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, pintor: pintor, tapa: obj("DibujoPX") || arriba,
+    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, carga: E.fase === "pelea", pintor: pintor, tapa: obj("DibujoPX") || arriba,
       activo: E.fase === "pelea", blanco: { x: 470, y: PISO - 220, piso: PISO }, abeja: { x: 50, piso: PISO },
       pegar: function (gp) {
         E.dano += gp.dano; E.sacudida = 0.18;
