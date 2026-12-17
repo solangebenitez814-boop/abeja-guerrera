@@ -601,20 +601,50 @@ tocar("BtnReiniciar"); frame();
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Mazmorras" && txt("TxtMazTitulo") === "Cámara de Mazmorras", "el ícono entre Compañeros y Clase abre la Cámara de Mazmorras");
   const visibles = () => actual.objetos.TxtMazNombre.filter((o) => !o.oculto);
-  check(visibles().length === 2 && txt("TxtMazNombre") === "Caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Próximamente", "2 mazmorras: nombre, llaves 3/3 y Próximamente");
-  check(actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 2, "cada tarjeta muestra su dibujo (provisorio: un jefe)");
-  check(actual.objetos.SprMazJefe[0].anim === "oso", "la mazmorra del Oso Mielero muestra al oso (" + actual.objetos.SprMazJefe[0].anim + ")");
+  check(visibles().length === 2 && txt("TxtMazNombre") === "Caza del Oso Mielero" && txt("TxtMazNombre", 1) === "Tesoro de las Termitas" && txt("TxtMazLlaves") === "3/3" && txt("TxtMazBoton") === "Acceso" && txt("TxtMazBoton", 1) === "Próximamente", "2 mazmorras: nombre, llaves 3/3, Acceso (oso) y Próximamente");
+  check(!actual.objetos.SprMazArte1[0].oculto && actual.objetos.SprMazJefe.filter((o) => !o.oculto).length === 1, "la Caza del Oso Mielero muestra su cartel (el dibujo de Agustin) y la otra, un jefe provisorio");
   tocarEn(LISTA_X2 - 60, 244 + 45);
   check(!oculto("TxtNotTitulo") && txt("TxtNotTexto").includes("Oso Mielero") && txt("TxtNotTexto").includes("es 150"), "la (i) abre la Notificación: " + txt("TxtNotTexto").split("\n")[0]);
   tocarEn(360, 785);
   check(oculto("TxtNotTitulo") && est.mazInfo === null, "Aceptar la cierra");
   check(/^\d\d:\d\d:\d\d$/.test(txt("TxtMazReloj")), "reloj hasta que se reponen las llaves: " + txt("TxtMazReloj"));
-  tocarEn(570, 244 + 158);
+  tocarEn(570, 244 + 236 + 158);
   check(!oculto("TxtMazAviso") && txt("TxtMazAviso").includes("Muy pronto"), "tocar Próximamente avisa: " + txt("TxtMazAviso"));
   tocarEn(600, 1246); frame();
   check(actual.nombre === "Tienda", "desde la Cámara se va a la Tienda");
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Mazmorras", "desde la Tienda se vuelve a la Cámara");
+  { // Caza del Oso Mielero: elegir dificultad, pelear 30 s, ganar (gasta llave, da colmenas) o perder (no gasta)
+    const jo = gdjs.abeja.estado.juego, M = jo.mazmorra("oso");
+    tocarEn(570, 244 + 158); frame();
+    check(actual.nombre === "CazaOso" && txt("TxtCOSel") === "Seleccionar Dificultad" && txt("TxtCONum") === "1" && txt("TxtCOLlaves") === "3/3",
+      "Acceso abre Seleccionar Dificultad (dificultad " + txt("TxtCONum") + ", llaves " + txt("TxtCOLlaves") + ")");
+    check(jo.osoVida(2) > jo.osoVida(1) && jo.osoVida(100) > jo.osoVida(50) && jo.osoPremio(116).colmenas > jo.osoPremio(1).colmenas, "a más dificultad, más vida del oso y más colmenas");
+    tocarEn(520, 390); frame();
+    check(txt("TxtCONum") === "1" && txt("TxtCOAviso").includes("vencé"), "no se puede subir sin vencer la anterior: " + txt("TxtCOAviso"));
+    tocarEn(510, 1025); frame();
+    const E = gdjs.abeja.estado.cazaOso;
+    check(E.fase === "vs" && E.vidaMax === jo.osoVida(1), "Acceso: VS y el oso con la vida de la dificultad 1");
+    for (let k = 0; k < 140; k++) frame();
+    check(E.fase === "pelea" && !actual.objetos.SprCOOso[0].oculto && txt("TxtCOPeleaTitulo") === "Caza del Oso Mielero 1" && E.vida < E.vidaMax,
+      "pelea: el oso corre, la abeja le pega (vida " + Math.round(E.vida) + "/" + E.vidaMax + ")");
+    check(E.colmenitas.length > 0 && actual.objetos.SprCOColmena.some((o) => !o.oculto), "con cada golpe se le caen colmenitas (" + E.colmenitas.length + ")");
+    check(actual.objetos.SprCOOso[0].__cuadro && /joso_(caminar|golpe)_\d\.png$/.test(actual.objetos.SprCOOso[0].__cuadro), "el oso se anima por cuadros: " + actual.objetos.SprCOOso[0].__cuadro);
+    E.t = 31; frame();
+    check(E.fase === "derrota" && M.llaves === 3 && txt("TxtCOResTitulo") === "Derrota", "si se acaba el tiempo: Derrota y no se gasta la llave");
+    tocarEn(360, 600); frame();
+    tocarEn(510, 1025); for (let k = 0; k < 100; k++) frame();
+    const taps = jo.guardado.taps; E.vida = 1; for (let k = 0; k < 60; k++) frame();
+    check(E.fase === "premios" && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtCOResTitulo") === "Enhorabuena por conseguir",
+      "vencerlo gasta 1 llave y da " + jo.osoPremio(1).colmenas + " colmenas (llaves " + M.llaves + ")");
+    tocarEn(360, 600); frame();
+    check(E.fase === "dificultad" && txt("TxtCONum") === "2", "después se abre la dificultad siguiente (" + txt("TxtCONum") + ")");
+    tocarEn(205, 1025); frame();
+    check(E.fase === "premios" && E.res.superar && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
+    tocarEn(360, 600); frame();
+    tocarEn(360, 1190); frame();
+    check(actual.nombre === "Mazmorras" && txt("TxtMazLlaves") === "1/3", "la X vuelve a la Cámara, que muestra las llaves que quedan (" + txt("TxtMazLlaves") + ")");
+  }
   tocarEn(240, 1246); frame();
   check(actual.nombre === "Juego", "tocar de nuevo la Cámara vuelve a la pelea");
 }
@@ -693,7 +723,7 @@ console.log("Solo la skin en uso queda cargada:");
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
   const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB);
-  check(bichos.length === 30 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
+  check(bichos.length === 31 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }

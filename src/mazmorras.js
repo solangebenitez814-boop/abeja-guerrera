@@ -18,16 +18,18 @@ U.avanzar(runtimeScene);
 
 const pintor = obj("Dibujo");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
-const circulo = function (x, y, r, c) { if (pintor && pintor.drawCircle) { pintor.setFillColor(c); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); } };
+const tarjeta = obj("DibujoTarjeta") || pintor; // encima del cartel de la tarjeta (llaves y botón), debajo de los textos
+const RT = function (x1, y1, x2, y2, c, op) { U.rect(tarjeta, x1, y1, x2, y2, c, op); };
+const circulo = function (x, y, r, c, p) { p = p || pintor; if (p && p.drawCircle) { p.setFillColor(c); p.setFillOpacity(255); p.drawCircle(x, y, r); } };
 const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true); spr.setScale(esc); spr.setX(x); spr.setY(y); };
 
 // ---------- Las mazmorras (las 2 que pidió Agustin; nombres cortos y dificultad máxima son supuestos) ----------
 // arte = dibujo propio de la tarjeta (mazmorra_NN.png de 400x400, si existe); si no, el jefe (jefe_NN.png, o el nombre: "oso" = jefe_oso.png).
 // color = fondo de la tarjeta; llave = color de la llave; texto = lo que dice la (i)
 const MAZMORRAS = [
-  { nombre: "Caza del Oso Mielero", jefe: "oso", color: "150;100;30", llave: "255;205;50", maxima: 150,
+  { nombre: "Caza del Oso Mielero", id: "oso", escena: "CazaOso", jefe: "oso", color: "150;100;30", llave: "255;205;50", maxima: 150,
     texto: "¡Derrota al Oso Mielero en el menor\ntiempo posible y recupera la miel!" },
-  { nombre: "Tesoro de las Termitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
+  { nombre: "Tesoro de las Termitas", id: "termitas", jefe: 1, color: "120;60;40", llave: "255;150;50", maxima: 150,
     texto: "¡Derrota a los jefes de cada nivel\ny consigue el tesoro de las termitas!" },
 ];
 const LLAVES_POR_DIA = 3; // supuesto (como LoM: 3/3)
@@ -71,6 +73,7 @@ if (estado.mazInfo !== undefined && estado.mazInfo !== null && toque) {
   let boton = -1, info = -1;
   MAZMORRAS.forEach(function (m, i) { const y = yTarjeta(i); if (entera(y) && dentro(BOTON(y))) boton = i; if (entera(y) && dentro(INFO_BTN(y))) info = i; });
   if (info >= 0) estado.mazInfo = info;
+  else if (boton >= 0 && MAZMORRAS[boton].escena) { estado.cazaOso = null; return U.irA(runtimeScene, MAZMORRAS[boton].escena); } // abierta: a su pantalla
   else if (boton >= 0) { estado.avisoMaz = "¡Muy pronto! " + MAZMORRAS[boton].nombre + " todavía no está abierta."; estado.timerMaz = 0; }
   else if (U.tocoJefe(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "JefeInfinito"); } // jefe infinito (esquina de abajo a la derecha)
   else if (U.tocoMazmorras(toque)) { estado.mensaje = ""; return U.irA(runtimeScene, "Juego"); } // tocarla de nuevo vuelve a la pelea
@@ -123,9 +126,9 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     R(x1, y, x2, y2, "120;85;35"); R(x1 + 4, y + 4, x2 - 4, y2 - 4, "225;180;90");
     R(x1 + 8, y + 8, x2 - 8, y2 - 8, m.color);
     R(x1 + 8, y + TARJETA.alto / 2, x2 - 8, y2 - 8, "0;0;0", 60);
-    // jefe dibujado (jefe_NN.png, 400x400) del lado izquierdo de la tarjeta
+    // cartel propio de la mazmorra (mazmorra_NN.jpg, 1288x408, ocupa toda la tarjeta); si no hay, el jefe del lado izquierdo
     const arte = obj("SprMazArte" + (i + 1)), jf = arte ? null : jefes[k];
-    if (arte) ubicar(arte, x1 + 20, y + 14, (TARJETA.alto - 22) / 400);
+    if (arte) { ubicar(arte, x1 + 8, y + 8, (x2 - x1 - 16) / 1288); RT(x1 + 8, y + 8, x2 - 8, y + 62, "0;0;0", 90); } // franja oscura para leer el nombre
     if (jf) {
       const anim = typeof m.jefe === "string" ? m.jefe : "j" + String(m.jefe).padStart(2, "0"); // "oso" = jefe_oso.png
       if (jf.__anim !== anim) { jf.__anim = anim; jf.setAnimationName(anim); }
@@ -136,17 +139,18 @@ R(INFO.x1 + 10, INFO.y1 + 10, 430, INFO.y2 - 10, "40;28;18");
     // (i) con la explicación de la mazmorra
     const bi = INFO_BTN(y), si = infos[k];
     if (si) ubicar(si, bi.x1, bi.y1, (bi.x2 - bi.x1) / 96);
-    else { circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 28, "120;80;30"); circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 24, "240;220;170"); }
+    else { circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 28, "120;80;30", tarjeta); circulo((bi.x1 + bi.x2) / 2, (bi.y1 + bi.y2) / 2, 24, "240;220;170", tarjeta); }
     // llaves: pastilla oscura con la llave del color de la mazmorra y "3/3"
     const lx1 = x2 - 250, lx2 = x2 - 22, ly = y + 78;
-    R(lx1, ly, lx2, ly + 34, "25;20;30"); R(lx1 + 3, ly + 3, lx2 - 3, ly + 31, "45;40;60");
-    circulo(lx1 + 34, ly + 13, 9, m.llave); circulo(lx1 + 34, ly + 13, 4, "45;40;60");
-    R(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); R(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
-    const tl = llaves[k]; U.mostrar(tl, true); U.centrarEn(tl, LLAVES_POR_DIA + "/" + LLAVES_POR_DIA, (lx1 + lx2) / 2 + 16, ly + 17);
-    // botón: gris "Próximamente" mientras la mazmorra no exista
+    RT(lx1, ly, lx2, ly + 34, "25;20;30"); RT(lx1 + 3, ly + 3, lx2 - 3, ly + 31, "45;40;60");
+    circulo(lx1 + 34, ly + 13, 9, m.llave, tarjeta); circulo(lx1 + 34, ly + 13, 4, "45;40;60", tarjeta);
+    RT(lx1 + 30, ly + 20, lx1 + 38, ly + 31, m.llave); RT(lx1 + 38, ly + 24, lx1 + 44, ly + 28, m.llave);
+    const tl = llaves[k]; U.mostrar(tl, true); U.centrarEn(tl, (m.id ? j.mazmorra(m.id).llaves : LLAVES_POR_DIA) + "/" + LLAVES_POR_DIA, (lx1 + lx2) / 2 + 16, ly + 17);
+    // botón: verde "Acceso" si la mazmorra ya tiene pelea; gris "Próximamente" mientras no exista
     const b = BOTON(y);
-    R(b.x1, b.y1, b.x2, b.y2, "60;60;60"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, "140;140;140"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, "170;170;170");
-    const tb = botones[k]; U.mostrar(tb, true); U.centrarEn(tb, "Próximamente", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
+    if (m.escena) { RT(b.x1, b.y1, b.x2, b.y2, "40;80;20"); RT(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, "110;180;60"); RT(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, "150;210;90"); }
+    else { RT(b.x1, b.y1, b.x2, b.y2, "60;60;60"); RT(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, "140;140;140"); RT(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y1 + 30, "170;170;170"); }
+    const tb = botones[k]; U.mostrar(tb, true); U.centrarEn(tb, m.escena ? "Acceso" : "Próximamente", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
     k++;
   });
   // aviso abajo (se borra solo a los 3 segundos)

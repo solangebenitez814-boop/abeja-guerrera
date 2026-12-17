@@ -1607,6 +1607,40 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return { dano: x.mejorDano, mejor: x.mejorDano, nivel: x.mejorNivel, premios: premios, superar: true };
   };
 
+  // ------------------------------------------------------------ Cámara de Mazmorras: Caza del Oso Mielero
+  // Como "A la caza del ladrón de lámparas" de LoM (video de Agustin): elegís la dificultad, tenés 30 s para vencer al
+  // oso (que corre asustado) y si lo vencés das 1 llave y ganás colmenas. A más dificultad, más vida y más colmenas.
+  // Perder o huir no gasta la llave. "Superar" da los premios de la dificultad más alta vencida sin pelear (gasta 1 llave).
+  // Supuestos míos (Agustin los puede cambiar): 3 llaves por día, dificultad máxima 150, vida = 6 veces la del jefe de la
+  // etapa con ese número (dificultad 25 = jefe de la etapa 25), colmenas = 20 + 2 x dificultad.
+  const MAZ = { llavesPorDia: 3, maxima: 150, osoMultVida: 6, osoColmenasBase: 20, osoColmenasPorNivel: 2, osoSegundos: 30 };
+  j.MAZ = MAZ;
+  j.mazmorra = function (id) { // { llaves, mejor } de esa mazmorra; las llaves se reponen cada día
+    if (!g.mazmorras) g.mazmorras = { dia: "" };
+    const m = g.mazmorras, hoy = j.hoy();
+    if (m.dia !== hoy) { m.dia = hoy; ["oso", "termitas"].forEach(function (k) { m[k] = m[k] || { mejor: 0 }; m[k].llaves = MAZ.llavesPorDia; }); }
+    if (!m[id]) m[id] = { llaves: MAZ.llavesPorDia, mejor: 0 };
+    return m[id];
+  };
+  j.osoVida = function (d) { return Math.max(1, Math.round(j.datosOla(Math.max(1, d), OLAS_POR_ETAPA).hp * MAZ.osoMultVida)); };
+  j.osoPremio = function (d) { return { colmenas: MAZ.osoColmenasBase + MAZ.osoColmenasPorNivel * d }; };
+  j.osoMaxElegible = function () { return Math.min(MAZ.maxima, j.mazmorra("oso").mejor + 1); };
+  // lo venciste en la dificultad d: gasta 1 llave, guarda la más alta y da las colmenas
+  j.osoGanar = function (d) {
+    const m = j.mazmorra("oso");
+    if (m.llaves <= 0) return null;
+    m.llaves--; m.mejor = Math.max(m.mejor, d);
+    const pr = j.osoPremio(d); g.taps += pr.colmenas;
+    return { dificultad: d, premios: pr };
+  };
+  j.osoSuperar = function () {
+    const m = j.mazmorra("oso");
+    if (m.llaves <= 0 || !(m.mejor > 0)) return null;
+    m.llaves--;
+    const pr = j.osoPremio(m.mejor); g.taps += pr.colmenas;
+    return { dificultad: m.mejor, premios: pr, superar: true };
+  };
+
   // ------------------------------------------------------------ Utilidades
   // ------------------------------------------------------------ Misiones (cadena de misiones como la de LoM)
   // Una misión a la vez (hoja Misiones). Derrotar enemigos y abrir colmena cuentan desde que empieza la misión;
