@@ -1398,11 +1398,28 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     return MINA.length ? MINA[MINA.length - 1].codigo : "mena";
   }
   j.minaPicosDia = function () { return (P.picosPorDia || 15) + (j.bonosTecnologia().piquetasMax || 0); };
-  // { ambar, dia, picos, vida (0 a 1), cuevas: [código, código], elegida (0/1 o -1), capa, capaMax }
+  // la hora del celular en milisegundos (las pruebas la cambian para adelantar el reloj)
+  j.ahoraMs = function () { return Date.now(); };
+  // recarga de la mina (pedido de Agustin, 17-dic): la vida vuelve de a 25 % cada 2 horas y los picos de a 1 cada 30 minutos,
+  // con el reloj del celular (también con el juego cerrado). Hasta el máximo; con todo lleno, el reloj no corre.
+  function minaRecargar(m) {
+    const ahora = j.ahoraMs(), maxP = j.minaPicosDia();
+    const cadaV = (P.minaVidaMinutos || 120) * 60000, cuantoV = P.minaVidaRecarga || 0.25, cadaP = (P.minaPicoMinutos || 30) * 60000;
+    if (typeof m.vidaT !== "number" || m.vida >= 1 - 1e-9 || m.vidaT > ahora) m.vidaT = ahora;
+    else { const n = Math.floor((ahora - m.vidaT) / cadaV); if (n > 0) { m.vida = Math.min(1, m.vida + n * cuantoV); m.vidaT += n * cadaV; if (m.vida >= 1 - 1e-9) { m.vida = 1; m.vidaT = ahora; } } }
+    if (typeof m.picosT !== "number" || m.picos >= maxP || m.picosT > ahora) m.picosT = ahora;
+    else { const n = Math.floor((ahora - m.picosT) / cadaP); if (n > 0) { m.picos = Math.min(maxP, m.picos + n); m.picosT += n * cadaP; if (m.picos >= maxP) m.picosT = ahora; } }
+  }
+  // segundos que faltan para la próxima recarga de vida / de pico (0 si está lleno)
+  j.minaFaltaVida = function () { const m = j.mina(); return m.vida >= 1 - 1e-9 ? 0 : Math.max(0, ((P.minaVidaMinutos || 120) * 60000 - (j.ahoraMs() - m.vidaT)) / 1000); };
+  j.minaFaltaPico = function () { const m = j.mina(); return m.picos >= j.minaPicosDia() ? 0 : Math.max(0, ((P.minaPicoMinutos || 30) * 60000 - (j.ahoraMs() - m.picosT)) / 1000); };
+  // { ambar, dia, picos, vida (0 a 1), vidaT, picosT, cuevas: [código, código], elegida (0/1 o -1), capa, capaMax }
   j.mina = function () {
     if (!g.mina || g.mina.filas !== undefined) g.mina = { ambar: (g.mina && g.mina.ambar) || 0, dia: "" }; // partidas viejas: se queda el ámbar
     const m = g.mina, hoy = j.hoy();
-    if (m.dia !== hoy) { m.dia = hoy; m.picos = j.minaPicosDia(); m.vida = 1; m.cuevas = null; m.elegida = -1; m.capa = 1; }
+    if (typeof m.picos !== "number") { m.picos = j.minaPicosDia(); m.vida = 1; } // mina nueva: llena
+    if (m.dia !== hoy) { m.dia = hoy; m.cuevas = null; m.elegida = -1; m.capa = 1; } // cada día se vuelve a la capa 1 (supuesto)
+    minaRecargar(m);
     if (!m.capa) m.capa = 1;
     if (!m.cuevas) { m.cuevas = [minaSortear(), minaSortear()]; m.elegida = -1; }
     return m;
@@ -1419,7 +1436,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // elegir una cueva (0 = izquierda, 1 = derecha). Devuelve la opción o "" con el motivo
   j.minaElegir = function (i) {
     const m = j.mina();
-    if (j.minaTerminada()) return "Por hoy se terminó la mina: volvé mañana";
+    if (j.minaTerminada()) return "Sin vida o sin picos: esperá a que se recarguen";
     if (m.elegida >= 0) return "";
     m.elegida = i;
     return minaOpcion(m.cuevas[i]);

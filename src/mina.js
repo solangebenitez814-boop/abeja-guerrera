@@ -200,7 +200,12 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   U.centrarEn(obj("TxtMinaTitulo"), "Mina de las Termitas", 360, 39);
   const vidaVer = Math.max(0, m.vida - (E.fase === "accion" ? E.perdida || 0 : 0));
   const y = 82;
-  rr(pintor, 14, y, 706, y + 52, 12, "40;24;14", 210);
+  rr(pintor, 14, y, 706, y + 66, 12, "40;24;14", 210);
+  // recarga (pedido de Agustin): 25 % de vida cada 2 h y 1 pico cada 30 min, con el reloj del celular; lleno, no corre
+  const hms = function (seg) { seg = Math.ceil(seg); const h = Math.floor(seg / 3600), mi = Math.floor(seg / 60) % 60, se = seg % 60; return (h ? h + ":" + String(mi).padStart(2, "0") : mi) + ":" + String(se).padStart(2, "0"); };
+  const fv = j.minaFaltaVida(), fp = j.minaFaltaPico(), P = A.BALANCE.parametros;
+  U.centrarEn(obj("TxtMinaVidaT"), fv > 0 ? "+" + Math.round((P.minaVidaRecarga || 0.25) * 100) + " % en " + hms(fv) : "Vida llena", 171, y + 53);
+  U.centrarEn(obj("TxtMinaPicosT"), fp > 0 ? "+1 en " + hms(fp) : "Picos llenos", 375, y + 53);
   // vida (corazón + barra)
   circulo(pintor, 40, y + 22, 11, "220;50;60"); circulo(pintor, 56, y + 22, 11, "220;50;60"); R(34, y + 24, 62, y + 32, "220;50;60");
   for (let k = 0; k < 12; k++) R(36 + k, y + 30 + k, 60 - k, y + 31 + k, "220;50;60");
@@ -222,8 +227,8 @@ if (fo) ubicar(fo, -(1638 * FONDO_ESC - 720) / 2, 0, FONDO_ESC); else { R(0, 0, 
   }
   U.centrarEn(obj("TxtMinaAmbar"), f(m.ambar), ax + 110, y + 27);
   // profundidad: la capa en la que estás y cuánto más dan los premios
-  rr(pintor, 14, 146, 176, 206, 12, "40;24;14", 210);
-  U.centrarEn(obj("TxtMinaCapa"), "Capa " + m.capa + "\npremios +" + Math.round((j.minaMult() - 1) * 100) + " %", 95, 176);
+  rr(pintor, 14, 156, 176, 216, 12, "40;24;14", 210);
+  U.centrarEn(obj("TxtMinaCapa"), "Capa " + m.capa + "\npremios +" + Math.round((j.minaMult() - 1) * 100) + " %", 95, 186);
 }
 
 // =====================================================================
@@ -267,19 +272,19 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
   });
   const msg = obj("TxtMinaMsg"); U.mostrar(msg, E.fase !== "premio");
   if (terminada) {
-    const ahora = new Date(), manana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1), s = Math.max(0, Math.floor((manana - ahora) / 1000));
-    const dos = function (n) { return String(Math.floor(n)).padStart(2, "0"); };
-    U.centrarEn(msg, (m.vida <= 1e-9 ? "Sin vida" : "Sin picos") + ": por hoy se terminó.\nLa vida, los picos y la capa 1\nVuelven en " + dos(s / 3600) + ":" + dos(s / 60 % 60) + ":" + dos(s % 60), 448, 188);
-  } else U.centrarEn(msg, E.fase === "aparece" ? "¡Adentro!" : "Elegí una cueva", 400, 175);
-  if (E.fase !== "premio") { if (terminada) rr(pintor, 190, 140, 706, 238, 16, "0;0;0", 170); else rr(pintor, 230, 150, 570, 200, 12, "0;0;0", 120); }
+    const sinVida = m.vida <= 1e-9, falta = sinVida ? j.minaFaltaVida() : j.minaFaltaPico(), P = A.BALANCE.parametros;
+    const dos = function (n) { return String(Math.floor(n)).padStart(2, "0"); }, s = Math.ceil(falta);
+    U.centrarEn(msg, (sinVida ? "Sin vida" : "Sin picos") + ": esperá un ratito.\n" + (sinVida ? "Vuelve " + Math.round((P.minaVidaRecarga || 0.25) * 100) + " % de vida" : "Vuelve 1 pico") + " en " + dos(s / 3600) + ":" + dos(s / 60 % 60) + ":" + dos(s % 60), 448, 198);
+  } else U.centrarEn(msg, E.fase === "aparece" ? "¡Adentro!" : "Elegí una cueva", 400, 185);
+  if (E.fase !== "premio") { if (terminada) rr(pintor, 190, 160, 706, 236, 16, "0;0;0", 170); else rr(pintor, 230, 160, 570, 210, 12, "0;0;0", 120); }
   // la abeja espera entre las cuevas
   ponerAbeja(false);
 } else {
   // ---------- Acción: pelea (soldado, rey, oso) o picar la mena ----------
   const o = opcion(), codigo = o.codigo;
-  rr(pintor, 190, 150, 706, 200, 12, "0;0;0", 120);
+  rr(pintor, 190, 160, 706, 210, 12, "0;0;0", 120);
   const msg = obj("TxtMinaMsg"); U.mostrar(msg, true);
-  U.centrarEn(msg, codigo === "mena" ? (E.fase === "accion" ? "¡Tocá la mena para picarla! (" + Math.min(GOLPES_MENA, E.toques || 0) + "/" + GOLPES_MENA + ")" : "¡Una mena de ámbar! A picar") : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 175);
+  U.centrarEn(msg, codigo === "mena" ? (E.fase === "accion" ? "¡Tocá la mena para picarla! (" + Math.min(GOLPES_MENA, E.toques || 0) + "/" + GOLPES_MENA + ")" : "¡Una mena de ámbar! A picar") : codigo === "oso" ? "¡El Oso Mielero! Que no se escape" : "¡" + o.nombre + "!", 448, 185);
   const esc = ESC_RIVAL[codigo] || 0.8, camina = E.entra < ENTRA, x = RIVAL_X + (camina && codigo !== "mena" ? (1 - E.entra / ENTRA) * 260 : 0);
   const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
   const spMena = obj("SprMinaMena");
@@ -508,5 +513,5 @@ if (E.fase === "premio" && E.res) {
     (r.bajo > 1 ? "¡El oso te hizo bajar " + r.bajo + " capas de golpe!\nAhora estás en la capa " + m.capa + "." : "Bajaste a la capa " + m.capa + ".") +
     "\nEn la otra cueva había: " + (otra ? otra.nombre : "?"), 360, 410);
   const fila = Math.ceil(lista.length / 3);
-  const rcz = obj("TxtMinaResCerrar"); U.mostrar(rcz, T > 0.6); U.centrarEn(rcz, j.minaTerminada() ? "Tocá para cerrar (por hoy se terminó la mina)" : "Tocá para elegir otra cueva", 360, y0 + fila * (tam + sep) + 40);
+  const rcz = obj("TxtMinaResCerrar"); U.mostrar(rcz, T > 0.6); U.centrarEn(rcz, j.minaTerminada() ? "Tocá para cerrar (esperá a que se recarguen la vida o los picos)" : "Tocá para elegir otra cueva", 360, y0 + fila * (tam + sep) + 40);
 }

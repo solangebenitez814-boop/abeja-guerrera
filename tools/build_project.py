@@ -861,6 +861,8 @@ def main():
         ("TxtMinaVida", "100 %", 20, W, True, "left", [fuera]),
         ("TxtMinaPicos", "15/15", 24, W, True, "left", [fuera]),
         ("TxtMinaAmbar", "0", 24, W, True, "left", [fuera]),
+        ("TxtMinaVidaT", "", 15, "255;225;120", True, "left", [fuera]),   # cuánto falta para que vuelva vida / un pico
+        ("TxtMinaPicosT", "", 15, "255;225;120", True, "left", [fuera]),
         ("TxtMinaCapa", "Capa 1", 20, "255;225;120", True, "center", [fuera]),
         ("TxtMinaCueva", "?", 90, "255;225;120", True, "left", [fuera] * 2),
         ("TxtMinaMsg", "", 26, W, True, "center", [fuera]),
@@ -876,7 +878,7 @@ def main():
         ("TxtMinaResTexto", "", 24, W, True, "center", [fuera]),
         ("TxtMinaResCant", "0", 20, W, True, "left", [fuera] * 6),
         ("TxtMinaResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
-    ], {"TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
+    ], {"TxtMinaVidaT", "TxtMinaPicosT", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
         "PANTALLA MINA DE LAS TERMITAS (modo de Agustin): elegís 1 de 2 cuevas; adentro sale al azar un Soldado Termita,\n"
         "una mena, el Rey Termita o el Oso Mielero. Vida y picos por día. Números en la hoja Mina.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),

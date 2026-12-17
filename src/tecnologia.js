@@ -72,7 +72,7 @@ if (toque && !arrastro) {
 // ---------- Texto del efecto de una mejora ----------
 const ATR = {}; (A.BALANCE.atributos || []).forEach(function (a) { ATR[a.codigo] = a; });
 const efecto = function (t, valor) {
-  if (t.codigo === "piquetasMax") return "+" + f(valor) + " picos por día en la mina";
+  if (t.codigo === "piquetasMax") return "+" + f(valor) + " picos máximos en la mina";
   if (t.codigo === "ambarExtra") return "+" + Math.round(valor * 100) + " % de ámbar en la mina";
   if (t.codigo === "piquetaVelocidad") return "Vel. de obtención de piquetas +" + Math.round(valor * 100) + " % (con la mina nueva todavía no hace nada)";
   const pc = function (v) { return f(Math.round(v * 100)) + " %"; };

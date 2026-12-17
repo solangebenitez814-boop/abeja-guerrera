@@ -778,7 +778,7 @@ tocar("BtnReiniciar"); frame();
     check(gdjs.abeja.estado.minaE.fase === "premio" && txt("TxtMinaResTexto").includes("Jackpot"), "y se lo persigue directo hasta atraparlo");
     for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
     mm.vida = 0; frame();
-    check(txt("TxtMinaMsg").includes("se terminó") && actual.objetos.TxtMinaCueva.every((o) => o.oculto), "sin vida: por hoy se terminó la mina");
+    check(txt("TxtMinaMsg").includes("Vuelve 25 % de vida en") && actual.objetos.TxtMinaCueva.every((o) => o.oculto), "sin vida: espera la recarga (" + txt("TxtMinaMsg").replace("\n", " ") + ")");
     mm.ambar = 100000; mm.vida = 1;
     tocarEn(668, 52); frame();
     check(actual.nombre === "Pueblo", "la X vuelve al Pueblo");

@@ -71,7 +71,10 @@ gdjs.abeja.BALANCE = {
     experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
-    picosPorDia: 15,  // Mina de las Termitas: la mena gasta 1 pico (dato de Agustin)
+    picosPorDia: 15,  // Mina de las Termitas: tope de picos (dato de Agustin)
+    minaVidaMinutos: 120,  // Agustin: 25 % de vida cada 2 horas
+    minaVidaRecarga: 0.25,  // 0.25 = 25 %
+    minaPicoMinutos: 30,  // Agustin: 1 pico cada 30 minutos
     minaPorCapa: 0.01,  // 0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas
     minaCapasRareza: 5,  // compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
