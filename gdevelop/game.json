@@ -3473,6 +3473,1286 @@
         "userAdded": true
       },
       {
+        "file": "arte/animacion/bichos/m11_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m11_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m11_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m12_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m12_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m13_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m13_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m14_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m14_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m15_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m15_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m16_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m16_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m17_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m17_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m18_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m18_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m19_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m19_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_caminar_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_caminar_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_0.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_1.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_2.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_3.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_4.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_5.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_6.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_6.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/animacion/bichos/m20_golpe_7.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/animacion/bichos/m20_golpe_7.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/animacion/cuadro_vacio.png",
         "kind": "image",
         "metadata": "",
@@ -26905,6 +28185,86 @@
         "userAdded": true
       },
       {
+        "file": "arte/monstruo_11.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_11.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_12.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_12.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_13.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_13.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_14.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_14.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_15.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_15.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_16.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_16.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_17.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_17.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_18.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_18.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_19.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_19.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/monstruo_20.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/monstruo_20.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/nav_clase.png",
         "kind": "image",
         "metadata": "",
@@ -40291,6 +41651,306 @@
               ]
             },
             {
+              "name": "m11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_20.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "j01",
               "useMultipleDirections": false,
               "directions": [
@@ -46365,6 +48025,306 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/monstruo_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m11",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m12",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m13",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m14",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m15",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m16",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m17",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_17.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m18",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_18.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m19",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_19.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m20",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/monstruo_20.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -101671,11 +103631,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -103574,7 +105536,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -104321,7 +106283,7 @@
             "    if (h) h.golpes.push(gp); else pegar(gp);",
             "  }",
             "  if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar",
-            "    const xa = (an.posX || 540) + MOV.colaPaso * gp.atras;",
+            "    const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras;",
             "    for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: \"hueso\", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }",
             "    for (let i = 0; i < MOV.monedas; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2, v = 280 + Math.random() * 140; an.restos.push({ tipo: \"moneda\", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8, vy: Math.sin(ang) * v, a: 0, va: 0, edad: 0 }); }",
             "    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas; an.chispas.push({ x: xa, y: 394 + BAJA, vx: Math.cos(ang) * 220, vy: Math.sin(ang) * 220 - 100, edad: 0 }); }",
@@ -104385,15 +106347,16 @@
             "an.enPeleaAntes = enPelea;",
             "// Los bichos caminan hacia la abeja (pedido de Agustin 17-dic): los de cuerpo a cuerpo hasta pegarle al lado; los que tiran",
             "// (polvo, gas, fuego) se quedan lejos. Mientras caminan no pegan: al principio muchos mueren antes de llegar.",
-            "const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, j08: 1, j09: 1 };",
+            "const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, m11: 1, m12: 1, m13: 1, m14: 1, m15: 1, m18: 1, m20: 1, j08: 1, j09: 1 };",
             "const lugarBicho = (function () {",
             "  const b = j.bicho(j.frente()), nm = (b.jefe ? \"j\" : \"m\") + String(b.numero).padStart(2, \"0\");",
             "  return A_DISTANCIA[nm] ? 540 : b.jefe ? MOV.cercaJefe : MOV.cercaBicho;",
             "})();",
             "if (an.posX === undefined) an.posX = lugarBicho;",
+            "// Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).",
+            "if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;",
             "const caminando = enPelea && an.posX > lugarBicho + 0.5;",
             "if (caminando) { an.posX = Math.max(lugarBicho, an.posX - MOV.caminaBicho * dt); if (j._timerMonstruo !== undefined) j._timerMonstruo = 0; }",
-            "else if (an.posX < lugarBicho) an.posX = lugarBicho;",
             "an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)",
             "const w = an.camina, paso = estado.tiempo * MOV.pasoVel;",
             "const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba",
@@ -104654,9 +106617,9 @@
             "// Los que vuelan aletean siempre (su \"caminar\" es volar en el lugar). Solo quedan cargados los de la zona (U.cuadrosBichos).",
             "// Los cuadros tienen un lienzo BICHO_MARGEN veces más grande que el dibujo quieto (364 / 520 px), con el bicho centrado y los",
             "// pies abajo, para que el golpe estirado no se corte: ladoCuadro() dice cuánto sobra a cada lado (en px del dibujo quieto).",
-            "const BICHO_FPS = 14, BICHO_MARGEN = 1.3, VUELAN = { m01: 1, m06: 1, m09: 1, j09: 1 };",
+            "const BICHO_FPS = 14, BICHO_MARGEN = 1.3, VUELAN = { m01: 1, m06: 1, m09: 1, m13: 1, m14: 1, m20: 1, j09: 1 };",
             "const ladoCuadro = function (nombre) { return Math.round((nombre[0] === \"j\" ? 400 : 280) * BICHO_MARGEN); };",
-            "const zonaBichos = (function () { const b = j.bicho(j.frente()), nn = String(b.numero).padStart(2, \"0\"); return [\"m\" + nn, \"j\" + nn]; })();",
+            "const zonaBichos = (function () { const n = j.bicho().numero, nn = String(n).padStart(2, \"0\"); return [\"m\" + nn, \"m\" + (n + 10), \"j\" + nn]; })(); // la pareja de bichos y el jefe",
             "const listosBichos = U.cuadrosBichos(runtimeScene, zonaBichos);",
             "// pone en spr el cuadro que toca; devuelve false si el bicho no tiene cuadros (queda su dibujo quieto)",
             "const cuadroBicho = function (spr, nombre, ataque, camina, fase) {",
@@ -104687,19 +106650,22 @@
             "  const muere = an.muerte < MOV.muerteDur, desliza = 1 - suave((an.paso === undefined ? 9 : an.paso) / MOV.pasoDur);",
             "  const extra = muere && enPelea && an.vienePaso ? 1 : 0;",
             "  an.quedanAntes = quedan;",
+            "  an.xCola = []; // dónde está cada uno de los de atrás (para sus números de daño y restos)",
             "  cola.forEach(function (spr, i) {",
             "    const k = i + 1 - extra; // lugar en la tanda (0 = el de adelante)",
             "    const ver = i < quedan + extra;",
             "    U.mostrar(spr, ver);",
             "    if (!ver) return;",
-            "    const nombre = nombreBicho(j.bicho());",
+            "    const nombre = nombreBicho(j.bicho(frente + k)); // los de la tanda se turnan: bicho de cerca y de lejos",
             "    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), caminando || desliza > 0, (k + 1) * 3);",
             "    if (!enCuadros && spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }",
             "    // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)",
             "    const embiste = curva(an.ataque - 0.06 * (k + 1), MOV.ataqueDur) * MOV.ataqueDist;",
             "    const lugar = k + desliza; // venía un lugar más atrás",
             "    const tamK = k === 0 ? MOV.colaTam + (1 - MOV.colaTam) * (1 - desliza) : MOV.colaTam;",
-            "    const t = 140 * tamK, cx = an.posX + MOV.colaPaso * lugar - embiste;",
+            "    const base = A_DISTANCIA[nombre] ? Math.max(an.posX, 540) : an.posX; // los de lejos no se acercan con el de adelante",
+            "    const t = 140 * tamK, cx = base + MOV.colaPaso * lugar - embiste;",
+            "    if (k > 0) an.xCola[k] = base + MOV.colaPaso * k;",
             "    const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (k + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;",
             "    const sobra = enCuadros ? (ladoCuadro(nombre) - 280) * t / 280 : 0; // el lienzo de los cuadros es más grande",
             "    spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * lugar - salto - sobra);",
@@ -104713,7 +106679,7 @@
             "U.mostrar(sprMonstruo, enPelea || muriendo);",
             "if (enPelea || muriendo) {",
             "  const t = o.jefe ? 200 : 140, cx = an.posX;",
-            "  // qué bicho se ve: los menores van rotando (monstruo_01..10, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).",
+            "  // qué bicho se ve: los menores van rotando (monstruo_01..20, dos por zona, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).",
             "  // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.",
             "  const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;",
             "  let lienzo = 280, conCuadrosBicho = false;",
@@ -105402,7 +107368,7 @@
             "    if (clave === \"abeja\") return { x: 190, y: 454 + BAJA - 182 - 20 };",
             "    if (clave === \"clon\" && an.clonPies) return { x: an.clonPies[0], y: an.clonPies[1] - 180 };",
             "    if (clave === \"clon\") return { x: 190, y: 454 + BAJA - 182 - 20 };",
-            "    if (atras) return { x: cabeza.x + MOV.colaPaso * atras + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };",
+            "    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };",
             "    return { x: cabeza.x, y: cabeza.y - 14 };",
             "  };",
             "  const nuevo = function (clave, atras, texto, estilo, tipo) {",
@@ -127385,11 +129351,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -129288,7 +131256,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -141350,11 +143318,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -143253,7 +145223,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -151599,11 +153569,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -153502,7 +155474,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -161125,11 +163097,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -163028,7 +165002,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -168753,11 +170727,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -170656,7 +172632,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -174259,11 +176235,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -176162,7 +178140,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -179352,11 +181330,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -181255,7 +183235,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183646,11 +185626,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -185549,7 +187531,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -187283,11 +189265,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -189186,7 +191170,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191600,11 +193584,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -193503,7 +195489,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -199997,11 +201983,13 @@
             "    };",
             "    j.nombreEtapa = function (o) { return o.mapa + \" \" + o.grupo + \"-\" + o.sub; };",
             "",
-            "    // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)",
+            "    // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene",
+            "    // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan",
+            "    // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.",
             "    const N_BICHOS = 10;",
-            "    j.bicho = function () {",
-            "      const o = j.oleada;",
-            "      return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };",
+            "    j.bicho = function (k) {",
+            "      const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;",
+            "      return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };",
             "    };",
             "    // El monstruo que está peleando ahora (0 = el primero de la oleada)",
             "    j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };",
@@ -201900,7 +203888,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8}};"
+            "if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = {\"j01\":{\"caminar\":8,\"golpe\":8},\"j02\":{\"caminar\":8,\"golpe\":8},\"j03\":{\"caminar\":8,\"golpe\":8},\"j04\":{\"caminar\":8,\"golpe\":8},\"j05\":{\"caminar\":8,\"golpe\":8},\"j06\":{\"caminar\":8,\"golpe\":8},\"j07\":{\"caminar\":8,\"golpe\":8},\"j08\":{\"caminar\":8,\"golpe\":8},\"j09\":{\"caminar\":8,\"golpe\":8},\"j10\":{\"caminar\":8,\"golpe\":8},\"m01\":{\"caminar\":8,\"golpe\":8},\"m02\":{\"caminar\":8,\"golpe\":8},\"m03\":{\"caminar\":8,\"golpe\":8},\"m04\":{\"caminar\":8,\"golpe\":8},\"m05\":{\"caminar\":8,\"golpe\":8},\"m06\":{\"caminar\":8,\"golpe\":8},\"m07\":{\"caminar\":8,\"golpe\":8},\"m08\":{\"caminar\":8,\"golpe\":8},\"m09\":{\"caminar\":8,\"golpe\":8},\"m10\":{\"caminar\":8,\"golpe\":8},\"m11\":{\"caminar\":8,\"golpe\":8},\"m12\":{\"caminar\":8,\"golpe\":8},\"m13\":{\"caminar\":8,\"golpe\":8},\"m14\":{\"caminar\":8,\"golpe\":8},\"m15\":{\"caminar\":8,\"golpe\":8},\"m16\":{\"caminar\":8,\"golpe\":8},\"m17\":{\"caminar\":8,\"golpe\":8},\"m18\":{\"caminar\":8,\"golpe\":8},\"m19\":{\"caminar\":8,\"golpe\":8},\"m20\":{\"caminar\":8,\"golpe\":8}};"
           ],
           "parameterObjects": "",
           "useStrict": true,

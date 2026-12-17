@@ -723,7 +723,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (h) h.golpes.push(gp); else pegar(gp);
   }
   if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar
-    const xa = (an.posX || 540) + MOV.colaPaso * gp.atras;
+    const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras;
     for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
     for (let i = 0; i < MOV.monedas; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "moneda", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8, vy: Math.sin(ang) * v, a: 0, va: 0, edad: 0 }); }
     for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas; an.chispas.push({ x: xa, y: 394 + BAJA, vx: Math.cos(ang) * 220, vy: Math.sin(ang) * 220 - 100, edad: 0 }); }
@@ -787,15 +787,16 @@ if (enPelea && an.enPeleaAntes === false) { an.entrada = 0; an.posX = 540 + MOV.
 an.enPeleaAntes = enPelea;
 // Los bichos caminan hacia la abeja (pedido de Agustin 17-dic): los de cuerpo a cuerpo hasta pegarle al lado; los que tiran
 // (polvo, gas, fuego) se quedan lejos. Mientras caminan no pegan: al principio muchos mueren antes de llegar.
-const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, j08: 1, j09: 1 };
+const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, m11: 1, m12: 1, m13: 1, m14: 1, m15: 1, m18: 1, m20: 1, j08: 1, j09: 1 };
 const lugarBicho = (function () {
   const b = j.bicho(j.frente()), nm = (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0");
   return A_DISTANCIA[nm] ? 540 : b.jefe ? MOV.cercaJefe : MOV.cercaBicho;
 })();
 if (an.posX === undefined) an.posX = lugarBicho;
+// Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).
+if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;
 const caminando = enPelea && an.posX > lugarBicho + 0.5;
 if (caminando) { an.posX = Math.max(lugarBicho, an.posX - MOV.caminaBicho * dt); if (j._timerMonstruo !== undefined) j._timerMonstruo = 0; }
-else if (an.posX < lugarBicho) an.posX = lugarBicho;
 an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)
 const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
 const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba
@@ -1056,9 +1057,9 @@ an.frenteNombre = frenteNombre;
 // Los que vuelan aletean siempre (su "caminar" es volar en el lugar). Solo quedan cargados los de la zona (U.cuadrosBichos).
 // Los cuadros tienen un lienzo BICHO_MARGEN veces más grande que el dibujo quieto (364 / 520 px), con el bicho centrado y los
 // pies abajo, para que el golpe estirado no se corte: ladoCuadro() dice cuánto sobra a cada lado (en px del dibujo quieto).
-const BICHO_FPS = 14, BICHO_MARGEN = 1.3, VUELAN = { m01: 1, m06: 1, m09: 1, j09: 1 };
+const BICHO_FPS = 14, BICHO_MARGEN = 1.3, VUELAN = { m01: 1, m06: 1, m09: 1, m13: 1, m14: 1, m20: 1, j09: 1 };
 const ladoCuadro = function (nombre) { return Math.round((nombre[0] === "j" ? 400 : 280) * BICHO_MARGEN); };
-const zonaBichos = (function () { const b = j.bicho(j.frente()), nn = String(b.numero).padStart(2, "0"); return ["m" + nn, "j" + nn]; })();
+const zonaBichos = (function () { const n = j.bicho().numero, nn = String(n).padStart(2, "0"); return ["m" + nn, "m" + (n + 10), "j" + nn]; })(); // la pareja de bichos y el jefe
 const listosBichos = U.cuadrosBichos(runtimeScene, zonaBichos);
 // pone en spr el cuadro que toca; devuelve false si el bicho no tiene cuadros (queda su dibujo quieto)
 const cuadroBicho = function (spr, nombre, ataque, camina, fase) {
@@ -1089,19 +1090,22 @@ an.frenteAntes = frente;
   const muere = an.muerte < MOV.muerteDur, desliza = 1 - suave((an.paso === undefined ? 9 : an.paso) / MOV.pasoDur);
   const extra = muere && enPelea && an.vienePaso ? 1 : 0;
   an.quedanAntes = quedan;
+  an.xCola = []; // dónde está cada uno de los de atrás (para sus números de daño y restos)
   cola.forEach(function (spr, i) {
     const k = i + 1 - extra; // lugar en la tanda (0 = el de adelante)
     const ver = i < quedan + extra;
     U.mostrar(spr, ver);
     if (!ver) return;
-    const nombre = nombreBicho(j.bicho());
+    const nombre = nombreBicho(j.bicho(frente + k)); // los de la tanda se turnan: bicho de cerca y de lejos
     const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), caminando || desliza > 0, (k + 1) * 3);
     if (!enCuadros && spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
     // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)
     const embiste = curva(an.ataque - 0.06 * (k + 1), MOV.ataqueDur) * MOV.ataqueDist;
     const lugar = k + desliza; // venía un lugar más atrás
     const tamK = k === 0 ? MOV.colaTam + (1 - MOV.colaTam) * (1 - desliza) : MOV.colaTam;
-    const t = 140 * tamK, cx = an.posX + MOV.colaPaso * lugar - embiste;
+    const base = A_DISTANCIA[nombre] ? Math.max(an.posX, 540) : an.posX; // los de lejos no se acercan con el de adelante
+    const t = 140 * tamK, cx = base + MOV.colaPaso * lugar - embiste;
+    if (k > 0) an.xCola[k] = base + MOV.colaPaso * k;
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (k + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
     const sobra = enCuadros ? (ladoCuadro(nombre) - 280) * t / 280 : 0; // el lienzo de los cuadros es más grande
     spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * lugar - salto - sobra);
@@ -1115,7 +1119,7 @@ const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && !an.viene
 U.mostrar(sprMonstruo, enPelea || muriendo);
 if (enPelea || muriendo) {
   const t = o.jefe ? 200 : 140, cx = an.posX;
-  // qué bicho se ve: los menores van rotando (monstruo_01..10, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
+  // qué bicho se ve: los menores van rotando (monstruo_01..20, dos por zona, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
   // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.
   const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;
   let lienzo = 280, conCuadrosBicho = false;
@@ -1804,7 +1808,7 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     if (clave === "abeja") return { x: 190, y: 454 + BAJA - 182 - 20 };
     if (clave === "clon" && an.clonPies) return { x: an.clonPies[0], y: an.clonPies[1] - 180 };
     if (clave === "clon") return { x: 190, y: 454 + BAJA - 182 - 20 };
-    if (atras) return { x: cabeza.x + MOV.colaPaso * atras + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };
+    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };
     return { x: cabeza.x, y: cabeza.y - 14 };
   };
   const nuevo = function (clave, atras, texto, estilo, tipo) {

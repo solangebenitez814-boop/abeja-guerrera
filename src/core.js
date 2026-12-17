@@ -167,11 +167,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   j.nombreEtapa = function (o) { return o.mapa + " " + o.grupo + "-" + o.sub; };
 
-  // Qué bicho es el monstruo número k de la oleada actual: el menor y el jefe son los del grupo (1-1 a 1-10 = bicho 1, …)
+  // Qué bicho es el monstruo número k de la oleada actual: el jefe es el del grupo (1-1 a 1-10 = jefe 1, …) y cada grupo tiene
+  // una pareja de bichos menores (pedido de Agustin 17-dic: 10 de cerca y 10 de lejos): el bicho N y el N+10, que se turnan
+  // en la oleada (k par: N, k impar: N+10). Sin k: el bicho N.
   const N_BICHOS = 10;
-  j.bicho = function () {
-    const o = j.oleada;
-    return { jefe: !!o.jefe, numero: (o.grupo - 1) % N_BICHOS + 1 };
+  j.bicho = function (k) {
+    const o = j.oleada, n = (o.grupo - 1) % N_BICHOS + 1;
+    return { jefe: !!o.jefe, numero: !o.jefe && k % 2 === 1 ? n + N_BICHOS : n };
   };
   // El monstruo que está peleando ahora (0 = el primero de la oleada)
   j.frente = function () { return Math.max(0, Math.min(j.oleada.monstruos - 1, j.oleada.monstruos - j.monstruosRestantes)); };
