@@ -302,7 +302,7 @@ const ponerOso = function (spr, t, corre) {
     else { RA(80, P.cintaY + 8, 640, P.cintaY + 98, gano ? "120;30;25" : "40;50;110"); RA(86, P.cintaY + 14, 634, P.cintaY + 92, gano ? "200;55;40" : "70;90;170"); }
     const rt = obj("TxtCOResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, gano ? "Enhorabuena por conseguir" : "Derrota", 360, P.cintaY + 52);
     const rx = obj("TxtCOResTexto"); U.mostrar(rx, true);
-    const textoRes = gano ? (r.superar ? "Superar (sin pelear)" : "¡Venciste al Oso Mielero!") + "  ·  Dificultad " + r.dificultad + (r.sinLlave ? "\n(sin llaves: no hay premios)" : "")
+    const textoRes = gano ? (r.sinLlave ? "Sin llaves: no hay premios" : "") // al ganar no va ninguna frase (pedido de Agustin)
       : "Se te escapó el Oso Mielero. No se gastó la llave.\n\nPara hacerte más fuerte:\nabrí la colmena para conseguir mejor equipo\ny conseguí habilidades y compañeros en la Tienda.";
     U.centrarEn(rx, textoRes, 360, gano ? P.textoY : P.cy);
     if (gano && !r.sinLlave) { // el premio salta al aparecer
