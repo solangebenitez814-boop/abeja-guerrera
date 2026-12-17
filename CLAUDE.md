@@ -143,6 +143,13 @@ Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con c
 
 **Solo la skin en uso queda cargada** (pedido de Agustin): los cuadros NO van dentro de ningún Sprite (si no, GDevelop los carga todos al empezar, ~380 MB). `build_project.py` escribe la tabla `gdjs.abeja.CUADROS_SKINS` (cuántos cuadros tiene cada skin) y los Sprites `SprAbeja` / `SprJIAbeja` tienen una animación `v` vacía; `U.cuadrosSkin` (comun.js) carga los cuadros de la skin actual y suelta los de la anterior, y `U.ponerCuadro` le pone al Sprite el dibujo del cuadro. Mientras cargan se ve la skin quieta. No uses "quitar recursos sin usar" en GDevelop: borraría los cuadros.
 
+## Sonido y música
+
+- Archivos en `gdevelop/sonido/<nombre>.mp3` (el build los suma solo y escribe `gdjs.abeja.SONIDOS`). Si falta uno, no suena nada.
+- Lista de todos los sonidos, herramienta gratis y prompt de cada uno: `docs/sonido/lista_sonidos.md`. Se hace de a una tanda.
+- Solo herramientas gratis que dejen vender el juego: jfxr (dentro de GDevelop), Kenney (CC0) y Stable Audio Open en Hugging Face. **No** MusicGen (no comercial) ni Suno/Udio gratis.
+- Código: `U.sonido(rs, nombre)` y la música de cada pantalla en `U.SONIDO` (`src/comun.js`). Los de la tanda 1 son provisorios hechos con código (`tools/sonido/provisorios.py`) hasta que ella pase los buenos.
+
 ## Cosas que ella ya decidió (no las cambies sin preguntar)
 
 - La pantalla Juego tiene la misma distribución que LoM; pelea de costado en la mitad de arriba (abeja a la izquierda).

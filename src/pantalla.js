@@ -18,6 +18,13 @@ const tocado = function (o) { return U.tocado(toque, o); };
 const dentro = function (x1, y1, x2, y2) { return !!toque && toque.x >= x1 && toque.x <= x2 && toque.y >= y1 && toque.y <= y2; };
 
 U.avanzar(runtimeScene);
+const sonar = function (n, vol) { return U.sonido(runtimeScene, n, vol); }; // efectos de sonido (docs/sonido/lista_sonidos.md)
+{ // sube de nivel la abeja / gana la etapa (le ganó al jefe): se miran contra el cuadro anterior
+  const S = estado.sonidoAntes = estado.sonidoAntes || { nivel: g.nivel, etapa: g.etapa };
+  if (g.nivel > S.nivel) sonar("nivel_sube");
+  else if (g.etapa > S.etapa) sonar("victoria");
+  S.nivel = g.nivel; S.etapa = g.etapa;
+}
 
 const pintor = obj("Dibujo");
 const pintorArriba = obj("DibujoArriba");
@@ -178,8 +185,11 @@ const hayItem = function () { return !!g.itemNuevo; };
 const LAMP = { espera: 0.55, sacude: 0.5, cx: 360, boca: 1066, nube: 972, ancho: 165, pof: 0.7, zona: [215, 905, 505, 1150] };
 const L = estado.lampara = estado.lampara || { t: 99, sacude: 99, pof: 99, cerrada: false, item: null, taps: g.taps };
 const mirarLampara = function () {
-  if (g.itemNuevo !== L.item) { L.item = g.itemNuevo || null; if (L.item) { L.t = 0; L.sacude = 0; L.cerrada = false; } }
-  if (g.taps < L.taps && !g.itemNuevo) { L.sacude = 0; L.pof = 0; } // el Auto abrió y vendió solo: igual se sacude y larga un poquito de humo
+  if (g.itemNuevo !== L.item) {
+    L.item = g.itemNuevo || null;
+    if (L.item) { L.t = 0; L.sacude = 0; L.cerrada = false; sonar("colmena_abre"); if (L.item.rareza >= 6) sonar("item_raro"); } // Épico o mejor: brillito
+  }
+  if (g.taps < L.taps && !g.itemNuevo) { L.sacude = 0; L.pof = 0; sonar("colmena_abre", 30); } // el Auto abrió y vendió solo: igual se sacude y larga un poquito de humo
   L.taps = g.taps;
 };
 mirarLampara();
@@ -256,14 +266,14 @@ if (j.necesitaElegirClase()) {
   }
 } else if (toque && comparando()) {
   // Ventana Comparar equipo: Vender o Equipar; tocar afuera la cierra y el ítem queda flotando en el humo de miel
-  if (dentroZ(CMP.equipar) || tocado(btnEquipar)) j.equipar();
-  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) j.descartar();
+  if (dentroZ(CMP.equipar) || tocado(btnEquipar)) { j.equipar(); sonar("equipar"); }
+  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) { j.descartar(); sonar("vender"); }
   else if (!dentroZ(CMP.ventana)) L.cerrada = true;
 } else if (toque && hayItem() && obj("SprVentanaComparar") && L.t < LAMP.espera) {
   // el ítem todavía está saliendo de la colmena: el toque no hace nada
 } else if (toque) {
-  if (hayItem() && tocado(btnEquipar)) j.equipar();
-  else if (hayItem() && tocado(btnDescartar)) j.descartar();
+  if (hayItem() && tocado(btnEquipar)) { j.equipar(); sonar("equipar"); }
+  else if (hayItem() && tocado(btnDescartar)) { j.descartar(); sonar("vender"); }
   else if (hayItem() && L.cerrada && dentro.apply(null, LAMP.zona)) L.cerrada = false; // tocar el ítem en el humo (o la colmena) vuelve a abrir Comparar
   else if (eventoVivo && dentroZ(EVT.boton)) { estado.verEvento = true; estado.evtScroll = 0; estado.arrastreEvt = null; } // abre el evento de apertura
   else if (dentroZ(MISION) && j.mision()) { const m = j.cobrarMision(); if (m) estado.misionCobrada = { premio: m.premio, t: 0 }; } // cobrar la misión cumplida
@@ -379,7 +389,7 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
   // Cartel de DERROTA (arte de Macarena): al perder con el jefe se oscurece solo una franja del medio de la pelea,
   // el cartel cae rebotando y el botón Desafiar queda abajo del cartel; a los MOV.derrotaDur s se va y el botón vuelve arriba.
   const anD = estado.cartelDerrota = estado.cartelDerrota || {};
-  if (anD.farmeoAntes === false && g.farmeo) anD.derrota = 0;
+  if (anD.farmeoAntes === false && g.farmeo) { anD.derrota = 0; sonar("derrota"); }
   anD.farmeoAntes = !!g.farmeo;
   if (anD.derrota === undefined || !g.farmeo) anD.derrota = 99;
   anD.derrota += Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
@@ -586,6 +596,7 @@ const pegar = function (gp) {
   an.golpe = 0;
   if (gp.tipo === "abeja" || gp.tipo === "critico") { // impacto grande del tiro de la abeja
     an.impacto = 0;
+    sonar(gp.tipo === "critico" ? "critico" : "golpe");
     const x = (an.posX || 540) - 25 + Math.random() * 20, y = 380 + BAJA + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
     const chispas = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 2 * i / n + Math.random() * 0.6; chispas.push([Math.cos(ang), Math.sin(ang), 0.7 + Math.random() * 0.6]); }
@@ -723,6 +734,7 @@ j.golpes.splice(0).forEach(function (gp) {
     const h = gp.lanz ? habDe(gp.lanz) : null;
     if (h) h.golpes.push(gp); else pegar(gp);
   }
+  if (gp.mata) { sonar("bicho_muere"); sonar("monedas"); }
   if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar
     const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras;
     for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
@@ -746,9 +758,12 @@ j.golpes.splice(0).forEach(function (gp) {
     for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: an.posX || 540, y: 384 + BAJA, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
 });
-an.balas.forEach(function (b) { b.edad += dt; if (b.edad >= b.dur && !b.llego) { b.llego = true; pegar(b.gp); } });
+an.balas.forEach(function (b) {
+  b.edad += dt;
+  if (b.lugar === -1 && !b.sono && b.edad >= 0) { b.sono = true; sonar("disparo"); } // sale el tiro de la abeja
+  if (b.edad >= b.dur && !b.llego) { b.llego = true; pegar(b.gp); } });
 an.balas = an.balas.filter(function (b) { return !b.llego; });
-if ((j.ataquesMonstruo || 0) !== an.ataques) { an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
+if ((j.ataquesMonstruo || 0) !== an.ataques) { if (an.ataques !== undefined) sonar("abeja_recibe"); an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
 // círculo con el pintor (si no hay círculos, un cuadradito)
 const C = function (x, y, r, color, op) {
   if (pintor && pintor.drawCircle) { pintor.setFillColor(color); pintor.setFillOpacity(op === undefined ? 255 : op); pintor.drawCircle(x, y, r); }
@@ -778,7 +793,7 @@ const CLAVES_RECIBE = [[0, 0, 0, 0], [MOV.recibeDur * 0.25, MOV.recibeAplasta, M
 // Llega la oleada del jefe: presentación "VS" (como Legend of Mushroom) y recién después empieza la pelea (y su reloj)
 {
   const clave = o.etapa + "-" + (o.ola || 1);
-  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) an.vs = 0; an.claveOla = clave; }
+  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) { an.vs = 0; sonar("jefe_vs"); } an.claveOla = clave; }
   if (an.vs === undefined) an.vs = 99;
   an.vs += dt;
   if (an.vs < MOV.vsDur) j.descansando = Math.max(j.descansando, 0.05); // la pelea espera

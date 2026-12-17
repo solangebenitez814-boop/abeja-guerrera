@@ -172,6 +172,24 @@ def piezas_skins(pieza, prefijo=""):
             if f.startswith("abeja_") and f.endswith(sufijo)]
 
 
+SONIDO = os.path.join(ROOT, "gdevelop", "sonido")
+
+
+def sonidos():
+    """Sonidos y música: cada .mp3 / .ogg / .wav de gdevelop/sonido/ (nombre sin extensión -> archivo).
+    Los nombres están en docs/sonido/lista_sonidos.md; la pantalla toca solo los que existen."""
+    if not os.path.isdir(SONIDO):
+        return {}
+    return {os.path.splitext(f)[0]: "sonido/" + f for f in sorted(os.listdir(SONIDO)) if f.endswith((".mp3", ".ogg", ".wav"))}
+
+
+def audio_resources():
+    """Cada sonido es un recurso de audio. La música (musica_*) se carga como música: no se baja entera antes de sonar."""
+    return [{"file": f, "kind": "audio", "metadata": "", "name": f, "preloadAsMusic": False,
+             "preloadAsSound": not n.startswith("musica_"), "preloadInCache": False, "userAdded": True}
+            for n, f in sorted(sonidos().items())]
+
+
 CUADRO_VACIO = "animacion/cuadro_vacio.png"  # 224 px transparente: el Sprite lo muestra y la pantalla le pone el cuadro de la skin
 
 
@@ -333,13 +351,14 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         guarded("comun.js", "gdjs.abeja.ui"),
         guarded("pelea_extras.js", "gdjs.abeja.peleaExtras"),
         js_event(["if (!gdjs.abeja.CUADROS_SKINS) gdjs.abeja.CUADROS_SKINS = " + json.dumps(tabla_cuadros(), separators=(",", ":")) + ";"]),
+        js_event(["if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = " + json.dumps(sonidos(), separators=(",", ":")) + ";"]),
         js_event(["if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = " + json.dumps(tabla_bichos(), separators=(",", ":")) + ";"]),
         comment("Esta pantalla (se ejecuta en cada frame)"),
         js_event(read(code_file)),
     ]
     return {
         "b": 18, "disableInputWhenNotFocused": True, "mangledName": name, "name": name,
-        "r": 38, "standardSortMethod": True, "stopSoundsOnStartup": True, "title": "", "v": 30,
+        "r": 38, "standardSortMethod": True, "stopSoundsOnStartup": False, "title": "", "v": 30,
         "uiSettings": {"grid": False, "gridType": "rectangular", "gridWidth": 32, "gridHeight": 32, "gridDepth": 32,
                        "gridOffsetX": 0, "gridOffsetY": 0, "gridOffsetZ": 0, "gridColor": 10401023, "gridAlpha": 0.8,
                        "snap": False, "zoomFactor": 0.5, "windowMask": False, "selectedLayer": "",
@@ -1108,7 +1127,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": image_resources(), "resourceFolders": []},
+        "resources": {"resources": image_resources() + audio_resources(), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],

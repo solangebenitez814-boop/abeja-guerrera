@@ -12,6 +12,9 @@ global.window = {
 global.document = { addEventListener: () => {} };
 let escenaPedida = null;
 global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { escenaPedida = nombre; } } } };
+// sonido de mentira: anota qué se tocó (efectos y música)
+const sonaron = [], musicas = [];
+gdjs.evtTools.sound = { playSound: (rs, f) => sonaron.push(f), playMusicOnChannel: (rs, f) => musicas.push(f), stopMusicOnChannel: () => {} };
 
 function crearObjeto(def, inst) {
   const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
@@ -846,6 +849,18 @@ console.log("Solo la skin en uso queda cargada:");
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }
 (async () => {
+  { // sonido: los archivos existen y la pelea suena (tiro, golpe, bicho que muere)
+    const S = gdjs.abeja.SONIDOS || {}, recursos = new Set(proyecto.resources.resources.filter((r) => r.kind === "audio").map((r) => r.name));
+    check(Object.keys(S).length > 0 && Object.values(S).every((f) => recursos.has(f) && fs.existsSync(path.join(__dirname, "../gdevelop", f))), "sonidos: cada uno es recurso de audio y su archivo existe (" + Object.keys(S).length + ")");
+    actual = cargarEscena("Juego"); sonaron.length = 0;
+    for (let i = 0; i < 60 * 20; i++) frame();
+    const oido = (n) => sonaron.indexOf(S[n]) >= 0;
+    check(oido("disparo") && oido("golpe") && oido("bicho_muere"), "sonidos: en la pelea suenan el tiro, el golpe y el bicho que muere");
+    gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", false); sonaron.length = 0;
+    for (let i = 0; i < 60 * 5; i++) frame();
+    check(sonaron.length === 0, "sonidos: apagados no suena nada");
+    gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", true);
+  }
   // cargador de dibujos de mentira: anota qué está cargado
   const cargados = new Set(), U = gdjs.abeja.ui;
   const im = { loadResource: (n) => { cargados.add(n); return Promise.resolve(); }, unloadResource: (r) => cargados.delete(r.name), getPIXITexture: (n) => ({ n }) };
