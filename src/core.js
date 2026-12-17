@@ -1388,7 +1388,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Profundidad (pedido de Agustin): ganar una pelea o picar una mena baja 1 capa; huir sube 1 a 5 capas; el oso baja 2 a 5
   // de golpe (tabla Capas de la hoja Mina). A más capa, más premios: +minaPorCapa por capa (Agustin: 1 %), y cada
   // minaCapasRareza capas los compañeros y habilidades salen 1 rareza mejor, hasta la rareza tope de la hoja Mina.
-  // Supuestos míos: la profundidad vuelve a la capa 1 cada día (se guarda la más honda); 1 rareza cada 5 capas.
+  // Supuestos míos: la capa nunca se reinicia (Agustin, 17-dic; se guarda la más honda); 1 rareza cada 5 capas.
   const MINA = B.mina || [];
   const minaOpcion = function (codigo) { return MINA.filter(function (o) { return o.codigo === codigo; })[0]; };
   j.minaOpcion = minaOpcion;
