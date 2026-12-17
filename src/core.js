@@ -1426,7 +1426,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   j.minaTerminada = function () { const m = j.mina(); return m.picos <= 0 || m.vida <= 1e-9; };
   // oro de una opción: tantas oleadas de bichos de la etapa actual (con el oro extra de la tecnología)
-  j.minaMult = function (capa) { return 1 + (P.minaPorCapa || 0) * (Math.max(1, capa || j.mina().capa) - 1); }; // premios según la profundidad
+  j.minaMult = function (capa) { return 1 + (P.minaPorCapa || 0) * (Math.min(Math.max(1, capa || j.mina().capa), P.minaCapaTope || Infinity) - 1); }; // hasta la capa tope (Agustin: 300) // premios según la profundidad
   j.minaOro = function (o, capa) { return Math.round((o.oro || 0) * j.datosOla(Math.max(1, g.etapa), 1).oro * (1 + (j.bonosTecnologia().oroExtra || 0)) * j.minaMult(capa)); };
   j.minaAmbar = function (o, capa) { return Math.round((o.ambar || 0) * (1 + (j.bonosTecnologia().ambarExtra || 0)) * j.minaMult(capa)); };
   j.minaColmenas = function (o, capa) { return Math.round((o.colmenas || 0) * j.minaMult(capa)); };

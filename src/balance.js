@@ -75,6 +75,7 @@ gdjs.abeja.BALANCE = {
     minaVidaMinutos: 120,  // Agustin: 25 % de vida cada 2 horas
     minaVidaRecarga: 0.25,  // 0.25 = 25 %
     minaPicoMinutos: 30,  // Agustin: 1 pico cada 30 minutos
+    minaCapaTope: 300,  // Agustin: desde esta capa el premio extra no crece más
     minaPorCapa: 0.01,  // 0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas
     minaCapasRareza: 5,  // compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)

@@ -513,6 +513,7 @@ for (let c = 1; c < B.clases.length; c++) {
   m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
   check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
   { // profundidad
+    check(Math.abs(e.minaMult(5000) - (1 + P.minaPorCapa * (P.minaCapaTope - 1))) < 1e-9 && e.minaMult(5000) === e.minaMult(P.minaCapaTope), "el premio extra se frena en la capa " + P.minaCapaTope + " (+" + Math.round((e.minaMult(5000) - 1) * 100) + " %)");
     m.capa = 7; e.hoy = () => "otro día"; e.mina(); check(m.capa === 7, "la capa no se reinicia: al otro día sigue en la 7"); m.capa = 1;
     const r1 = cobrar("mena"); check(m.capa === 2 && r1.bajo === 1, "picar una mena baja 1 capa");
     const amb1 = r1.ambar; m.capa = 11; const r11 = cobrar("mena");

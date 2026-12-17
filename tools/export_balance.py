@@ -88,6 +88,7 @@ PARAMS = [
     ("Minutos para recargar vida en la mina", "minaVidaMinutos", "Agustin: 25 % de vida cada 2 horas"),
     ("Vida que se recarga en la mina", "minaVidaRecarga", "0.25 = 25 %"),
     ("Minutos para recargar 1 pico en la mina", "minaPicoMinutos", "Agustin: 1 pico cada 30 minutos"),
+    ("Capa tope de los premios extra de la mina", "minaCapaTope", "Agustin: desde esta capa el premio extra no crece más"),
     ("Premios extra por profundidad de la mina", "minaPorCapa", "0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas"),
     ("Capas para subir 1 rareza en la mina", "minaCapasRareza", "compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope"),
     ("Intentos por día del jefe infinito", "jefeInfIntentos", "Escarabajo Infinito (como las Bestias de Lava de LoM)"),
