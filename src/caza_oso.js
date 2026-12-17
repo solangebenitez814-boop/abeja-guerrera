@@ -77,7 +77,7 @@ const PANEL = { y: 820, escY: 460 / 578, cx: 240,                     // panel d
   casilla: { x: 250, y: 1004, tam: 74 } };                             // casillero del premio
 // ventana de premios como la de LoM: cinta roja (cinta_titulo.png 1160x220), destello dorado atrás (destello_premio.png 512x512, si existe),
 // el casillero del premio en el medio y brillitos (brillo_miel.png) que titilan: [x, y, tamaño]
-const PREMIO = { cintaY: 230, cinta: 0.56, cx: 360, cy: 540, destelloY: 300, destello: 680, casilla: 140, textoY: 400, cerrarY: 960,
+const PREMIO = { cintaY: 230, cinta: 0.56, cx: 360, cy: 470, destelloY: 300, destello: 680, casilla: 140, textoY: 400, cerrarY: 960,
   brillos: [[150, 220, 46], [580, 210, 40], [250, 420, 30], [500, 430, 34], [120, 380, 26], [610, 370, 28]] };
 const PISO = 712, OSO_X = 360, OSO_ESC = 0.62;                        // el oso: cuadros de 520 px (lienzo 1,3x de 400)
 const FONDO_ANCHO = 1398 * 820 / 702, VEL_FONDO = 150;                // fondo de la granja (fondo_mapa_07), se corre: el oso escapa
