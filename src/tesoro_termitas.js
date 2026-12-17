@@ -60,7 +60,7 @@ const ABEJA_X = 40;
 const FONDO_ESC = 820 / 702;                                         // fondos de pelea fondo_mapa_NN.jpg (702 de alto)
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
-const JEFE_FPS = 14, PEGA_CUADRO = 4;                                 // cuadros por segundo del jefe; en qué cuadro del golpe entra el daño
+const JEFE_FPS = 14, PEGA_CUADRO = 4, CAMINA_FPS = 20, CAMINA_FPS_ABEJA = 18; // al caminar, pasos más rápidos (pedido de Agustin: "se arrastran")                                 // cuadros por segundo del jefe; en qué cuadro del golpe entra el daño
 const VUELAN = { j09: 1 };                                            // los que vuelan aletean siempre
 
 // ---------- Toques ----------
@@ -199,7 +199,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
     if (cu) {
       let tipo = "golpe", n = 0;
       if (E.golpeJefe >= 0 && cu.golpe) n = Math.min(cu.golpe - 1, Math.floor(E.golpeJefe * JEFE_FPS));
-      else if (cu.caminar && (camina || VUELAN[nj])) { tipo = "caminar"; n = Math.floor((estado.tiempo || 0) * JEFE_FPS) % cu.caminar; }
+      else if (cu.caminar && (camina || VUELAN[nj])) { tipo = "caminar"; n = Math.floor((E.t || 0) * CAMINA_FPS) % cu.caminar; }
       U.ponerDibujo(runtimeScene, jefe, U.nombreCuadroBicho(nj, tipo, n), "v520"); jefe.__anim = "v520"; lado = 520;
     } else if (!tieneDibujo) animar(jefe, nj);
     const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
@@ -221,7 +221,7 @@ if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
     const cuadro = GOLPE[Math.min(GOLPE.length - 1, Math.floor((E.fase === "pelea" ? E.ciclo : 0) * FPS))];
     let ok = !!U.cuadrosSkin(runtimeScene, skin) && animar(abeja, "v"), alto = 224; // solo la skin en uso queda cargada
     if (ok) { // camina hacia el jefe que llega; después le pega
-      if (camina && nCam) U.ponerCuadro(runtimeScene, abeja, skin, "caminar", Math.floor((estado.tiempo || 0) * FPS) % nCam);
+      if (camina && nCam) U.ponerCuadro(runtimeScene, abeja, skin, "caminar", Math.floor((E.t || 0) * CAMINA_FPS_ABEJA) % nCam);
       else U.ponerCuadro(runtimeScene, abeja, skin, "golpe", cuadro);
     }
     if (!ok) {
