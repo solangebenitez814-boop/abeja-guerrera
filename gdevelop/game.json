@@ -29105,6 +29105,14 @@
         "userAdded": true
       },
       {
+        "file": "arte/zona_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/zona_02.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/zona_03.png",
         "kind": "image",
         "metadata": "",
@@ -185531,6 +185539,21 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprPueZona2",
+          "persistentUuid": "82f66d47-d1de-5144-98fa-227f9317bddc",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprPueZona3",
           "persistentUuid": "1e859b96-8e6b-5fc0-9908-736348a076a0",
           "width": 0,
@@ -186130,6 +186153,49 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/fondo_pueblo.jpg",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprPueZona2",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "arte",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/zona_02.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -186853,6 +186919,9 @@
           },
           {
             "objectName": "SprFondoPueblo"
+          },
+          {
+            "objectName": "SprPueZona2"
           },
           {
             "objectName": "SprPueZona3"
