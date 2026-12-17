@@ -63,7 +63,8 @@ const CUADROS = { soldado: "jsol", rey: "jrey", oso: "joso" };       // cuadros 
 const FONDO_ESC = 820 / 702;                                         // fondo_termitero.jpg (1638x702)
 const TIRO_CLASE = { mago: "esfera", mago_luz: "sol", mago_oscuridad: "luna", arquero: "flecha", arquero_luz: "flecha_dorada", arquero_oscuridad: "virote" };
 const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.22; // cuadros del golpe de la abeja (como la pelea)
-const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 3; // el rival pega 3 veces (cada una, un tercio de lo que quita)
+const RIVAL_FPS = 14, PEGA_CUADRO = 4, CADA_GOLPE = 1.4, GOLPES_RIVAL = 1; // el rival pega 1 vez (lo que quita la hoja)
+const GOLPES_ABEJA = 2, PRIMER_GOLPE_RIVAL = 0.5;                    // pedido de Agustin: las peleas duran 2 golpes de la abeja
 const CUEVA_FPS = 20, CUEVA_ESC = 0.88;                              // la cueva que se abre: cuadros por segundo y tamaño (dibujo de 461 x 353)
 const CUEVA_ABRE = ((A.CUADROS_BICHOS || {}).cueva || {}).abre || 0;  // cuántos cuadros tiene la animación (0 = sin dibujo)
 const ENTRA = 0.8, APARECE = CUEVA_ABRE ? CUEVA_ABRE / CUEVA_FPS : 0.7, JACKPOT_SEG = 2.2; // segundos que tarda en entrar el rival / en abrirse la cueva / el cartel ¡JACKPOT! del oso
@@ -79,9 +80,11 @@ if (E.fase === "elegir" && m.elegida >= 0) E.fase = "aparece";          // se sa
 const opcion = function () { return m.elegida >= 0 ? j.minaOpcion(m.cuevas[m.elegida]) : null; };
 const empezarAccion = function () {
   const o = opcion(), mena = o.codigo === "mena";
-  const v = mena ? Math.max(1, Math.round(j.stats.dps * (1 + (j.stats.danoJefe || 0)) * o.segundos)) : j.minaVidaRival(o); // la mena se pica solo con la abeja
+  // la mena se pica solo con la abeja; con los rivales la vida alcanza para 2 golpes de la abeja (el 2.º siempre lo termina)
+  const largo = Math.max(GOLPE.length / FPS, 1 / Math.max(0.1, (j.stats && j.stats.velocidad) || 1));
+  const v = mena ? Math.max(1, Math.round(j.stats.dps * (1 + (j.stats.danoJefe || 0)) * o.segundos)) : Math.max(1, Math.round(j.stats.dps * (1 + (j.stats.danoJefe || 0)) * largo * GOLPES_ABEJA));
   Object.assign(E, { fase: "accion", t: 0, extras: null, ciclo: 0, tiro: null, tiroSalio: false, numeros: [], sacudida: 0, sacudidaAbeja: 0,
-    vida: v, vidaMax: v, entra: 0, golpeRival: -1, timerRival: 0, golpes: 0, perdida: 0, muere: 0 });
+    vida: v, vidaMax: v, entra: 0, golpeRival: -1, timerRival: CADA_GOLPE - PRIMER_GOLPE_RIVAL, golpes: 0, golpesAbeja: 0, perdida: 0, muere: 0 });
 };
 const avisar = function (s) { E.aviso = s; E.timerAviso = 0; };
 
@@ -110,7 +113,7 @@ const numero = function (texto, x, y, color) {
 E.t = (E.t || 0) + dt;
 if (E.fase === "aparece" && E.t >= APARECE) { // antes de pelear: Pelear o Huir; el oso es ¡JACKPOT! y va directo
   empezarAccion(); const c = opcion().codigo;
-  if (c === "oso") { E.fase = "jackpot"; E.t = 0; } else if (c !== "mena") E.fase = "decidir";
+  if (c === "oso") { E.fase = "jackpot"; E.t = 0; } else E.fase = "decidir"; // la mena también pregunta: Picar o Huir (pedido de Agustin)
 }
 if ((E.fase === "decidir" || E.fase === "jackpot") && E.entra < ENTRA) E.entra += dt;
 if (E.fase === "jackpot" && E.t >= JACKPOT_SEG) { E.fase = "accion"; E.t = 0; E.ciclo = 0; }
@@ -130,6 +133,8 @@ if (E.fase === "accion") {
       if (E.muere <= 0) {
         const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
+        E.golpesAbeja = (E.golpesAbeja || 0) + 1;
+        if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo
         numero((gp.critico ? "Crítico " : "") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
       }
     }
@@ -337,9 +342,10 @@ if (E.fase === "decidir") {
   const partes = []; if (o.oro) partes.push("oro"); if (o.ambar) partes.push("ámbar"); if (o.colmenas) partes.push("colmenas"); if (o.companeros) partes.push("compañero"); if (o.habilidades) partes.push("habilidad");
   RA(0, 820, 720, 1280, "20;12;8", 235);
   const td = obj("TxtMinaDecidir"); U.mostrar(td, true);
-  U.centrarEn(td, "¡Apareció el " + o.nombre + "!\nSi peleás, siempre ganás: da " + partes.join(", ") + ".\n" + costo + ". Si huís no perdés vida,\npero subís de 1 a 5 capas.", 360, 940);
+  U.centrarEn(td, o.codigo === "mena" ? "¡Una mena de ámbar!\nSi la picás da " + partes.join(", ") + " y gastás " + (o.picos || 1) + " pico.\nSi huís no gastás pico,\npero subís de 1 a 5 capas."
+    : "¡Apareció el " + o.nombre + "!\nSi peleás, siempre ganás: da " + partes.join(", ") + ".\n" + costo + ". Si huís no perdés vida,\npero subís de 1 a 5 capas.", 360, 940);
   const bs = todos("SprMinaBoton"), ts = todos("TxtMinaBoton");
-  [["pelear", "Pelear", "verde"], ["huir", "Huir", "rojo"]].forEach(function (d, i) {
+  [["pelear", o.codigo === "mena" ? "Picar" : "Pelear", "verde"], ["huir", "Huir", "rojo"]].forEach(function (d, i) {
     const b = BOTONES[d[0]], s = bs[i];
     if (s && animar(s, d[2])) ubicar(s, b.x1 - 10, b.y1 - 14, (b.x2 - b.x1 + 20) / 320);
     else { RA(b.x1, b.y1, b.x2, b.y2, d[2] === "verde" ? "40;120;40" : "120;30;25"); RA(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, d[2] === "verde" ? "90;190;70" : "210;60;45"); }
