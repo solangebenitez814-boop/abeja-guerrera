@@ -12,6 +12,22 @@ gdjs.abeja.ui = {
   ],
   // Colores de las 8 rarezas de compañeros y habilidades
   COLORES_GACHA: ["190;190;190", "90;166;255", "166;102;255", "255;153;38", "255;90;90", "217;38;38", "255;217;26", "51;255;242"],
+  // Rareza de cada premio (índice en COLORES_GACHA), para el color de fondo de su casillero (pedido de Agustin: no todos del mismo color).
+  // Supuesto mío: oro Bien (azul), colmenas Excelente (violeta, como la lámpara de LoM), diamantes Mítico (naranja),
+  // tickets Misterioso (rojo claro), ámbar Ancestral (rojo).
+  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5 },
+  // Casillero de premio con el color de su rareza: borde oscuro, borde claro, fondo, brillo arriba (como los de LoM)
+  casilleroPremio: function (p, tipo, x, y, tam) {
+    const U = gdjs.abeja.ui, c = (U.COLORES_GACHA[U.RAREZA_PREMIO[tipo] === undefined ? 0 : U.RAREZA_PREMIO[tipo]]).split(";").map(Number);
+    const mezcla = function (k, a) { return c.map(function (v) { return Math.round(v * (1 - a) + k * a); }).join(";"); };
+    const rr = function (x1, y1, x2, y2, rad, col, op) { if (!p) return; p.setFillColor(col); p.setFillOpacity(op === undefined ? 255 : op); if (p.drawRoundedRectangle) p.drawRoundedRectangle(x1, y1, x2, y2, rad); else p.drawRectangle(x1, y1, x2, y2); };
+    const b = Math.max(2, tam * 0.04);
+    rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, mezcla(0, 0.6));
+    rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, mezcla(255, 0.45));
+    rr(x, y, x + tam, y + tam, tam * 0.07, mezcla(0, 0.22));
+    rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, mezcla(255, 0.1), 200);
+    rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45);
+  },
 
   // La partida es una sola para todas las pantallas
   estado: function () {

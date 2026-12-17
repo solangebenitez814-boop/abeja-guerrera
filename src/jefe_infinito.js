@@ -143,8 +143,7 @@ const iconosRes = todos("SprJIResPremio"), cantsRes = todos("TxtJIResCant");
 const filaPremios = function (pr, x0, y0, paso, tam, sprites, textos, p) {
   PREMIOS.forEach(function (d, i) {
     const x = x0 + i * paso, cuanto = pr[d[0]] || 0;
-    U.rect(p, x, y0, x + tam, y0 + tam, "120;80;30"); U.rect(p, x + 3, y0 + 3, x + tam - 3, y0 + tam - 3, d[1]);
-    U.rect(p, x + 3, y0 + tam * 0.55, x + tam - 3, y0 + tam - 3, "0;0;0", 40);
+    U.casilleroPremio(p, d[0], x + 3, y0 + 3, tam - 6); // color de la rareza del premio
     const s = sprites[i];
     if (s && animar(s, d[0])) ubicar(s, x + tam * 0.12, y0 + tam * 0.08, tam * 0.76 / (TAM_ICONO[d[0]] || 128));
     else { circulo(p, x + tam / 2, y0 + tam * 0.42, tam * 0.26, "150;80;20"); circulo(p, x + tam / 2, y0 + tam * 0.42, tam * 0.21, "255;180;60"); circulo(p, x + tam * 0.43, y0 + tam * 0.36, tam * 0.07, "255;235;170"); } // ámbar (provisorio)
@@ -261,7 +260,7 @@ if (!peleando) {
     if (rx) { rx.setX(120); rx.setY(370); }
     const rs = obj("TxtJIResSub"); U.mostrar(rs, !r.sinIntento); U.centrarEn(rs, "Enhorabuena por conseguir", 360, 560);
     if (!r.sinIntento) {
-      // casilleros violetas (como los de la lámpara de LoM) que van apareciendo de a uno, con un saltito y un destello
+      // casilleros con el color de la rareza de cada premio que van apareciendo de a uno, con un saltito y un destello
       const lista = premiosVer(r.premios), tam = 130, sep = 24, cols = 3;
       const rr = function (x1, y1, x2, y2, rad, c, op) { arriba.setFillColor(c); arriba.setFillOpacity(op === undefined ? 255 : op); if (arriba.drawRoundedRectangle) arriba.drawRoundedRectangle(x1, y1, x2, y2, rad); else arriba.drawRectangle(x1, y1, x2, y2); };
       lista.forEach(function (d, i) {
@@ -270,18 +269,14 @@ if (!peleando) {
         const cx = 360 + ((i % cols) - (enFila - 1) / 2) * (tam + sep), cy = 600 + tam / 2 + fila * (tam + sep);
         const u = Math.min(1, (T - t0) / REVELA.pop), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tt = Math.max(4, tam * k);
         const x = cx - tt / 2, y = cy - tt / 2, b = Math.max(2, tt * 0.04);
-        rr(x - b - 2, y - b - 2, x + tt + b + 2, y + tt + b + 2, tt * 0.1, "70;30;100");
-        rr(x - b, y - b, x + tt + b, y + tt + b, tt * 0.09, "205;150;245");
-        rr(x, y, x + tt, y + tt, tt * 0.07, "130;70;185");
-        rr(x, y, x + tt, y + tt * 0.55, tt * 0.07, "160;100;215", 200);
-        rr(x + tt * 0.08, y + tt * 0.06, x + tt * 0.92, y + tt * 0.2, tt * 0.06, "255;255;255", 45);
+        U.casilleroPremio(arriba, d[0], x, y, tt); // color de la rareza del premio
         const s = iconosRes[i];
         if (s && animar(s, d[0])) ubicar(s, x + tt * 0.12, y + tt * 0.1, tt * 0.76 / (TAM_ICONO[d[0]] || 128));
         else { const ax = x + tt / 2, ay = y + tt * 0.45; circulo(arriba, ax, ay, tt * 0.26, "150;80;20"); circulo(arriba, ax, ay, tt * 0.21, "255;180;60"); circulo(arriba, ax - tt * 0.07, ay - tt * 0.06, tt * 0.07, "255;235;170"); } // ámbar (sin dibujo todavía)
         const tx = cantsRes[i];
         if (tx && u >= 1) { U.mostrar(tx, true); U.texto(tx, f(r.premios[d[0]])); const a = tx.getAABB(); tx.setX(Math.round(x + tt - 8 - (a.max[0] - a.min[0]))); tx.setY(Math.round(y + tt - 6 - (a.max[1] - a.min[1]))); }
         const fl = (T - t0) / REVELA.destello; // destello violeta al aparecer
-        if (fl < 1) rr(x - 14, y - 14, x + tt + 14, y + tt + 14, tt * 0.14, "235;190;255", Math.round(200 * (1 - fl)));
+        if (fl < 1) rr(x - 14, y - 14, x + tt + 14, y + tt + 14, tt * 0.14, "255;255;255", Math.round(190 * (1 - fl)));
       });
     }
     const rcz = obj("TxtJIResCerrar"); U.mostrar(rcz, T >= tiempoPremios()); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 960);
