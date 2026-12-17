@@ -80,6 +80,7 @@ src/*.js + gdevelop/arte/ ──tools/build_project.py──► gdevelop/game.js
 - `src/balance.js`: todos los números del juego. **Generado** desde la planilla; no editarlo a mano.
 - `src/core.js`: la lógica (pelea, colmena, ítems, niveles, gacha). No dibuja nada. `gdjs.abeja.crearJuego(B, guardado, azar)` devuelve el objeto `j`.
 - `src/comun.js`: partida compartida (`gdjs.abeja.estado`), guardado en localStorage, toques, textos y dibujos (`gdjs.abeja.ui`).
+- `src/pelea_extras.js`: habilidades (con el mismo AUTO), poder y compañeros en las peleas especiales (Caza del Oso, Tesoro de las Termitas, Escarabajo Infinito): fila abajo de la pelea y cada uno pega aparte; ahí la abeja pega solo con su daño (`peleaExtras.golpeAbeja`). Toda pelea especial nueva tiene que usarlo (pedido de ella).
 - `src/pantalla.js` y los demás: una escena cada uno. Cada archivo se mete en un bloque de JavaScript de su escena.
 - La UI es: objetos Text + 2 ShapePainter (`Dibujo` y `DibujoArriba`) + Sprites con una animación por imagen. Los toques se detectan por rectángulos (zonas en px fijas definidas en constantes al principio de cada archivo).
 - `tools/build_project.py` suma como recurso **toda imagen** de `gdevelop/arte/` (subcarpetas incluidas) y arma los Sprites según los nombres de archivo. Si agregás un objeto nuevo, también va en `build_project.py` (y si es un texto sobre un dibujo, en `CON_BORDE` para que tenga borde negro).
