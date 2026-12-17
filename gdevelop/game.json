@@ -29121,6 +29121,70 @@
         "userAdded": true
       },
       {
+        "file": "arte/mina_jackpot_ambar_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_ambar_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_ambar_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_ambar_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_cartel.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_cartel.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_colmena.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_colmena.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_estrella.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_estrella.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_moneda.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_moneda.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_moneda_canto.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_moneda_canto.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/mina_jackpot_rayos.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/mina_jackpot_rayos.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/mina_mena.png",
         "kind": "image",
         "metadata": "",
@@ -197083,6 +197147,216 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprMinaJackpotRayos",
+          "persistentUuid": "891c9b42-104a-5c1d-9d84-db3972be855f",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 51,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "07582b49-a8b4-5a27-abcd-0f1d5e62f84b",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "66149891-41e7-534e-8427-b169e96ebb3a",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "a66c8e64-57fc-54b0-a5ab-60ec70f89802",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "bee148aa-75e5-5ebb-bf02-dfcdfc3bf4a9",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "f9befea5-4946-5d65-8a58-6062eebcd826",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "681bec29-2a0c-5bd3-b9f9-df73b4a9ceb3",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "578cde8b-8f82-55bc-8dbb-65316258cad5",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "27b40fd9-1869-50dd-923e-5ea9188cdb42",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "ad94b210-ade5-5137-bfb9-cb8a063d4338",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "fd418c48-e7ec-5ae1-a01b-49e2d153ecd9",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "971a4a98-e3ae-5d13-8a85-1bf3a4d9af13",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotPremio",
+          "persistentUuid": "14832555-e281-5e11-a861-4250e03c5532",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 54,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprMinaJackpotCartel",
+          "persistentUuid": "82bd76f5-40ad-5e06-92a9-255d372e1e1d",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 53,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMinaBoton",
           "persistentUuid": "8b7f0141-e788-55a6-8eee-fa6e18c2d4ac",
           "width": 0,
@@ -201207,6 +201481,285 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/mina_vida.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMinaJackpotRayos",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "rayos",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_rayos.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMinaJackpotPremio",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "jp_moneda",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_moneda.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "jp_moneda_canto",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_moneda_canto.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "jp_ambar_a",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_ambar_a.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "jp_ambar_b",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_ambar_b.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "jp_colmena",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_colmena.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "jp_estrella",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_estrella.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprMinaJackpotCartel",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "cartel",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/mina_jackpot_cartel.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -210281,6 +210834,15 @@
             "objectName": "SprMinaVida"
           },
           {
+            "objectName": "SprMinaJackpotRayos"
+          },
+          {
+            "objectName": "SprMinaJackpotPremio"
+          },
+          {
+            "objectName": "SprMinaJackpotCartel"
+          },
+          {
             "objectName": "SprMinaBoton"
           },
           {
@@ -213742,7 +214304,7 @@
             "// ---------- Todo lo que se prende y se apaga ----------",
             "A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestra lo que va",
             "[\"SprMinaAbeja\", \"SprMinaRival\", \"SprMinaTiro\", \"SprMinaCueva\", \"SprMinaMena\", \"SprMinaPicoGolpe\", \"SprMinaDinamita\", \"SprMinaExplosion\", \"TxtMinaDinamitas\", \"SprMinaFlecha\", \"SprMinaCinta\", \"SprMinaPremio\", \"SprMinaLista\",",
-            "  \"TxtMinaCueva\", \"TxtMinaMsg\", \"TxtMinaDano\", \"TxtMinaResTitulo\", \"TxtMinaResTexto\", \"TxtMinaResCant\", \"TxtMinaResCerrar\", \"TxtMinaAviso\", \"SprMinaBoton\", \"TxtMinaBoton\", \"TxtMinaDecidir\", \"TxtMinaJackpot\"]",
+            "  \"TxtMinaCueva\", \"TxtMinaMsg\", \"TxtMinaDano\", \"TxtMinaResTitulo\", \"TxtMinaResTexto\", \"TxtMinaResCant\", \"TxtMinaResCerrar\", \"TxtMinaAviso\", \"SprMinaBoton\", \"TxtMinaBoton\", \"TxtMinaDecidir\", \"TxtMinaJackpot\", \"SprMinaJackpotRayos\", \"SprMinaJackpotCartel\", \"SprMinaJackpotPremio\"]",
             "  .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });",
             "",
             "// =====================================================================",
@@ -213963,21 +214525,47 @@
             "  });",
             "}",
             "",
-            "// ---------- ¡JACKPOT! (salió el Oso Mielero): destello dorado, rayos y letras que laten ----------",
+            "// ---------- ¡JACKPOT! (salió el Oso Mielero): destello, rayos que giran, cartel que late y premios que saltan ----------",
+            "// Arte de Agustin (17-dic), en partes para moverlas: mina_jackpot_rayos.png, mina_jackpot_cartel.png y 6 premios (mina_jackpot_<moneda|moneda_canto|ambar_a|ambar_b|colmena|estrella>.png)",
             "if (E.fase === \"jackpot\") {",
-            "  const t = E.t, entra = Math.min(1, t / 0.25), late = 1 + Math.sin(t * 14) * 0.06 * entra;",
+            "  const t = E.t, entra = Math.min(1, t / 0.25), late = 1 + Math.sin(t * 14) * 0.04 * entra;",
             "  if (t < 0.35) RA(0, 0, 720, 1280, \"255;240;180\", Math.round(220 * (1 - t / 0.35)));       // destello",
             "  RA(0, 0, 720, 1280, \"0;0;0\", 110);",
             "  const cx = 360, cy = 430;",
-            "  for (let k = 0; k < 16; k++) { // rayos que giran",
-            "    const a = k * Math.PI / 8 + t * 1.2, w = 18;",
-            "    for (let r = 60; r < 420; r += 22) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; RA(x - w / 2, y - w / 2, x + w / 2, y + w / 2, k % 2 ? \"255;210;60\" : \"255;160;40\", Math.round(120 * entra * (1 - r / 460))); }",
+            "  const ray = obj(\"SprMinaJackpotRayos\"), cartel = obj(\"SprMinaJackpotCartel\");",
+            "  if (ray && animar(ray, \"rayos\")) { // los rayos crecen y giran detrás del cartel",
+            "    const e = (0.3 + 1.3 * Math.min(1, t / 0.35)) * (1 + Math.sin(t * 5) * 0.03), lado = 512 * e;",
+            "    ubicar(ray, cx - lado / 2, cy - lado / 2, e); if (ray.setAngle) ray.setAngle(t * 35); if (ray.setOpacity) ray.setOpacity(Math.round(235 * entra));",
+            "  } else {",
+            "    for (let k = 0; k < 16; k++) { // rayos con código (si falta el dibujo)",
+            "      const a = k * Math.PI / 8 + t * 1.2, w = 18;",
+            "      for (let r = 60; r < 420; r += 22) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; RA(x - w / 2, y - w / 2, x + w / 2, y + w / 2, k % 2 ? \"255;210;60\" : \"255;160;40\", Math.round(120 * entra * (1 - r / 460))); }",
+            "    }",
+            "    circulo(arriba, cx, cy, 150 * entra, \"255;200;60\", 90); circulo(arriba, cx, cy, 100 * entra, \"255;240;170\", 110);",
             "  }",
-            "  circulo(arriba, cx, cy, 150 * entra, \"255;200;60\", 90); circulo(arriba, cx, cy, 100 * entra, \"255;240;170\", 110);",
-            "  const tj = obj(\"TxtMinaJackpot\"); U.mostrar(tj, true);",
-            "  if (tj && tj.setCharacterSize) tj.setCharacterSize(Math.round(96 * (0.4 + 0.6 * entra) * late));",
-            "  U.centrarEn(tj, \"¡JACKPOT!\", cx, cy - 20);",
-            "  const td = obj(\"TxtMinaDecidir\"); U.mostrar(td, t > 0.4); U.centrarEn(td, \"¡Salió el Oso Mielero!\\nAtrapalo antes de que se escape\", cx, cy + 90);",
+            "  // premios que saltan desde el centro (las monedas giran: de frente y de canto)",
+            "  const PJ = [\"moneda\", \"ambar_a\", \"colmena\", \"moneda\", \"estrella\", \"ambar_b\", \"moneda\", \"ambar_a\", \"colmena\", \"moneda\", \"estrella\", \"ambar_b\"];",
+            "  todos(\"SprMinaJackpotPremio\").forEach(function (sp, k) {",
+            "    const t0 = 0.12 + k * 0.1, tt0 = t - t0; if (tt0 < 0 || k >= PJ.length) return; const tt = tt0 % 1.15; // fuente: cada uno vuelve a saltar",
+            "    let n = PJ[k]; const gira = n === \"moneda\" && Math.floor(tt / 0.09 + k) % 2 === 1; if (gira) n = \"moneda_canto\";",
+            "    if (!animar(sp, \"jp_\" + n)) return;",
+            "    const a = -Math.PI / 2 + (k % 2 ? 1 : -1) * (0.35 + (k * 37 % 6) * 0.11), v = 560 + (k * 53 % 5) * 50;",
+            "    const x = cx + Math.cos(a) * v * tt, y = cy + 40 + Math.sin(a) * v * tt + 1000 * tt * tt;",
+            "    const esc = 0.42 + (k % 3) * 0.06; ubicar(sp, x - 80 * esc, y - 80 * esc, esc);",
+            "    if (sp.setAngle) sp.setAngle(n.indexOf(\"moneda\") === 0 ? 0 : (k % 2 ? 1 : -1) * tt * 220);",
+            "  });",
+            "  // el cartel: entra de golpe con rebote y late",
+            "  const tj = obj(\"TxtMinaJackpot\");",
+            "  if (cartel && animar(cartel, \"cartel\")) {",
+            "    const u = Math.min(1, t / 0.3), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1;",
+            "    const e = 0.72 * Math.max(0.05, k) * late;",
+            "    ubicar(cartel, cx - 450 * e, cy - 20 - 198 * e, e);",
+            "  } else {",
+            "    U.mostrar(tj, true);",
+            "    if (tj && tj.setCharacterSize) tj.setCharacterSize(Math.round(96 * (0.4 + 0.6 * entra) * late));",
+            "    U.centrarEn(tj, \"¡JACKPOT!\", cx, cy - 20);",
+            "  }",
+            "  const td = obj(\"TxtMinaDecidir\"); U.mostrar(td, t > 0.4); U.centrarEn(td, \"¡Salió el Oso Mielero!\\nAtrapalo antes de que se escape\", cx, cy + (cartel && cartel.__anim === \"cartel\" ? 190 : 90));",
             "}",
             "",
             "// barra de vida del rival (como la de los jefes de las mazmorras)",

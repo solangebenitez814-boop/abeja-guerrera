@@ -901,6 +901,10 @@ def main():
                  ("SprMinaExplosion", [("v", "animacion/cuadro_vacio_explosion.png")], *fuera, 8),  # cuadros animacion/bichos/explosion_golpe_N
                  ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
                  ("SprMinaVida", [("vida", "mina_vida.png")] if existe_m("mina_vida.png") else [("v", CUADRO_VACIO)], *fuera, 5),  # la abejita de la vida (dibujo de Agustin)
+                 # ¡JACKPOT! en partes (dibujos de Agustin): rayos que giran, cartel que late y premios que saltan
+                 ("SprMinaJackpotRayos", [("rayos", "mina_jackpot_rayos.png")] if existe_m("mina_jackpot_rayos.png") else [("v", CUADRO_VACIO)], *fuera, 51),
+                 ("SprMinaJackpotPremio", [("jp_" + n, "mina_jackpot_%s.png" % n) for n in ("moneda", "moneda_canto", "ambar_a", "ambar_b", "colmena", "estrella") if existe_m("mina_jackpot_%s.png" % n)] or [("v", CUADRO_VACIO)], *fuera, 54, 12),
+                 ("SprMinaJackpotCartel", [("cartel", "mina_jackpot_cartel.png")] if existe_m("mina_jackpot_cartel.png") else [("v", CUADRO_VACIO)], *fuera, 53),
                  ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
                  ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprMinaPremio", premios_mina + iconos_items_mina, *fuera, 56, 6)])
