@@ -11,10 +11,10 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 2927.87662555199) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 1195 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 4391.81493832798) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 1195 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 7103 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(Math.abs(w101.hp - 1920) < 1e-6 && w101.mapa === "Medio" && w101.oro === 700 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 26722562023850.5 - 1) < 1e-9 && w1000.oro === 559795501 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(Math.abs(w101.hp - 2880) < 1e-6 && w101.mapa === "Medio" && w101.oro === 700 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 40083843035775.8 - 1) < 1e-9 && w1000.oro === 559795501 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
 check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
@@ -535,6 +535,10 @@ for (let c = 1; c < B.clases.length; c++) {
   check(e.bonosTecnologia().oroExtra > 0.49 && e.bonosTecnologia().velCompaneros > 0.44 && e.bonosTecnologia().danoHab === 0.5, "en línea +50 % oro, compañeros +45 % vel., habilidades +50 % daño");
   const e2 = gdjs.abeja.crearJuego(B, JSON.parse(JSON.stringify(g)), semilla(5));
   check(e2.nivelTec(t(1)) === 1 && e2.nivelTec(t(30)) === 40 && Math.abs(e2.stats.hp / e.stats.hp - 1) < 1e-9 && e2.mina().ambar === m.ambar, "se guarda y se carga");
+  const e3 = gdjs.abeja.crearJuego(B, null, semilla(6)), hs = (x) => e3.tiempoTec(x) * e3.velInvestigacion() / 3600;
+  e3.tec().niveles[t(30).n] = 10; e3.tec().niveles[t(35).n] = 2; e3.tec().niveles[t(37).n] = 18;
+  check(e3.costoTec(t(30)) === 93260 && Math.abs(hs(t(30)) - 66.25) < 0.01, "como LoM: Coraza nivel 10 → 93.260 ámbar y 66:15 h");
+  check(Math.abs(hs(t(35)) - 134.5) < 0.2 && Math.abs(hs(t(37)) - 293.5) < 0.3, "como LoM: 134:30 h (nivel 2) y 293:30 h (nivel 18)");
 }
 { // Jefe infinito: Escarabajo Titán (como las Bestias de Lava de LoM)
   console.log("Jefe infinito:");
@@ -553,6 +557,8 @@ for (let c = 1; c < B.clases.length; c++) {
   const dano = v12 + e.jefeInfVida(3) * 0.5, r = e.jefeInfTerminar(dano), pr = e.jefeInfPremios(3);
   check(r.nivel === 3 && x.intentos === P.jefeInfIntentos - 1 && x.mejorDano === Math.round(dano) && x.mejorNivel === 3, "terminar: gasta 1 intento y guarda el récord (Nv. 3)");
   check(g.oro - antes.oro === pr.oro && g.diamantes - antes.d === pr.diamantes && g.taps - antes.t === pr.colmenas && g.tickets.companeros - antes.tc === pr.ticketsCompanero && e.mina().ambar - antes.am === pr.ambar, "da oro, diamantes, colmenas, tickets y ámbar");
+  check(r.items.length === pr.companeros + pr.habilidades && pr.companeros > 0 && r.items.every((it) => e.tiene(it.tipo, it.k)) && r.items.some((it) => it.tipo === "habilidades"), "también da compañeros y habilidades al azar (" + r.items.length + ")");
+  check(r.items.every((it) => it.rareza <= P.jefeInfRarezaMax - 1), "sin las últimas rarezas (hasta la rareza " + P.jefeInfRarezaMax + ")");
   e.jefeInfTerminar(10);
   check(x.mejorDano === Math.round(dano) && x.intentos === 0, "un daño más chico no pisa el récord");
   check(e.jefeInfTerminar(1e9) === null && e.jefeInfSuperar() === null, "sin intentos no hay premios");

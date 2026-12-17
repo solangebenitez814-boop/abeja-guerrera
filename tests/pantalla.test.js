@@ -241,6 +241,11 @@ tocar("BtnSortear15D");
 check(txt("TxtAvisoTienda").includes("diamantes"), "sin diamantes avisa: " + txt("TxtAvisoTienda"));
 tocar("BtnSortear15");
 const iconosRes = () => (actual.objetos.SprResIcono || []).filter((o) => !o.oculto);
+const esperarRes = (seg) => { for (let i = 0; i < seg * 60; i++) frame(); };
+check(iconosRes().length < 15, "los premios aparecen de a uno (al principio se ven " + iconosRes().length + ")");
+esperarRes(1); const aMitad = iconosRes().length;
+check(aMitad > 0 && aMitad < 15, "al segundo ya salieron algunos, no todos (" + aMitad + ")");
+enXY(360, 600); // tocar adentro: salen todos de una
 check(!oculto("TxtResTitulo") && txt("TxtResTitulo") === "Enhorabuena por conseguir", "Invocar 15 con tickets abre la ventana Enhorabuena por conseguir");
 check(iconosRes().length === 15 && iconosRes().every((o) => /^c\d\d$/.test(o.anim)), "la grilla muestra los 15 compañeros que tocaron (" + iconosRes().map((o) => o.anim).join(" ") + ")");
 check(oculto("BtnSortear15") && txt("TxtResBoton", 0) === "Invocar 15 veces" && txt("TxtResBoton", 1) === "Invocar 35 veces", "botones verdes Invocar 15 / 35 (los de la máquina se esconden)");
@@ -248,12 +253,15 @@ enXY(360, 600);
 check(!oculto("TxtResTitulo"), "tocar adentro de la ventana no la cierra");
 gdjs.abeja.estado.juego.guardado.tickets.companeros += 30;
 enXY(487, 975); // botón verde de 35
+check(iconosRes().length < 35, "los 35 también aparecen de a uno");
+enXY(360, 600);
+check(iconosRes().length === 35 && !oculto("TxtResTitulo"), "tocar mientras aparecen los muestra todos de una (sin cerrar)");
 check(iconosRes().length === 35, "el botón verde de 35 vuelve a invocar: 35 casilleros (repetir cuesta " + txt("TxtResPrecio", 1) + ")");
 enXY(360, 1088);
 check(oculto("TxtResTitulo") && iconosRes().length === 0, "la X cierra la ventana");
 enXY(265, 273); // pestaña Habilidad de la tabla
 check(gdjs.abeja.estado.tienda === "habilidades" && txt("TxtTab", 0) === "Habilidad", "pestaña Habilidad");
-tocar("BtnSortear15");
+tocar("BtnSortear15"); enXY(360, 600);
 check(!oculto("TxtResTitulo") && iconosRes().length === 15 && iconosRes().every((o) => /^h\d\d$/.test(o.anim)), "sortear habilidades: la misma ventana con íconos de habilidades");
 enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
@@ -531,12 +539,14 @@ console.log("Animación de habilidades y poderes:");
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }
 { // Cartel de misión: muestra la misión y su progreso; cumplida dice "¡Cobrar!" y tocándola da el premio
-  { // Jefe infinito: ícono en la esquina de abajo a la derecha, entrada, pelea de 30 s, Huir y premios
+  { // Jefe infinito: se entra desde el Pueblo, entrada, pelea de 30 s, Huir y premios
   console.log("Jefe infinito:");
-  tocarEn(680, 1246); frame();
-  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el ícono de la esquina abre el Escarabajo Titán");
+  check(!(actual.objetos.SprNavJefe || []).some((o) => !o.oculto), "ya no hay ícono del jefe en la barra de abajo");
+  if (actual.nombre === "Pueblo") { tocarEn(480, 1246); frame(); }
+  tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
+  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el lugar Escarabajo Titán del Pueblo abre el jefe infinito");
   const E = () => global.gdjs.abeja.estado.ji, X = () => global.gdjs.abeja.estado.juego.jefeInf();
-  check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 5), "botones Superar y Desafío, 2 intentos y 6 premios");
+  check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 7), "botones Superar y Desafío, 2 intentos y 8 premios (con compañeros y habilidades)");
   tocarEn(200, 980);
   check(E().aviso.includes("Desafío") && X().intentos === 2, "Superar sin récord avisa y no gasta");
   tocarEn(640, 160); check(E().info && !oculto("TxtNotTexto"), "la (i) explica cómo funciona");
@@ -551,17 +561,19 @@ console.log("Animación de habilidades y poderes:");
   const oro0 = global.gdjs.abeja.estado.juego.guardado.oro;
   for (let k = 0; k < 60 * 33; k++) frame();
   check(E().fase === "premios" && X().intentos === 1 && X().mejorDano > 0 && !oculto("TxtJIResTexto") && txt("TxtJIResTexto").includes("Daño más alto"), "a los 30 s: Enhorabuena con el daño y el nivel (" + txt("TxtJIResTexto").split("\n")[0] + ")");
-  check(global.gdjs.abeja.estado.juego.guardado.oro > oro0 && !oculto("TxtJIResCant"), "da los premios");
+  check(global.gdjs.abeja.estado.juego.guardado.oro > oro0, "da los premios");
+  tocarEn(360, 600);
+  check(E().fase === "premios" && actual.objetos.TxtJIResCant.filter((o) => !o.oculto).length >= 6 && global.gdjs.abeja.estado.ji.res.items.length > 0, "los premios aparecen uno tras otro; tocar los muestra todos de una");
   tocarEn(360, 600);
   check(E().fase === "entrada" && txt("TxtJIRecNivel").startsWith("Nv.") && txt("TxtJIRecord").includes("Daño más alto"), "se cierra y queda el récord");
   tocarEn(200, 980);
   check(E().fase === "premios" && E().res.superar && X().intentos === 0, "Superar da los premios del récord sin pelear");
-  tocarEn(360, 600); tocarEn(500, 980);
+  tocarEn(360, 600); tocarEn(360, 600); tocarEn(500, 980);
   check(E().fase === "entrada" && E().aviso.includes("intentos"), "sin intentos, Desafío avisa");
   tocarEn(600, 1246); frame();
   check(actual.nombre === "Tienda", "desde acá se va a la Tienda");
-  tocarEn(680, 1246); frame();
-  check(actual.nombre === "JefeInfinito", "desde la Tienda se vuelve al jefe");
+  tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
+  check(actual.nombre === "JefeInfinito", "desde la Tienda se vuelve al jefe por el Pueblo");
   tocarEn(360, 1158); frame();
   check(actual.nombre === "Juego", "la X vuelve a la pelea");
 }
@@ -637,12 +649,14 @@ tocar("BtnReiniciar"); frame();
     check(actual.nombre === "Mazmorras" && es.mazDif && !oculto("SprMDVentana"), "al cerrar vuelve a la Cámara con la ventana de dificultad abierta");
     tocarEn(455, 917); frame(); for (let k = 0; k < 100; k++) frame();
     const E2 = es.cazaOso, taps = jo.guardado.taps; E2.vida = 1; for (let k = 0; k < 60; k++) frame();
-    check(E2.fase === "premios" && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtCOResTitulo") === "Enhorabuena por conseguir",
-      "vencerlo gasta 1 llave y da " + jo.osoPremio(1).colmenas + " colmenas (llaves " + M.llaves + ")");
+    frame();
+    check(actual.nombre === "Mazmorras" && es.mazPremio && M.llaves === 2 && M.mejor === 1 && jo.guardado.taps >= taps + jo.osoPremio(1).colmenas && txt("TxtMazResTitulo") === "Enhorabuena por conseguir" && txt("TxtMazResCant") === String(jo.osoPremio(1).colmenas),
+      "vencerlo gasta 1 llave, da " + jo.osoPremio(1).colmenas + " colmenas y el cartel de premio sale en la Cámara (llaves " + M.llaves + ")");
+    check(oculto("SprMDVentana"), "con el cartel de premio, la ventana de dificultad se esconde");
     tocarEn(360, 600); frame();
-    check(actual.nombre === "Mazmorras" && txt("TxtMDNum") === "2", "después se abre la dificultad siguiente (" + txt("TxtMDNum") + ")");
+    check(!es.mazPremio && actual.nombre === "Mazmorras" && txt("TxtMDNum") === "2", "tocar cierra el cartel y queda la dificultad siguiente (" + txt("TxtMDNum") + ")");
     tocarEn(266, 917); frame();
-    check(actual.nombre === "CazaOso" && es.cazaOso.fase === "premios" && es.cazaOso.res.superar && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear (llaves " + M.llaves + ")");
+    check(actual.nombre === "Mazmorras" && es.mazPremio && M.llaves === 1, "Superar da los premios de la más alta vencida sin pelear, con el mismo cartel (llaves " + M.llaves + ")");
     tocarEn(360, 600); frame();
     tocarEn(360, 1052); frame();
     check(actual.nombre === "Mazmorras" && !es.mazDif && actual.objetos.TxtMazLlaves.some((o) => !o.oculto && o.texto === "1/3"), "la X cierra la ventana; la Cámara muestra las llaves que quedan (1/3)");
@@ -656,14 +670,17 @@ tocar("BtnReiniciar"); frame();
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
+  check(visibles.length === 5 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "solo los 5 lugares con dibujo (con el Escarabajo Titán), cada uno con su cartel");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
-  tocarEn(330, 362);
-  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Teatro"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
-  check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 6, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
+  check(!actual.objetos.TxtPueZona.some((o) => !o.oculto && o.texto === "Teatro de las Flores"), "el Teatro (sin dibujo) no aparece");
+  tocarEn(360, 358); frame();
+  check(oculto("TxtPueAviso") || !txt("TxtPueAviso"), "tocar donde iría el Teatro no hace nada");
+  tocarEn(468, 1052);
+  check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Estatua"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
+  check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 2, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
   { // Mina de las Termitas
     const jm = global.gdjs.abeja.estado.juego, mm = jm.mina();
-    tocarEn(165, 515); frame();
+    tocarEn(152, 462); frame();
     check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPiquetas")), "el cartel de la mina abre la Mina: piquetas " + txt("TxtMinaPiquetas"));
     check(actual.objetos.TxtMinaHerr.map((o) => o.texto).join(",") === "3," + mm.piquetas + ",3", "herramientas: taladro, piqueta y dinamita con su cantidad");
     tocarEn(60, 460);
@@ -686,7 +703,7 @@ tocar("BtnReiniciar"); frame();
   }
   { // Centro de Tecnología de la Reina Abeja
     const jm = global.gdjs.abeja.estado.juego, T = jm.TECNOLOGIA;
-    tocarEn(585, 530); frame();
+    tocarEn(571, 460); frame();
     const vis = () => actual.objetos.TxtTecNivel.filter((o) => !o.oculto);
     check(actual.nombre === "Tecnologia" && vis().length >= 7 && vis().length < T.length, "el cartel del centro abre el árbol (se ven " + vis().length + " de " + T.length + " mejoras)");
     const t1 = T[0], vel = jm.stats.velocidad;

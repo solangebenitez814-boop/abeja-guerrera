@@ -12,6 +12,24 @@ gdjs.abeja.ui = {
   ],
   // Colores de las 8 rarezas de compañeros y habilidades
   COLORES_GACHA: ["190;190;190", "90;166;255", "166;102;255", "255;153;38", "255;90;90", "217;38;38", "255;217;26", "51;255;242"],
+  // Rareza de cada premio (índice en COLORES_GACHA), para el color de fondo de su casillero (pedido de Agustin: no todos del mismo color).
+  // Supuesto mío: oro Bien (azul), colmenas Excelente (violeta, como la lámpara de LoM), diamantes Mítico (naranja),
+  // tickets Misterioso (rojo claro), ámbar Ancestral (rojo).
+  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5, companeros: 6, habilidades: 6 },
+  // Casillero de premio con el color de su rareza: borde oscuro, borde claro, fondo, brillo arriba (como los de LoM)
+  // tipo: nombre del premio (oro, diamantes...) o directamente el número de rareza (compañeros y habilidades que salieron)
+  casilleroPremio: function (p, tipo, x, y, tam) {
+    const U = gdjs.abeja.ui, ri = typeof tipo === "number" ? tipo : U.RAREZA_PREMIO[tipo] === undefined ? 0 : U.RAREZA_PREMIO[tipo];
+    const c = U.COLORES_GACHA[Math.max(0, Math.min(U.COLORES_GACHA.length - 1, ri))].split(";").map(Number);
+    const mezcla = function (k, a) { return c.map(function (v) { return Math.round(v * (1 - a) + k * a); }).join(";"); };
+    const rr = function (x1, y1, x2, y2, rad, col, op) { if (!p) return; p.setFillColor(col); p.setFillOpacity(op === undefined ? 255 : op); if (p.drawRoundedRectangle) p.drawRoundedRectangle(x1, y1, x2, y2, rad); else p.drawRectangle(x1, y1, x2, y2); };
+    const b = Math.max(2, tam * 0.04);
+    rr(x - b - 2, y - b - 2, x + tam + b + 2, y + tam + b + 2, tam * 0.1, mezcla(0, 0.6));
+    rr(x - b, y - b, x + tam + b, y + tam + b, tam * 0.09, mezcla(255, 0.45));
+    rr(x, y, x + tam, y + tam, tam * 0.07, mezcla(0, 0.22));
+    rr(x, y, x + tam, y + tam * 0.55, tam * 0.07, mezcla(255, 0.1), 200);
+    rr(x + tam * 0.08, y + tam * 0.06, x + tam * 0.92, y + tam * 0.2, tam * 0.06, "255;255;255", 45);
+  },
 
   // La partida es una sola para todas las pantallas
   estado: function () {
@@ -204,7 +222,7 @@ gdjs.abeja.ui = {
   },
   botonMazmorras: function (rs, pintor, abierta) {
     const U = gdjs.abeja.ui, c = U.NAV_MAZMORRAS, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavMazmorras");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
     if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
     if (!pintor || !pintor.drawCircle) return;
     const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
@@ -226,7 +244,7 @@ gdjs.abeja.ui = {
   },
   botonPueblo: function (rs, pintor, abierta) {
     const U = gdjs.abeja.ui, c = U.NAV_PUEBLO, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavPueblo");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
     if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
     if (!pintor) return;
     const R = function (x1, y1, x2, y2, col) { U.rect(pintor, x1, y1, x2, y2, col); };
@@ -237,28 +255,11 @@ gdjs.abeja.ui = {
     R(cx + 10, cy + 6, cx + 17, cy + 13, "120;190;240");                              // ventanita
   },
 
-  // ---------- Botón del jefe infinito, el Escarabajo Titán (barra de abajo) ----------
-  // Va en la esquina de abajo a la derecha, después de la Tienda (lugar que marcó Agustin). Si existe
-  // gdevelop/arte/nav_jefe_infinito.png se usa ese dibujo (SprNavJefe); si no, un escarabajo con cuerno dibujado con formas.
-  // Se revisa ANTES que la Tienda (la zona de toque de la Tienda llega hasta acá).
-  NAV_JEFE: { x1: 640, y1: 1214, x2: 720, y2: 1280 },
-  tocoJefe: function (toque) {
-    const c = gdjs.abeja.ui.NAV_JEFE;
-    return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2;
-  },
-  botonJefe: function (rs, pintor, abierta) {
-    const U = gdjs.abeja.ui, c = U.NAV_JEFE, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavJefe");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
-    if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
-    if (!pintor || !pintor.drawCircle) return;
-    const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
-    circ(cx, cy + 6, 22, "60;25;15");                                                    // contorno del caparazón
-    circ(cx, cy + 6, 19, "190;60;30"); circ(cx - 6, cy, 6, "240;120;70");               // caparazón rojo lava con brillo
-    U.rect(pintor, cx - 1, cy - 12, cx + 1, cy + 25, "60;25;15");                       // la raya del medio
-    circ(cx, cy - 15, 10, "60;25;15"); circ(cx, cy - 15, 8, "110;50;25");               // cabeza
-    U.rect(pintor, cx - 3, cy - 33, cx + 3, cy - 20, "60;25;15"); U.rect(pintor, cx - 1, cy - 31, cx + 1, cy - 21, "255;200;60"); // cuerno
-    circ(cx - 4, cy - 17, 2, "255;230;120"); circ(cx + 4, cy - 17, 2, "255;230;120");   // ojitos
-  },
+  // ---------- Jefe infinito, el Escarabajo Titán ----------
+  // Ya no tiene ícono en la barra de abajo: se entra desde el Pueblo (pedido de Agustin, 17-dic).
+  // tocoJefe / botonJefe quedan sin efecto para no tocar todas las pantallas.
+  tocoJefe: function () { return false; },
+  botonJefe: function (rs) { const spr = gdjs.abeja.ui.obj(rs, "SprNavJefe"); if (spr) gdjs.abeja.ui.mostrar(spr, false); },
 
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null
@@ -268,6 +269,16 @@ gdjs.abeja.ui = {
     const xy = rs.getLayer("").convertCoords(entrada.getCursorX(), entrada.getCursorY());
     return { x: xy[0], y: xy[1] };
   },
+  // Botón X de cerrar: el dibujo boton_cerrar.png (sacado de la X de las ventanas dibujadas), reutilizado en todas las pantallas.
+  // Devuelve true si lo dibujó. Si se pasa el texto "X" viejo, lo deja invisible (sigue sirviendo para el toque).
+  cerrarX: function (escena, cx, cy, lado, textoX) {
+    const s = escena.getObjects("SprCerrar")[0];
+    if (!s) return false;
+    s.hide(false); s.setScale(lado / 128); s.setX(cx - lado / 2); s.setY(cy - lado / 2);
+    if (textoX && textoX.setOpacity) textoX.setOpacity(0);
+    return true;
+  },
+  ocultarCerrarX: function (escena) { const s = escena.getObjects("SprCerrar")[0]; if (s) s.hide(true); },
   tocado: function (toque, o) {
     if (!toque || !o || o.isHidden()) return false;
     const c = gdjs.abeja.ui.caja(o, 14);

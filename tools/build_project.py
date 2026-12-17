@@ -45,15 +45,15 @@ CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtM
 CON_BORDE |= {"TxtCDTitulo", "TxtCDNombre", "TxtCDRaza", "TxtCDRareza", "TxtCDCopias", "TxtCDBotonA", "TxtCDBotonB", "TxtCDX", "TxtCDIzq", "TxtCDDer", "TxtCDAviso"}
 CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso", "TxtClaseEtiqueta", "TxtClaseAviso", "TxtClaseIr", "TxtClaseTab", "TxtClaseTabHab"}  # nombres en los cartelitos del árbol de evolución
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
-CON_BORDE |= {"TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
+CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
 CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
-              "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
+              "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
 CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
 CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
-              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar"}  # Caza del Oso Mielero
+              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResDif", "TxtCOPanelDif", "TxtCOPanelCant"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -284,9 +284,16 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name == "Mazmorras":  # encima del dibujo de la tarjeta (llaves y botón), debajo de los textos
         objects.append(painter("DibujoTarjeta"))
         instances.append(instance("DibujoTarjeta", 0, 0, 3))
-    if name in ("Habilidades", "Companeros", "Tienda", "Juego"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
+    if name == "Pueblo":  # carteles de los lugares encima de los edificios (z 5), debajo de los textos
+        objects.append(painter("DibujoCartel"))
+        instances.append(instance("DibujoCartel", 0, 0, 6))
+    if name == "CazaOso":  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
+        objects.append(painter("DibujoPanel"))
+        instances.append(instance("DibujoPanel", 0, 0, 3))
+    if name in ("Habilidades", "Companeros", "Tienda", "Juego", "CazaOso", "Mazmorras"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
+    sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -539,7 +546,6 @@ def main():
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
@@ -625,8 +631,7 @@ def main():
                      ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)]
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
                 ("SprCDIcono", iconos, *fuera, 56),
@@ -680,8 +685,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
     N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
@@ -768,12 +772,15 @@ def main():
         ("TxtMDBoton", "", 19, W, True, "center", [fuera] * 2),
         ("TxtMDNota", "", 15, "120;80;40", True, "left", [fuera]),
         ("TxtMDAviso", "", 19, "255;240;200", True, "left", [fuera]),
+        ("TxtMazResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtMazResCant", "0", 22, W, True, "left", [fuera]),
+        ("TxtMazResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
     ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton", "TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDVida", "TxtMDPremio",
-        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso"}, "mazmorras.js",
+        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso", "TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar"}, "mazmorras.js",
         "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -782,7 +789,12 @@ def main():
                  ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
                  ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
-                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),  # ventana Seleccionar Dificultad (dibujo de Agustin)
+                 ("SprMazReloj", [("reloj", "reloj_jefe.png")], *fuera, 5),  # reloj de arena del cartel de llaves (el mismo del jefe)
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),
+                 ("SprMazResDestello", [("destello", "destello_premio.png")], *fuera, 53),  # cartel de premio de la Caza del Oso (destello: lo dibuja Agustin)
+                 ("SprMazResCinta", [("cinta", "cinta_titulo.png")], *fuera, 56),
+                 ("SprMazResBrillo", [("brillo", "brillo_miel.png")], *fuera, 57, 6),
+                 ("SprMazResPremio", [("colmena", "colmena.png")], *fuera, 57),  # ventana Seleccionar Dificultad (dibujo de Agustin)
                  ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
                  ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
@@ -790,8 +802,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Pueblo (como el pueblo de LoM): se entra por el ícono entre Clase y Tienda
     pueblo = scene("Pueblo", [
@@ -815,8 +826,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
     mina = scene("Mina", [
@@ -855,6 +865,9 @@ def main():
         "con ámbar de la mina y suben la ficha de la abeja. Números en la hoja Tecnologia.",
         sprites=[("SprFondoTec", [("fondo", "fondo_tecnologia.jpg")], 0, 0, 0),
                  ("SprTecAmbar", [("ambar", "ambar.png")], *fuera, 5),
+                 ("SprTecBoton", [("verde", "boton_verde.png"), ("gris", "boton_gris.png")], *fuera, 5),  # Mejorar (dibujo verde o gris)
+                 ("SprTecPanel", [("panel", "tecnologia_panel.jpg")], *fuera, 0),  # pergamino del árbol (dibujo de Agustin)
+                 ("SprTecMarco", [("bloqueada", "tecnologia_marco_bloqueada.png"), ("abierta", "tecnologia_marco_abierta.png"), ("max", "tecnologia_marco_max.png")], *fuera, 4, 15),
                  ("SprTecIcono", [(f"t{k:02d}", f"tecnologia_{k:02d}.png") for k in range(1, 38)], *fuera, 5, 15)])
 
     # Jefe infinito: Escarabajo Titán (como "Combate contra las Bestias de Lava" de LoM): ícono en la esquina de abajo a la derecha
@@ -862,14 +875,15 @@ def main():
         return os.path.exists(os.path.join(ARTE, f))
     premios_ji = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("diamantes", "diamante.png"), ("colmenas", "colmena.png"),
                                        ("ticketsCompanero", "ticket_companeros.png"), ("ticketsHabilidad", "ticket_habilidades.png"),
-                                       ("ambar", "ambar.png")] if existe(f)]
+                                       ("ambar", "ambar.png"), ("companeros", "nav_companeros.png"), ("habilidades", "nav_habilidades.png")] if existe(f)]
+    iconos_items_ji = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
     jefe_infinito = scene("JefeInfinito", [
         ("TxtJITitulo", "Desafío del Escarabajo Titán", 30, "255;225;120", True, "left", [fuera]),
         ("TxtJIRecNivel", "Nv.\n0", 26, "255;225;120", True, "center", [fuera]),
         ("TxtJIRecord", "", 24, W, True, "left", [fuera]),
         ("TxtJIRecompensas", "Recompensas de combate", 28, "110;70;40", True, "left", [fuera]),
         ("TxtJISegun", "", 20, "210;110;30", True, "left", [fuera]),
-        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJICant", "0", 18, W, True, "left", [fuera] * 8),
         ("TxtJIBoton", "", 30, W, True, "left", [fuera] * 2),
         ("TxtJIIntentos", "2", 20, W, True, "left", [fuera]),
         ("TxtJINota", "", 17, "110;70;40", True, "center", [fuera]),
@@ -885,7 +899,10 @@ def main():
         ("TxtJIHuirNota", "", 16, "110;70;40", True, "left", [fuera]),
         ("TxtJIResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
         ("TxtJIResTexto", "", 26, W, True, "left", [fuera]),
-        ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 6),
+        ("TxtJIResSub", "", 26, "255;220;120", True, "left", [fuera]),
+        ("TxtJIPanel", "", 22, "90;55;30", True, "center", [fuera]),
+        ("TxtJIPanelDif", "", 24, W, True, "left", [fuera]),
+        ("TxtJIResCant", "0", 18, W, True, "left", [fuera] * 30),
         ("TxtJIResCerrar", "", 22, W, True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
@@ -894,29 +911,35 @@ def main():
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-    ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
+    ], {"TxtJIDano", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResSub", "TxtJIResCant", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "jefe_infinito.js",
         "PANTALLA JEFE INFINITO: el Escarabajo Titán (como Combate contra las Bestias de Lava de Legend of Mushroom).\n"
         "30 s pegándole; cada vez que se le vacía la barra sube de nivel. Premios según el nivel (hoja Jefe infinito).",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprJIFondo", [("fondo", "fondo_jefe_infinito.jpg" if existe("fondo_jefe_infinito.jpg") else "fondo_mapa_10.jpg")], *fuera, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
+                 *([("SprJICuadro", [("cuadro", "fondo_jefe_infinito_cuadro.jpg")], *fuera, 2)] if existe("fondo_jefe_infinito_cuadro.jpg") else []),
                  ("SprJIInfo", [("info", "boton_info.png")], *fuera, 5),
                  ("SprJIJefe", ([("propio", "jefe_infinito.png")] if existe("jefe_infinito.png") else []) + [("j10", "jefe_10.png")], *fuera, 5),
                  ("SprJIAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprJITiro", tiros_basicos(), *fuera, 7),
-                 ("SprJIPremio", premios_ji, *fuera, 5, 6),
+                 ("SprJIPremio", premios_ji, *fuera, 5, 8),
                  ("SprJIBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprJIBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
+                 ("SprJIBotonGris", [("gris", "boton_gris.png")], *fuera, 5, 2),   # Superar / Desafío sin intentos
+                 ("SprJIBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 5),     # Huir
+                 ("SprJIRelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
+                 ("SprJIPanelIcono", [("sol", "efecto_sol.png")], *fuera, 9),  # iconito que gira en "Desafío Actual" (el mismo de la Caza del Oso)
+                 ("SprJIRelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
+                 ("SprJIRelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprJIVs", [("vs", "letras_vs.png")], *fuera, 55),
                  ("SprJIResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
-                 ("SprJIResPremio", premios_ji, *fuera, 56, 6),
+                 ("SprJIResPremio", premios_ji + iconos_items_ji, *fuera, 56, 30),  # premios + compañeros y habilidades que salieron
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     caza_oso = scene("CazaOso", [
         ("TxtCOTitulo", "Caza del Oso Mielero", 30, "255;225;120", True, "left", [fuera]),
@@ -932,17 +955,21 @@ def main():
         ("TxtCOPeleaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
         ("TxtCOReloj", "00:30", 20, W, True, "left", [fuera]),
         ("TxtCODano", "", 30, W, True, "left", [fuera] * 8),
-        ("TxtCOPanel", "", 24, "110;70;40", True, "center", [fuera]),
+        ("TxtCOPanel", "", 22, "90;60;35", True, "center", [fuera]),
+        ("TxtCOPanelDif", "", 22, W, True, "left", [fuera]),
+        ("TxtCOPanelPremio", "Premio:", 22, "110;70;40", True, "left", [fuera]),
+        ("TxtCOPanelCant", "0", 20, W, True, "left", [fuera]),
         ("TxtCOHuir", "Huir", 30, W, True, "left", [fuera]),
-        ("TxtCOHuirNota", "", 17, "110;70;40", True, "left", [fuera]),
+        ("TxtCOHuirNota", "", 18, "90;60;35", True, "center", [fuera]),
         ("TxtCOResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
-        ("TxtCOResTexto", "", 26, W, True, "left", [fuera]),
+        ("TxtCOResTexto", "", 24, W, True, "center", [fuera]),
+        ("TxtCOResDif", "", 22, W, True, "left", [fuera]),
         ("TxtCOResCant", "0", 22, W, True, "left", [fuera]),
-        ("TxtCOResCerrar", "", 22, W, True, "left", [fuera]),
+        ("TxtCOResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
         ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
-    ], {"TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "caza_oso.js",
+    ], {"TxtCOResTitulo", "TxtCOResTexto", "TxtCOResDif", "TxtCOResCant", "TxtCOResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "caza_oso.js",
         "PANTALLA CAZA DEL OSO MIELERO (como A la caza del ladrón de lámparas de Legend of Mushroom): elegís la dificultad\n"
         "y tenés 30 s para vencer al oso, que escapa con la miel. Si lo vencés gasta 1 llave y da colmenas.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
@@ -953,14 +980,19 @@ def main():
                  ("SprCOOso", [("quieto", "jefe_oso.png"), ("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
                  ("SprCOAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
                  ("SprCOTiro", tiros_basicos(), *fuera, 7),
-                 ("SprCOPremio", [("colmena", "colmena.png")], *fuera, 5),
+                 ("SprCOPremio", [("colmena", "colmena.png")], *fuera, [5, 56], 2),  # colmena del premio: panel de abajo y ventana de premios
+                 ("SprCOPanel", [("panel", "panel_caza.png")], *fuera, 2),  # panel crema de abajo, como LoM (lo dibuja Agustin; si falta, se dibuja con formas)
+                 ("SprCOPanelIcono", [("sol", "efecto_sol.png")], *fuera, 4),  # iconito que gira al lado de "Desafío Actual"
+                 ("SprCOBotonRojo", [("rojo", "boton_rojo.png")], *fuera, 4),  # botón Huir
+                 ("SprCOResDestello", [("destello", "destello_premio.png")], *fuera, 52),  # destello dorado detrás de la cinta (lo dibuja Agustin)
+                 ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprCOResBrillo", [("brillo", "brillo_miel.png")], *fuera, 56, 6),
                  ("SprCOBoton", [("verde", "boton_verde.png")], *fuera, 5),
                  ("SprCOBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
                  ("SprCORelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
                  ("SprCORelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
                  ("SprCORelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
                  ("SprCOVs", [("vs", "letras_vs.png")], *fuera, 55),
-                 ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
                  ("SprCOResPremio", [("colmena", "colmena.png")], *fuera, 56),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55)])
 

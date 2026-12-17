@@ -94,6 +94,7 @@ PARAMS = [
     ("Segundos de pelea del jefe infinito", "jefeInfSegundos", ""),
     ("Vida del nivel 1 del jefe infinito", "jefeInfVida", ""),
     ("Crecimiento de vida por nivel del jefe infinito", "jefeInfCrecimiento", "0.12 = cada nivel tiene 12 % más vida"),
+    ("Rareza máxima de compañeros y habilidades del jefe infinito", "jefeInfRarezaMax", "1 Normal ... 4 Mítico ... 8 Exótico"),
 ]
 
 
@@ -359,20 +360,22 @@ def main(xlsx_path):
         pide = [int(x) for x in str(r[8] or "").replace(" ", "").replace(".0", "").split(",") if x]
         tec.append({"n": r[0], "nombre": r[1], "codigo": r[2], "valor": num(r[3]), "niveles": num(r[4]),
                     "costo": num(r[5]), "crecimiento": num(r[6]), "minutos": num(r[7]), "pide": pide, "fila": num(r[9]), "x": num(r[10]),
-                    "efecto": r[11] or ""})
+                    "efecto": r[11] or "", "sumaCosto": num(r[12]) if len(r) > 12 and r[12] is not None else 0,
+                    "sumaMinutos": num(r[13]) if len(r) > 13 and r[13] is not None else 0})
     table("tecnologia", "Centro de Tecnología de la Reina Abeja: mejoras (como LoM)", "Tecnologia",
-          "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM", tec)
+          "n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)", tec)
     # Jefe infinito (Escarabajo Titán, como las Bestias de Lava de LoM): premios según el nivel del jefe al que llegaste
     jefe_inf = []
     for r in wb["Jefe infinito"].iter_rows(min_row=2, values_only=True):
         if not isinstance(r[0], int):
             break
         jefe_inf.append({"desde": r[0], "oro": num(r[1]), "diamantes": num(r[2]), "colmenas": num(r[3]),
-                         "ticketsCompanero": num(r[4]), "ticketsHabilidad": num(r[5]), "ambar": num(r[6])})
+                         "ticketsCompanero": num(r[4]), "ticketsHabilidad": num(r[5]), "ambar": num(r[6]),
+                         "companeros": num(r[7]), "habilidades": num(r[8])})
     if not jefe_inf or jefe_inf[0]["desde"] != 1 or any(a["desde"] >= b["desde"] for a, b in zip(jefe_inf, jefe_inf[1:])):
         sys.exit("Jefe infinito: la columna 'Desde nivel' tiene que empezar en 1 e ir subiendo")
     table("jefeInfinito", "Jefe infinito: premios según el nivel del jefe (como LoM)", "Jefe infinito",
-          "desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar", jefe_inf)
+          "desde nivel (vale hasta la fila siguiente), oro, diamantes, colmenas, tickets de compañero y de habilidad, ámbar, compañeros y habilidades al azar", jefe_inf)
     lines.append("  // ---- Niveles de las tiendas (hoja Niveles de tienda) ----")
     lines.append("  // nivel, tiradas para llegar a ese nivel, probabilidad de cada rareza (Normal ... Exótico)")
     lines.append("  nivelesTienda: {")

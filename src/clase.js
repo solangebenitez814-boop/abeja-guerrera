@@ -154,4 +154,4 @@ U.centrarEn(obj("TxtClaseIr"), "Ir a Evolución", 362, 1196);
 U.centrarEn(obj("TxtClaseTab"), "Clase", 174, 1196);
 U.centrarEn(obj("TxtClaseTabHab"), "Habilidad", 545, 1196);
 U.centrarEn(btnCerrar, "X", 682, 40);
-U.fondoBoton(pintor, btnCerrar, true, "255;209;26");
+if (!U.cerrarX(runtimeScene, 682, 40, 64, btnCerrar)) U.fondoBoton(pintor, btnCerrar, true, "255;209;26");

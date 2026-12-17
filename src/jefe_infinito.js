@@ -19,6 +19,14 @@ const dentro = function (c) { return !!toque && toque.x >= c.x1 && toque.x <= c.
 
 U.avanzar(runtimeScene); // la pelea de siempre sigue corriendo
 const dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);
+// respiración del Escarabajo Titán (pedido de Agustin: que parezca vivo): la panza se infla y se desinfla, los pies quedan en el piso
+estado.jiResp = ((estado.jiResp || 0) + dt) % 1000;
+const respirar = function (spr, cx, piso, esc) {
+  const r = Math.sin(estado.jiResp * 2.4), ex = esc * (1 + 0.018 * r), ey = esc * (1 + 0.035 * r) * (1 + 0.012 * Math.sin(estado.jiResp * 7.1) * Math.max(0, r));
+  U.mostrar(spr, true);
+  if (spr.setScaleX) { spr.setScaleX(ex); spr.setScaleY(ey); } else spr.setScale(ex);
+  spr.setX(cx - 240 * ex); spr.setY(piso - 480 * ey);
+};
 
 const pintor = obj("Dibujo"), arriba = obj("DibujoArriba");
 const R = function (x1, y1, x2, y2, c, op) { U.rect(pintor, x1, y1, x2, y2, c, op); };
@@ -57,8 +65,20 @@ const GOLPE = [1, 2, 3, 4, 4, 5, 6, 7], FPS = 12, SALE_TIRO = 3 / 12, VUELA = 0.
 const PREMIOS = [
   ["oro", "255;215;90"], ["diamantes", "200;150;255"], ["colmenas", "255;190;80"],
   ["ticketsCompanero", "255;170;220"], ["ticketsHabilidad", "170;200;255"], ["ambar", "255;170;60"],
+  ["companeros", "255;217;26"], ["habilidades", "255;217;26"], // cuántos compañeros y habilidades al azar (pedido de Agustin)
 ];
 
+// Premios de la ventana final, uno después del otro (como LoM): solo los que dan algo
+const REVELA = { inicio: 0.35, paso: 0.28, pop: 0.24, destello: 0.45 };
+const MAX_CASILLEROS = 30;
+const premiosVer = function (r) {
+  if (!r || r.sinIntento) return [];
+  const lista = PREMIOS.filter(function (d) { return d[0] !== "companeros" && d[0] !== "habilidades" && (r.premios[d[0]] || 0) > 0; })
+    .map(function (d) { return { premio: d[0], cant: r.premios[d[0]] }; });
+  (r.items || []).forEach(function (it) { lista.push({ item: it }); });
+  return lista.slice(0, MAX_CASILLEROS);
+};
+const tiempoPremios = function () { const n = premiosVer(E.res).length; return REVELA.inicio + n * REVELA.paso + REVELA.pop; };
 // ---------- Toques ----------
 const empezar = function () { Object.assign(E, { fase: "vs", t: 0, dano: 0, ciclo: 0, tiro: null, numeros: [], vista: 0, nivelVisto: 1, sacudida: 0, aviso: "" }); };
 if (E.fase === "entrada" && toque) {
@@ -80,7 +100,8 @@ if (E.fase === "entrada" && toque) {
 } else if (E.fase === "pelea" && toque && dentro(HUIR)) {
   E.fase = "entrada"; E.aviso = "Huiste: no se gastó el intento"; E.timerAviso = 0; // no gasta el intento ni da premios
 } else if (E.fase === "premios" && toque) {
-  E.fase = "entrada"; E.res = null;
+  if ((E.resT || 0) < tiempoPremios()) E.resT = 99; // tocar mientras aparecen: se muestran todos de una
+  else { E.fase = "entrada"; E.res = null; }
 }
 
 // ---------- Pelea: reloj, golpes y niveles ----------
@@ -108,6 +129,7 @@ else if (E.fase === "pelea") {
   }
 }
 E.sacudida = Math.max(0, (E.sacudida || 0) - dt);
+if (E.fase === "premios") E.resT = (E.resT || 0) + dt; else E.resT = 0;
 (E.numeros || []).forEach(function (n) { n.t += dt; });
 if (E.numeros) E.numeros = E.numeros.filter(function (n) { return n.t < 0.9; });
 E.timerAviso = (E.timerAviso || 0) + dt;
@@ -121,16 +143,15 @@ const iconosRes = todos("SprJIResPremio"), cantsRes = todos("TxtJIResCant");
 [iconos, cants, iconosRes, cantsRes, todos("TxtJIDano"), todos("SprJITiro")].forEach(function (l) { l.forEach(function (o) { U.mostrar(o, false); }); });
 ["TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIRecompensas", "TxtJISegun", "TxtJIBoton", "TxtJIIntentos", "TxtJINota", "TxtJIAviso",
   "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel", "TxtJIDanoTotal", "TxtJIMejor", "TxtJIPremiosAhora", "TxtJIHuir", "TxtJIHuirNota",
-  "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton",
-  "SprFondoMadera", "SprJIFondo", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIInfo", "SprNotBoton"]
+  "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResSub", "TxtJIResCerrar", "TxtJIPanel", "TxtJIPanelDif", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton",
+  "SprFondoMadera", "SprJIFondo", "SprJICuadro", "SprCinta", "SprJIResCinta", "SprJIJefe", "SprJIAbeja", "SprJIVs", "SprJIBoton", "SprJIBotonAzul", "SprJIBotonGris", "SprJIBotonRojo", "SprJIRelojJefe", "SprJIRelojBarra", "SprJIRelojRelleno", "SprJIPanelIcono", "SprCerrar", "SprJIInfo", "SprNotBoton"]
   .forEach(function (n) { todos(n).forEach(function (o) { U.mostrar(o, false); }); });
 
 // Fila de premios: ícono (si hay dibujo) sobre una casilla de color, y la cantidad abajo a la derecha
 const filaPremios = function (pr, x0, y0, paso, tam, sprites, textos, p) {
   PREMIOS.forEach(function (d, i) {
     const x = x0 + i * paso, cuanto = pr[d[0]] || 0;
-    U.rect(p, x, y0, x + tam, y0 + tam, "120;80;30"); U.rect(p, x + 3, y0 + 3, x + tam - 3, y0 + tam - 3, d[1]);
-    U.rect(p, x + 3, y0 + tam * 0.55, x + tam - 3, y0 + tam - 3, "0;0;0", 40);
+    U.casilleroPremio(p, d[0], x + 3, y0 + 3, tam - 6); // color de la rareza del premio
     const s = sprites[i];
     if (s && animar(s, d[0])) ubicar(s, x + tam * 0.12, y0 + tam * 0.08, tam * 0.76 / (TAM_ICONO[d[0]] || 128));
     else { circulo(p, x + tam / 2, y0 + tam * 0.42, tam * 0.26, "150;80;20"); circulo(p, x + tam / 2, y0 + tam * 0.42, tam * 0.21, "255;180;60"); circulo(p, x + tam * 0.43, y0 + tam * 0.36, tam * 0.07, "255;235;170"); } // ámbar (provisorio)
@@ -138,7 +159,7 @@ const filaPremios = function (pr, x0, y0, paso, tam, sprites, textos, p) {
     if (t) { U.mostrar(t, true); U.texto(t, f(cuanto)); const a = t.getAABB(); t.setX(Math.round(x + tam - 6 - (a.max[0] - a.min[0]))); t.setY(Math.round(y0 + tam - 6 - (a.max[1] - a.min[1]))); }
   });
 };
-const TAM_ICONO = { oro: 174, diamantes: 183, colmenas: 440, ticketsCompanero: 224, ticketsHabilidad: 224, ambar: 256 };
+const TAM_ICONO = { oro: 174, diamantes: 183, colmenas: 440, ticketsCompanero: 224, ticketsHabilidad: 224, ambar: 256, companeros: 128, habilidades: 128 };
 
 // =====================================================================
 // ENTRADA (y la ventana de premios encima)
@@ -157,11 +178,16 @@ if (!peleando) {
   else { circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 28, "120;80;30"); circulo(pintor, (INFO_BTN.x1 + INFO_BTN.x2) / 2, (INFO_BTN.y1 + INFO_BTN.y2) / 2, 24, "240;220;170"); }
   // el jefe en su cueva de lava
   const C = CUADRO_JEFE;
-  R(C.x1, C.y1, C.x2, C.y2, "120;85;35"); R(C.x1 + 5, C.y1 + 5, C.x2 - 5, C.y2 - 5, "110;35;20");
-  R(C.x1 + 5, C.y1 + 260, C.x2 - 5, C.y2 - 5, "70;20;10");
-  for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
+  R(C.x1, C.y1, C.x2, C.y2, "120;85;35");
+  const cuadro = obj("SprJICuadro"); // el adentro de la arena (dibujo de Agustin), como el cuadro de las Bestias de Lava de LoM
+  if (cuadro) ubicar(cuadro, C.x1 + 5, C.y1 + 5, (C.x2 - C.x1 - 10) / 1180);
+  else { R(C.x1 + 5, C.y1 + 5, C.x2 - 5, C.y2 - 5, "110;35;20"); R(C.x1 + 5, C.y1 + 260, C.x2 - 5, C.y2 - 5, "70;20;10"); }
+  if (!cuadro) for (let k = 0; k < 6; k++) R(C.x1 + 30 + k * 95, C.y2 - 60 + (k % 2) * 18, C.x1 + 80 + k * 95, C.y2 - 52 + (k % 2) * 18, "255;120;30", 200); // grietas de lava
   const jefe = obj("SprJIJefe");
-  if (jefe) { if (!animar(jefe, "propio")) animar(jefe, "j10"); ubicar(jefe, 160, C.y1 + 8, 1); }
+  if (jefe) {
+    if (animar(jefe, "propio")) respirar(jefe, 360, C.y2 - 18, 0.9); // su dibujo (480, gordo y ancho): bien grande, apoyado en el piso de la cueva
+    else { animar(jefe, "j10"); ubicar(jefe, 160, C.y1 + 8, 1); }
+  }
   // récord: nivel más alto y daño más alto
   R(RECORD.x1, RECORD.y1, RECORD.x2, RECORD.y2, "150;45;40"); R(RECORD.x1 + 4, RECORD.y1 + 4, RECORD.x2 - 4, RECORD.y2 - 4, "190;70;55");
   R(RECORD.x1 + 4, RECORD.y1 + 4, RECORD.x1 + 120, RECORD.y2 - 4, "110;30;25");
@@ -173,10 +199,11 @@ if (!peleando) {
   const nivelPremios = Math.max(1, X.mejorNivel || 0);
   const trc = obj("TxtJIRecompensas"); U.mostrar(trc, true); U.centrarEn(trc, "Recompensas de combate", 360, 744);
   const ts = obj("TxtJISegun"); U.mostrar(ts, true); U.centrarEn(ts, "(según el nivel del jefe: Nv. " + nivelPremios + ")", 360, 780);
-  filaPremios(j.jefeInfPremios(nivelPremios), 66, FILA_PREMIOS, 100, 88, iconos, cants, pintor);
+  filaPremios(j.jefeInfPremios(nivelPremios), 68, FILA_PREMIOS + 8, 74, 66, iconos, cants, pintor);
   // botones Superar y Desafío (con los intentos que quedan)
-  const botones = todos("TxtJIBoton");
+  const botones = todos("TxtJIBoton"), gris = todos("SprJIBotonGris");
   const boton = function (b, spr, activo, color, texto, k) {
+    if (!activo && gris[k]) spr = gris[k], activo = true; // sin intentos: el mismo botón dibujado, en gris (boton_gris.png)
     if (spr && activo) ubicar(spr, b.x1, b.y1, (b.x2 - b.x1) / 320);
     else { R(b.x1, b.y1, b.x2, b.y2, activo ? "40;60;30" : "60;60;60"); R(b.x1 + 4, b.y1 + 4, b.x2 - 4, b.y2 - 4, activo ? color : "140;140;140"); }
     const t = botones[k]; U.mostrar(t, true); U.centrarEn(t, texto, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2);
@@ -188,8 +215,8 @@ if (!peleando) {
   const tno = obj("TxtJINota"); U.mostrar(tno, true);
   U.centrarEn(tno, "Superar da los premios de tu daño más alto sin pelear.\nIntentos de hoy: " + X.intentos + "/" + (P.jefeInfIntentos || 2) + " (se reponen a la medianoche)", 360, 1062);
   // X para cerrar (vuelve a la pelea)
-  circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, "90;20;15"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, "215;60;45");
-  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, "255;255;255"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, "255;255;255"); }
+  if (!U.cerrarX(runtimeScene, CERRAR.x, CERRAR.y, CERRAR.r * 2 + 4)) { circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r, "90;20;15"); circulo(pintor, CERRAR.x, CERRAR.y, CERRAR.r - 5, "215;60;45");
+  for (let k = -14; k <= 14; k += 2) { R(CERRAR.x + k - 3, CERRAR.y + k - 3, CERRAR.x + k + 3, CERRAR.y + k + 3, "255;255;255"); R(CERRAR.x + k - 3, CERRAR.y - k - 3, CERRAR.x + k + 3, CERRAR.y - k + 3, "255;255;255"); } }
   // aviso (se borra solo a los 3 segundos)
   const av = obj("TxtJIAviso");
   if (av && E.aviso) { U.mostrar(av, true); U.centrarEn(av, E.aviso, 360, 575); const c = U.caja(av, 12); R(c.x1, c.y1, c.x2, c.y2, "0;0;0", 190); }
@@ -227,20 +254,44 @@ if (!peleando) {
     U.centrarEn(tb, "Aceptar", (B.x1 + B.x2) / 2, (B.y1 + B.y2) / 2);
   }
 
-  // ---------- Ventana "Enhorabuena por conseguir" ----------
+  // ---------- "Enhorabuena por conseguir" (como LoM: sin ventana, cinta roja, tu daño y los premios uno después del otro) ----------
   if (E.fase === "premios" && E.res) {
-    const r = E.res;
-    RA(0, 0, 720, 1280, "0;0;0", 170);
+    const r = E.res, T = E.resT || 0;
+    RA(0, 0, 720, 1280, "0;0;0", 225);
+    U.ocultarCerrarX(runtimeScene); // la X de la entrada queda tapada
     const rc = obj("SprJIResCinta");
-    if (rc) ubicar(rc, 70, 250, 0.5); else { RA(80, 258, 640, 348, "120;30;25"); RA(86, 264, 634, 342, "200;55;40"); }
-    const rt = obj("TxtJIResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, "Enhorabuena por conseguir", 360, 302);
-    RA(60, 380, 660, 900, "60;35;20", 235); RA(66, 386, 654, 894, "90;55;30", 235);
+    if (rc) ubicar(rc, 70, 230, 0.5); else { RA(80, 238, 640, 328, "120;30;25"); RA(86, 244, 634, 322, "200;55;40"); }
+    const rt = obj("TxtJIResTitulo"); U.mostrar(rt, true); U.centrarEn(rt, "Enhorabuena por conseguir", 360, 282);
     const rx = obj("TxtJIResTexto"); U.mostrar(rx, true);
-    U.texto(rx, (r.superar ? "Superar (con tu daño más alto)\n" : "") + "Nivel del jefe:  Nv. " + r.nivel + "\nDaño del desafío:  " + f(r.dano) + "\nDaño más alto:  " + f(r.mejor) +
+    U.texto(rx, (r.superar ? "•  Superar con tu daño más alto\n" : "") + "•  Daño del desafío:   " + f(r.dano) + "\n•  Daño más alto:   " + f(r.mejor) + "\n•  Nivel del jefe:   Nv. " + r.nivel +
       (r.sinIntento ? "\n(sin intentos: no hay premios)" : ""));
-    if (rx) { rx.setX(96); rx.setY(410); }
-    if (!r.sinIntento) filaPremios(r.premios, 85, 640, 93, 86, iconosRes, cantsRes, arriba);
-    const rcz = obj("TxtJIResCerrar"); U.mostrar(rcz, true); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, 950);
+    if (rx) { rx.setX(120); rx.setY(350); }
+    const nCas = premiosVer(r).length, filas = nCas <= 6 ? Math.ceil(nCas / 3) : Math.ceil(nCas / 5);
+    const yCerrar = nCas <= 6 ? 960 : Math.min(1250, 530 + filas * 112 + 30);
+    const rs = obj("TxtJIResSub"); U.mostrar(rs, !r.sinIntento); U.centrarEn(rs, "Enhorabuena por conseguir", 360, nCas <= 6 ? 560 : 498);
+    if (!r.sinIntento) {
+      // casilleros con el color de la rareza de cada premio que van apareciendo de a uno, con un saltito y un destello
+      const lista = premiosVer(r), pocos = lista.length <= 6, tam = pocos ? 130 : 100, sep = pocos ? 24 : 12, cols = pocos ? 3 : 5, y0 = pocos ? 600 : 530;
+      const rr = function (x1, y1, x2, y2, rad, c, op) { arriba.setFillColor(c); arriba.setFillOpacity(op === undefined ? 255 : op); if (arriba.drawRoundedRectangle) arriba.drawRoundedRectangle(x1, y1, x2, y2, rad); else arriba.drawRectangle(x1, y1, x2, y2); };
+      const paso = lista.length > 12 ? REVELA.paso * 0.6 : REVELA.paso;
+      lista.forEach(function (d, i) {
+        const t0 = REVELA.inicio + i * paso; if (T < t0) return;
+        const fila = Math.floor(i / cols), enFila = Math.min(cols, lista.length - fila * cols);
+        const cx = 360 + ((i % cols) - (enFila - 1) / 2) * (tam + sep), cy = y0 + tam / 2 + fila * (tam + sep);
+        const u = Math.min(1, (T - t0) / REVELA.pop), k = u < 1 ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 1, tt = Math.max(4, tam * k);
+        const x = cx - tt / 2, y = cy - tt / 2;
+        U.casilleroPremio(arriba, d.item ? d.item.rareza : d.premio, x, y, tt); // color de la rareza
+        const s = iconosRes[i];
+        if (d.item) { if (s && animar(s, (d.item.tipo === "companeros" ? "c" : "h") + String(d.item.k + 1).padStart(2, "0"))) ubicar(s, x + tt * 0.06, y + tt * 0.06, tt * 0.88 / 224); }
+        else if (s && animar(s, d.premio)) ubicar(s, x + tt * 0.12, y + tt * 0.1, tt * 0.76 / (TAM_ICONO[d.premio] || 128));
+        else { const ax = x + tt / 2, ay = y + tt * 0.45; circulo(arriba, ax, ay, tt * 0.26, "150;80;20"); circulo(arriba, ax, ay, tt * 0.21, "255;180;60"); circulo(arriba, ax - tt * 0.07, ay - tt * 0.06, tt * 0.07, "255;235;170"); } // ámbar (sin dibujo todavía)
+        const tx = cantsRes[i];
+        if (tx && u >= 1) { U.mostrar(tx, true); U.texto(tx, d.item ? (d.item.nuevo ? "¡Nuevo!" : "") : f(d.cant)); const a = tx.getAABB(); tx.setX(Math.round(x + tt - 8 - (a.max[0] - a.min[0]))); tx.setY(Math.round(y + tt - 6 - (a.max[1] - a.min[1]))); }
+        const fl = (T - t0) / REVELA.destello; // destello al aparecer
+        if (fl < 1) rr(x - 14, y - 14, x + tt + 14, y + tt + 14, tt * 0.14, "255;255;255", Math.round(190 * (1 - fl)));
+      });
+    }
+    const rcz = obj("TxtJIResCerrar"); U.mostrar(rcz, T >= tiempoPremios()); U.centrarEn(rcz, "Tocá en cualquier lado para cerrar", 360, yCerrar);
   }
 } else {
   // =====================================================================
@@ -256,23 +307,40 @@ if (!peleando) {
   R(150, 18, 570, 62, "60;35;20", 220);
   const tp = obj("TxtJIPeleaTitulo"); U.mostrar(tp, true); U.centrarEn(tp, "Desafío del " + NOMBRE, 360, 40);
   const resta = E.fase === "vs" ? SEGUNDOS : Math.max(0, SEGUNDOS - E.t);
-  R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
-  circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
-  const trj = obj("TxtJIReloj"); U.mostrar(trj, true); U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  const trj = obj("TxtJIReloj"); U.mostrar(trj, true);
+  const rlj = obj("SprJIRelojJefe"), rba = obj("SprJIRelojBarra"), rre = obj("SprJIRelojRelleno");
+  if (rlj && rba && rre) { // los mismos dibujos del reloj del jefe de la pantalla Juego (reloj de arena + barra de madera), como en la Caza del Oso
+    const s = 0.9, x0 = 224, y0 = 70; // la barra mide 358x55 en el dibujo
+    ubicar(rlj, x0 - 56 * s, y0 - 20 * s, s / 2); ubicar(rba, x0, y0, s);
+    const paso = Math.ceil(20 * resta / SEGUNDOS), an = (resta < 10 ? "r" : "c") + String(Math.max(1, paso)).padStart(2, "0");
+    ubicar(rre, x0 + 13 * s, y0 + 11 * s, s); U.mostrar(rre, paso > 0);
+    if (rre.__anim !== an) { rre.__anim = an; rre.setAnimationName(an); }
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), x0 + 180 * s, y0 + 26 * s);
+  } else {
+    R(200, 76, 540, 106, "30;30;50"); R(204, 80, 204 + 332 * resta / SEGUNDOS, 102, "80;190;255");
+    circulo(pintor, 200, 91, 20, "40;40;60"); circulo(pintor, 200, 91, 16, "240;240;250"); R(199, 79, 201, 92, "40;40;60"); R(199, 90, 210, 92, "40;40;60");
+    U.centrarEn(trj, "00:" + String(Math.ceil(resta)).padStart(2, "0"), 370, 91);
+  }
   const nv = j.jefeInfNivel(E.dano);
   if (nv.nivel !== E.nivelVisto) { E.nivelVisto = nv.nivel; E.vista = 0; } // subió de nivel: barra nueva
   E.vista = E.vista + (nv.barra - E.vista) * Math.min(1, dt * 6);       // la parte amarilla baja más despacio
+  // vida "infinita" como las Bestias de Lava de LoM: cada nivel es una barra de otro color; abajo ya asoma la del nivel siguiente
+  const CAPAS = ["90;220;90", "255;210;60", "255;140;40", "235;70;60", "190;90;235", "70;170;255"];
+  const capa = function (n) { return CAPAS[(n - 1) % CAPAS.length]; };
   R(120, 120, 692, 156, "40;20;15");
-  R(124, 124, 124 + 564 * (1 - Math.min(E.vista, nv.barra)), 152, "255;210;60");
-  R(124, 124, 124 + 564 * (1 - nv.barra), 152, "90;220;90");
+  R(124, 124, 688, 152, capa(nv.nivel + 1));
+  R(124, 124, 124 + 564 * (1 - Math.min(E.vista, nv.barra)), 152, "255;255;255", 170); // lo que acaba de perder, en blanco, baja más despacio
+  R(124, 124, 124 + 564 * (1 - nv.barra), 152, capa(nv.nivel));
+  R(124, 124, 688, 131, "255;255;255", 50);
   circulo(pintor, 92, 138, 44, "120;80;20"); circulo(pintor, 92, 138, 39, "255;200;70");
   const tnv = obj("TxtJINivel"); U.mostrar(tnv, true); U.centrarEn(tnv, "Nv." + nv.nivel, 92, 138);
   // el jefe (parpadea y se sacude al recibir)
   const jefe = obj("SprJIJefe");
   if (jefe) {
-    if (!animar(jefe, "propio")) animar(jefe, "j10");
     const sac = E.sacudida > 0 ? Math.sin(E.sacudida * 90) * 6 : 0;
-    ubicar(jefe, 330 + sac, PISO - 380, 0.95);
+    // no se mueve (pedido de Agustin: tan gordo que no puede caminar); solo se sacude al recibir
+    if (animar(jefe, "propio")) respirar(jefe, 250 + 245 + sac, PISO + 16, 1.02); // su dibujo de 480 → ~490 px, respirando
+    else { animar(jefe, "j10"); ubicar(jefe, 330 + sac, PISO - 380, 0.95); }
     if (jefe.setOpacity) jefe.setOpacity(E.sacudida > 0.09 ? 170 : 255);
   }
   // la abeja: cuadros del golpe de su skin si existen; si no, la skin quieta con un saltito
@@ -314,13 +382,25 @@ if (!peleando) {
     const vs = obj("SprJIVs"), esc = 0.9 - 0.4 * Math.min(1, E.t / 0.3);
     if (vs) ubicar(vs, 360 - 300 * esc, 400 - 285 * esc, esc);
   }
-  // panel de abajo: tu daño, el récord, los premios que vas ganando y Huir
+  // panel de abajo como LoM: cartel con el mensaje y "Desafío Actual", tu fila de daño (roja) y Huir
   R(0, 820, 720, 1280, "95;60;30"); R(8, 830, 712, 1272, "235;225;195");
-  const td = obj("TxtJIDanoTotal"); U.mostrar(td, true); U.centrarEn(td, "Daño de este desafío: " + f(E.dano), 360, 870);
-  const tm = obj("TxtJIMejor"); U.mostrar(tm, true); U.centrarEn(tm, "Daño más alto: " + f(Math.max(X.mejorDano || 0, 0)), 360, 916);
-  const tpa = obj("TxtJIPremiosAhora"); U.mostrar(tpa, true); U.centrarEn(tpa, "Premios del Nv. " + nv.nivel + " (los ganás al terminar)", 360, 960);
-  filaPremios(j.jefeInfPremios(nv.nivel), 66, 990, 100, 88, iconos, cants, pintor);
-  R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75");
+  const rp = function (x1, y1, x2, y2, rad, c, op) { pintor.setFillColor(c); pintor.setFillOpacity(op === undefined ? 255 : op); if (pintor.drawRoundedRectangle) pintor.drawRoundedRectangle(x1, y1, x2, y2, rad); else pintor.drawRectangle(x1, y1, x2, y2); };
+  const C = { x1: 40, y1: 850, x2: 680, y2: 1000 };
+  rp(C.x1, C.y1, C.x2, C.y2, 14, "190;170;140"); rp(C.x1 + 3, C.y1 + 3, C.x2 - 3, C.y2 - 3, 12, "248;242;228");
+  const tpn = obj("TxtJIPanel"); U.mostrar(tpn, true); U.centrarEn(tpn, "¡El " + NOMBRE + " no se puede mover!\n¡Pegale duro y reclamá tus recompensas!", 360, C.y1 + 48);
+  for (let k = 0; k < 24; k++) { const w = 150 - k * 5; R(360 - w - 40, C.y1 + 100, 360 + w + 40, C.y1 + 134, "60;40;25", 8); }
+  const tpd = obj("TxtJIPanelDif"); U.mostrar(tpd, true); U.centrarEn(tpd, "Desafío Actual", 376, C.y1 + 117);
+  const ic = obj("SprJIPanelIcono");
+  if (ic && tpd) { const a = tpd.getAABB(), lado = 34; ubicar(ic, a.min[0] - lado - 8, C.y1 + 117 - lado / 2, lado / 256); if (ic.setAngle) ic.setAngle((estado.tiempo || E.t * 1000) * 0.12 % 360); }
+  // tabla: tu récord y tu fila (roja) con el nivel del jefe y el daño que vas haciendo
+  R(40, 1018, 680, 1058, "80;55;40"); R(40, 1062, 680, 1116, "190;70;60"); R(44, 1066, 676, 1112, "205;85;70");
+  circulo(pintor, 86, 1089, 22, "150;50;40");
+  const tm = obj("TxtJIMejor"); U.mostrar(tm, true); U.ponerColor(tm, "240;225;200"); U.centrarEn(tm, "Daño más alto: " + f(Math.max(X.mejorDano || 0, 0)), 360, 1038);
+  const tpa = obj("TxtJIPremiosAhora"); U.mostrar(tpa, true); U.ponerColor(tpa, "255;255;255"); U.centrarEn(tpa, "Nv." + nv.nivel, 86, 1089);
+  const td = obj("TxtJIDanoTotal"); U.mostrar(td, true); U.ponerColor(td, "255;255;255"); U.centrarEn(td, "Tu daño:  " + f(E.dano), 390, 1089);
+  const br = obj("SprJIBotonRojo"); // el botón rojo dibujado (el mismo de la Caza del Oso)
+  if (br) ubicar(br, HUIR.x1 - 12, HUIR.y1 - 14, (HUIR.x2 - HUIR.x1 + 24) / 320);
+  else { R(HUIR.x1, HUIR.y1, HUIR.x2, HUIR.y2, "100;20;15"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y2 - 4, "210;55;45"); R(HUIR.x1 + 4, HUIR.y1 + 4, HUIR.x2 - 4, HUIR.y1 + 26, "230;90;75"); }
   const th = obj("TxtJIHuir"); U.mostrar(th, true); U.centrarEn(th, "Huir", (HUIR.x1 + HUIR.x2) / 2, (HUIR.y1 + HUIR.y2) / 2);
   const thn = obj("TxtJIHuirNota"); U.mostrar(thn, true); U.centrarEn(thn, "Si huís no se gasta el intento, pero tampoco recibís premios", 360, 1246);
 }

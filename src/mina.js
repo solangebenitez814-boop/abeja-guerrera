@@ -162,8 +162,10 @@ U.centrarEn(obj("TxtMinaTitulo"), "Mina de las Termitas", 360, 36);
     U.centrarEn(cant[i], f(cuantos[h.id]), h.x2 - 26, h.y2 - 18);
   });
   const c = SALIR, cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;
-  circulo(pintor, cx, cy, 46, "120;20;20"); circulo(pintor, cx, cy, 41, "220;60;50");
-  if (!pintor || !pintor.drawCircle) R(c.x1, c.y1, c.x2, c.y2, "220;60;50");
-  R(cx - 22, cy - 22, cx + 4, cy + 22, "255;255;255"); R(cx - 16, cy - 16, cx - 2, cy + 16, "220;60;50"); // puerta
-  R(cx - 4, cy - 5, cx + 18, cy + 5, "255;255;255"); R(cx + 14, cy - 12, cx + 22, cy + 12, "255;255;255");  // flecha
+  if (!U.cerrarX(runtimeScene, cx, cy, 92)) { // salir: la X de las ventanas (dibujo)
+    circulo(pintor, cx, cy, 46, "120;20;20"); circulo(pintor, cx, cy, 41, "220;60;50");
+    if (!pintor || !pintor.drawCircle) R(c.x1, c.y1, c.x2, c.y2, "220;60;50");
+    R(cx - 22, cy - 22, cx + 4, cy + 22, "255;255;255"); R(cx - 16, cy - 16, cx - 2, cy + 16, "220;60;50"); // puerta
+    R(cx - 4, cy - 5, cx + 18, cy + 5, "255;255;255"); R(cx + 14, cy - 12, cx + 22, cy + 12, "255;255;255");  // flecha
+  }
 }
