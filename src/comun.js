@@ -204,7 +204,7 @@ gdjs.abeja.ui = {
   },
   botonMazmorras: function (rs, pintor, abierta) {
     const U = gdjs.abeja.ui, c = U.NAV_MAZMORRAS, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavMazmorras");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
     if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
     if (!pintor || !pintor.drawCircle) return;
     const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
@@ -226,7 +226,7 @@ gdjs.abeja.ui = {
   },
   botonPueblo: function (rs, pintor, abierta) {
     const U = gdjs.abeja.ui, c = U.NAV_PUEBLO, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavPueblo");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
     if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
     if (!pintor) return;
     const R = function (x1, y1, x2, y2, col) { U.rect(pintor, x1, y1, x2, y2, col); };
@@ -248,7 +248,7 @@ gdjs.abeja.ui = {
   },
   botonJefe: function (rs, pintor, abierta) {
     const U = gdjs.abeja.ui, c = U.NAV_JEFE, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavJefe");
-    if (abierta) U.rect(pintor, c.x1 + 4, c.y1 + 2, c.x2 - 4, c.y2 - 2, "255;230;150", 140); // la abierta, resaltada
+    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
     if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
     if (!pintor || !pintor.drawCircle) return;
     const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
