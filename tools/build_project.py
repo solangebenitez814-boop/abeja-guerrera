@@ -12,6 +12,7 @@ Uso:  python tools/build_project.py
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
 - src/mina.js      pantalla "Mina" (Mina de las Termitas)
 - src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Titán, jefe de vida infinita)
+- src/caza_oso.js pantalla "CazaOso" (mazmorra Caza del Oso Mielero: elegir dificultad y pelea de 30 s)
 - src/tecnologia.js pantalla "Tecnologia" (Centro de Tecnología de la Reina Abeja)
 Cada archivo se mete en un bloque de código JavaScript de su escena.
 """
@@ -50,6 +51,9 @@ CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxim
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar"}  # jefe infinito
+CON_BORDE |= {"TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDLlaves", "TxtMDBoton", "TxtMDAviso"}  # ventana de dificultad
+CON_BORDE |= {"TxtCOTitulo", "TxtCOSel", "TxtCONum", "TxtCODif", "TxtCOFlecha", "TxtCOLlaves", "TxtCOBoton", "TxtCOPeleaTitulo", "TxtCOReloj",
+              "TxtCODano", "TxtCOHuir", "TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar"}  # Caza del Oso Mielero
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
@@ -187,7 +191,7 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d)_(caminar|golpe)_(\d+)\.png$", f)
+            m = re.match(r"([mj]\d\d|joso)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero (Caza del Oso Mielero)
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
                 c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
@@ -277,6 +281,9 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     W = "255;255;255"
     objects = [painter("Dibujo"), painter("DibujoArriba")]
     instances = [instance("Dibujo", 0, 0, 1), instance("DibujoArriba", 0, 0, 50)]
+    if name == "Mazmorras":  # encima del dibujo de la tarjeta (llaves y botón), debajo de los textos
+        objects.append(painter("DibujoTarjeta"))
+        instances.append(instance("DibujoTarjeta", 0, 0, 3))
     if name in ("Habilidades", "Companeros", "Tienda", "Juego"):  # para dibujar encima de una ventana (barra de copias / colores de rareza)
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
@@ -751,19 +758,33 @@ def main():
         ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
         ("TxtNotTexto", "", 24, "90;65;40", True, "left", [fuera]),
         ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
+        ("TxtMDTitulo", "", 26, "255;235;150", True, "left", [fuera]),
+        ("TxtMDSel", "Seleccionar Dificultad", 26, W, True, "left", [fuera]),
+        ("TxtMDNum", "1", 50, W, True, "left", [fuera]),
+        ("TxtMDDif", "Dificultad", 18, W, True, "left", [fuera]),
+        ("TxtMDVida", "", 16, "120;80;40", True, "left", [fuera]),
+        ("TxtMDPremio", "", 21, "110;70;40", True, "left", [fuera]),
+        ("TxtMDLlaves", "3/3", 22, W, True, "left", [fuera]),
+        ("TxtMDBoton", "", 19, W, True, "center", [fuera] * 2),
+        ("TxtMDNota", "", 15, "120;80;40", True, "left", [fuera]),
+        ("TxtMDAviso", "", 19, "255;240;200", True, "left", [fuera]),
         ("BtnNavJuego", "Pelea", 20, "0;0;0", True, "center", [(56, 1234)]),
         ("BtnCompaneros", "Compañeros", 18, "0;0;0", True, "center", [(90, 1234)]),
         ("BtnHabilidades", "Clase", 18, "0;0;0", True, "center", [(392, 1234)]),
         ("BtnTienda", "Tienda", 18, "0;0;0", True, "center", [(580, 1234)]),
-    ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "mazmorras.js",
+    ], {"TxtMazAviso", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton", "TxtMDTitulo", "TxtMDSel", "TxtMDNum", "TxtMDDif", "TxtMDVida", "TxtMDPremio",
+        "TxtMDLlaves", "TxtMDBoton", "TxtMDNota", "TxtMDAviso"}, "mazmorras.js",
         "PANTALLA CÁMARA DE MAZMORRAS (como la Cámara del Oro de Legend of Mushroom): una tarjeta por mazmorra con su jefe,\n"
         "las llaves del día y el botón. Las mazmorras todavía no existen: los botones dicen Próximamente.",
         sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
                  ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
-                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], *fuera, 5, 5),  # provisorio si falta el dibujo propio
-                 ("SprMazArte1", [("arte", "mazmorra_01.png")], *fuera, 5),  # Oso Mielero (lo dibuja Agustin)
-                 ("SprMazArte2", [("arte", "mazmorra_02.png")], *fuera, 5),  # Tesoro de las Termitas (lo dibuja Agustin)
+                 ("SprMazJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)] + [("oso", "jefe_oso.png")], *fuera, 5, 5),  # provisorio si falta el dibujo propio
+                 ("SprMazArte1", [("arte", "mazmorra_01.jpg")], *fuera, 2),  # Caza del Oso Mielero: cartel ancho de Agustin (1288x408, toda la tarjeta)
+                 ("SprMazArte2", [("arte", "mazmorra_02.jpg")], *fuera, 2),  # Tesoro de las Termitas (lo dibuja Agustin)
                  ("SprMazInfo", [("info", "boton_info.png")], *fuera, 5, 5),
+                 ("SprMDVentana", [("ventana", "ventana_dificultad.png")], *fuera, 52),  # ventana Seleccionar Dificultad (dibujo de Agustin)
+                 ("SprMDFlecha", [("izq", "flecha_izq.png"), ("der", "flecha_der.png")], *fuera, 53, 2),
+                 ("SprMDColmena", [("colmena", "colmena.png")], *fuera, 53),
                  ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55),
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
@@ -897,7 +918,53 @@ def main():
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
                  ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
 
-    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia, jefe_infinito]
+    caza_oso = scene("CazaOso", [
+        ("TxtCOTitulo", "Caza del Oso Mielero", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtCOSel", "Seleccionar Dificultad", 32, W, True, "left", [fuera]),
+        ("TxtCONum", "1", 58, W, True, "left", [fuera]),
+        ("TxtCODif", "Dificultad", 22, W, True, "left", [fuera]),
+        ("TxtCOFlecha", "‹", 90, "255;200;60", True, "left", [fuera] * 2),
+        ("TxtCOPremio", "", 22, "110;70;40", True, "left", [fuera]),
+        ("TxtCOLlaves", "3/3", 26, W, True, "left", [fuera]),
+        ("TxtCOBoton", "", 23, W, True, "center", [fuera] * 2),
+        ("TxtCONota", "", 17, "110;70;40", True, "center", [fuera]),
+        ("TxtCOAviso", "", 22, "255;240;200", True, "left", [fuera]),
+        ("TxtCOPeleaTitulo", "", 24, "255;225;120", True, "left", [fuera]),
+        ("TxtCOReloj", "00:30", 20, W, True, "left", [fuera]),
+        ("TxtCODano", "", 30, W, True, "left", [fuera] * 8),
+        ("TxtCOPanel", "", 24, "110;70;40", True, "center", [fuera]),
+        ("TxtCOHuir", "Huir", 30, W, True, "left", [fuera]),
+        ("TxtCOHuirNota", "", 17, "110;70;40", True, "left", [fuera]),
+        ("TxtCOResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtCOResTexto", "", 26, W, True, "left", [fuera]),
+        ("TxtCOResCant", "0", 22, W, True, "left", [fuera]),
+        ("TxtCOResCerrar", "", 22, W, True, "left", [fuera]),
+        ("TxtNotTitulo", "Notificación", 34, W, True, "left", [fuera]),
+        ("TxtNotTexto", "", 22, "90;65;40", True, "left", [fuera]),
+        ("TxtNotBoton", "Aceptar", 30, W, True, "left", [fuera]),
+    ], {"TxtCOResTitulo", "TxtCOResTexto", "TxtCOResCant", "TxtCOResCerrar", "TxtNotTitulo", "TxtNotTexto", "TxtNotBoton"}, "caza_oso.js",
+        "PANTALLA CAZA DEL OSO MIELERO (como A la caza del ladrón de lámparas de Legend of Mushroom): elegís la dificultad\n"
+        "y tenés 30 s para vencer al oso, que escapa con la miel. Si lo vencés gasta 1 llave y da colmenas.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprCOFondo", [("fondo", "fondo_mapa_07.jpg")], *fuera, 0, 2),
+                 ("SprCinta", [("cinta", "cinta_titulo.png")], *fuera, 5),
+                 ("SprCOInfo", [("info", "boton_info.png")], *fuera, 5),
+                 ("SprCOColmena", [("colmena", "colmena.png")], *fuera, 4, 24),
+                 ("SprCOOso", [("quieto", "jefe_oso.png"), ("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
+                 ("SprCOAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
+                 ("SprCOTiro", tiros_basicos(), *fuera, 7),
+                 ("SprCOPremio", [("colmena", "colmena.png")], *fuera, 5),
+                 ("SprCOBoton", [("verde", "boton_verde.png")], *fuera, 5),
+                 ("SprCOBotonAzul", [("azul", "boton_azul.png")], *fuera, 5),
+                 ("SprCORelojJefe", [("reloj", "reloj_jefe.png")], *fuera, 9),
+                 ("SprCORelojBarra", [("vacia", "reloj_barra_vacia.png")], *fuera, 8),
+                 ("SprCORelojRelleno", [(f"c{k:02d}", f"reloj_celeste_{k:02d}.png") for k in range(1, 21)] + [(f"r{k:02d}", f"reloj_rojo_{k:02d}.png") for k in range(1, 21)], *fuera, 9),
+                 ("SprCOVs", [("vs", "letras_vs.png")], *fuera, 55),
+                 ("SprCOResCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprCOResPremio", [("colmena", "colmena.png")], *fuera, 56),
+                 ("SprNotBoton", [("verde", "boton_verde.png")], *fuera, 55)])
+
+    layouts = [juego, companeros, habilidades, tienda, evolucion, clase, mapa, mazmorras, pueblo, mina, tecnologia, jefe_infinito, caza_oso]
 
     project = {
         "firstLayout": "Juego",
