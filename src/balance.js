@@ -552,8 +552,8 @@ gdjs.abeja.BALANCE = {
   mina: [
     {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.45, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 5},
     {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 1, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5},
-    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.08, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 4, "segundos": 8},
-    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.02, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 5, "segundos": 8},
+    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.08, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 5, "segundos": 8},
+    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.02, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 6, "segundos": 8},
   ],
   // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
   // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)
