@@ -34,3 +34,8 @@ Mismo estilo (chibi, contorno marrón grueso, colores vivos). Un chat nuevo por 
 
 - `fondo_tecnologia.jpg` (720x300): una máquina grande redonda con cúpula de miel brillante, botones rojo y verde y cables, vista de frente. Sin texto.
 - `tecnologia_01.png` … `tecnologia_37.png` (128x128, fondo blanco liso): el ícono redondo de cada mejora, en el orden de la hoja Tecnologia de la planilla (la columna "Ícono en LoM" dice qué tenía cada una en LoM, para inspirarse con temática de abejas).
+
+## Escarabajo Titán (jefe infinito) en el Pueblo
+
+- `zona_09.png`: la guarida del Escarabajo Titán, con el mismo comienzo de los edificios:
+  > … una arena de pelea redonda excavada en roca volcánica oscura, con grietas de lava naranja brillante, columnas de piedra con cuernos de escarabajo arriba, una puerta grande de hierro con forma de caparazón y un estandarte rojo con un escarabajo dibujado.

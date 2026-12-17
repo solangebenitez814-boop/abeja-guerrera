@@ -539,10 +539,12 @@ console.log("Animación de habilidades y poderes:");
   check(salieron === lanz.length, "las " + lanz.length + " animaciones (38 habilidades + " + poderes.length + " poderes) terminan solas (" + salieron + ")");
 }
 { // Cartel de misión: muestra la misión y su progreso; cumplida dice "¡Cobrar!" y tocándola da el premio
-  { // Jefe infinito: ícono en la esquina de abajo a la derecha, entrada, pelea de 30 s, Huir y premios
+  { // Jefe infinito: se entra desde el Pueblo, entrada, pelea de 30 s, Huir y premios
   console.log("Jefe infinito:");
-  tocarEn(680, 1246); frame();
-  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el ícono de la esquina abre el Escarabajo Titán");
+  check(!(actual.objetos.SprNavJefe || []).some((o) => !o.oculto), "ya no hay ícono del jefe en la barra de abajo");
+  if (actual.nombre === "Pueblo") { tocarEn(480, 1246); frame(); }
+  tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
+  check(actual.nombre === "JefeInfinito" && txt("TxtJITitulo") === "Desafío del Escarabajo Titán", "el lugar Escarabajo Titán del Pueblo abre el jefe infinito");
   const E = () => global.gdjs.abeja.estado.ji, X = () => global.gdjs.abeja.estado.juego.jefeInf();
   check(txt("TxtJIBoton") === "Superar" && txt("TxtJIBoton", 1) === "Desafío" && txt("TxtJIIntentos") === "2" && !oculto("TxtJICant", 5), "botones Superar y Desafío, 2 intentos y 6 premios");
   tocarEn(200, 980);
@@ -568,8 +570,8 @@ console.log("Animación de habilidades y poderes:");
   check(E().fase === "entrada" && E().aviso.includes("intentos"), "sin intentos, Desafío avisa");
   tocarEn(600, 1246); frame();
   check(actual.nombre === "Tienda", "desde acá se va a la Tienda");
-  tocarEn(680, 1246); frame();
-  check(actual.nombre === "JefeInfinito", "desde la Tienda se vuelve al jefe");
+  tocarEn(480, 1246); frame(); tocarEn(143, 658); frame();
+  check(actual.nombre === "JefeInfinito", "desde la Tienda se vuelve al jefe por el Pueblo");
   tocarEn(360, 1158); frame();
   check(actual.nombre === "Juego", "la X vuelve a la pelea");
 }
@@ -666,7 +668,7 @@ tocar("BtnReiniciar"); frame();
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
-  check(visibles.length === 8 && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "8 lugares, cada uno con su cartel y Próximamente");
+  check(visibles.length === 9 && visibles.some((o) => o.texto === "Escarabajo Titán") && visibles.some((o) => o.texto === "Mina de las Termitas") && visibles.some((o) => o.texto.startsWith("Centro de Tecnología")) && actual.objetos.TxtPuePronto.filter((o) => !o.oculto).every((o) => o.texto === "Próximamente"), "9 lugares (con el Escarabajo Titán), cada uno con su cartel y Próximamente");
   check(/^\d/.test(txt("TxtPueOro")) && /^\d/.test(txt("TxtPueDiam")), "arriba el oro y los diamantes: " + txt("TxtPueOro") + " / " + txt("TxtPueDiam"));
   tocarEn(360, 358);
   check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Teatro"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));

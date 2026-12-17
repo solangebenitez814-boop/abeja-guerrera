@@ -237,28 +237,11 @@ gdjs.abeja.ui = {
     R(cx + 10, cy + 6, cx + 17, cy + 13, "120;190;240");                              // ventanita
   },
 
-  // ---------- Botón del jefe infinito, el Escarabajo Titán (barra de abajo) ----------
-  // Va en la esquina de abajo a la derecha, después de la Tienda (lugar que marcó Agustin). Si existe
-  // gdevelop/arte/nav_jefe_infinito.png se usa ese dibujo (SprNavJefe); si no, un escarabajo con cuerno dibujado con formas.
-  // Se revisa ANTES que la Tienda (la zona de toque de la Tienda llega hasta acá).
-  NAV_JEFE: { x1: 640, y1: 1214, x2: 720, y2: 1280 },
-  tocoJefe: function (toque) {
-    const c = gdjs.abeja.ui.NAV_JEFE;
-    return !!toque && toque.x >= c.x1 && toque.x <= c.x2 && toque.y >= c.y1 && toque.y <= c.y2;
-  },
-  botonJefe: function (rs, pintor, abierta) {
-    const U = gdjs.abeja.ui, c = U.NAV_JEFE, cx = (c.x1 + c.x2) / 2, cy = c.y1 + 33, spr = U.obj(rs, "SprNavJefe");
-    // sin cuadrado de fondo en la pantalla abierta (pedido de Agustin)
-    if (spr) { U.mostrar(spr, true); spr.setScale(0.5); spr.setX(cx - 32); spr.setY(c.y1 + 1); return; }
-    if (!pintor || !pintor.drawCircle) return;
-    const circ = function (x, y, r, col) { pintor.setFillColor(col); pintor.setFillOpacity(255); pintor.drawCircle(x, y, r); };
-    circ(cx, cy + 6, 22, "60;25;15");                                                    // contorno del caparazón
-    circ(cx, cy + 6, 19, "190;60;30"); circ(cx - 6, cy, 6, "240;120;70");               // caparazón rojo lava con brillo
-    U.rect(pintor, cx - 1, cy - 12, cx + 1, cy + 25, "60;25;15");                       // la raya del medio
-    circ(cx, cy - 15, 10, "60;25;15"); circ(cx, cy - 15, 8, "110;50;25");               // cabeza
-    U.rect(pintor, cx - 3, cy - 33, cx + 3, cy - 20, "60;25;15"); U.rect(pintor, cx - 1, cy - 31, cx + 1, cy - 21, "255;200;60"); // cuerno
-    circ(cx - 4, cy - 17, 2, "255;230;120"); circ(cx + 4, cy - 17, 2, "255;230;120");   // ojitos
-  },
+  // ---------- Jefe infinito, el Escarabajo Titán ----------
+  // Ya no tiene ícono en la barra de abajo: se entra desde el Pueblo (pedido de Agustin, 17-dic).
+  // tocoJefe / botonJefe quedan sin efecto para no tocar todas las pantallas.
+  tocoJefe: function () { return false; },
+  botonJefe: function (rs) { const spr = gdjs.abeja.ui.obj(rs, "SprNavJefe"); if (spr) gdjs.abeja.ui.mostrar(spr, false); },
 
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null

@@ -27,7 +27,7 @@ const ubicar = function (spr, x, y, esc) { if (!spr) return; U.mostrar(spr, true
 // x, y = centro del edificio; cartel = centro del cartel de madera con el nombre; color = techo del edificio provisorio
 const EDIFICIO = 170;                 // lado del dibujo del edificio en pantalla (zona_NN.png de 360)
 // claro = centro del claro de tierra vacío del dibujo de fondo (fondo_pueblo.jpg de Gemini); ahí se para el edificio y abajo va el cartel.
-// El fondo tiene 9 claros: el de la izquierda en el medio (143, 616) queda libre para un lugar nuevo.
+// El fondo tiene 9 claros, uno por lugar.
 const ZONAS = [
   { nombre: "Teatro de las Flores", claro: [360, 316], color: "235;120;170" },
   { nombre: "Mina de las Termitas", claro: [152, 420], color: "150;110;70", ancho: 250, escena: "Mina" }, // pedido de Agustin
@@ -37,6 +37,7 @@ const ZONAS = [
   { nombre: "Granja de Flores", claro: [234, 1010], color: "200;80;60" },  // claro que marcó Agustin
   { nombre: "Fábrica de Miel", claro: [576, 790], color: "240;150;30" },
   { nombre: "Mercader\nmisterioso", claro: [148, 806], color: "120;80;170" },
+  { nombre: "Escarabajo Titán", claro: [143, 616], color: "190;60;30", escena: "JefeInfinito" }, // el jefe infinito (pedido de Agustin: va adentro del Pueblo)
 ];
 ZONAS.forEach(function (z) { z.x = z.claro[0]; z.y = z.claro[1] + 25 - EDIFICIO / 2; z.cartel = [z.claro[0], z.claro[1] + 42]; }); // el edificio pisa el claro y el cartel va adelante
 

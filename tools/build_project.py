@@ -545,7 +545,6 @@ def main():
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5),
                  ("SprPanel", [("panel", "fondo_panel.png")], 0, 702, 0),  # panel + madera de abajo
                  ("SprCasilla", [("casilla", "casilla.png")], 40, 720, 3, len(ICONOS)),
                  ("SprIcono", [(n, f"icono_vacio_{n}.png") for n in ICONOS], 40, 720, 4, len(ICONOS))])
@@ -631,8 +630,7 @@ def main():
                      ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)]
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)]
             + ([("SprCDCinta", [("cinta", "cinta_titulo.png")], *fuera, 57),  # ficha grande del compañero
                 ("SprCDRetrato", iconos, *fuera, 56),
                 ("SprCDIcono", iconos, *fuera, 56),
@@ -686,8 +684,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Progreso de Evolución (árbol de los 40 personajes, se arrastra de costado; arte del hilo de arte aprobado por Macarena)
     N_PJ = 44  # 2 + 3 clases + 36 fases (sobran algunas)
@@ -804,8 +801,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Pueblo (como el pueblo de LoM): se entra por el ícono entre Clase y Tienda
     pueblo = scene("Pueblo", [
@@ -829,8 +825,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
     mina = scene("Mina", [
@@ -929,8 +924,7 @@ def main():
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
-                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5),
-                 ("SprNavJefe", [("jefe", "nav_jefe_infinito.png")], 650, 1215, 5)])
+                 ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
     caza_oso = scene("CazaOso", [
         ("TxtCOTitulo", "Caza del Oso Mielero", 30, "255;225;120", True, "left", [fuera]),
