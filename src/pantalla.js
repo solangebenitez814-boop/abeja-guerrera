@@ -1039,6 +1039,28 @@ const sprMonstruo = obj("SprMonstruo");
 const nombreBicho = function (b) { return (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0"); };
 const frenteNombre = nombreBicho(j.bicho(j.frente()));
 an.frenteNombre = frenteNombre;
+// Animación por CUADROS de bichos y jefes (grillas de Gemini, pedido de Agustin 16-dic): <bicho>_caminar_0..7 y _golpe_0..7,
+// alineados al dibujo quieto. Quieto = golpe_0; camina al entrar o al dar el pasito; pega cuando ataca.
+// Los que vuelan aletean siempre (su "caminar" es volar en el lugar). Solo quedan cargados los de la zona (U.cuadrosBichos).
+// Los cuadros tienen un lienzo BICHO_MARGEN veces más grande que el dibujo quieto (364 / 520 px), con el bicho centrado y los
+// pies abajo, para que el golpe estirado no se corte: ladoCuadro() dice cuánto sobra a cada lado (en px del dibujo quieto).
+const BICHO_FPS = 14, BICHO_MARGEN = 1.3, VUELAN = { m01: 1, m06: 1, m09: 1, j09: 1 };
+const ladoCuadro = function (nombre) { return Math.round((nombre[0] === "j" ? 400 : 280) * BICHO_MARGEN); };
+const zonaBichos = (function () { const b = j.bicho(j.frente()), nn = String(b.numero).padStart(2, "0"); return ["m" + nn, "j" + nn]; })();
+const listosBichos = U.cuadrosBichos(runtimeScene, zonaBichos);
+// pone en spr el cuadro que toca; devuelve false si el bicho no tiene cuadros (queda su dibujo quieto)
+const cuadroBicho = function (spr, nombre, ataque, camina, fase) {
+  const cu = listosBichos[nombre];
+  spr.__bicho = nombre;
+  if (!cu) return false;
+  let tipo = "golpe", n = 0;
+  const tg = Math.floor(ataque * BICHO_FPS), ciclo = Math.floor(estado.tiempo * BICHO_FPS + (fase || 0));
+  if (cu.golpe && ataque >= 0 && tg < cu.golpe) n = tg;
+  else if (cu.caminar && (camina || VUELAN[nombre])) { tipo = "caminar"; n = ciclo % cu.caminar; }
+  spr.__anim = null; // la próxima vez que no tenga cuadros vuelve a poner su dibujo
+  U.ponerDibujo(runtimeScene, spr, U.nombreCuadroBicho(nombre, tipo, n), "v" + ladoCuadro(nombre));
+  return true;
+};
 // Los 5 menores no salen juntos (pedido de Macarena): primero 2 y, cuando caen, entran 3 más
 const TANDAS = [2, 3];
 const frente = j.frente();
@@ -1062,14 +1084,16 @@ an.frenteAntes = frente;
     U.mostrar(spr, ver);
     if (!ver) return;
     const nombre = nombreBicho(j.bicho());
-    if (spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
+    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), entraCola > 0 || desliza > 0, (k + 1) * 3);
+    if (!enCuadros && spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
     // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)
     const embiste = curva(an.ataque - 0.06 * (k + 1), MOV.ataqueDur) * MOV.ataqueDist;
     const lugar = k + desliza; // venía un lugar más atrás
     const tamK = k === 0 ? MOV.colaTam + (1 - MOV.colaTam) * (1 - desliza) : MOV.colaTam;
     const t = 140 * tamK, cx = 540 + MOV.colaPaso * lugar + entraCola * MOV.entradaDist - embiste;
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (k + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
-    spr.setScale(t / 280); spr.setX(cx - t / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * lugar - salto);
+    const sobra = enCuadros ? (ladoCuadro(nombre) - 280) * t / 280 : 0; // el lienzo de los cuadros es más grande
+    spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(454 + BAJA - t - MOV.colaAlto * lugar - salto - sobra);
     if (spr.setOpacity) spr.setOpacity(k === 0 ? 255 : 230);
     // su barra de vida (llena hasta que le pegue algo en área)
     const vida = k === 0 ? j.monstruoHp / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
@@ -1083,16 +1107,19 @@ if (enPelea || muriendo) {
   // qué bicho se ve: los menores van rotando (monstruo_01..10, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
   // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.
   const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;
-  let lienzo = 280;
+  let lienzo = 280, conCuadrosBicho = false;
   if (sprMonstruo) {
-    if (sprMonstruo.__anim !== nombre) {
+    const camina = an.entrada < MOV.entradaDur || (!muriendo && an.vienePaso && an.paso < MOV.pasoDur);
+    conCuadrosBicho = cuadroBicho(sprMonstruo, nombre, muriendo ? 9 : an.ataque, camina && !muriendo, 0);
+    if (conCuadrosBicho) lienzo = nombre[0] === "j" ? 400 : 280;
+    else if (sprMonstruo.__anim !== nombre) {
       sprMonstruo.__anim = nombre;
       sprMonstruo.setAnimationName(nombre);
       if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== nombre) sprMonstruo.setAnimationName("monstruo");
     }
-    if (sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === "j") lienzo = 400;
+    if (!conCuadrosBicho && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === "j") lienzo = 400;
   }
-  const conDibujoPropio = !!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== "monstruo";
+  const conDibujoPropio = conCuadrosBicho || (!!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== "monstruo");
   let esc = t / lienzo, x = cx - t / 2, y = 454 + BAJA - t, op = 255, sx = 1, sy = 1, ang = 0;
   const golpe = curva(an.golpe, MOV.golpeDur), empuje = curva(an.impacto, MOV.impactoDur * 0.8);
   x += Math.sin(an.golpe * 70) * MOV.sacudon * golpe;                       // sacudón
@@ -1111,7 +1138,8 @@ if (enPelea || muriendo) {
   if (apareciendo) { const p = (an.muerte - MOV.muerteDur) / MOV.apareceDur; sx = sy = 0.4 + 0.6 * p + 0.15 * Math.sin(Math.PI * p); }
   if (sprMonstruo) {
     sprMonstruo.setScaleX(esc * sx); sprMonstruo.setScaleY(esc * sy);
-    sprMonstruo.setX(x + t * (1 - sx) / 2); sprMonstruo.setY(y + t * (1 - sy));
+    const sobra = conCuadrosBicho ? (ladoCuadro(nombre) - lienzo) * esc : 0; // el lienzo de los cuadros es más grande
+    sprMonstruo.setX(x + t * (1 - sx) / 2 - sobra * sx / 2); sprMonstruo.setY(y + t * (1 - sy) - sobra * sy);
     if (sprMonstruo.setAngle) sprMonstruo.setAngle(ang);
     if (sprMonstruo.setOpacity) sprMonstruo.setOpacity(golpe > 0.5 && !muriendo ? MOV.parpadeo : op); // parpadea al recibir
     U.ponerColor(sprMonstruo, o.jefe && !conDibujoPropio ? "255;140;140" : "255;255;255"); // rojizo solo si el jefe no tiene dibujo

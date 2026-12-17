@@ -180,6 +180,20 @@ def tabla_cuadros():
     return t
 
 
+def tabla_bichos():
+    """Cuántos cuadros tiene cada bicho o jefe: {m01: {caminar: 8, golpe: 8}, j01: {...}} (arte/animacion/bichos/, grillas de Gemini).
+    Como los de las skins, no van en ningún Sprite: la pantalla carga solo los de la zona en uso."""
+    t = {}
+    carpeta = os.path.join(ARTE, "animacion", "bichos")
+    if os.path.isdir(carpeta):
+        for f in sorted(os.listdir(carpeta)):
+            m = re.match(r"([mj]\d\d)_(caminar|golpe)_(\d+)\.png$", f)
+            if m:
+                c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
+                c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
+    return t
+
+
 def cuadros_skins():
     """Animación por cuadros (Gemini, pedido de Macarena 16-dic): gdevelop/arte/animacion/video/abeja_<skin>_<quieto|golpe|caminar>_N.png
     (224 px). Una animación por cuadro: v_<skin>_<tipo>_<N> (la pantalla elige el cuadro)."""
@@ -290,6 +304,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         guarded("core.js", "gdjs.abeja.crearJuego"),
         guarded("comun.js", "gdjs.abeja.ui"),
         js_event(["if (!gdjs.abeja.CUADROS_SKINS) gdjs.abeja.CUADROS_SKINS = " + json.dumps(tabla_cuadros(), separators=(",", ":")) + ";"]),
+        js_event(["if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = " + json.dumps(tabla_bichos(), separators=(",", ":")) + ";"]),
         comment("Esta pantalla (se ejecuta en cada frame)"),
         js_event(read(code_file)),
     ]
@@ -445,7 +460,7 @@ def main():
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
-                 ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))], 470, 350),
+                 ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))] + [("v364", "animacion/cuadro_vacio_364.png"), ("v520", "animacion/cuadro_vacio_520.png")], 470, 350),  # cuadros: ver tabla_bichos()
                  # indicador de oleada y botón Desafiar (arte del hilo de arte)
                  ("SprOlaBarra", [("vacia", "oleada_barra_vacia.png")], -500, -500, 7),
                  ("SprOlaLlena", [(f"p{k}", f"oleada_barra_llena_{k}.png") for k in range(1, 6)], -500, -500, 8),
@@ -469,7 +484,7 @@ def main():
                  ("SprVsLetras", [("vs", "letras_vs.png")], -500, -500, 75),
                  ("SprVsDestello", [("flash", "vs_destello.png")], -500, -500, 76),
                  ("SprVsJefe", [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11)], -500, -500, 72),
-                 ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)], -500, -500, 4, 2),  # oleadas de 3: los que esperan
+                 ("SprMonstruoCola", [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 11)] + [("v364", "animacion/cuadro_vacio_364.png")], -500, -500, 4, 2),  # oleadas de 3: los que esperan
                  ("SprCompPelea", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 4, 5),  # compañeros equipados al lado de la abeja
                  ("SprColmena", [("colmena", "colmena.png")], 280, 1060, 6),
                  ("SprColmenaBase", [("base", "colmena_base.png")], 284, 1109, 5),
