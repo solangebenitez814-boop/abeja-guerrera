@@ -30521,6 +30521,16 @@
         "userAdded": true
       },
       {
+        "file": "sonido/habilidad_06.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/habilidad_06.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
         "file": "sonido/habilidad_lluvia.mp3",
         "kind": "audio",
         "metadata": "",
@@ -107822,7 +107832,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -134254,7 +134264,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148820,7 +148830,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159850,7 +159860,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169892,7 +169902,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177999,7 +178009,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183984,7 +183994,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -192008,7 +192018,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197460,7 +197470,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -215067,7 +215077,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -222259,7 +222269,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242447,7 +242457,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -258145,7 +258155,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -272174,7 +272184,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"habilidad\":\"sonido/habilidad.mp3\",\"habilidad_06\":\"sonido/habilidad_06.mp3\",\"habilidad_lluvia\":\"sonido/habilidad_lluvia.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
