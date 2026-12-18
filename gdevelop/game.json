@@ -30479,6 +30479,16 @@
         "preloadAsSound": true,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "sonido/nivel_sube.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/nivel_sube.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -107696,7 +107706,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -134122,7 +134132,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148682,7 +148692,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159706,7 +159716,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169742,7 +169752,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177843,7 +177853,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183822,7 +183832,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191840,7 +191850,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197286,7 +197296,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -214887,7 +214897,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -222072,7 +222082,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242254,7 +242264,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -257946,7 +257956,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -271969,7 +271979,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
