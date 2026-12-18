@@ -53,11 +53,10 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | Archivo | Dónde suena | Prompt (Stable Audio) |
 |---|---|---|
 | `musica_pelea` | Pantalla Juego (la pelea de siempre) | `cheerful adventure loop for a cute idle RPG mobile game, light orchestra with marimba, pizzicato strings and flute, garden and bees theme, 110 BPM, seamless loop, no vocals` |
-| `musica_jefe` | Pelea contra el jefe | `energetic boss battle loop for a cute fantasy mobile game, drums, staccato strings and brass, tense but fun, 140 BPM, seamless loop, no vocals` |
+| `musica_jefe` | Pelea contra el jefe de cada etapa y las peleas de mazmorra (Caza del Oso, Tesoro de las Termitas, Escarabajo Infinito). **Ya está** (de Agustin) | `energetic boss battle loop for a cute fantasy mobile game, drums, staccato strings and brass, tense but fun, 140 BPM, seamless loop, no vocals` |
 | `musica_menu` | Tienda, Compañeros, Habilidades, Clase, Mapa, Mazmorras | `calm cozy menu music, soft music box and acoustic guitar, warm and happy, 90 BPM, seamless loop, no vocals` |
 | `musica_pueblo` | Pueblo y Centro de Tecnología | `peaceful village theme for a cute fantasy game, accordion, flute and light percussion, sunny meadow, 100 BPM, seamless loop, no vocals` |
 | `musica_mina` | Mina de las Termitas | `mysterious underground cave music, plucked bass, wooden percussion, dripping water ambience, playful, 95 BPM, seamless loop, no vocals` |
-| `musica_mazmorra` | Caza del Oso y Tesoro de las Termitas | `fast exciting dungeon chase music, cartoon adventure, drums and brass, 150 BPM, seamless loop, no vocals` |
 
 ## Tanda 3: otras pantallas (más adelante)
 
