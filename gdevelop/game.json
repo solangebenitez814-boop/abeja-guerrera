@@ -30449,6 +30449,16 @@
         "preloadAsSound": true,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "sonido/monedas.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/monedas.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -107666,7 +107676,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -134092,7 +134102,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148652,7 +148662,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159676,7 +159686,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169712,7 +169722,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177813,7 +177823,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183792,7 +183802,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191810,7 +191820,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197256,7 +197266,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -214857,7 +214867,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -222042,7 +222052,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242224,7 +242234,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -257916,7 +257926,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -271939,7 +271949,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\",\"monedas\":\"sonido/monedas.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
