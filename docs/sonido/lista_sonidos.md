@@ -26,10 +26,9 @@ Consejo para Stable Audio: generá 3 o 4 por prompt y quedate con el mejor. Si s
 
 ---
 
-## Tanda 1: la pelea de la pantalla Juego (YA ESTÁ con sonidos provisorios)
+## Tanda 1: la pelea de la pantalla Juego (el juego ya los toca apenas estén los archivos)
 
-Los 15 sonidos de esta tanda ya están en el juego, **hechos con código** (provisorios, estilo jfxr) para que ya se
-escuche algo. Si uno no te gusta, generá el nuevo y me lo pasás: lo cambio por el mismo nombre.
+El juego ya sabe cuándo tocar cada uno. Falta generarlos (Agustin quiere hacer los suyos: sin sonidos de prueba hechos con código).
 
 | Archivo | Cuándo suena | Herramienta | Prompt (Stable Audio) |
 |---|---|---|---|
@@ -98,5 +97,4 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 - `U.sonido(rs, nombre, vol)` toca un efecto (con un mínimo entre repeticiones, tabla `U.SONIDO.cada`) y
   `U.musicaDeEscena(rs)` (lo llama `U.avanzar`) pone la música de cada pantalla (tabla `U.SONIDO.musica`).
   Volúmenes en `U.SONIDO` (src/comun.js). Prender/apagar: `U.cambiarSonido(rs, "efectos" | "musica", si)`, queda guardado.
-- Provisorios: `python tools/sonido/provisorios.py` crea los que falten (numpy + ffmpeg); no pisa los que ya se reemplazaron.
 - Para un sonido nuevo: recortar silencio, normalizar (`ffmpeg -af loudnorm`), mono 44,1 kHz, mp3 96 kbps (música: estéreo 128 kbps).

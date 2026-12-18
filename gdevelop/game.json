@@ -30439,156 +30439,6 @@
         "name": "arte/zona_09.png",
         "smoothed": true,
         "userAdded": true
-      },
-      {
-        "file": "sonido/abeja_recibe.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/abeja_recibe.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/bicho_muere.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/bicho_muere.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/boton.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/boton.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/colmena_abre.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/colmena_abre.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/critico.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/critico.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/derrota.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/derrota.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/disparo.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/disparo.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/equipar.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/equipar.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/golpe.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/golpe.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/item_raro.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/item_raro.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/jefe_vs.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/jefe_vs.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/monedas.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/monedas.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/nivel_sube.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/nivel_sube.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/vender.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/vender.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "sonido/victoria.mp3",
-        "kind": "audio",
-        "metadata": "",
-        "name": "sonido/victoria.mp3",
-        "preloadAsMusic": false,
-        "preloadAsSound": true,
-        "preloadInCache": false,
-        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -107794,7 +107644,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -134206,7 +134056,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148754,7 +148604,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159766,7 +159616,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169790,7 +169640,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177879,7 +177729,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183846,7 +183696,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191852,7 +191702,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197286,7 +197136,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -214875,7 +214725,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -222048,7 +221898,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242218,7 +242068,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -257898,7 +257748,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -271909,7 +271759,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"abeja_recibe\":\"sonido/abeja_recibe.mp3\",\"bicho_muere\":\"sonido/bicho_muere.mp3\",\"boton\":\"sonido/boton.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"critico\":\"sonido/critico.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"golpe\":\"sonido/golpe.mp3\",\"item_raro\":\"sonido/item_raro.mp3\",\"jefe_vs\":\"sonido/jefe_vs.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"vender\":\"sonido/vender.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
           ],
           "parameterObjects": "",
           "useStrict": true,
