@@ -864,6 +864,15 @@ console.log("Solo la skin en uso queda cargada:");
     for (let i = 0; i < 60 * 5; i++) frame();
     check(sonaron.length === 0, "sonidos: apagados no suena nada");
     gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", true);
+    // música: las peleas de mazmorra usan la del jefe; una pantalla sin música corta la que venía sonando
+    const U = gdjs.abeja.ui, SM = Object.assign({}, gdjs.abeja.SONIDOS);
+    gdjs.abeja.SONIDOS = { musica_jefe: "sonido/musica_jefe.mp3" }; U._musica = null; musicas.length = 0;
+    let paro = 0; const parar = gdjs.evtTools.sound.stopMusicOnChannel; gdjs.evtTools.sound.stopMusicOnChannel = () => { paro++; };
+    U.musicaDeEscena({ getName: () => "CazaOso" }); U.musicaDeEscena({ getName: () => "CazaOso" });
+    const sonoJefe = musicas.length === 1 && musicas[0] === "sonido/musica_jefe.mp3";
+    U.musicaDeEscena({ getName: () => "Tienda" });
+    check(sonoJefe && paro === 1 && U._musica === null, "música: la del jefe suena en la mazmorra (una vez) y se corta en una pantalla sin música");
+    gdjs.evtTools.sound.stopMusicOnChannel = parar; gdjs.abeja.SONIDOS = SM;
   }
   // cargador de dibujos de mentira: anota qué está cargado
   const cargados = new Set(), U = gdjs.abeja.ui;

@@ -272,8 +272,9 @@ gdjs.abeja.ui = {
     vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)
     cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },
     // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
+    // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)
     musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_mina", Tecnologia: "musica_pueblo",
-      CazaOso: "musica_mazmorra", TesoroTermitas: "musica_mazmorra", JefeInfinito: "musica_jefe", otra: "musica_menu" },
+      CazaOso: "musica_jefe", TesoroTermitas: "musica_jefe", JefeInfinito: "musica_jefe", otra: "musica_menu" },
   },
   // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)
   preferenciasSonido: function () {
@@ -324,6 +325,10 @@ gdjs.abeja.ui = {
     const jefe = escena === "Juego" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe
     const nombre = [jefe ? "musica_jefe" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];
     if (nombre) U.musica(rs, nombre);
+    else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)
+      U._musica = null;
+      try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {}
+    }
   },
 
   // ---------- Toques ----------
