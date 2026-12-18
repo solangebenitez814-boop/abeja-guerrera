@@ -77,6 +77,7 @@ gdjs.abeja.ui = {
     const U = gdjs.abeja.ui, estado = U.estado();
     const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
     estado.juego.avanzar(dt * U.VELOCIDADES[estado.velocidad]);
+    U.musicaDeEscena(runtimeScene);
     estado.timerGuardar += dt;
     if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }
   },
@@ -260,6 +261,77 @@ gdjs.abeja.ui = {
   // tocoJefe / botonJefe quedan sin efecto para no tocar todas las pantallas.
   tocoJefe: function () { return false; },
   botonJefe: function (rs) { const spr = gdjs.abeja.ui.obj(rs, "SprNavJefe"); if (spr) gdjs.abeja.ui.mostrar(spr, false); },
+
+  // ---------- Sonido y música (docs/sonido/lista_sonidos.md) ----------
+  // Los archivos están en gdevelop/sonido/ y el build escribe gdjs.abeja.SONIDOS = { nombre: "sonido/nombre.mp3" }.
+  // Si un sonido todavía no existe, no suena nada (no hay error): alcanza con agregar el archivo con ese nombre.
+  // Volumen de cada uno (0 a 100) y cada cuánto puede repetirse como mínimo (segundos), para que a x5 no sea un ruido.
+  SONIDO: {
+    volumen: 70, volumenMusica: 45, canalMusica: 1,
+    // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)
+    vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)
+    cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },
+    // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
+    // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)
+    musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_pueblo", Tecnologia: "musica_pueblo",
+      CazaOso: "musica_jefe", TesoroTermitas: "musica_jefe", JefeInfinito: "musica_jefe", otra: "musica_menu" },
+  },
+  // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)
+  preferenciasSonido: function () {
+    const U = gdjs.abeja.ui;
+    if (!U._prefSonido) {
+      try { U._prefSonido = JSON.parse(window.localStorage.getItem("abeja_guerrera_sonido") || "null"); } catch (e) { U._prefSonido = null; }
+      U._prefSonido = Object.assign({ efectos: true, musica: true }, U._prefSonido || {});
+    }
+    return U._prefSonido;
+  },
+  cambiarSonido: function (rs, cual, prendido) {
+    const U = gdjs.abeja.ui, p = U.preferenciasSonido();
+    p[cual] = !!prendido;
+    try { window.localStorage.setItem("abeja_guerrera_sonido", JSON.stringify(p)); } catch (e) {}
+    if (cual === "musica" && !prendido) { U._musica = null; try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {} }
+  },
+  // Toca un efecto una vez. vol: 0 a 100 (si no, el de la tabla). Varía un poquito el tono para que no canse.
+  // nombre puede ser una lista: suena el primero que exista (ej. la habilidad 05, si no su molde, si no "habilidad").
+  sonido: function (rs, nombre, vol) {
+    const A = gdjs.abeja, U = A.ui, S = U.SONIDO;
+    if (Array.isArray(nombre)) nombre = nombre.filter(function (n) { return A.SONIDOS && A.SONIDOS[n]; })[0];
+    const archivo = nombre && A.SONIDOS && A.SONIDOS[nombre];
+    if (!archivo || !rs || !U.preferenciasSonido().efectos || !(gdjs.evtTools && gdjs.evtTools.sound)) return false;
+    const ahora = Date.now() / 1000, ult = U._ultimoSonido || (U._ultimoSonido = {});
+    const cada = S.cada[nombre] || S.cada[nombre.split("_")[0]] || 0.03; // habilidad_* y poder comparten la espera
+    if (ult[nombre] !== undefined && ahora - ult[nombre] < cada) return false;
+    ult[nombre] = ahora;
+    const v = (vol === undefined ? (S.vol[nombre] !== undefined ? S.vol[nombre] : 70) : vol) * S.volumen / 100;
+    try { gdjs.evtTools.sound.playSound(rs, archivo, false, v, 0.96 + Math.random() * 0.08); } catch (e) { return false; }
+    return true;
+  },
+  // Música en loop en el canal de música. Si ya está sonando la misma, no hace nada (sigue entre pantallas).
+  musica: function (rs, nombre) {
+    const A = gdjs.abeja, U = A.ui, S = U.SONIDO, archivo = A.SONIDOS && A.SONIDOS[nombre];
+    if (!archivo || !U.preferenciasSonido().musica || !(gdjs.evtTools && gdjs.evtTools.sound)) return;
+    if (U._musica === nombre) return;
+    U._musica = nombre;
+    try { gdjs.evtTools.sound.playMusicOnChannel(rs, archivo, S.canalMusica, true, S.volumenMusica, 1); } catch (e) {}
+  },
+  // Sonido al lanzar la habilidad k (0 = la 1.ª de la planilla): primero el suyo propio (habilidad_05), si no el de su molde
+  // (habilidad_disparo, _lluvia, _enjambre, _piso, _rayo, _onda, _aura, _exotica) y si no el general (habilidad)
+  sonidoHabilidad: function (rs, k, molde) {
+    // las de molde disparo suenan como el tiro de la abeja (pedido de Agustin, 18-dic), salvo que tengan su habilidad_disparo
+    return gdjs.abeja.ui.sonido(rs, ["habilidad_" + String(k + 1).padStart(2, "0"), molde ? "habilidad_" + molde : null, molde === "disparo" ? "disparo" : null, "habilidad"].filter(Boolean));
+  },
+  musicaDeEscena: function (rs) {
+    const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;
+    const escena = rs.getName ? rs.getName() : "";
+    const jefe = escena === "Juego" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe
+    // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)
+    const nombre = [jefe ? "musica_jefe" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];
+    if (nombre) U.musica(rs, nombre);
+    else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)
+      U._musica = null;
+      try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {}
+    }
+  },
 
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null
