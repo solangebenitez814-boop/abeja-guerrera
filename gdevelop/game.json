@@ -30441,6 +30441,26 @@
         "userAdded": true
       },
       {
+        "file": "sonido/ambar_golpe.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/ambar_golpe.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "sonido/ambar_roto.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/ambar_roto.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
         "file": "sonido/colmena_abre.mp3",
         "kind": "audio",
         "metadata": "",
@@ -30455,6 +30475,16 @@
         "kind": "audio",
         "metadata": "",
         "name": "sonido/derrota.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "sonido/dinamita.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/dinamita.mp3",
         "preloadAsMusic": false,
         "preloadAsSound": true,
         "preloadInCache": false,
@@ -30481,6 +30511,16 @@
         "userAdded": true
       },
       {
+        "file": "sonido/jackpot.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/jackpot.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
         "file": "sonido/monedas.mp3",
         "kind": "audio",
         "metadata": "",
@@ -30495,6 +30535,26 @@
         "kind": "audio",
         "metadata": "",
         "name": "sonido/musica_jefe.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "sonido/musica_pelea.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/musica_pelea.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "sonido/musica_pueblo.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/musica_pueblo.mp3",
         "preloadAsMusic": false,
         "preloadAsSound": false,
         "preloadInCache": false,
@@ -107432,11 +107492,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -107486,7 +107546,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -107740,7 +107801,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -133862,11 +133923,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -133916,7 +133977,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -134170,7 +134232,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148426,11 +148488,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -148480,7 +148542,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -148734,7 +148797,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159454,11 +159517,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -159508,7 +159571,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -159762,7 +159826,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169494,11 +169558,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -169548,7 +169612,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -169802,7 +169867,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177599,11 +177664,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -177653,7 +177718,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -177907,7 +177973,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183582,11 +183648,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -183636,7 +183702,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -183890,7 +183957,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191604,11 +191671,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -191658,7 +191725,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -191912,7 +191980,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197054,11 +197122,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -197108,7 +197176,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -197362,7 +197431,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -214659,11 +214728,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -214713,7 +214782,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -214967,7 +215037,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -215138,7 +215208,7 @@
             "E.t = (E.t || 0) + dt;",
             "if (E.fase === \"aparece\" && E.t >= APARECE) { // antes de pelear: Pelear o Huir; el oso es ¡JACKPOT! y va directo",
             "  empezarAccion(); const c = opcion().codigo;",
-            "  if (c === \"oso\") { E.fase = \"jackpot\"; E.t = 0; } else E.fase = \"decidir\"; // la mena también pregunta: Picar o Huir (pedido de Agustin)",
+            "  if (c === \"oso\") { E.fase = \"jackpot\"; E.t = 0; U.sonido(runtimeScene, \"jackpot\"); } else E.fase = \"decidir\"; // la mena también pregunta: Picar o Huir (pedido de Agustin)",
             "}",
             "if ((E.fase === \"decidir\" || E.fase === \"jackpot\") && E.entra < ENTRA) E.entra += dt;",
             "if (E.fase === \"jackpot\" && E.t >= JACKPOT_SEG) { E.fase = \"accion\"; E.t = 0; E.ciclo = 0; }",
@@ -215154,8 +215224,8 @@
             "      // espera (hasta 1,5 s) a que estén cargados los cuadros de la explosión, así siempre se ve",
             "      const listaX = U.cuadrosBichos(runtimeScene, [\"explosion\", \"pico\", \"cueva\"]).explosion;",
             "      E.dinamita.espera = (E.dinamita.espera || 0) + dt;",
-            "      if (listaX || !(A.CUADROS_BICHOS || {}).explosion || E.dinamita.espera > 1.5) E.dinamita.t += dt;",
-            "      if (E.dinamita.t * EXPLOSION_FPS >= EXPLOSION_PICO && E.muere <= 0) { E.vida = 0; E.sacudida = 0.3; }",
+            "      if (listaX || !(A.CUADROS_BICHOS || {}).explosion || E.dinamita.espera > 1.5) { if (!E.dinamita.sono) { E.dinamita.sono = true; U.sonido(runtimeScene, \"dinamita\"); } E.dinamita.t += dt; } // suena cuando arranca la explosión",
+            "      if (E.dinamita.t * EXPLOSION_FPS >= EXPLOSION_PICO && E.muere <= 0 && E.vida > 0) { E.vida = 0; E.sacudida = 0.3; U.sonido(runtimeScene, \"ambar_roto\"); }",
             "    }",
             "    if (listo && !E.dinamita && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; E.picoT = 0; }",
             "    if (typeof E.picoT === \"number\") E.picoT += dt;",
@@ -215179,6 +215249,7 @@
             "        E.golpesAbeja = (E.golpesAbeja || 0) + 1;",
             "        if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo",
             "        if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad",
+            "        if (!pelea) U.sonido(runtimeScene, E.vida <= 0 ? \"ambar_roto\" : \"ambar_golpe\"); // sonidos de Agustin (18-dic)",
             "        numero((gp.critico ? \"Crítico \" : \"\") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? \"255;220;60\" : \"255;255;255\");",
             "      }",
             "    }",
@@ -221848,11 +221919,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -221902,7 +221973,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -222156,7 +222228,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242034,11 +242106,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -242088,7 +242160,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -242342,7 +242415,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -257730,11 +257803,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -257784,7 +257857,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -258038,7 +258112,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -271757,11 +271831,11 @@
             "    SONIDO: {",
             "      volumen: 70, volumenMusica: 45, canalMusica: 1,",
             "      // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)",
-            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)",
-            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },",
+            "      vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)",
+            "      cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },",
             "      // música de cada pantalla (si la de la pantalla no está, prueba la de \"otra\")",
             "      // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)",
-            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_mina\", Tecnologia: \"musica_pueblo\",",
+            "      musica: { Juego: \"musica_pelea\", Pueblo: \"musica_pueblo\", Mina: \"musica_pueblo\", Tecnologia: \"musica_pueblo\",",
             "        CazaOso: \"musica_jefe\", TesoroTermitas: \"musica_jefe\", JefeInfinito: \"musica_jefe\", otra: \"musica_menu\" },",
             "    },",
             "    // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)",
@@ -271811,7 +271885,8 @@
             "      const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;",
             "      const escena = rs.getName ? rs.getName() : \"\";",
             "      const jefe = escena === \"Juego\" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe",
-            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
+            "      // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)",
+            "      const nombre = [jefe ? \"musica_jefe\" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];",
             "      if (nombre) U.musica(rs, nombre);",
             "      else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)",
             "        U._musica = null;",
@@ -272065,7 +272140,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"ambar_golpe\":\"sonido/ambar_golpe.mp3\",\"ambar_roto\":\"sonido/ambar_roto.mp3\",\"colmena_abre\":\"sonido/colmena_abre.mp3\",\"derrota\":\"sonido/derrota.mp3\",\"dinamita\":\"sonido/dinamita.mp3\",\"disparo\":\"sonido/disparo.mp3\",\"equipar\":\"sonido/equipar.mp3\",\"jackpot\":\"sonido/jackpot.mp3\",\"monedas\":\"sonido/monedas.mp3\",\"musica_jefe\":\"sonido/musica_jefe.mp3\",\"musica_pelea\":\"sonido/musica_pelea.mp3\",\"musica_pueblo\":\"sonido/musica_pueblo.mp3\",\"nivel_sube\":\"sonido/nivel_sube.mp3\",\"victoria\":\"sonido/victoria.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,

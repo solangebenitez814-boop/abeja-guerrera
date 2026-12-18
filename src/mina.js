@@ -138,7 +138,7 @@ const numero = function (texto, x, y, color) {
 E.t = (E.t || 0) + dt;
 if (E.fase === "aparece" && E.t >= APARECE) { // antes de pelear: Pelear o Huir; el oso es ¡JACKPOT! y va directo
   empezarAccion(); const c = opcion().codigo;
-  if (c === "oso") { E.fase = "jackpot"; E.t = 0; } else E.fase = "decidir"; // la mena también pregunta: Picar o Huir (pedido de Agustin)
+  if (c === "oso") { E.fase = "jackpot"; E.t = 0; U.sonido(runtimeScene, "jackpot"); } else E.fase = "decidir"; // la mena también pregunta: Picar o Huir (pedido de Agustin)
 }
 if ((E.fase === "decidir" || E.fase === "jackpot") && E.entra < ENTRA) E.entra += dt;
 if (E.fase === "jackpot" && E.t >= JACKPOT_SEG) { E.fase = "accion"; E.t = 0; E.ciclo = 0; }
@@ -154,8 +154,8 @@ if (E.fase === "accion") {
       // espera (hasta 1,5 s) a que estén cargados los cuadros de la explosión, así siempre se ve
       const listaX = U.cuadrosBichos(runtimeScene, ["explosion", "pico", "cueva"]).explosion;
       E.dinamita.espera = (E.dinamita.espera || 0) + dt;
-      if (listaX || !(A.CUADROS_BICHOS || {}).explosion || E.dinamita.espera > 1.5) E.dinamita.t += dt;
-      if (E.dinamita.t * EXPLOSION_FPS >= EXPLOSION_PICO && E.muere <= 0) { E.vida = 0; E.sacudida = 0.3; }
+      if (listaX || !(A.CUADROS_BICHOS || {}).explosion || E.dinamita.espera > 1.5) { if (!E.dinamita.sono) { E.dinamita.sono = true; U.sonido(runtimeScene, "dinamita"); } E.dinamita.t += dt; } // suena cuando arranca la explosión
+      if (E.dinamita.t * EXPLOSION_FPS >= EXPLOSION_PICO && E.muere <= 0 && E.vida > 0) { E.vida = 0; E.sacudida = 0.3; U.sonido(runtimeScene, "ambar_roto"); }
     }
     if (listo && !E.dinamita && toque && dentro(MENA) && !E.golpeando && (E.toques || 0) < GOLPES_MENA) { E.toques = (E.toques || 0) + 1; E.golpeando = true; E.ciclo = 0; E.tiroSalio = false; E.picoT = 0; }
     if (typeof E.picoT === "number") E.picoT += dt;
@@ -179,6 +179,7 @@ if (E.fase === "accion") {
         E.golpesAbeja = (E.golpesAbeja || 0) + 1;
         if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo
         if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad
+        if (!pelea) U.sonido(runtimeScene, E.vida <= 0 ? "ambar_roto" : "ambar_golpe"); // sonidos de Agustin (18-dic)
         numero((gp.critico ? "Crítico " : "") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
       }
     }

@@ -52,10 +52,10 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 
 | Archivo | Dónde suena | Prompt (Stable Audio) |
 |---|---|---|
-| `musica_pelea` | Pantalla Juego (la pelea de siempre) | `cheerful adventure loop for a cute idle RPG mobile game, light orchestra with marimba, pizzicato strings and flute, garden and bees theme, 110 BPM, seamless loop, no vocals` |
+| `musica_pelea` | Pantalla Juego y toda pantalla que no tenga música propia. **Ya está** (de Agustin, x0,8) | `cheerful adventure loop for a cute idle RPG mobile game, light orchestra with marimba, pizzicato strings and flute, garden and bees theme, 110 BPM, seamless loop, no vocals` |
 | `musica_jefe` | Pelea contra el jefe de cada etapa y las peleas de mazmorra (Caza del Oso, Tesoro de las Termitas, Escarabajo Infinito). **Ya está** (de Agustin) | `energetic boss battle loop for a cute fantasy mobile game, drums, staccato strings and brass, tense but fun, 140 BPM, seamless loop, no vocals` |
 | `musica_menu` | Tienda, Compañeros, Habilidades, Clase, Mapa, Mazmorras | `calm cozy menu music, soft music box and acoustic guitar, warm and happy, 90 BPM, seamless loop, no vocals` |
-| `musica_pueblo` | Pueblo y Centro de Tecnología | `peaceful village theme for a cute fantasy game, accordion, flute and light percussion, sunny meadow, 100 BPM, seamless loop, no vocals` |
+| `musica_pueblo` | Pueblo, Centro de Tecnología y Mina (mientras no haya `musica_mina`). **Ya está** (de Agustin) | `peaceful village theme for a cute fantasy game, accordion, flute and light percussion, sunny meadow, 100 BPM, seamless loop, no vocals` |
 | `musica_mina` | Mina de las Termitas | `mysterious underground cave music, plucked bass, wooden percussion, dripping water ambience, playful, 95 BPM, seamless loop, no vocals` |
 
 ## Tanda 3: otras pantallas (más adelante)
@@ -79,10 +79,10 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `gacha_tirada` | Tirás en la tienda | Stable Audio | `gacha machine spin, mechanical crank and rattling capsules, cute game sound effect` |
 | `gacha_mitico` | Sale Mítico o mejor | Stable Audio | `legendary item reveal, epic magical burst with choir and bells, fantasy game sound effect` |
 | `cueva_abre` | Se abre una cueva de la mina | Stable Audio | `rocky cave entrance opening, stones sliding and rumble, game sound effect` |
-| `pico_golpe` | El pico pega en la mena | Kenney Impact | `pickaxe hitting rock, stone clink, short game sound effect` |
-| `mena_rompe` | Se rompe la mena | Stable Audio | `rock breaking apart, crumbling stones and crystal shards, game sound effect` |
-| `dinamita` | Explota la dinamita | jfxr (Explosion) | `cartoon dynamite explosion, boom with debris, game sound effect` |
-| `jackpot` | ¡JACKPOT! del Oso | Kenney Music Jingles | `jackpot win, slot machine bells and coins shower, cheerful fanfare, game sound effect` |
+| `ambar_golpe` | El pico pega en la mena. **Ya está** (de Agustin) | Kenney Impact | `pickaxe hitting rock, stone clink, short game sound effect` |
+| `ambar_roto` | Se rompe la mena (con el pico o la dinamita). **Ya está** (de Agustin) | Stable Audio | `rock breaking apart, crumbling stones and crystal shards, game sound effect` |
+| `dinamita` | Explota la dinamita. **Ya está** (de Agustin) | jfxr (Explosion) | `cartoon dynamite explosion, boom with debris, game sound effect` |
+| `jackpot` | ¡JACKPOT! del Oso. **Ya está** (de Agustin) | Kenney Music Jingles | `jackpot win, slot machine bells and coins shower, cheerful fanfare, game sound effect` |
 | `ambar` | Ganás ámbar | jfxr (Coin) | `amber gem pickup, warm glassy chime, short game sound effect` |
 | `investigar` | Empieza una investigación en Tecnología | Kenney | `machine starts working, gears and soft beep, short` |
 | `investigacion_lista` | Termina una investigación | Kenney | `task complete chime, positive ding, short` |

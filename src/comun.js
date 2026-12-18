@@ -269,11 +269,11 @@ gdjs.abeja.ui = {
   SONIDO: {
     volumen: 70, volumenMusica: 45, canalMusica: 1,
     // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)
-    vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)
-    cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },
+    vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)
+    cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },
     // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
     // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)
-    musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_mina", Tecnologia: "musica_pueblo",
+    musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_pueblo", Tecnologia: "musica_pueblo",
       CazaOso: "musica_jefe", TesoroTermitas: "musica_jefe", JefeInfinito: "musica_jefe", otra: "musica_menu" },
   },
   // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)
@@ -323,7 +323,8 @@ gdjs.abeja.ui = {
     const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;
     const escena = rs.getName ? rs.getName() : "";
     const jefe = escena === "Juego" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe
-    const nombre = [jefe ? "musica_jefe" : null, M[escena] || M.otra, M.otra].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];
+    // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)
+    const nombre = [jefe ? "musica_jefe" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];
     if (nombre) U.musica(rs, nombre);
     else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)
       U._musica = null;
