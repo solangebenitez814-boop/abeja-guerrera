@@ -40,7 +40,7 @@ El juego ya sabe cuándo tocar cada uno. Falta generarlos (Agustin quiere hacer 
 | `colmena_abre` | Tocás la colmena y sale un ítem | Stable Audio | `wooden beehive shakes with buzzing bees then a soft magic poof of honey smoke, short game sound effect` |
 | `item_raro` | Sale un ítem Épico o mejor | Stable Audio | `magical sparkle reveal, rare item shine, rising chimes, fantasy game sound effect` |
 | `equipar` | Equipás el ítem | Kenney RPG Audio | `equip armor, light metal clink and leather, short game sound effect` |
-| `vender` | Vendés el ítem | jfxr (Coin) | `cash register coins, sell item, cheerful short game sound effect` |
+| `vender` | Vendés el ítem: **usa el mismo sonido que `monedas`** (pedido de Agustin) | — | — |
 | `nivel_sube` | La abeja sube de nivel | Kenney Music Jingles | `level up fanfare, short bright cheerful chiptune jingle, 2 seconds` |
 | `victoria` | Le ganás al jefe | Kenney Music Jingles | `victory fanfare, short happy orchestral jingle, cartoon fantasy game, 3 seconds` |
 | `derrota` | Perdés con el jefe | Kenney Music Jingles | `defeat jingle, sad descending notes, cartoon game over, short, 3 seconds` |

@@ -267,13 +267,13 @@ if (j.necesitaElegirClase()) {
 } else if (toque && comparando()) {
   // Ventana Comparar equipo: Vender o Equipar; tocar afuera la cierra y el ítem queda flotando en el humo de miel
   if (dentroZ(CMP.equipar) || tocado(btnEquipar)) { j.equipar(); sonar("equipar"); }
-  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) { j.descartar(); sonar("vender"); }
+  else if (dentroZ(CMP.vender) || tocado(btnDescartar)) { j.descartar(); sonar("monedas"); // vender suena igual que las monedas (pedido de Agustin) }
   else if (!dentroZ(CMP.ventana)) L.cerrada = true;
 } else if (toque && hayItem() && obj("SprVentanaComparar") && L.t < LAMP.espera) {
   // el ítem todavía está saliendo de la colmena: el toque no hace nada
 } else if (toque) {
   if (hayItem() && tocado(btnEquipar)) { j.equipar(); sonar("equipar"); }
-  else if (hayItem() && tocado(btnDescartar)) { j.descartar(); sonar("vender"); }
+  else if (hayItem() && tocado(btnDescartar)) { j.descartar(); sonar("monedas"); // vender suena igual que las monedas (pedido de Agustin) }
   else if (hayItem() && L.cerrada && dentro.apply(null, LAMP.zona)) L.cerrada = false; // tocar el ítem en el humo (o la colmena) vuelve a abrir Comparar
   else if (eventoVivo && dentroZ(EVT.boton)) { estado.verEvento = true; estado.evtScroll = 0; estado.arrastreEvt = null; } // abre el evento de apertura
   else if (dentroZ(MISION) && j.mision()) { const m = j.cobrarMision(); if (m) estado.misionCobrada = { premio: m.premio, t: 0 }; } // cobrar la misión cumplida
