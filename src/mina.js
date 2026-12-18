@@ -174,7 +174,7 @@ if (E.fase === "accion") {
     if (E.tiro.t >= VUELA) {
       E.tiro = null;
       if (E.muere <= 0) {
-        const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte
+        const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
         E.golpesAbeja = (E.golpesAbeja || 0) + 1;
         if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo

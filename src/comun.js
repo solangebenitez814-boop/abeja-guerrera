@@ -269,8 +269,9 @@ gdjs.abeja.ui = {
   // Volumen de cada uno (0 a 100) y cada cuánto puede repetirse como mínimo (segundos), para que a x5 no sea un ruido.
   SONIDO: {
     volumen: 70, volumenMusica: 45, canalMusica: 1,
-    vol: { disparo: 35, golpe: 45, critico: 60, abeja_recibe: 45, bicho_muere: 55, monedas: 40, boton: 50 },
-    cada: { disparo: 0.07, golpe: 0.06, critico: 0.08, abeja_recibe: 0.1, bicho_muere: 0.1, monedas: 0.12, boton: 0.05, colmena_abre: 0.25 },
+    // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)
+    vol: { disparo: 35, monedas: 40, boton: 50 },
+    cada: { disparo: 0.07, monedas: 0.12, boton: 0.05, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },
     // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
     musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_mina", Tecnologia: "musica_pueblo",
       CazaOso: "musica_mazmorra", TesoroTermitas: "musica_mazmorra", JefeInfinito: "musica_jefe", otra: "musica_menu" },
@@ -291,11 +292,15 @@ gdjs.abeja.ui = {
     if (cual === "musica" && !prendido) { U._musica = null; try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {} }
   },
   // Toca un efecto una vez. vol: 0 a 100 (si no, el de la tabla). Varía un poquito el tono para que no canse.
+  // nombre puede ser una lista: suena el primero que exista (ej. la habilidad 05, si no su molde, si no "habilidad").
   sonido: function (rs, nombre, vol) {
-    const A = gdjs.abeja, U = A.ui, S = U.SONIDO, archivo = A.SONIDOS && A.SONIDOS[nombre];
+    const A = gdjs.abeja, U = A.ui, S = U.SONIDO;
+    if (Array.isArray(nombre)) nombre = nombre.filter(function (n) { return A.SONIDOS && A.SONIDOS[n]; })[0];
+    const archivo = nombre && A.SONIDOS && A.SONIDOS[nombre];
     if (!archivo || !rs || !U.preferenciasSonido().efectos || !(gdjs.evtTools && gdjs.evtTools.sound)) return false;
     const ahora = Date.now() / 1000, ult = U._ultimoSonido || (U._ultimoSonido = {});
-    if (ult[nombre] !== undefined && ahora - ult[nombre] < (S.cada[nombre] || 0.03)) return false;
+    const cada = S.cada[nombre] || S.cada[nombre.split("_")[0]] || 0.03; // habilidad_* y poder comparten la espera
+    if (ult[nombre] !== undefined && ahora - ult[nombre] < cada) return false;
     ult[nombre] = ahora;
     const v = (vol === undefined ? (S.vol[nombre] !== undefined ? S.vol[nombre] : 70) : vol) * S.volumen / 100;
     try { gdjs.evtTools.sound.playSound(rs, archivo, false, v, 0.96 + Math.random() * 0.08); } catch (e) { return false; }
@@ -308,6 +313,11 @@ gdjs.abeja.ui = {
     if (U._musica === nombre) return;
     U._musica = nombre;
     try { gdjs.evtTools.sound.playMusicOnChannel(rs, archivo, S.canalMusica, true, S.volumenMusica, 1); } catch (e) {}
+  },
+  // Sonido al lanzar la habilidad k (0 = la 1.ª de la planilla): primero el suyo propio (habilidad_05), si no el de su molde
+  // (habilidad_disparo, _lluvia, _enjambre, _piso, _rayo, _onda, _aura, _exotica) y si no el general (habilidad)
+  sonidoHabilidad: function (rs, k, molde) {
+    return gdjs.abeja.ui.sonido(rs, ["habilidad_" + String(k + 1).padStart(2, "0"), molde ? "habilidad_" + molde : null, "habilidad"].filter(Boolean));
   },
   musicaDeEscena: function (rs) {
     const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;

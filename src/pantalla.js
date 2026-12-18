@@ -596,7 +596,6 @@ const pegar = function (gp) {
   an.golpe = 0;
   if (gp.tipo === "abeja" || gp.tipo === "critico") { // impacto grande del tiro de la abeja
     an.impacto = 0;
-    sonar(gp.tipo === "critico" ? "critico" : "golpe");
     const x = (an.posX || 540) - 25 + Math.random() * 20, y = 380 + BAJA + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
     const chispas = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 2 * i / n + Math.random() * 0.6; chispas.push([Math.cos(ang), Math.sin(ang), 0.7 + Math.random() * 0.6]); }
@@ -694,6 +693,8 @@ const nuevaHab = function (l) {
   const rareza = poder ? 7 : A.BALANCE.habilidades[l.hab].rareza;
   // tamaño: poderes 1,5 (o su "grande"); habilidades crecen con la rareza
   const esc = poder ? Math.max(1.5, def.grande || 0) : (1 + rareza * 0.06) * (def.grande || 1);
+  const MOLDE = { A: "disparo", B: "lluvia", C: "enjambre", D: "piso", E: "rayo", F: "onda", G: "aura", X: "exotica" };
+  if (poder) sonar("poder"); else U.sonidoHabilidad(runtimeScene, l.hab, MOLDE[def.m]);
   const h = { id: l.id, def: def, edad: 0, poder: poder, rareza: rareza, esc: esc, golpes: [], hechos: 0, impactos: [] };
   const n = def.n || 1, I = h.impactos;
   if (def.durar) for (let i = 0, t = Math.round(def.durar * (def.porSeg || 1)); i < t; i++) I.push(0.6 + i / (def.porSeg || 1)); // como core (DURAN_PRIMERO): pega cada segundo
@@ -729,12 +730,13 @@ j.golpes.splice(0).forEach(function (gp) {
     if (lleno) pegar(gp); else an.balas.push({ lugar: -1, edad: -Math.max(0, anticipoTiro() - an.disparo), dur: MOV.tiroDur, gp: gp });
   } else if (gp.tipo === "clon") { // Abeja Espejo: el clon dispara como la abeja
     an.clonDisparo = 0;
+    sonar("disparo");
     if (lleno) pegar(gp); else an.balas.push({ lugar: -2, edad: -MOV.anticipo, dur: MOV.tiroDur, gp: gp });
   } else { // habilidades y poderes: pegan cuando llega su animación
     const h = gp.lanz ? habDe(gp.lanz) : null;
     if (h) h.golpes.push(gp); else pegar(gp);
   }
-  if (gp.mata) { sonar("bicho_muere"); sonar("monedas"); }
+  if (gp.mata) sonar("monedas"); // las monedas que suelta (el bicho en sí no suena: pedido de Agustin)
   if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar
     const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras;
     for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
@@ -763,7 +765,7 @@ an.balas.forEach(function (b) {
   if (b.lugar === -1 && !b.sono && b.edad >= 0) { b.sono = true; sonar("disparo"); } // sale el tiro de la abeja
   if (b.edad >= b.dur && !b.llego) { b.llego = true; pegar(b.gp); } });
 an.balas = an.balas.filter(function (b) { return !b.llego; });
-if ((j.ataquesMonstruo || 0) !== an.ataques) { if (an.ataques !== undefined) sonar("abeja_recibe"); an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
+if ((j.ataquesMonstruo || 0) !== an.ataques) { an.ataques = j.ataquesMonstruo || 0; an.ataque = 0; }
 // círculo con el pintor (si no hay círculos, un cuadradito)
 const C = function (x, y, r, color, op) {
   if (pintor && pintor.drawCircle) { pintor.setFillColor(color); pintor.setFillOpacity(op === undefined ? 255 : op); pintor.drawCircle(x, y, r); }
@@ -793,7 +795,7 @@ const CLAVES_RECIBE = [[0, 0, 0, 0], [MOV.recibeDur * 0.25, MOV.recibeAplasta, M
 // Llega la oleada del jefe: presentación "VS" (como Legend of Mushroom) y recién después empieza la pelea (y su reloj)
 {
   const clave = o.etapa + "-" + (o.ola || 1);
-  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) { an.vs = 0; sonar("jefe_vs"); } an.claveOla = clave; }
+  if (an.claveOla !== clave) { if (an.claveOla !== undefined && o.jefe) an.vs = 0; an.claveOla = clave; }
   if (an.vs === undefined) an.vs = 99;
   an.vs += dt;
   if (an.vs < MOV.vsDur) j.descansando = Math.max(j.descansando, 0.05); // la pelea espera

@@ -1,5 +1,8 @@
 # Sonido y música de Abeja Guerrera
 
+**Regla de Agustin (18-dic):** solo suena la abeja (su tiro, sus habilidades y su poder), la música y la interfaz.
+Los bichos, los jefes y los compañeros **no tienen sonido** (ni al pegar, ni al recibir, ni al morir).
+
 Lista de todos los sonidos del juego, con qué herramienta gratis hacer cada uno y el texto (prompt) para pedirlo.
 Vamos **de a una tanda**. Cada archivo va en `gdevelop/sonido/` con el nombre exacto de la tabla: el juego lo toca solo.
 Si un sonido todavía no está, no suena nada (no hay error).
@@ -33,17 +36,12 @@ El juego ya sabe cuándo tocar cada uno. Falta generarlos (Agustin quiere hacer 
 | Archivo | Cuándo suena | Herramienta | Prompt (Stable Audio) |
 |---|---|---|---|
 | `disparo` | Sale el tiro de la abeja | jfxr (Laser/Shoot) | `cute small magic shot, short pew, cartoon game sound effect, no music` |
-| `golpe` | El tiro le pega al bicho | jfxr (Hit) o Kenney Impact | `small cartoon hit impact, soft punch, short, game sound effect` |
-| `critico` | Golpe crítico | Stable Audio | `strong cartoon critical hit, punchy impact with sparkle ring, short game sound effect` |
-| `abeja_recibe` | Un bicho le pega a la abeja | jfxr (Hit) | `soft cartoon bump, light thud, cute character gets hit, short` |
-| `bicho_muere` | Muere un bicho | Stable Audio | `cartoon bug defeated, funny squeak and small poof of smoke, short game sound effect` |
-| `monedas` | Caen las monedas del bicho | jfxr (Coin) o Kenney | `gold coins clinking, small coin pickup, bright, short game sound effect` |
+| `monedas` | Caen las monedas (supuesto mío: es el premio, no el bicho) | jfxr (Coin) o Kenney | `gold coins clinking, small coin pickup, bright, short game sound effect` |
 | `colmena_abre` | Tocás la colmena y sale un ítem | Stable Audio | `wooden beehive shakes with buzzing bees then a soft magic poof of honey smoke, short game sound effect` |
 | `item_raro` | Sale un ítem Épico o mejor | Stable Audio | `magical sparkle reveal, rare item shine, rising chimes, fantasy game sound effect` |
 | `equipar` | Equipás el ítem | Kenney RPG Audio | `equip armor, light metal clink and leather, short game sound effect` |
 | `vender` | Vendés el ítem | jfxr (Coin) | `cash register coins, sell item, cheerful short game sound effect` |
 | `nivel_sube` | La abeja sube de nivel | Kenney Music Jingles | `level up fanfare, short bright cheerful chiptune jingle, 2 seconds` |
-| `jefe_vs` | Cartel VS del jefe | Stable Audio | `epic boss appears, deep boom drum hit with dramatic whoosh, game sound effect` |
 | `victoria` | Le ganás al jefe | Kenney Music Jingles | `victory fanfare, short happy orchestral jingle, cartoon fantasy game, 3 seconds` |
 | `derrota` | Perdés con el jefe | Kenney Music Jingles | `defeat jingle, sad descending notes, cartoon game over, short, 3 seconds` |
 | `boton` | Cambiar de pantalla con la barra de abajo | Kenney Interface Sounds | `soft cute button click, bubble pop, ui sound` |
@@ -71,13 +69,17 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `mision_cobrar` | Cobrás una misión | Kenney | `reward collected, happy chime, short game sound effect` |
 | `diamantes` | Ganás diamantes | jfxr (Powerup) | `crystal gems sparkle, glassy chime, short game sound effect` |
 | `evolucion` | La abeja cambia de clase | Stable Audio | `magical transformation, rising shimmer and choir swell ending in a bright burst, fantasy game sound effect` |
+| `habilidad` | Cualquier habilidad que no tenga sonido propio ni de su molde | Stable Audio | `magic spell cast, sparkly whoosh, short fantasy game sound effect` |
 | `habilidad_disparo` | Habilidad molde disparo | jfxr | `magic projectile whoosh, short game sound effect` |
 | `habilidad_lluvia` | Habilidad molde lluvia | Stable Audio | `rain of magic arrows falling, multiple whooshes and small impacts, game sound effect` |
 | `habilidad_enjambre` | Habilidad molde enjambre | Stable Audio | `swarm of cartoon bees buzzing fast, whoosh past, game sound effect` |
 | `habilidad_piso` | Habilidad molde piso | Stable Audio | `magic circle on the ground, rumble and sparkle, game sound effect` |
 | `habilidad_rayo` | Habilidad molde rayo | Stable Audio | `magic beam laser, energy charge and zap, fantasy game sound effect` |
 | `habilidad_onda` | Habilidad molde onda | Stable Audio | `magic shockwave blast, deep whoosh pulse, game sound effect` |
-| `poder` | Poder del personaje | Stable Audio | `powerful special attack, charge up then big magic blast, fantasy game sound effect` |
+| `habilidad_aura` | Habilidad molde aura | Stable Audio | `magic aura power up, warm shimmering hum rising, game sound effect` |
+| `habilidad_exotica` | Las 11 habilidades Exóticas | Stable Audio | `legendary magic spell, huge sparkling explosion with choir, epic fantasy game sound effect` |
+| `habilidad_01` … `habilidad_38` | (opcional) una habilidad con su sonido propio: el número es el de su ícono | La que quieras | — |
+| `poder` | Poder del personaje (en todas las peleas) | Stable Audio | `powerful special attack, charge up then big magic blast, fantasy game sound effect` |
 | `gacha_tirada` | Tirás en la tienda | Stable Audio | `gacha machine spin, mechanical crank and rattling capsules, cute game sound effect` |
 | `gacha_mitico` | Sale Mítico o mejor | Stable Audio | `legendary item reveal, epic magical burst with choir and bells, fantasy game sound effect` |
 | `cueva_abre` | Se abre una cueva de la mina | Stable Audio | `rocky cave entrance opening, stones sliding and rumble, game sound effect` |
@@ -88,7 +90,6 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `ambar` | Ganás ámbar | jfxr (Coin) | `amber gem pickup, warm glassy chime, short game sound effect` |
 | `investigar` | Empieza una investigación en Tecnología | Kenney | `machine starts working, gears and soft beep, short` |
 | `investigacion_lista` | Termina una investigación | Kenney | `task complete chime, positive ding, short` |
-| `oso_corre` | El Oso Mielero escapa | Stable Audio | `cartoon bear running scared, fast heavy footsteps and funny yelp, game sound effect` |
 
 ## Para Claude (cómo está armado)
 
@@ -97,4 +98,5 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 - `U.sonido(rs, nombre, vol)` toca un efecto (con un mínimo entre repeticiones, tabla `U.SONIDO.cada`) y
   `U.musicaDeEscena(rs)` (lo llama `U.avanzar`) pone la música de cada pantalla (tabla `U.SONIDO.musica`).
   Volúmenes en `U.SONIDO` (src/comun.js). Prender/apagar: `U.cambiarSonido(rs, "efectos" | "musica", si)`, queda guardado.
+- Cada habilidad busca primero su sonido propio (`habilidad_05`), después el de su molde y después `habilidad`.
 - Para un sonido nuevo: recortar silencio, normalizar (`ffmpeg -af loudnorm`), mono 44,1 kHz, mp3 96 kbps (música: estéreo 128 kbps).

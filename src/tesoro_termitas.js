@@ -99,7 +99,7 @@ else if (E.fase === "pelea") {
     if (E.tiro.t >= VUELA) {
       E.tiro = null;
       if (E.muere <= 0) {
-        const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
+        const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
         numero((gp.critico ? "Crítico " : "") + f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
       }

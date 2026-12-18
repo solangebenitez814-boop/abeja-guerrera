@@ -859,7 +859,7 @@ console.log("Solo la skin en uso queda cargada:");
     actual = cargarEscena("Juego"); sonaron.length = 0;
     for (let i = 0; i < 60 * 20; i++) frame();
     const oido = (n) => sonaron.indexOf(S[n]) >= 0;
-    check(oido("disparo") && oido("golpe") && oido("bicho_muere"), "sonidos: en la pelea suenan el tiro, el golpe y el bicho que muere");
+    check(oido("disparo") && !oido("golpe") && !oido("bicho_muere"), "sonidos: en la pelea suena el tiro de la abeja y los bichos no suenan");
     gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", false); sonaron.length = 0;
     for (let i = 0; i < 60 * 5; i++) frame();
     check(sonaron.length === 0, "sonidos: apagados no suena nada");
