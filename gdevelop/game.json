@@ -30439,6 +30439,16 @@
         "name": "arte/zona_09.png",
         "smoothed": true,
         "userAdded": true
+      },
+      {
+        "file": "sonido/disparo.mp3",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sonido/disparo.mp3",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ],
     "resourceFolders": []
@@ -107644,7 +107654,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -134056,7 +134066,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -148604,7 +148614,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -159616,7 +159626,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -169640,7 +169650,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -177729,7 +177739,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -183696,7 +183706,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -191702,7 +191712,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -197136,7 +197146,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -214725,7 +214735,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -221898,7 +221908,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -242068,7 +242078,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -257748,7 +257758,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -271759,7 +271769,7 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
-            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {};"
+            "if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = {\"disparo\":\"sonido/disparo.mp3\"};"
           ],
           "parameterObjects": "",
           "useStrict": true,
