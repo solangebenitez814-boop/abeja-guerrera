@@ -71,7 +71,7 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `habilidad_enjambre` | Habilidad molde enjambre (5 s). **Ya está** (Freesound 525076, de Agustin; la Guardia de Zánganos tiene `habilidad_26` de 10 s) | Stable Audio | `swarm of cartoon bees buzzing fast, whoosh past, game sound effect` |
 | `habilidad_piso` | Habilidad molde piso | Stable Audio | `magic circle on the ground, rumble and sparkle, game sound effect` |
 | `habilidad_rayo` | Habilidad molde rayo | Stable Audio | `magic beam laser, energy charge and zap, fantasy game sound effect` |
-| `habilidad_onda` | Habilidad molde onda | Stable Audio | `magic shockwave blast, deep whoosh pulse, game sound effect` |
+| `habilidad_onda` | Habilidad molde onda. **Ya está** (Freesound 880777, de Agustin) | Stable Audio | `magic shockwave blast, deep whoosh pulse, game sound effect` |
 | `habilidad_aura` | Habilidad molde aura | Stable Audio | `magic aura power up, warm shimmering hum rising, game sound effect` |
 | `habilidad_exotica` | Las 11 habilidades Exóticas | Stable Audio | `legendary magic spell, huge sparkling explosion with choir, epic fantasy game sound effect` |
 | `habilidad_01` … `habilidad_38` | (opcional) una habilidad con su sonido propio: el número es el de su ícono | La que quieras | — |
