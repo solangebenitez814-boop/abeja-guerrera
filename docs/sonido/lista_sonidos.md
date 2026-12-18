@@ -68,7 +68,7 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `habilidad` | Cualquier habilidad que no tenga sonido propio ni de su molde. **Ya está** (de Agustin) | Stable Audio | `magic spell cast, sparkly whoosh, short fantasy game sound effect` |
 | `habilidad_disparo` | Habilidad molde disparo. **No hace falta**: usa el mismo sonido que el tiro de la abeja (`disparo`, pedido de Agustin) | jfxr | `magic projectile whoosh, short game sound effect` |
 | `habilidad_lluvia` | Habilidad molde lluvia. **Ya está** (Freesound 815621, de Agustin) | Stable Audio | `rain of magic arrows falling, multiple whooshes and small impacts, game sound effect` |
-| `habilidad_enjambre` | Habilidad molde enjambre | Stable Audio | `swarm of cartoon bees buzzing fast, whoosh past, game sound effect` |
+| `habilidad_enjambre` | Habilidad molde enjambre (5 s). **Ya está** (Freesound 525076, de Agustin; la Guardia de Zánganos tiene `habilidad_26` de 10 s) | Stable Audio | `swarm of cartoon bees buzzing fast, whoosh past, game sound effect` |
 | `habilidad_piso` | Habilidad molde piso | Stable Audio | `magic circle on the ground, rumble and sparkle, game sound effect` |
 | `habilidad_rayo` | Habilidad molde rayo | Stable Audio | `magic beam laser, energy charge and zap, fantasy game sound effect` |
 | `habilidad_onda` | Habilidad molde onda | Stable Audio | `magic shockwave blast, deep whoosh pulse, game sound effect` |
