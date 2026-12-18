@@ -66,7 +66,7 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 | `diamantes` | Ganás diamantes | jfxr (Powerup) | `crystal gems sparkle, glassy chime, short game sound effect` |
 | `evolucion` | La abeja cambia de clase | Stable Audio | `magical transformation, rising shimmer and choir swell ending in a bright burst, fantasy game sound effect` |
 | `habilidad` | Cualquier habilidad que no tenga sonido propio ni de su molde. **Ya está** (de Agustin) | Stable Audio | `magic spell cast, sparkly whoosh, short fantasy game sound effect` |
-| `habilidad_disparo` | Habilidad molde disparo | jfxr | `magic projectile whoosh, short game sound effect` |
+| `habilidad_disparo` | Habilidad molde disparo. **No hace falta**: usa el mismo sonido que el tiro de la abeja (`disparo`, pedido de Agustin) | jfxr | `magic projectile whoosh, short game sound effect` |
 | `habilidad_lluvia` | Habilidad molde lluvia | Stable Audio | `rain of magic arrows falling, multiple whooshes and small impacts, game sound effect` |
 | `habilidad_enjambre` | Habilidad molde enjambre | Stable Audio | `swarm of cartoon bees buzzing fast, whoosh past, game sound effect` |
 | `habilidad_piso` | Habilidad molde piso | Stable Audio | `magic circle on the ground, rumble and sparkle, game sound effect` |

@@ -317,7 +317,8 @@ gdjs.abeja.ui = {
   // Sonido al lanzar la habilidad k (0 = la 1.ª de la planilla): primero el suyo propio (habilidad_05), si no el de su molde
   // (habilidad_disparo, _lluvia, _enjambre, _piso, _rayo, _onda, _aura, _exotica) y si no el general (habilidad)
   sonidoHabilidad: function (rs, k, molde) {
-    return gdjs.abeja.ui.sonido(rs, ["habilidad_" + String(k + 1).padStart(2, "0"), molde ? "habilidad_" + molde : null, "habilidad"].filter(Boolean));
+    // las de molde disparo suenan como el tiro de la abeja (pedido de Agustin, 18-dic), salvo que tengan su habilidad_disparo
+    return gdjs.abeja.ui.sonido(rs, ["habilidad_" + String(k + 1).padStart(2, "0"), molde ? "habilidad_" + molde : null, molde === "disparo" ? "disparo" : null, "habilidad"].filter(Boolean));
   },
   musicaDeEscena: function (rs) {
     const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;
