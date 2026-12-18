@@ -82,7 +82,6 @@ gdjs.abeja.ui = {
     if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }
   },
   irA: function (runtimeScene, escena) {
-    gdjs.abeja.ui.sonido(runtimeScene, "boton");
     gdjs.abeja.ui.guardar();
     gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);
   },
@@ -270,8 +269,8 @@ gdjs.abeja.ui = {
   SONIDO: {
     volumen: 70, volumenMusica: 45, canalMusica: 1,
     // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)
-    vol: { disparo: 35, monedas: 40, boton: 50, colmena_abre: 100 },
-    cada: { disparo: 0.07, monedas: 0.12, boton: 0.05, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },
+    vol: { disparo: 35, monedas: 40, colmena_abre: 100 }, // tocar botones no suena (pedido de Agustin)
+    cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, habilidad: 0.1, poder: 0.1 },
     // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
     musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_mina", Tecnologia: "musica_pueblo",
       CazaOso: "musica_mazmorra", TesoroTermitas: "musica_mazmorra", JefeInfinito: "musica_jefe", otra: "musica_menu" },

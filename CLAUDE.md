@@ -148,7 +148,7 @@ Cada cuadro: 320x320, fondo transparente, alineado a la skin por los pies, con c
 - Archivos en `gdevelop/sonido/<nombre>.mp3` (el build los suma solo y escribe `gdjs.abeja.SONIDOS`). Si falta uno, no suena nada.
 - Lista de todos los sonidos, herramienta gratis y prompt de cada uno: `docs/sonido/lista_sonidos.md`. Se hace de a una tanda.
 - Solo herramientas gratis que dejen vender el juego: jfxr (dentro de GDevelop), Kenney (CC0) y Stable Audio Open en Hugging Face. **No** MusicGen (no comercial) ni Suno/Udio gratis.
-- Código: `U.sonido(rs, nombre)` y la música de cada pantalla en `U.SONIDO` (`src/comun.js`). Solo suena la abeja (tiro, habilidades, poder), la música y la interfaz: **bichos, jefes y compañeros no tienen sonido** (pedido de ella). Ella genera sus propios sonidos: **no** poner sonidos de prueba hechos con código (no le gustaron).
+- Código: `U.sonido(rs, nombre)` y la música de cada pantalla en `U.SONIDO` (`src/comun.js`). Solo suena la abeja (tiro, habilidades, poder), la música y la interfaz: **bichos, jefes y compañeros no tienen sonido**, ni tocar botones (pedido de ella). Ella genera sus propios sonidos: **no** poner sonidos de prueba hechos con código (no le gustaron).
 
 ## Cosas que ella ya decidió (no las cambies sin preguntar)
 

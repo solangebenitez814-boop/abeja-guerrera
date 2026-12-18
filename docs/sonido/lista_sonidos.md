@@ -1,7 +1,7 @@
 # Sonido y música de Abeja Guerrera
 
 **Regla de Agustin (18-dic):** solo suena la abeja (su tiro, sus habilidades y su poder), la música y la interfaz.
-Los bichos, los jefes y los compañeros **no tienen sonido** (ni al pegar, ni al recibir, ni al morir).
+Los bichos, los jefes y los compañeros **no tienen sonido** (ni al pegar, ni al recibir, ni al morir). Tocar botones o abrir ventanas tampoco suena.
 
 Lista de todos los sonidos del juego, con qué herramienta gratis hacer cada uno y el texto (prompt) para pedirlo.
 Vamos **de a una tanda**. Cada archivo va en `gdevelop/sonido/` con el nombre exacto de la tabla: el juego lo toca solo.
@@ -44,7 +44,6 @@ El juego ya sabe cuándo tocar cada uno. Falta generarlos (Agustin quiere hacer 
 | `nivel_sube` | La abeja sube de nivel | Kenney Music Jingles | `level up fanfare, short bright cheerful chiptune jingle, 2 seconds` |
 | `victoria` | Le ganás al jefe | Kenney Music Jingles | `victory fanfare, short happy orchestral jingle, cartoon fantasy game, 3 seconds` |
 | `derrota` | Perdés con el jefe | Kenney Music Jingles | `defeat jingle, sad descending notes, cartoon game over, short, 3 seconds` |
-| `boton` | Cambiar de pantalla con la barra de abajo | Kenney Interface Sounds | `soft cute button click, bubble pop, ui sound` |
 
 ## Tanda 2: música (lo que sigue)
 
@@ -64,8 +63,6 @@ La música sigue sonando al cambiar de pantalla si es la misma.
 
 | Archivo | Cuándo suena | Herramienta | Prompt (Stable Audio) |
 |---|---|---|---|
-| `ventana_abre` | Se abre una ventana | Kenney Interface Sounds | `soft paper whoosh, ui panel opens, short` |
-| `ventana_cierra` | Se cierra una ventana | Kenney Interface Sounds | `soft ui close click, short` |
 | `mision_cobrar` | Cobrás una misión | Kenney | `reward collected, happy chime, short game sound effect` |
 | `diamantes` | Ganás diamantes | jfxr (Powerup) | `crystal gems sparkle, glassy chime, short game sound effect` |
 | `evolucion` | La abeja cambia de clase | Stable Audio | `magical transformation, rising shimmer and choir swell ending in a bright burst, fantasy game sound effect` |
