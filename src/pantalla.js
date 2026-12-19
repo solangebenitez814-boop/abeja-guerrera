@@ -579,8 +579,9 @@ an.saltos = an.saltos.map(function (v) { return v + dt; });
 const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otro impulso
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
 // Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número
+const ANCHO_NUM = { b: [49, 36, 46, 46, 50, 46, 46, 46, 47, 47], r: [49, 35, 46, 46, 50, 45, 47, 46, 46, 47] }; // ancho de num_blanco_N / num_critico_N.png
 const NUM = {
-  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
+  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, altoNumero: 1.25, pegaNumero: 6, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
   repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste
   estilos: { // solo 2 colores (Agustin 19-dic): blanco clásico para el daño normal y rojo para los críticos. Tamaño y cursiva siguen
     abeja: { color: "255;255;255", borde: "50;28;18", tam: 26 },
@@ -1931,6 +1932,9 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
   const palabras = runtimeScene.getObjects("SprPalabra") || [];
   const animPalabra = { "CRÍTICO": "critico", "COMBO": "combo", "CONTRAATAQUE": "contraataque", "ESQUIVA": "esquiva", "ATURDIDO": "aturdido" };
   let usadas = 0;
+  // Números: dibujos de dígitos (blanco y rojo); las comas y letras (K, M...) van con texto chico al lado
+  const sprNum = runtimeScene.getObjects("SprNum") || [], letras = U.todos(runtimeScene, "TxtDanoLetra");
+  let usadosNum = 0, usadasLetra = 0;
   textos.forEach(function (t, i) {
     const n = visibles[i];
     U.mostrar(t, !!n && (enPelea || muriendo));
@@ -1950,6 +1954,39 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
       sp.setX(Math.round(n.x - w / 2)); sp.setY(Math.round(n.y - h / 2));
       return;
     }
+    if (sprNum.length && /[0-9]/.test(n.texto) && !e.palabra) { // número con los dibujos de Gemini (Agustin 19-dic)
+      U.mostrar(t, false);
+      const rojo = e.color === N.estilos.critico.color, popN = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur);
+      const esc = e.tam * popN * N.altoNumero / 64, finN = N.dur * N.desvanece;
+      const op = n.edad > finN ? 255 * Math.max(0, 1 - (n.edad - finN) / (N.dur - finN)) : 255;
+      const piezas = []; let ancho = 0;
+      n.texto.split("").forEach(function (ch) {
+        if (ch >= "0" && ch <= "9") {
+          if (usadosNum >= sprNum.length) return;
+          const sp = sprNum[usadosNum++], anim = (rojo ? "r" : "b") + ch;
+          if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }
+          sp.setScale(esc); if (sp.setOpacity) sp.setOpacity(op); U.mostrar(sp, enPelea || muriendo);
+          const w = (rojo ? ANCHO_NUM.r : ANCHO_NUM.b)[+ch] * esc; // ancho del dibujo (64 de alto)
+          piezas.push([sp, w, true]); ancho += w - N.pegaNumero * esc;
+        } else {
+          if (usadasLetra >= letras.length) return;
+          const tl = letras[usadasLetra++], tam = Math.round(e.tam * popN * 0.95);
+          U.texto(tl, ch); U.ponerColor(tl, e.color);
+          if (tl.setOutlineColor && tl.__borde !== e.borde) { tl.__borde = e.borde; tl.setOutlineColor(e.borde); }
+          if (tl.setCharacterSize && tl.__tam !== tam) { tl.__tam = tam; tl.setCharacterSize(tam); }
+          if (tl.setOpacity) tl.setOpacity(op); U.mostrar(tl, enPelea || muriendo);
+          const w = tl.getWidth ? tl.getWidth() : tam * 0.55;
+          piezas.push([tl, w, false, tam]); ancho += w;
+        }
+      });
+      let x = n.x - ancho / 2;
+      const alto = 64 * esc;
+      piezas.forEach(function (pz) {
+        if (pz[2]) { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y - alto / 2)); x += pz[1] - N.pegaNumero * esc; }
+        else { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y + alto / 2 - pz[3] * 1.15)); x += pz[1]; }
+      });
+      return;
+    }
     U.texto(t, n.texto);
     U.ponerColor(t, e.color);
     if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }
@@ -1962,6 +1999,8 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));
   });
   for (let k = usadas; k < palabras.length; k++) U.mostrar(palabras[k], false);
+  for (let k = usadosNum; k < sprNum.length; k++) U.mostrar(sprNum[k], false);
+  for (let k = usadasLetra; k < letras.length; k++) U.mostrar(letras[k], false);
 }
 
 // =====================================================================

@@ -94,8 +94,9 @@ frame();
 check(txt("TxtEtapa") === "Normal 1-1" && oculto("TxtRelojJefe"), "arranca en Normal 1-1 (sin reloj): " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
-for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
-check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
+const hayNumeros = () => (actual.objetos.SprNum || []).some((t) => !t.oculto) || actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto));
+for (let i = 0; i < 600 && !hayNumeros(); i++) frame(); // entre oleadas la abeja camina y no hay números
+check(hayNumeros(), "se ven números de daño (dibujos de Gemini)");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 const vis = (n) => (actual.objetos[n] || []).filter((o) => !o.oculto).length;
 const eq = (k) => actual.objetos.SprEquipo[k];

@@ -37,7 +37,7 @@ def read(name):
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
 CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtMisionPremio", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
-             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "TxtDanoLetra", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
@@ -404,6 +404,7 @@ def main():
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
         ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(20)]),
+        ("TxtDanoLetra", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(40)]),  # comas y letras (K, M...) junto a los números dibujados
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
@@ -509,6 +510,7 @@ def main():
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprPalabra", [(n, f"palabra_{n}.png") for n in ("critico", "combo", "contraataque", "esquiva", "aturdido")], -500, -500, 10, 8),  # palabras de la pelea (dibujo de Gemini, Agustin 19-dic)
+                 ("SprNum", [(f"b{d}", f"num_blanco_{d}.png") for d in range(10)] + [(f"r{d}", f"num_critico_{d}.png") for d in range(10)], -500, -500, 10, 100),  # números de daño (Gemini): blanco normal, rojo crítico
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 21) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))] + [("v364", "animacion/cuadro_vacio_364.png"), ("v520", "animacion/cuadro_vacio_520.png")], 470, 350),  # cuadros: ver tabla_bichos()
                  # indicador de oleada y botón Desafiar (arte del hilo de arte)
                  ("SprOlaBarra", [("vacia", "oleada_barra_vacia.png")], -500, -500, 7),

@@ -31373,6 +31373,1506 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "adfc2f9e-d4b5-5295-97ef-ea07280a0014",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c3498a51-9fe7-508b-9871-98ccdfb7092e",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "cf2234b4-8107-5a8d-b1cb-a4fecc24e6a5",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "443a96f0-9693-53f9-b7fc-bb7404cf3bbe",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "9e2ce4db-f5a2-578c-8b99-7380cdbde254",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "1864a528-bc0d-56ac-807e-a33ed1296fdd",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "9e6f8cad-302b-5194-85d9-10c23a535a72",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "139e0fa5-0e11-5b2f-9a92-f26d7f33b83f",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "b7f4385b-212c-5067-8208-6b39e5fdad0f",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "9dc37b32-16c1-56af-9cf7-5dda8aacdefb",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "b55a90f7-06e5-5efe-b000-962cf68f54e2",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "1fb360ed-5bfd-517f-bac9-f2dbdce0bfd9",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "549fc60b-abad-5c45-9f03-f32943b6c794",
+          "width": 0,
+          "x": -488,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "68c36532-3145-51e8-9c4a-71b6a20db2c6",
+          "width": 0,
+          "x": -487,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5c927e25-ffa0-585f-afba-8adf58d03c83",
+          "width": 0,
+          "x": -486,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c4593540-1520-5489-bda2-0efde779f6ae",
+          "width": 0,
+          "x": -485,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "830917b1-3818-569f-bd0b-3b2018d89870",
+          "width": 0,
+          "x": -484,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f6438ff7-21e0-55c2-a597-d3abd3502813",
+          "width": 0,
+          "x": -483,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "201a2bdd-a4ac-5ba6-a6a9-3c224405932d",
+          "width": 0,
+          "x": -482,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "7f459806-ddd8-59c9-a929-1dd0a7a77ba8",
+          "width": 0,
+          "x": -481,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "0d18fc5c-48d5-5eee-bc0b-ce5cf085a575",
+          "width": 0,
+          "x": -480,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5e0bc212-9f4d-5113-bc2e-762f6996ec64",
+          "width": 0,
+          "x": -479,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "7fe751ce-431c-5442-93eb-6eb6a1afd5df",
+          "width": 0,
+          "x": -478,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "887ee652-6a32-507a-8258-5f0662a61504",
+          "width": 0,
+          "x": -477,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "45d246cd-950c-535d-bfb3-5aeff94acf1c",
+          "width": 0,
+          "x": -476,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "faf67d77-5bb7-58f4-afec-284a0eceb46d",
+          "width": 0,
+          "x": -475,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c972b03d-4612-5e81-af8f-d72845efb44b",
+          "width": 0,
+          "x": -474,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "de6bb0fb-c071-5a5d-a41d-6f3eb963c19d",
+          "width": 0,
+          "x": -473,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c2605561-dfa0-5d23-b180-beeceab7729a",
+          "width": 0,
+          "x": -472,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "26615333-8500-5b96-88f2-efe326e303b0",
+          "width": 0,
+          "x": -471,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "8c8ef113-7083-55f9-9d94-fc65b23ecbfa",
+          "width": 0,
+          "x": -470,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "8fff083b-3e93-526f-b1c4-883b277324bf",
+          "width": 0,
+          "x": -469,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f3c48397-1195-5143-ba99-4eb25a89f65a",
+          "width": 0,
+          "x": -468,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "cc8bc64a-bb6d-5d54-a770-f52938eba07e",
+          "width": 0,
+          "x": -467,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "d07ad801-ffd5-503f-83fb-9c75c8f80548",
+          "width": 0,
+          "x": -466,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "4e500367-dbce-5a76-89e9-0058eeeda33a",
+          "width": 0,
+          "x": -465,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f60b8cee-671b-5de4-a4b8-b166e7285701",
+          "width": 0,
+          "x": -464,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "02b582fc-ab9c-5797-9149-da5742fce0c9",
+          "width": 0,
+          "x": -463,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "d170a85f-cae6-5153-aa78-f07ceec20ae0",
+          "width": 0,
+          "x": -462,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "aea9f4e6-ed9e-5d56-87f5-552344703f6a",
+          "width": 0,
+          "x": -461,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "b2484443-2ac1-593c-9fcf-1a3c875906a3",
+          "width": 0,
+          "x": -460,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "d8fffd40-7051-5efa-8e8a-8476ef93c884",
+          "width": 0,
+          "x": -459,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "77bdd239-2838-5901-9e77-fad438fd460b",
+          "width": 0,
+          "x": -458,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f51b8847-271a-5c2c-a47f-8e743594f3e6",
+          "width": 0,
+          "x": -457,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5a76895d-548b-541d-b708-1b8118734ef5",
+          "width": 0,
+          "x": -456,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "2e99a878-b0e6-5309-8534-53b5a7ce1c05",
+          "width": 0,
+          "x": -455,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "69725096-da68-5b7f-8c7d-4c372e878734",
+          "width": 0,
+          "x": -454,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "ed5a3822-4afb-52f0-9e76-fbc3cc9ce1b7",
+          "width": 0,
+          "x": -453,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "69d39288-5193-5be1-9931-55b3d1fbe43f",
+          "width": 0,
+          "x": -452,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "4673f06b-9204-58e7-8974-82f080bb9d54",
+          "width": 0,
+          "x": -451,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "45091b26-3539-5a75-922e-1fa235e552e4",
+          "width": 0,
+          "x": -450,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "eea1276c-cd32-5324-b85f-08dfc523971a",
+          "width": 0,
+          "x": -449,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "4c57d197-e80b-5fc2-badd-a482589a076b",
+          "width": 0,
+          "x": -448,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "df61afcb-64d1-55ec-ba56-bbf0dadeda2d",
+          "width": 0,
+          "x": -447,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "8386b540-7ace-5783-a597-62d2c77fe389",
+          "width": 0,
+          "x": -446,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "8ead5b56-2ca9-5711-aa38-a99881aa9718",
+          "width": 0,
+          "x": -445,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "615a9c75-aa8f-55b0-90a2-cb9edf503bbe",
+          "width": 0,
+          "x": -444,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "88b9602a-8ae7-5b1f-bd13-aa32639ea43e",
+          "width": 0,
+          "x": -443,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f65b9698-ab6a-5732-8189-bbf4c4a45ce4",
+          "width": 0,
+          "x": -442,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "079f31ab-83eb-5919-84bd-4908a765ceb0",
+          "width": 0,
+          "x": -441,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5592f4d7-8253-5e99-ab3d-882d85e1ff65",
+          "width": 0,
+          "x": -440,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "01d54498-ee71-531e-8b30-6dc66c8f0d46",
+          "width": 0,
+          "x": -439,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f846267b-9105-567b-a9ec-fe4b4081e0e0",
+          "width": 0,
+          "x": -438,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c7770bd7-23f8-5164-96ea-7f59e59bda70",
+          "width": 0,
+          "x": -437,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "3faf0358-889f-575e-a6eb-dff8216d438c",
+          "width": 0,
+          "x": -436,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "bd4f9dfa-5a4b-5847-9379-ea27ef9f765c",
+          "width": 0,
+          "x": -435,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5844cf68-e110-553b-ad93-638a7b842519",
+          "width": 0,
+          "x": -434,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "dd5f1541-0181-5a30-96e2-2bedd13e1ebc",
+          "width": 0,
+          "x": -433,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "cd7525e4-ac60-5b43-9512-9cd64c39e2e8",
+          "width": 0,
+          "x": -432,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "b1f2cbf4-fc2a-5fbe-99ef-fcdb28549ccf",
+          "width": 0,
+          "x": -431,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "be9f9d64-44fa-5287-8791-87ec1b7c8cb6",
+          "width": 0,
+          "x": -430,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "888e0eb5-1bf5-55bc-ba1e-ad661eddb381",
+          "width": 0,
+          "x": -429,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "2cd0cc22-8665-5435-863e-165cd0542c23",
+          "width": 0,
+          "x": -428,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "64b16729-3a13-5b15-8147-5b2a4f741240",
+          "width": 0,
+          "x": -427,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "4d747d49-0075-5968-90b5-c45b77697ccc",
+          "width": 0,
+          "x": -426,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c129a3d1-dd4c-5b27-af68-f658a44a6ea1",
+          "width": 0,
+          "x": -425,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "4a2f82d5-2144-5bd3-9f04-a9df06d0aa6c",
+          "width": 0,
+          "x": -424,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "c01385a2-86ee-5436-ac6d-5f2ad9903f05",
+          "width": 0,
+          "x": -423,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "e244f1f6-7ef2-54bc-9697-6846eb191a0d",
+          "width": 0,
+          "x": -422,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "e33a6901-8699-5abb-8b85-380102224bbf",
+          "width": 0,
+          "x": -421,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "687bd8a9-6dbb-5c46-b9ca-efa38a2219ec",
+          "width": 0,
+          "x": -420,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "478af61c-8bda-577b-9f69-9acc643f84a0",
+          "width": 0,
+          "x": -419,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "af6061fa-894e-54c3-9994-bdd8b731c065",
+          "width": 0,
+          "x": -418,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "911fd301-e12b-5a94-a4da-1b50d03d9c50",
+          "width": 0,
+          "x": -417,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "7da6a2ce-1d7e-54c0-9136-a2ec233770ff",
+          "width": 0,
+          "x": -416,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "48a0808a-6f68-5d74-b060-74e3e0c5caed",
+          "width": 0,
+          "x": -415,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "0ed2de9e-00cd-5acb-be54-04b8bf58fe92",
+          "width": 0,
+          "x": -414,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "952cf444-5f34-5daf-93fd-6cb82c2af36d",
+          "width": 0,
+          "x": -413,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "531f489a-89aa-5603-af45-e813fbe5df8f",
+          "width": 0,
+          "x": -412,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "5fbef3a0-038e-5485-a92b-08a59b5b3239",
+          "width": 0,
+          "x": -411,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "134f5376-4f7f-5f10-bff5-8f0054bac876",
+          "width": 0,
+          "x": -410,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f92b01d2-1b30-5437-a41d-726444bbbcfe",
+          "width": 0,
+          "x": -409,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f78a0911-c4c4-5974-af6c-261509af5dc9",
+          "width": 0,
+          "x": -408,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "391ce4c1-201f-5e58-8556-d97d48b7186a",
+          "width": 0,
+          "x": -407,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "aec97ed0-5420-5779-a174-f8b875deb002",
+          "width": 0,
+          "x": -406,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "ef46f140-c39b-56c8-af5c-62b7eb901f5b",
+          "width": 0,
+          "x": -405,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "fe56a4ff-fe11-5af7-b9bb-1c9fe9592777",
+          "width": 0,
+          "x": -404,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "b551b798-2c08-549b-b194-ba1bfdb1619b",
+          "width": 0,
+          "x": -403,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "f20f9639-e3ce-5df9-aa5d-e0f5ac44613a",
+          "width": 0,
+          "x": -402,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNum",
+          "persistentUuid": "26e19cec-078c-5625-82d8-c42720aeea5f",
+          "width": 0,
+          "x": -401,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "SprMonstruo",
           "persistentUuid": "aa947e4b-7942-5ff8-8039-3a37c63c2250",
           "width": 0,
@@ -34888,6 +36388,606 @@
           "width": 0,
           "x": -200,
           "y": -960,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "666328e6-423b-5451-a796-7073be098dff",
+          "width": 0,
+          "x": -200,
+          "y": -200,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "17b29f99-2f40-5614-b2dd-22b3dd445667",
+          "width": 0,
+          "x": -200,
+          "y": -240,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "505a99e9-de04-56f8-a0aa-356313729aa8",
+          "width": 0,
+          "x": -200,
+          "y": -280,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "005de61b-a3ed-5b51-8eff-362a30ee951a",
+          "width": 0,
+          "x": -200,
+          "y": -320,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "416744c6-87c4-58ee-a9b0-13435884ea7a",
+          "width": 0,
+          "x": -200,
+          "y": -360,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "f6a4ed42-8059-533e-be48-1231c384ea8b",
+          "width": 0,
+          "x": -200,
+          "y": -400,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "cf1557ed-8aee-5cfb-9f35-99023f2e6e97",
+          "width": 0,
+          "x": -200,
+          "y": -440,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "40e50c3b-c51d-5f22-8736-fad876092705",
+          "width": 0,
+          "x": -200,
+          "y": -480,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "26cf87aa-c694-59fc-922f-734f1e8f9d9f",
+          "width": 0,
+          "x": -200,
+          "y": -520,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "b08737df-9ac6-5bdf-b755-1bd8f3265452",
+          "width": 0,
+          "x": -200,
+          "y": -560,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "c292bdd5-b1ba-5c75-9103-cbef1de55e1e",
+          "width": 0,
+          "x": -200,
+          "y": -600,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "d9ebdcdc-99fa-5a0a-bb88-7c0c69219ad8",
+          "width": 0,
+          "x": -200,
+          "y": -640,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "a7aa3c0b-7ca4-5729-b334-5244b298af4e",
+          "width": 0,
+          "x": -200,
+          "y": -680,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "bff8954d-3e30-55f3-b04a-ee5a064fbff9",
+          "width": 0,
+          "x": -200,
+          "y": -720,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "a79de743-92a9-5ae2-87b0-0c1c121934d5",
+          "width": 0,
+          "x": -200,
+          "y": -760,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "8def3ef4-57c0-5ce9-9a53-78a5911516a0",
+          "width": 0,
+          "x": -200,
+          "y": -800,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "80f5da1a-7e54-564a-ac6d-3030b396a37e",
+          "width": 0,
+          "x": -200,
+          "y": -840,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "e36b0d0a-49da-55a5-aa1a-0f0eeaae63f6",
+          "width": 0,
+          "x": -200,
+          "y": -880,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "99fd7898-cf7c-57fb-b65b-93fa54b1a82b",
+          "width": 0,
+          "x": -200,
+          "y": -920,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "7815e48a-b7d6-512c-8b43-767dbf7d3488",
+          "width": 0,
+          "x": -200,
+          "y": -960,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "516c99bd-aca6-55e4-bb32-074747656d42",
+          "width": 0,
+          "x": -200,
+          "y": -1000,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "53dbabc2-f332-5ab4-a2d5-f3cd386bacab",
+          "width": 0,
+          "x": -200,
+          "y": -1040,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "377fd0c2-2274-5430-a2a5-453195b516f3",
+          "width": 0,
+          "x": -200,
+          "y": -1080,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "6b97d3fa-6065-5879-b6a9-c76c19f8d771",
+          "width": 0,
+          "x": -200,
+          "y": -1120,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "e70a7cc3-3d49-542b-b933-77e4e7ff66c4",
+          "width": 0,
+          "x": -200,
+          "y": -1160,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "5a56bfe0-7945-5cb4-a21d-78cbfd7b7bc5",
+          "width": 0,
+          "x": -200,
+          "y": -1200,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "359fd7fc-70c3-5ca5-a7db-0055ae56318f",
+          "width": 0,
+          "x": -200,
+          "y": -1240,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "ebd60b47-67ab-5741-8970-4c100d72e38c",
+          "width": 0,
+          "x": -200,
+          "y": -1280,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "2b98dbf4-4826-500a-b649-2249ef403cad",
+          "width": 0,
+          "x": -200,
+          "y": -1320,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "de872918-0b57-5e08-92aa-a8b29a17013f",
+          "width": 0,
+          "x": -200,
+          "y": -1360,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "64aa6b02-57b2-55c5-806a-3b7507ae338b",
+          "width": 0,
+          "x": -200,
+          "y": -1400,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "78f3647f-602e-5667-b0e2-cf31f7eb1586",
+          "width": 0,
+          "x": -200,
+          "y": -1440,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "cf85c16f-ce35-5f05-b05b-8ad3cec3de6b",
+          "width": 0,
+          "x": -200,
+          "y": -1480,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "981567e6-4395-5def-8e03-0fee956bc5de",
+          "width": 0,
+          "x": -200,
+          "y": -1520,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "7d1db0c1-e308-55fd-a241-a283f45ae2e0",
+          "width": 0,
+          "x": -200,
+          "y": -1560,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "b856443c-9320-507a-941b-9cc7eba107d4",
+          "width": 0,
+          "x": -200,
+          "y": -1600,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "bc303b0c-256c-55db-960b-a117be5a3fb9",
+          "width": 0,
+          "x": -200,
+          "y": -1640,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "6cefe660-0421-53db-95f8-6ef13dc6744a",
+          "width": 0,
+          "x": -200,
+          "y": -1680,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "2b137e47-633b-5077-9207-abb8692abaa9",
+          "width": 0,
+          "x": -200,
+          "y": -1720,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtDanoLetra",
+          "persistentUuid": "a65d3f14-dfc6-543a-9240-670829e02666",
+          "width": 0,
+          "x": -200,
+          "y": -1760,
           "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
@@ -43561,6 +45661,619 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/palabra_aturdido.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNum",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "b0",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_0.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b1",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_1.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b2",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_2.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b3",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_3.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b4",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_4.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b5",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_5.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b6",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_6.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b7",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_7.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b8",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_8.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b9",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_9.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r0",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_0.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r1",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_1.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r2",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_2.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r3",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_3.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r4",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_4.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r5",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_5.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r6",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_6.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r7",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_7.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r8",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_8.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r9",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_critico_9.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -102002,6 +104715,49 @@
           "assetStoreId": "",
           "bold": true,
           "italic": false,
+          "name": "TxtDanoLetra",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "left",
+          "characterSize": 26,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": true,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "0;0;0",
+            "outlineThickness": 4,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "left",
+            "verticalTextAlignment": "top",
+            "characterSize": 26,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
           "name": "BtnAuto",
           "smoothed": true,
           "type": "TextObject::Text",
@@ -104735,6 +107491,9 @@
             "objectName": "SprPalabra"
           },
           {
+            "objectName": "SprNum"
+          },
+          {
             "objectName": "SprMonstruo"
           },
           {
@@ -104970,6 +107729,9 @@
           },
           {
             "objectName": "TxtDano"
+          },
+          {
+            "objectName": "TxtDanoLetra"
           },
           {
             "objectName": "BtnAuto"
@@ -108967,8 +111729,9 @@
             "const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otro impulso",
             "// Cada golpe sale como disparo (abeja o compañero) y \"pega\" cuando llega al monstruo: ahí se sacude y sale el número",
             "// Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número",
+            "const ANCHO_NUM = { b: [49, 36, 46, 46, 50, 46, 46, 46, 47, 47], r: [49, 35, 46, 46, 50, 45, 47, 46, 46, 47] }; // ancho de num_blanco_N / num_critico_N.png",
             "const NUM = {",
-            "  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,",
+            "  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, altoNumero: 1.25, pegaNumero: 6, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,",
             "  repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste",
             "  estilos: { // solo 2 colores (Agustin 19-dic): blanco clásico para el daño normal y rojo para los críticos. Tamaño y cursiva siguen",
             "    abeja: { color: \"255;255;255\", borde: \"50;28;18\", tam: 26 },",
@@ -110319,6 +113082,9 @@
             "  const palabras = runtimeScene.getObjects(\"SprPalabra\") || [];",
             "  const animPalabra = { \"CRÍTICO\": \"critico\", \"COMBO\": \"combo\", \"CONTRAATAQUE\": \"contraataque\", \"ESQUIVA\": \"esquiva\", \"ATURDIDO\": \"aturdido\" };",
             "  let usadas = 0;",
+            "  // Números: dibujos de dígitos (blanco y rojo); las comas y letras (K, M...) van con texto chico al lado",
+            "  const sprNum = runtimeScene.getObjects(\"SprNum\") || [], letras = U.todos(runtimeScene, \"TxtDanoLetra\");",
+            "  let usadosNum = 0, usadasLetra = 0;",
             "  textos.forEach(function (t, i) {",
             "    const n = visibles[i];",
             "    U.mostrar(t, !!n && (enPelea || muriendo));",
@@ -110338,6 +113104,39 @@
             "      sp.setX(Math.round(n.x - w / 2)); sp.setY(Math.round(n.y - h / 2));",
             "      return;",
             "    }",
+            "    if (sprNum.length && /[0-9]/.test(n.texto) && !e.palabra) { // número con los dibujos de Gemini (Agustin 19-dic)",
+            "      U.mostrar(t, false);",
+            "      const rojo = e.color === N.estilos.critico.color, popN = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur);",
+            "      const esc = e.tam * popN * N.altoNumero / 64, finN = N.dur * N.desvanece;",
+            "      const op = n.edad > finN ? 255 * Math.max(0, 1 - (n.edad - finN) / (N.dur - finN)) : 255;",
+            "      const piezas = []; let ancho = 0;",
+            "      n.texto.split(\"\").forEach(function (ch) {",
+            "        if (ch >= \"0\" && ch <= \"9\") {",
+            "          if (usadosNum >= sprNum.length) return;",
+            "          const sp = sprNum[usadosNum++], anim = (rojo ? \"r\" : \"b\") + ch;",
+            "          if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }",
+            "          sp.setScale(esc); if (sp.setOpacity) sp.setOpacity(op); U.mostrar(sp, enPelea || muriendo);",
+            "          const w = (rojo ? ANCHO_NUM.r : ANCHO_NUM.b)[+ch] * esc; // ancho del dibujo (64 de alto)",
+            "          piezas.push([sp, w, true]); ancho += w - N.pegaNumero * esc;",
+            "        } else {",
+            "          if (usadasLetra >= letras.length) return;",
+            "          const tl = letras[usadasLetra++], tam = Math.round(e.tam * popN * 0.95);",
+            "          U.texto(tl, ch); U.ponerColor(tl, e.color);",
+            "          if (tl.setOutlineColor && tl.__borde !== e.borde) { tl.__borde = e.borde; tl.setOutlineColor(e.borde); }",
+            "          if (tl.setCharacterSize && tl.__tam !== tam) { tl.__tam = tam; tl.setCharacterSize(tam); }",
+            "          if (tl.setOpacity) tl.setOpacity(op); U.mostrar(tl, enPelea || muriendo);",
+            "          const w = tl.getWidth ? tl.getWidth() : tam * 0.55;",
+            "          piezas.push([tl, w, false, tam]); ancho += w;",
+            "        }",
+            "      });",
+            "      let x = n.x - ancho / 2;",
+            "      const alto = 64 * esc;",
+            "      piezas.forEach(function (pz) {",
+            "        if (pz[2]) { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y - alto / 2)); x += pz[1] - N.pegaNumero * esc; }",
+            "        else { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y + alto / 2 - pz[3] * 1.15)); x += pz[1]; }",
+            "      });",
+            "      return;",
+            "    }",
             "    U.texto(t, n.texto);",
             "    U.ponerColor(t, e.color);",
             "    if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }",
@@ -110350,6 +113149,8 @@
             "    t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));",
             "  });",
             "  for (let k = usadas; k < palabras.length; k++) U.mostrar(palabras[k], false);",
+            "  for (let k = usadosNum; k < sprNum.length; k++) U.mostrar(sprNum[k], false);",
+            "  for (let k = usadasLetra; k < letras.length; k++) U.mostrar(letras[k], false);",
             "}",
             "",
             "// =====================================================================",
