@@ -12,11 +12,11 @@ gdjs.abeja.BALANCE = {
     abejaCritico: 0,  // 0.05 = 5 %
     abejaDanoCritico: 2,  // 1.5 = el crítico pega 50 % más
     nivelElegirClase: 30,  // Al llegar a este nivel de abeja se elige clase
-    monstruoHp: 360,
+    monstruoHp: 720,
     monstruoHpCrecimiento: 0.048,  // 0.025 = +2,5 % por nivel
-    monstruoAtk: 54,
+    monstruoAtk: 22,
     monstruoAtkCrecimiento: 0.035,
-    monstruosPorOleada: 5,
+    monstruosPorOleada: 8,
     jefeCada: 10,
     jefeHp: 8,
     jefeAtk: 2,
@@ -65,18 +65,34 @@ gdjs.abeja.BALANCE = {
     lugarCompanero3: 30,
     lugarCompanero4: 50,
     lugarCompanero5: 90,
+    lugarHabilidad1: 5,  // Dato de Agustin: Normal 1-5
+    lugarHabilidad2: 20,
+    lugarHabilidad3: 30,
+    lugarHabilidad4: 50,
+    lugarHabilidad5: 90,
+    desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8
+    desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5
+    desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10
+    desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5
+    desbloqueoMina: 35,
+    desbloqueoTecnologia: 35,
+    desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10
     constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
     nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad
     nivelDespertar: 250,  // Supuesto
     experienciaQuiebre: 50,  // Hasta acá cada nivel pide un % más; después, en línea recta
     experienciaExtraPorNivel: 300,  // Nivel N pide lo del quiebre + esto × (N − quiebre)
     eventoAperturaDias: 14,  // Desde la primera vez que se juega
-    piquetasMaximas: 100,  // Mina de las Termitas
-    minutosPorPiqueta: 3,  // Se recarga 1 cada tantos minutos
-    piquetasJefe: 2,
-    taladrosIniciales: 3,  // Rompe 4 bloques para abajo
-    dinamitasIniciales: 3,  // Rompe 3x3 bloques
-    diamantesCofre: 20,
+    picosPorDia: 15,  // Mina de las Termitas: tope de picos (dato de Agustin)
+    minaVidaMinutos: 120,  // Agustin: 25 % de vida cada 2 horas
+    minaVidaRecarga: 0.25,  // 0.25 = 25 %
+    minaPicoMinutos: 30,  // Agustin: 1 pico cada 30 minutos
+    minaCapaTope: 300,  // Agustin: desde esta capa el premio extra no crece más
+    minaDinamitasInicio: 3,  // Agustin: 3 la primera vez
+    minaDinamitaHoras: 24,  // Agustin: 1 día
+    minaDinamitaTope: 1,  // el reloj corre mientras tengas menos que esto
+    minaPorCapa: 0.01,  // 0.01 = cada capa más abajo da 1 % más de oro, ámbar y colmenas
+    minaCapasRareza: 5,  // compañeros y habilidades 1 rareza mejor cada tantas capas, hasta el tope
     jefeInfIntentos: 2,  // Escarabajo Infinito (como las Bestias de Lava de LoM)
     jefeInfSegundos: 30,
     jefeInfVida: 300,
@@ -93,49 +109,49 @@ gdjs.abeja.BALANCE = {
     [0.8, 0.15, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0.735, 0.17, 0.08, 0.015, 0, 0, 0, 0, 0, 0, 0, 0],
     [0.68, 0.2, 0.1, 0.02, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0.568665, 0.267522, 0.117009, 0.046804, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0.549082, 0.27266, 0.125533, 0.052724, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0.517451, 0.271228, 0.131446, 0.057968, 0.021908, 0, 0, 0, 0, 0, 0, 0],
-    [0.495777, 0.274305, 0.139934, 0.064796, 0.025188, 0, 0, 0, 0, 0, 0, 0],
-    [0.473692, 0.276645, 0.148556, 0.072228, 0.028879, 0, 0, 0, 0, 0, 0, 0],
-    [0.446587, 0.275305, 0.155617, 0.079444, 0.032672, 0.010374, 0, 0, 0, 0, 0, 0],
-    [0.423439, 0.275537, 0.163945, 0.087881, 0.037174, 0.012023, 0, 0, 0, 0, 0, 0],
-    [0.400121, 0.274829, 0.17213, 0.096882, 0.042153, 0.013885, 0, 0, 0, 0, 0, 0],
-    [0.374941, 0.271841, 0.17922, 0.105916, 0.0474, 0.015903, 0.004779, 0, 0, 0, 0, 0],
-    [0.351447, 0.268963, 0.186655, 0.115826, 0.053316, 0.018219, 0.005575, 0, 0, 0, 0, 0],
-    [0.32813, 0.265069, 0.193635, 0.126164, 0.059734, 0.02079, 0.006477, 0, 0, 0, 0, 0],
-    [0.304509, 0.259654, 0.199662, 0.136596, 0.066521, 0.023581, 0.00748, 0.001997, 0, 0, 0, 0],
-    [0.281879, 0.253711, 0.20536, 0.147519, 0.073893, 0.026679, 0.008617, 0.002341, 0, 0, 0, 0],
-    [0.259811, 0.24684, 0.210315, 0.158632, 0.08173, 0.030055, 0.009884, 0.002733, 0, 0, 0, 0],
-    [0.238223, 0.238903, 0.214265, 0.169692, 0.089926, 0.033682, 0.011278, 0.003174, 0.000857, 0, 0, 0],
-    [0.21762, 0.230366, 0.217483, 0.180852, 0.098578, 0.037606, 0.012821, 0.003673, 0.001, 0, 0, 0],
-    [0.197914, 0.221145, 0.219766, 0.191888, 0.107582, 0.041801, 0.01451, 0.004231, 0.001163, 0, 0, 0],
-    [0, 0.257371, 0.269227, 0.246829, 0.142339, 0.05633, 0.019909, 0.005909, 0.001638, 0.000449, 0, 0],
-    [0, 0.239702, 0.263941, 0.254082, 0.150708, 0.060746, 0.02186, 0.006605, 0.001847, 0.00051, 0, 0],
-    [0, 0, 0.331984, 0.335563, 0.204725, 0.084047, 0.030795, 0.00947, 0.002671, 0.000745, 0, 0],
-    [0, 0, 0.317051, 0.336492, 0.211157, 0.088293, 0.032939, 0.01031, 0.002933, 0.000825, 0, 0],
-    [0, 0, 0, 0.482887, 0.311681, 0.13274, 0.050421, 0.016064, 0.004611, 0.001308, 0.000289, 0],
-    [0, 0, 0, 0.473151, 0.314123, 0.136257, 0.052698, 0.017089, 0.004948, 0.001416, 0.000318, 0],
-    [0, 0, 0, 0, 0.589648, 0.260509, 0.102585, 0.033861, 0.00989, 0.002854, 0.000652, 0],
-    [0, 0, 0, 0, 0.582892, 0.262293, 0.105166, 0.035333, 0.01041, 0.00303, 0.000705, 0.000172],
-    [0, 0, 0, 0, 0, 0.623008, 0.254335, 0.086976, 0.02585, 0.00759, 0.001795, 0.000445],
-    [0, 0, 0, 0, 0, 0, 0.669945, 0.233195, 0.069917, 0.020707, 0.004983, 0.001255],
+    [0.507709, 0.257503, 0.124008, 0.069444, 0.041336, 0, 0, 0, 0, 0, 0, 0],
+    [0.461641, 0.253419, 0.132654, 0.078, 0.047755, 0.026531, 0, 0, 0, 0, 0, 0],
+    [0.42612, 0.253184, 0.144055, 0.08894, 0.056009, 0.031692, 0, 0, 0, 0, 0, 0],
+    [0.385548, 0.247943, 0.15334, 0.099406, 0.064388, 0.037108, 0.012267, 0, 0, 0, 0, 0],
+    [0.349512, 0.243279, 0.163539, 0.111318, 0.074164, 0.043534, 0.014653, 0, 0, 0, 0, 0],
+    [0.314136, 0.236662, 0.172925, 0.123593, 0.084695, 0.050636, 0.017353, 0, 0, 0, 0, 0],
+    [0.278196, 0.226846, 0.180166, 0.135206, 0.0953, 0.058032, 0.02025, 0.006006, 0, 0, 0, 0],
+    [0.245404, 0.216586, 0.186975, 0.147332, 0.106814, 0.066248, 0.023537, 0.007105, 0, 0, 0, 0],
+    [0.214554, 0.204953, 0.192318, 0.159119, 0.118656, 0.074955, 0.027114, 0.008331, 0, 0, 0, 0],
+    [0.185459, 0.19175, 0.195574, 0.169904, 0.130318, 0.083846, 0.030882, 0.009658, 0.002608, 0, 0, 0],
+    [0.159298, 0.178264, 0.197631, 0.180275, 0.142223, 0.093201, 0.034952, 0.011126, 0.00303, 0, 0, 0],
+    [0.135707, 0.164371, 0.198074, 0.189713, 0.153946, 0.102751, 0.039234, 0.012712, 0.003493, 0, 0, 0],
+    [0.11459, 0.150224, 0.196768, 0.197885, 0.165165, 0.11228, 0.043652, 0.014397, 0.00399, 0.001049, 0, 0],
+    [0.096137, 0.136412, 0.194214, 0.205083, 0.176063, 0.121905, 0.048256, 0.016199, 0.004529, 0.001202, 0, 0],
+    [0.080104, 0.123023, 0.190382, 0.211088, 0.186396, 0.13145, 0.05298, 0.018103, 0.005106, 0.001366, 0, 0],
+    [0.066323, 0.110246, 0.185444, 0.215894, 0.196086, 0.140844, 0.057799, 0.020102, 0.005719, 0.001544, 0, 0],
+    [0.054572, 0.098184, 0.179515, 0.219441, 0.205003, 0.149976, 0.062665, 0.022183, 0.006367, 0.001734, 0.000359, 0],
+    [0, 0.09107, 0.180988, 0.232303, 0.223219, 0.166327, 0.070761, 0.025497, 0.007382, 0.002027, 0.000427, 0],
+    [0, 0.079613, 0.171978, 0.231776, 0.229076, 0.173851, 0.075307, 0.027619, 0.008067, 0.002235, 0.000479, 0],
+    [0, 0, 0.175087, 0.247764, 0.251874, 0.194694, 0.085868, 0.032055, 0.009444, 0.002639, 0.000575, 0],
+    [0, 0, 0.163804, 0.243387, 0.254494, 0.200362, 0.089975, 0.034188, 0.010161, 0.002864, 0.000635, 0.000131],
+    [0, 0, 0, 0.281926, 0.303214, 0.243139, 0.11117, 0.042995, 0.012891, 0.003665, 0.000827, 0.000173],
+    [0, 0, 0, 0.272899, 0.301891, 0.246562, 0.114784, 0.045186, 0.013667, 0.003919, 0.000899, 0.000192],
+    [0, 0, 0, 0, 0.408122, 0.339495, 0.160922, 0.06448, 0.019673, 0.005691, 0.001329, 0.000288],
+    [0, 0, 0, 0, 0.401031, 0.339775, 0.163983, 0.06688, 0.020584, 0.006007, 0.001426, 0.000315],
+    [0, 0, 0, 0, 0, 0.56089, 0.275619, 0.114418, 0.035524, 0.010456, 0.002526, 0.000567],
+    [0, 0, 0, 0, 0, 0, 0.622651, 0.263097, 0.082403, 0.024465, 0.006012, 0.001372],
   ],
   // ---- Rarezas (hoja Rarezas) ----
   // nombre, multiplicador de stats, aparece en colmena nivel, peso, cambio de peso por nivel, deja de salir en nivel, oro al descartar
   rarezas: [
-    {"nombre": "Normal", "mult": 1, "aparece": 1, "peso": 1000, "cambioPeso": -0.1, "dejaDeSalir": 21, "oroDescartar": 25},
-    {"nombre": "Útil", "mult": 1.25, "aparece": 1, "peso": 400, "cambioPeso": -0.05, "dejaDeSalir": 23, "oroDescartar": 35},
+    {"nombre": "Normal", "mult": 1, "aparece": 1, "peso": 1000, "cambioPeso": -0.15, "dejaDeSalir": 21, "oroDescartar": 25},
+    {"nombre": "Útil", "mult": 1.25, "aparece": 1, "peso": 400, "cambioPeso": -0.08, "dejaDeSalir": 23, "oroDescartar": 35},
     {"nombre": "Calidad superior", "mult": 1.6, "aparece": 2, "peso": 150, "cambioPeso": 0, "dejaDeSalir": 25, "oroDescartar": 51},
-    {"nombre": "Bien", "mult": 2, "aparece": 4, "peso": 60, "cambioPeso": 0.05, "dejaDeSalir": 27, "oroDescartar": 71},
-    {"nombre": "Muy bien", "mult": 2.6, "aparece": 6, "peso": 25, "cambioPeso": 0.08, "dejaDeSalir": 29, "oroDescartar": 105},
-    {"nombre": "Excelente", "mult": 3.4, "aparece": 9, "peso": 10, "cambioPeso": 0.1, "dejaDeSalir": 30, "oroDescartar": 157},
-    {"nombre": "Épico", "mult": 4.5, "aparece": 12, "peso": 4, "cambioPeso": 0.12, "dejaDeSalir": 99, "oroDescartar": 239},
-    {"nombre": "Mítico", "mult": 6, "aparece": 15, "peso": 1.5, "cambioPeso": 0.14, "dejaDeSalir": 99, "oroDescartar": 367},
-    {"nombre": "Misterioso", "mult": 8, "aparece": 18, "peso": 0.6, "cambioPeso": 0.15, "dejaDeSalir": 99, "oroDescartar": 566},
-    {"nombre": "Ancestral", "mult": 11, "aparece": 21, "peso": 0.25, "cambioPeso": 0.16, "dejaDeSalir": 99, "oroDescartar": 912},
-    {"nombre": "Legendario", "mult": 15, "aparece": 25, "peso": 0.1, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 1452},
-    {"nombre": "Exótico", "mult": 20, "aparece": 28, "peso": 0.04, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 2236},
+    {"nombre": "Bien", "mult": 2, "aparece": 3, "peso": 80, "cambioPeso": 0.05, "dejaDeSalir": 27, "oroDescartar": 71},
+    {"nombre": "Muy bien", "mult": 2.6, "aparece": 4, "peso": 50, "cambioPeso": 0.08, "dejaDeSalir": 29, "oroDescartar": 105},
+    {"nombre": "Excelente", "mult": 3.4, "aparece": 5, "peso": 30, "cambioPeso": 0.1, "dejaDeSalir": 30, "oroDescartar": 157},
+    {"nombre": "Épico", "mult": 4.5, "aparece": 7, "peso": 12, "cambioPeso": 0.12, "dejaDeSalir": 99, "oroDescartar": 239},
+    {"nombre": "Mítico", "mult": 6, "aparece": 10, "peso": 5, "cambioPeso": 0.14, "dejaDeSalir": 99, "oroDescartar": 367},
+    {"nombre": "Misterioso", "mult": 8, "aparece": 13, "peso": 2, "cambioPeso": 0.15, "dejaDeSalir": 99, "oroDescartar": 566},
+    {"nombre": "Ancestral", "mult": 11, "aparece": 16, "peso": 0.8, "cambioPeso": 0.16, "dejaDeSalir": 99, "oroDescartar": 912},
+    {"nombre": "Legendario", "mult": 15, "aparece": 20, "peso": 0.3, "cambioPeso": 0.18, "dejaDeSalir": 99, "oroDescartar": 1452},
+    {"nombre": "Exótico", "mult": 20, "aparece": 24, "peso": 0.12, "cambioPeso": 0.2, "dejaDeSalir": 99, "oroDescartar": 2236},
   ],
   // ---- Atributos (ficha Detalles de Atributo, como Legend of Mushroom) (hoja Atributos) ----
   // nombre, código, grupo, valor de la abeja nivel 1, valor del monstruo (Vida y ATK salen de la oleada), tipo (% / puntos / valor)
@@ -547,14 +563,16 @@ gdjs.abeja.BALANCE = {
     {"texto": "Superar Infinito 7-10 (2.ª vuelta)", "etapa": 1070, "premio": "ticketsHabilidad", "premioCantidad": 90},
     {"texto": "Superar Infinito 10-10 (2.ª vuelta)", "etapa": 1100, "premio": "ticketsCompanero", "premioCantidad": 90},
   ],
-  // ---- Mina de las Termitas: bloques (como la mina de LoM) (hoja Mina) ----
-  // bloque, golpes de piqueta, ámbar que da, probabilidad en 0 m y desde 500 m
+  // Mina: chances de subir 1, 2, 3, 4 o 5 capas al huir y de bajar 1-5 de golpe con el Oso Mielero (hoja Mina, tabla Capas)
+  minaHuirSube: [0.4, 0.25, 0.17, 0.11, 0.07],
+  minaOsoBaja: [0, 0.4, 0.3, 0.2, 0.1],
+  // ---- Mina de las Termitas: lo que puede salir en cada cueva (modo de Agustin) (hoja Mina) ----
+  // opción, código, probabilidad, oro (oleadas de tu etapa), ámbar, colmenas, vida que quita (0.25 = un cuarto), picos, compañeros, habilidades, rareza mínima y máxima (0 = Normal), rareza tope con la profundidad, segundos de pelea
   mina: [
-    {"nombre": "Tierra", "golpes": 1, "ambar": 1, "prob0": 0.6, "prob500": 0.3},
-    {"nombre": "Piedra", "golpes": 2, "ambar": 2, "prob0": 0.25, "prob500": 0.35},
-    {"nombre": "Roca dura", "golpes": 3, "ambar": 4, "prob0": 0.05, "prob500": 0.22},
-    {"nombre": "Veta de ámbar", "golpes": 1, "ambar": 25, "prob0": 0.08, "prob500": 0.1},
-    {"nombre": "Cofre", "golpes": 1, "ambar": 0, "prob0": 0.02, "prob500": 0.03},
+    {"nombre": "Soldado Termita", "codigo": "soldado", "prob": 0.45, "oro": 4, "ambar": 0, "colmenas": 0, "vida": 0.25, "picos": 0, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 5, "dinamita": 0.05},
+    {"nombre": "Mena de ámbar", "codigo": "mena", "prob": 0.45, "oro": 0, "ambar": 300, "colmenas": 0, "vida": 0, "picos": 2, "companeros": 0, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 0, "rarezaTope": 0, "segundos": 2.5, "dinamita": 0},
+    {"nombre": "Rey Termita", "codigo": "rey", "prob": 0.09, "oro": 12, "ambar": 800, "colmenas": 0, "vida": 0.5, "picos": 0, "companeros": 1, "habilidades": 0, "rarezaMin": 0, "rarezaMax": 2, "rarezaTope": 5, "segundos": 8, "dinamita": 0.1},
+    {"nombre": "Oso Mielero", "codigo": "oso", "prob": 0.01, "oro": 25, "ambar": 1500, "colmenas": 30, "vida": 0, "picos": 0, "companeros": 1, "habilidades": 1, "rarezaMin": 2, "rarezaMax": 4, "rarezaTope": 6, "segundos": 8, "dinamita": 0.2},
   ],
   // ---- Centro de Tecnología de la Reina Abeja: mejoras (como LoM) (hoja Tecnologia) ----
   // n°, nombre, atributo, valor por nivel, niveles, costo del nivel 1, crecimiento del costo y del tiempo, minutos del nivel 1, n° que pide al máximo, fila, lugar x, efecto en LoM, ámbar y minutos que suma cada nivel (si no son 0, suben fijo como LoM)
@@ -562,7 +580,7 @@ gdjs.abeja.BALANCE = {
     {"n": 1, "nombre": "Mil Patitas", "codigo": "bonusVelocidad", "valor": 0.15, "niveles": 1, "costo": 40, "crecimiento": 0.25, "minutos": 2, "pide": [], "fila": 0, "x": 360, "efecto": "Mil Brazos: Vel. ATK +15%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 2, "nombre": "Turnos de Obreras", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 2, "costo": 46, "crecimiento": 0.25, "minutos": 2, "pide": [1], "fila": 1, "x": 470, "efecto": "Legislación Laboral: Vel. obtención piqueta +20%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 3, "nombre": "Recetas de Miel", "codigo": "hpBasica", "valor": 0.2, "niveles": 5, "costo": 53, "crecimiento": 0.25, "minutos": 3, "pide": [1], "fila": 1, "x": 250, "efecto": "Mejora de Recetas: Vida básica +100%", "sumaCosto": 0, "sumaMinutos": 0},
-    {"n": 4, "nombre": "Depósito de Cera", "codigo": "piquetasMax", "valor": 5, "niveles": 2, "costo": 61, "crecimiento": 0.25, "minutos": 4, "pide": [2], "fila": 2, "x": 580, "efecto": "Ampliar Almacenes: Límite máximo de piquetas +10", "sumaCosto": 0, "sumaMinutos": 0},
+    {"n": 4, "nombre": "Depósito de Cera", "codigo": "piquetasMax", "valor": 1, "niveles": 2, "costo": 61, "crecimiento": 0.25, "minutos": 4, "pide": [2], "fila": 2, "x": 580, "efecto": "Ampliar Almacenes: Límite máximo de piquetas +10", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 5, "nombre": "Aguijón Afilado", "codigo": "atkBasica", "valor": 0.2, "niveles": 5, "costo": 70, "crecimiento": 0.25, "minutos": 5, "pide": [3], "fila": 2, "x": 140, "efecto": "Hongo Caníbal: Ataque básico +100%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 6, "nombre": "Caparazón de Cera", "codigo": "defBasica", "valor": 0.2, "niveles": 5, "costo": 80, "crecimiento": 0.25, "minutos": 6, "pide": [3], "fila": 2, "x": 360, "efecto": "Prueba de Dureza: Defensa básica +100%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 7, "nombre": "Doma de Bichos", "codigo": "atributo", "valor": 0.15, "niveles": 1, "costo": 93, "crecimiento": 0.25, "minutos": 8, "pide": [5, 6], "fila": 3, "x": 360, "efecto": "Doma de Bestias: Daño comp. +15%", "sumaCosto": 0, "sumaMinutos": 0},
@@ -577,7 +595,7 @@ gdjs.abeja.BALANCE = {
     {"n": 16, "nombre": "Siesta en la Flor", "codigo": "offlineExtra", "valor": 0.2, "niveles": 1, "costo": 325, "crecimiento": 0.25, "minutos": 57, "pide": [15], "fila": 8, "x": 580, "efecto": "Plan de Vacaciones: Recompensas en modo desconectado +20%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 17, "nombre": "Zumbido Universal", "codigo": "defBasica", "valor": 3, "niveles": 10, "costo": 374, "crecimiento": 0.25, "minutos": 71, "pide": [15], "fila": 8, "x": 360, "efecto": "Palabras Universales: Defensa básica +3000%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 18, "nombre": "Mordida de Mandíbula", "codigo": "atkBasica", "valor": 3, "niveles": 10, "costo": 430, "crecimiento": 0.25, "minutos": 89, "pide": [15], "fila": 8, "x": 140, "efecto": "Prueba de Mordedura: Ataque básico +3000%", "sumaCosto": 0, "sumaMinutos": 0},
-    {"n": 19, "nombre": "Bolsa de Polen", "codigo": "piquetasMax", "valor": 6, "niveles": 5, "costo": 495, "crecimiento": 0.25, "minutos": 111, "pide": [16], "fila": 9, "x": 580, "efecto": "Bolsa Ilimitada: Límite máximo de piquetas +30", "sumaCosto": 0, "sumaMinutos": 0},
+    {"n": 19, "nombre": "Bolsa de Polen", "codigo": "piquetasMax", "valor": 1, "niveles": 5, "costo": 495, "crecimiento": 0.25, "minutos": 111, "pide": [16], "fila": 9, "x": 580, "efecto": "Bolsa Ilimitada: Límite máximo de piquetas +30", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 20, "nombre": "Trabajo por Turnos", "codigo": "piquetaVelocidad", "valor": 0.1, "niveles": 5, "costo": 569, "crecimiento": 0.25, "minutos": 139, "pide": [16, 17], "fila": 9, "x": 360, "efecto": "Trabajo por Turnos: Vel. obtención piqueta +50%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 21, "nombre": "Sinergia", "codigo": "atributo", "valor": 0.3, "niveles": 1, "costo": 655, "crecimiento": 0.25, "minutos": 173, "pide": [17, 18], "fila": 9, "x": 140, "efecto": "Sinergia: Daño comp. +30%", "sumaCosto": 0, "sumaMinutos": 0},
     {"n": 22, "nombre": "Prospección de Vetas", "codigo": "ambarExtra", "valor": 0.15, "niveles": 10, "costo": 753, "crecimiento": 0.25, "minutos": 217, "pide": [19], "fila": 10, "x": 580, "efecto": "Prospección de Vetas: Cantidad de mineral en la mina +150%", "sumaCosto": 0, "sumaMinutos": 0},

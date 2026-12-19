@@ -10,7 +10,7 @@ Uso:  python tools/build_project.py
 - src/tienda.js    pantalla "Tienda"
 - src/mazmorras.js pantalla "Mazmorras" (Cámara de Mazmorras)
 - src/pueblo.js    pantalla "Pueblo" (lugares que se van abriendo)
-- src/mina.js      pantalla "Mina" (Mina de las Termitas)
+- src/mina.js      pantalla "Mina" (Mina de las Termitas: 2 cuevas al azar)
 - src/jefe_infinito.js pantalla "JefeInfinito" (Escarabajo Infinito, jefe de vida infinita)
 - src/caza_oso.js pantalla "CazaOso" (mazmorra Caza del Oso Mielero: elegir dificultad y pelea de 30 s)
 - src/tesoro_termitas.js pantalla "TesoroTermitas" (mazmorra Tesoro de las Termitas: 5 jefes seguidos en 1:20)
@@ -37,7 +37,7 @@ def read(name):
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
 CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtMisionPremio", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
-             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "TxtDanoLetra", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
@@ -48,7 +48,7 @@ CON_BORDE |= {"TxtEvoNombre", "TxtClaseNivel", "TxtClaseExp", "TxtClaseProgreso"
 CON_BORDE |= {"TxtEvtBoton", "TxtEvtTitulo", "TxtEvtSub", "TxtEvtReloj", "TxtEvtX", "TxtEvtBarra", "TxtEvtCant"}  # evento de apertura
 CON_BORDE |= {"TxtMazResTitulo", "TxtMazResCant", "TxtMazResCerrar", "TxtNotTitulo", "TxtNotBoton", "TxtMazTitulo", "TxtMazInfo", "TxtMazRelojEtiqueta", "TxtMazReloj", "TxtMazNombre", "TxtMazLlaves", "TxtMazBoton"}  # Cámara de Mazmorras
 CON_BORDE |= {"TxtPueZona", "TxtPuePronto", "TxtPueOro", "TxtPueDiam"}  # Pueblo
-CON_BORDE |= {"TxtMinaTitulo", "TxtMinaAmbar", "TxtMinaPiquetas", "TxtMinaProxima", "TxtMinaMetros", "TxtMinaAuto", "TxtMinaHerr"}  # Mina de las Termitas
+CON_BORDE |= {"TxtMinaTitulo", "TxtMinaCapa", "TxtMinaAmbar", "TxtMinaPicos", "TxtMinaVida", "TxtMinaCueva", "TxtMinaMsg", "TxtMinaDano", "TxtMinaListaTitulo", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant"}  # Mina de las Termitas
 CON_BORDE |= {"TxtTecAmbar", "TxtTecTitulo", "TxtTecNivel", "TxtTecMax", "TxtTecNombre", "TxtTecBoton"}  # Centro de Tecnología
 CON_BORDE |= {"TxtJITitulo", "TxtJIRecNivel", "TxtJIRecord", "TxtJIBoton", "TxtJIIntentos", "TxtJICant", "TxtJIPeleaTitulo", "TxtJIReloj", "TxtJINivel",
               "TxtJIDano", "TxtJIHuir", "TxtJIResTitulo", "TxtJIResTexto", "TxtJIResCant", "TxtJIResCerrar", "TxtJIResSub", "TxtJIPanelDif"}  # jefe infinito
@@ -60,6 +60,25 @@ CON_BORDE |= {"TxtPXCarga"}  # segundos de espera de habilidades y poder en las 
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
+
+
+FUENTE_BLANCA = "arte/fuente/fuente_blanca"  # letras blancas de Gemini (tools/arte/fuente_bitmap.py), pedido de Agustin 19-dic
+HAY_FUENTE = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gdevelop", FUENTE_BLANCA + ".fnt"))
+# textos que el juego pone blancos aunque arranquen de otro color (los encuentra BLANCOS=1 node tests/pantalla.test.js)
+BLANCOS_AL_JUGAR = {"BtnAuto", "BtnDescartar", "BtnEquipar", "TxtJIPremiosAhora", "TxtJIDanoTotal", "TxtEvtEstado"}
+ESCALA_LETRA = 0.71 / 52  # la mayúscula del dibujo mide 52 px; con esto mide 0,71 del tamaño de letra (igual que comun.js)
+
+
+def bitmap_text_object(name, text, size, color, align):
+    return {
+        "assetStoreId": "", "name": name, "type": "BitmapText::BitmapTextObject",
+        "variables": [], "effects": [], "behaviors": [],
+        "content": {
+            "text": text, "opacity": 255, "scale": round(size * ESCALA_LETRA, 4), "fontSize": 64, "tint": color,
+            "bitmapFontResourceName": FUENTE_BLANCA + ".fnt", "textureAtlasResourceName": FUENTE_BLANCA + ".png",
+            "align": align, "verticalTextAlignment": "top",
+        },
+    }
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -172,6 +191,24 @@ def piezas_skins(pieza, prefijo=""):
             if f.startswith("abeja_") and f.endswith(sufijo)]
 
 
+SONIDO = os.path.join(ROOT, "gdevelop", "sonido")
+
+
+def sonidos():
+    """Sonidos y música: cada .mp3 / .ogg / .wav de gdevelop/sonido/ (nombre sin extensión -> archivo).
+    Los nombres están en docs/sonido/lista_sonidos.md; la pantalla toca solo los que existen."""
+    if not os.path.isdir(SONIDO):
+        return {}
+    return {os.path.splitext(f)[0]: "sonido/" + f for f in sorted(os.listdir(SONIDO)) if f.endswith((".mp3", ".ogg", ".wav"))}
+
+
+def audio_resources():
+    """Cada sonido es un recurso de audio. La música (musica_*) se carga como música: no se baja entera antes de sonar."""
+    return [{"file": f, "kind": "audio", "metadata": "", "name": f, "preloadAsMusic": False,
+             "preloadAsSound": not n.startswith("musica_"), "preloadInCache": False, "userAdded": True}
+            for n, f in sorted(sonidos().items())]
+
+
 CUADRO_VACIO = "animacion/cuadro_vacio.png"  # 224 px transparente: el Sprite lo muestra y la pantalla le pone el cuadro de la skin
 
 
@@ -194,10 +231,10 @@ def tabla_bichos():
     carpeta = os.path.join(ARTE, "animacion", "bichos")
     if os.path.isdir(carpeta):
         for f in sorted(os.listdir(carpeta)):
-            m = re.match(r"([mj]\d\d|joso|jsol|jrey)_(caminar|golpe)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita
+            m = re.match(r"([mj]\d\d|joso|jsol|jrey|cueva|pico|explosion)_(caminar|golpe|abre)_(\d+)\.png$", f)  # joso = el Oso Mielero; jsol / jrey = Soldado y Rey Termita; cueva_abre = la cueva de la mina que se abre (video de Agustin); pico_golpe = el pico que pica la mena (grilla de Agustin)
             if m:
                 c = t.setdefault(m.group(1), {"caminar": 0, "golpe": 0})
-                c[m.group(2)] = max(c[m.group(2)], int(m.group(3)) + 1)
+                c[m.group(2)] = max(c.get(m.group(2), 0), int(m.group(3)) + 1)
     return t
 
 
@@ -293,7 +330,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
     if name in ("CazaOso", "TesoroTermitas"):  # encima del panel de abajo (cartelitos de dificultad), debajo de los textos
         objects.append(painter("DibujoPanel"))
         instances.append(instance("DibujoPanel", 0, 0, 3))
-    PELEA_EXTRAS = ("CazaOso", "TesoroTermitas", "JefeInfinito")  # con habilidades, poder y compañeros (src/pelea_extras.js)
+    PELEA_EXTRAS = ("CazaOso", "TesoroTermitas", "JefeInfinito", "Mina")  # con habilidades, poder y compañeros (src/pelea_extras.js)
     if name in PELEA_EXTRAS:  # sombra de espera encima de los íconos de habilidades
         objects.append(painter("DibujoPX"))
         instances.append(instance("DibujoPX", 0, 0, 9))
@@ -309,6 +346,8 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
+    sprites = list(sprites) + [("SprNavCandado", [("candado", "candado.png")], -500, -500, 6, 3)]  # candado de las pantallas cerradas (barra de abajo)
+    texts = list(texts) + [("TxtBloqueo", "", 24, "255;255;255", True, "center", [(-500, -500)])]  # "Se abre al superar Normal 2-8"
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -319,9 +358,12 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
             for k, zk in enumerate(zs):
                 instances.append(instance(spr_name, x + k, y, zk))
     for obj_name, text, size, color, bold, align, positions in texts:
-        objects.append(text_object(obj_name, text, size, color, bold, align))
+        if HAY_FUENTE and (color == W or obj_name in BLANCOS_AL_JUGAR):  # todo texto blanco va con las letras de Gemini
+            objects.append(bitmap_text_object(obj_name, text, size, color, align))
+        else:
+            objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
-            instances.append(instance(obj_name, x, y, 60 if obj_name in overlay else 10))
+            instances.append(instance(obj_name, x, y, 70 if obj_name == "TxtBloqueo" else 60 if obj_name in overlay else 10))
 
     def guarded(file, check):
         return js_event([f"if (!gdjs.abeja || !{check}) {{"] + ["  " + l if l else l for l in read(file)] + ["}"])
@@ -334,13 +376,14 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         guarded("comun.js", "gdjs.abeja.ui"),
         guarded("pelea_extras.js", "gdjs.abeja.peleaExtras"),
         js_event(["if (!gdjs.abeja.CUADROS_SKINS) gdjs.abeja.CUADROS_SKINS = " + json.dumps(tabla_cuadros(), separators=(",", ":")) + ";"]),
+        js_event(["if (!gdjs.abeja.SONIDOS) gdjs.abeja.SONIDOS = " + json.dumps(sonidos(), separators=(",", ":")) + ";"]),
         js_event(["if (!gdjs.abeja.CUADROS_BICHOS) gdjs.abeja.CUADROS_BICHOS = " + json.dumps(tabla_bichos(), separators=(",", ":")) + ";"]),
         comment("Esta pantalla (se ejecuta en cada frame)"),
         js_event(read(code_file)),
     ]
     return {
         "b": 18, "disableInputWhenNotFocused": True, "mangledName": name, "name": name,
-        "r": 38, "standardSortMethod": True, "stopSoundsOnStartup": True, "title": "", "v": 30,
+        "r": 38, "standardSortMethod": True, "stopSoundsOnStartup": False, "title": "", "v": 30,
         "uiSettings": {"grid": False, "gridType": "rectangular", "gridWidth": 32, "gridHeight": 32, "gridDepth": 32,
                        "gridOffsetX": 0, "gridOffsetY": 0, "gridOffsetZ": 0, "gridColor": 10401023, "gridAlpha": 0.8,
                        "snap": False, "zoomFactor": 0.5, "windowMask": False, "selectedLayer": "",
@@ -386,6 +429,7 @@ def main():
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
         ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(20)]),
+        ("TxtDanoLetra", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(40)]),  # comas y letras (K, M...) junto a los números dibujados
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
@@ -490,6 +534,9 @@ def main():
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
+                 ("SprPalabra", [(n, f"palabra_{n}.png") for n in ("critico", "combo", "contraataque", "esquiva", "aturdido")], -500, -500, 10, 8),  # palabras de la pelea (dibujo de Gemini, Agustin 19-dic)
+                 ("SprCartel", [(c, f"letra_{c}.png") for c in "abcdefghijklmnopqrstuvwxyz"] + [("guion", "letra_guion.png")] + [(f"d{d}", f"num_blanco_{d}.png") for d in range(10)], -500, -500, 10, 20),  # cartel "NORMAL 1-1" con letras de Gemini
+                 ("SprNum", [(f"b{d}", f"num_blanco_{d}.png") for d in range(10)] + [(f"r{d}", f"num_critico_{d}.png") for d in range(10)], -500, -500, 10, 100),  # números de daño (Gemini): blanco normal, rojo crítico
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 21) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))] + [("v364", "animacion/cuadro_vacio_364.png"), ("v520", "animacion/cuadro_vacio_520.png")], 470, 350),  # cuadros: ver tabla_bichos()
                  # indicador de oleada y botón Desafiar (arte del hilo de arte)
                  ("SprOlaBarra", [("vacia", "oleada_barra_vacia.png")], -500, -500, 7),
@@ -851,26 +898,65 @@ def main():
                  ("SprNavMazmorras", [("mazmorras", "nav_mazmorras.png")], 210, 1215, 5),
                  ("SprNavPueblo", [("pueblo", "nav_pueblo.png")], 450, 1215, 5)])
 
-    # Mina de las Termitas (como la mina de LoM): se entra desde el Pueblo
+    # Mina de las Termitas (modo de Agustin, 17-dic: 2 cuevas al azar): se entra desde el Pueblo
+    def existe_m(f):
+        return os.path.exists(os.path.join(ARTE, f))
+    premios_mina = [(a, f) for a, f in [("oro", "moneda_oro.png"), ("colmenas", "colmena.png"), ("ambar", "ambar.png"), ("dinamita", "mina_dinamita.png")] if existe_m(f)]
+    iconos_items_mina = [(f"c{k:02d}", f"companero_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)] + [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)]
+    mena_mina = [("mena", "mina_mena.png")] if existe_m("mina_mena.png") else []
+    rivales_mina = [(n, f) for n, f in [("soldado", "jefe_soldado_termita.png"), ("rey", "jefe_rey_termita.png"), ("oso", "jefe_oso.png")] if existe_m(f)]
     mina = scene("Mina", [
-        ("TxtMinaTitulo", "Mina de las Termitas", 34, "255;225;120", True, "left", [fuera]),
-        ("TxtMinaAmbar", "0", 22, W, True, "left", [fuera]),
-        ("TxtMinaPiquetas", "0/0", 22, W, True, "left", [fuera]),
-        ("TxtMinaProxima", "", 16, "200;255;160", True, "left", [fuera]),
-        ("TxtMinaMetros", "0 m", 24, W, True, "left", [fuera]),
-        ("TxtMinaAuto", "", 18, W, True, "center", [fuera]),
-        ("TxtMinaHerr", "0", 22, W, True, "left", [fuera] * 3),
+        ("TxtMinaTitulo", "Mina de las Termitas", 30, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaVida", "100 %", 20, W, True, "left", [fuera]),
+        ("TxtMinaPicos", "15/15", 24, W, True, "left", [fuera]),
+        ("TxtMinaAmbar", "0", 24, W, True, "left", [fuera]),
+        ("TxtMinaVidaT", "", 15, "255;225;120", True, "left", [fuera]),   # cuánto falta para que vuelva vida / un pico
+        ("TxtMinaPicosT", "", 15, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaDinamitas", "x3", 20, W, True, "left", [fuera]),
+        ("TxtMinaDinamitasArriba", "x3", 24, W, True, "left", [fuera]),
+        ("TxtMinaDinamitaT", "", 15, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaCapa", "Capa 1", 20, "255;225;120", True, "center", [fuera]),
+        ("TxtMinaCueva", "?", 90, "255;225;120", True, "left", [fuera] * 2),
+        ("TxtMinaMsg", "", 26, W, True, "center", [fuera]),
+        ("TxtMinaDano", "", 30, W, True, "left", [fuera] * 14),
+        ("TxtMinaListaTitulo", "", 22, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaLista", "", 22, "90;55;30", True, "left", [fuera] * 4),
+        ("TxtMinaListaInfo", "", 16, "110;75;45", True, "left", [fuera] * 4),
+        ("TxtMinaDecidir", "", 24, W, True, "center", [fuera]),
+        ("TxtMinaBoton", "", 34, W, True, "left", [fuera] * 2),
+        ("TxtMinaJackpot", "¡JACKPOT!", 96, "255;215;40", True, "left", [fuera]),
         ("TxtMinaAviso", "", 22, "255;240;200", True, "left", [fuera]),
-    ], {"TxtMinaAviso"}, "mina.js",
-        "PANTALLA MINA DE LAS TERMITAS (como la mina de Legend of Mushroom): se cavan bloques con piqueta, taladro o dinamita\n"
-        "y se junta ámbar para el Centro de Tecnología. Números en las hojas Mina y Parametros.",
-        sprites=[("SprFondoMina", [("fondo", "fondo_mina.jpg")], 0, 0, 0),
-                 ("SprMinaBloque", [(f"b{k:02d}", f"mina_bloque_{k:02d}.png") for k in range(1, 6)], *fuera, 2, 36),
-                 ("SprMinaAmbar", [("ambar", "ambar.png")], *fuera, 5),
-                 ("SprMinaPiquetaChica", [("piqueta", "mina_piqueta.png")], *fuera, 5),
-                 ("SprMinaTaladro", [("taladro", "mina_taladro.png")], *fuera, 5),
-                 ("SprMinaPiqueta", [("piqueta", "mina_piqueta.png")], *fuera, 5),
-                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")], *fuera, 5)])
+        ("TxtMinaResTitulo", "Enhorabuena por conseguir", 32, "255;225;120", True, "left", [fuera]),
+        ("TxtMinaResTexto", "", 24, W, True, "center", [fuera]),
+        ("TxtMinaResCant", "0", 20, W, True, "left", [fuera] * 6),
+        ("TxtMinaResCerrar", "", 22, "230;220;200", True, "left", [fuera]),
+    ], {"TxtMinaVidaT", "TxtMinaPicosT", "TxtMinaDinamitas", "TxtMinaDinamitasArriba", "TxtMinaDinamitaT", "TxtMinaDecidir", "TxtMinaBoton", "TxtMinaJackpot", "TxtMinaAviso", "TxtMinaResTitulo", "TxtMinaResTexto", "TxtMinaResCant", "TxtMinaResCerrar"}, "mina.js",
+        "PANTALLA MINA DE LAS TERMITAS (modo de Agustin): elegís 1 de 2 cuevas; adentro sale al azar un Soldado Termita,\n"
+        "una mena, el Rey Termita o el Oso Mielero. Vida y picos por día. Números en la hoja Mina.",
+        sprites=[("SprFondoMadera", [("madera", "fondo_madera.png")], 0, 0, 0),
+                 ("SprMinaFondo", [("dentro", "fondo_termitero.jpg")], *fuera, 0),  # adentro del termitero (dibujo de Agustin)
+                 ("SprMinaFlecha", [("flecha", "flecha_mejora.png")], *fuera, 5, 2),  # las flechas verdes del dibujo de Agustin
+                 ("SprMinaRival", rivales_mina + [("v520", "animacion/cuadro_vacio_520.png")], *fuera, 5),
+                 ("SprMinaAbeja", skins_abeja() + [("v", CUADRO_VACIO)], *fuera, 6),
+                 ("SprMinaTiro", tiros_basicos(), *fuera, 7),
+                 ("SprMinaLista", rivales_mina + mena_mina, *fuera, 5, 4),
+                 # dibujos de Agustin (17-dic): la cueva (quieta; al elegirla se abre con los cuadros animacion/bichos/cueva_abre_N), la mena, el pico y el ámbar
+                 ("SprMinaCueva", [("quieta", "mina_cueva.png"), ("v", "animacion/cuadro_vacio_cueva.png")] if existe_m("mina_cueva.png") else [("v", CUADRO_VACIO)], *fuera, 4, 2),
+                 ("SprMinaMena", (mena_mina + [(n, f) for n, f in [("rajada", "mina_mena_rajada.png"), ("rota", "mina_mena_rota.png")] if existe_m(f)]) or [("v", CUADRO_VACIO)], *fuera, 5),  # la mena entera, rajada (1 toque) y rota (2 toques)
+                 ("SprMinaPico", [("pico", "mina_pico.png")] if existe_m("mina_pico.png") else [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaPicoGolpe", ([("pico", "mina_pico.png")] if existe_m("mina_pico.png") else []) + [("v", "animacion/cuadro_vacio_pico.png")], *fuera, 7),  # cuadros animacion/bichos/pico_golpe_N (si faltan, el pico girado)  # el pico que pega en la mena con cada toque
+                 ("SprMinaDinamita", [("dinamita", "mina_dinamita.png")] if existe_m("mina_dinamita.png") else [("v", CUADRO_VACIO)], *fuera, 8),  # la dinamita que se arrastra a la mena
+                 ("SprMinaDinamitaArriba", [("dinamita", "mina_dinamita.png")] if existe_m("mina_dinamita.png") else [("v", CUADRO_VACIO)], *fuera, 5),  # la dinamita del cartel de arriba
+                 ("SprMinaExplosion", [("v", "animacion/cuadro_vacio_explosion.png")], *fuera, 8),  # cuadros animacion/bichos/explosion_golpe_N
+                 ("SprMinaAmbar", [("ambar", "ambar.png")] if existe_m("ambar.png") else [("v", CUADRO_VACIO)], *fuera, 5),
+                 ("SprMinaVida", [("vida", "mina_vida.png")] if existe_m("mina_vida.png") else [("v", CUADRO_VACIO)], *fuera, 5),  # la abejita de la vida (dibujo de Agustin)
+                 # ¡JACKPOT! en partes (dibujos de Agustin): rayos que giran, cartel que late y premios que saltan
+                 ("SprMinaJackpotRayos", [("rayos", "mina_jackpot_rayos.png")] if existe_m("mina_jackpot_rayos.png") else [("v", CUADRO_VACIO)], *fuera, 51),
+                 ("SprMinaJackpotPremio", [("jp_" + n, "mina_jackpot_%s.png" % n) for n in ("moneda", "moneda_canto", "ambar_a", "ambar_b", "colmena", "estrella") if existe_m("mina_jackpot_%s.png" % n)] or [("v", CUADRO_VACIO)], *fuera, 54, 12),
+                 ("SprMinaJackpotCartel", [("cartel", "mina_jackpot_cartel.png")] if existe_m("mina_jackpot_cartel.png") else [("v", CUADRO_VACIO)], *fuera, 53),
+                 ("SprMinaBoton", [("verde", "boton_verde.png"), ("rojo", "boton_rojo.png")], *fuera, 55, 2),
+                 ("SprMinaCinta", [("cinta", "cinta_titulo.png")], *fuera, 55),
+                 ("SprMinaPremio", premios_mina + iconos_items_mina, *fuera, 56, 6)])
 
     # Centro de Tecnología de la Reina Abeja (como el de LoM): se entra desde el Pueblo
     tecnologia = scene("Tecnologia", [
@@ -1058,12 +1144,13 @@ def main():
             "adaptGameResolutionAtRuntime": True, "antialiasingMode": "MSAA", "antialisingEnabledOnMobile": False,
             "folderProject": False, "orientation": "portrait", "packageName": "com.abejaguerrera.juego",
             "pixelsRounding": False, "projectUuid": PROJECT_UUID, "scaleMode": "linear", "sizeOnStartupMode": "",
-            "version": "0.1.0", "name": "Abeja Guerrera", "description": "Idle RPG: una abeja guerrera contra oleadas de monstruos.",
+            "version": "0.1.0", "name": "Bee Warrior: Idle RPG", "description": "Idle RPG: una abeja guerrera contra oleadas de bichos.",
             "author": "", "windowWidth": WIDTH, "windowHeight": HEIGHT, "latestCompilationDirectory": "",
             "maxFPS": 60, "minFPS": 20, "verticalSync": False, "platformSpecificAssets": {},
-            "loadingScreen": {"backgroundColor": 0, "backgroundFadeInDuration": 0.2, "backgroundImageResourceName": "",
+            # Pantalla de carga: dibujo de Gemini con el logo "Bee Warrior" pegado arriba (pedido de Agustin, 18-dic)
+            "loadingScreen": {"backgroundColor": 0, "backgroundFadeInDuration": 0.2, "backgroundImageResourceName": "arte/pantalla_carga.jpg",
                               "gdevelopLogoStyle": "light", "logoAndProgressFadeInDuration": 0.2,
-                              "logoAndProgressLogoFadeInDelay": 0, "minDuration": 1.5, "progressBarColor": 16777215,
+                              "logoAndProgressLogoFadeInDelay": 0, "minDuration": 1.5, "progressBarColor": 0xFFC83D,
                               "progressBarHeight": 20, "progressBarMaxWidth": 200, "progressBarMinWidth": 40,
                               "progressBarWidthPercent": 30, "showGDevelopSplash": True, "showProgressBar": True},
             "watermark": {"placement": "bottom-left", "showWatermark": True},
@@ -1071,7 +1158,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": image_resources(), "resourceFolders": []},
+        "resources": {"resources": image_resources() + audio_resources() + ([{"file": FUENTE_BLANCA + ".fnt", "kind": "bitmapFont", "metadata": "", "name": FUENTE_BLANCA + ".fnt", "userAdded": True}] if HAY_FUENTE else []), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],

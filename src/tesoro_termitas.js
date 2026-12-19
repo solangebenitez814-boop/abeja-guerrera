@@ -99,9 +99,9 @@ else if (E.fase === "pelea") {
     if (E.tiro.t >= VUELA) {
       E.tiro = null;
       if (E.muere <= 0) {
-        const gp = A.peleaExtras.golpeAbeja(largo); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
+        const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
+        numero(String(Math.round(gp.dano)), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;58;48" : "255;255;255");
       }
     }
   }
@@ -115,7 +115,7 @@ else if (E.fase === "pelea") {
         E.pego = true;
         const d = j.termGolpe(E.dif, E.jefe);
         E.abeja = Math.max(0, E.abeja - d); E.sacudidaAbeja = 0.18;
-        numero("-" + f(d), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;90;80");
+        numero(String(Math.round(d)), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;255;255");
       }
       if (E.golpeJefe * JEFE_FPS >= 8) E.golpeJefe = -1;
     }
@@ -232,7 +232,7 @@ A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestr
     }
     const esc = 230 / alto, salto = ok && alto === 320 && E.fase === "pelea" ? Math.abs(Math.sin(E.ciclo * Math.PI / (GOLPE.length / FPS))) * 10 : 0;
     ubicar(abeja, ABEJA_X, PISO - 230 - salto, esc);
-    if (abeja.setOpacity) abeja.setOpacity(E.sacudidaAbeja > 0.09 ? 150 : 255);
+    if (abeja.setOpacity) abeja.setOpacity(255); // sin parpadeo al recibir (Agustin 18-dic: sin efecto de daño en la abeja)
     // su barra de vida verde, arriba de la cabeza
     const frac = E.abejaMax ? E.abeja / E.abejaMax : 1, cx = ABEJA_X + 115, y = PISO - 262, an = 120, al = 12;
     R(cx - an / 2 - 2, y - 2, cx + an / 2 + 2, y + al + 2, "30;30;30"); R(cx - an / 2, y, cx + an / 2, y + al, "60;40;40");
@@ -246,8 +246,8 @@ A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestr
       blanco: { x: qX, y: PISO - 200 * qE, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
-        const col = gp.critico ? "255;220;60" : gp.tipo === "companero" ? "160;225;255" : "255;170;60";
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);
+        const col = gp.critico ? "255;58;48" : "255;255;255"; // solo blanco y rojo (Agustin 19-dic)
+        numero(String(Math.round(gp.dano)), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);
       } });
   } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: ABEJA_X, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
   // el tiro (una versión chiquita del arma, como la pelea)

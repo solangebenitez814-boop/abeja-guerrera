@@ -11,13 +11,13 @@ const nuevo = (s) => gdjs.abeja.crearJuego(B, null, semilla(s || 1));
 console.log("Chequeos (comparados con la planilla):");
 let j = nuevo();
 const w10 = j.datosOleada(10), w100 = j.datosOleada(100), w101 = j.datosOleada(101), w1000 = j.datosOleada(1000);
-check(Math.abs(w10.hp - 4391.81493832798) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 1195 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
+check(Math.abs(w10.hp - 8783.62987665597) < 1e-6 && w10.jefe && w10.monstruos === 1 && w10.oro === 1195 && w10.taps === 7, "etapa 10 (jefe) igual que la hoja Oleadas");
 check(w100.oro === 7103 && w100.taps === 9, "etapa 100 igual que la hoja Oleadas");
-check(Math.abs(w101.hp - 2880) < 1e-6 && w101.mapa === "Medio" && w101.oro === 700 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
-check(Math.abs(w1000.hp / 40083843035775.8 - 1) < 1e-9 && w1000.oro === 559795501 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
+check(Math.abs(w101.hp - 5760) < 1e-6 && w101.mapa === "Medio" && w101.oro === 700 && w101.taps === 3, "etapa 101 (Medio 1) igual que la hoja Oleadas");
+check(Math.abs(w1000.hp / 80167686071551.6 - 1) < 1e-9 && w1000.oro === 559795501 && w1000.taps === 18, "etapa 1000 (Infinito 100) igual que la hoja Oleadas");
 check(Math.abs(j.datosOleada(1001).hp / j.datosOleada(901).hp - 8) < 1e-6, "después de 1000 Infinito sigue creciendo");
 const p1 = j.probabilidades(1), p30 = j.probabilidades(30);
-check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.669944654300209) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
+check(Math.abs(p1[0] - 0.8) < 1e-9 && Math.abs(j.probabilidades(2)[3] - 0.015) < 1e-9 && Math.abs(p1[2] - 0.05) < 1e-9 && Math.abs(p30[6] - 0.622651200072665) < 1e-6 && p30[5] === 0, "probabilidades de colmena iguales a la hoja Colmena");
 check(Math.abs(j.statsItem(0, 0, 5).hp - B.equipo[0].hp * Math.pow(1 + B.parametros.itemCrecimiento, 4)) < 1e-6 && j.statsItem(0, 0, 5).atk > 0 && j.statsItem(0, 0, 5).def > 0, "Arma Normal colmena 1: da Vida, ATK y DEF");
 check(j.costoMejora() === 2000, "mejorar colmena 1→2 cuesta 2000 (dato de Macarena)");
 
@@ -164,7 +164,7 @@ const pvClase = nuevo(9); pvClase.guardado.clase = 2; pvClase.guardado.nivel = 2
 check(pvClase.nombrePersonaje() === "Arquero" && pvClase.skinsAlternativas().indexOf("arquero_15") >= 0, "partida vieja con clase en nivel 20: sigue siendo Arquero");
 
 // AUTO de habilidades apagado: esperan un toque
-let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
+let h = nuevo(31); h.guardado.etapaMaxima = 100; h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
 h.guardado.autoHabilidades = false; h.calcularStats();
 for (let n = 0; n < 200; n++) h.avanzar(0.1);
 check(h.cargaHabilidad(0) === 1, "sin AUTO la habilidad queda cargada esperando");
@@ -172,10 +172,13 @@ const golpesAntes = h.golpes.length; h.golpes.length = 0;
 check(h.usarHabilidad(0) && h.cargaHabilidad(0) === 0 && h.golpes.some((x) => x.tipo === "habilidad"), "tocarla la usa y vuelve a cargar");
 check(!h.usarHabilidad(0), "no se puede usar de nuevo hasta que cargue");
 
+// Lugares de habilidad: se abren en Normal 1-5, 2-10, 3-10, 5-10 y 9-10 (Agustin 19-dic)
+{ const lh = nuevo(3); const abre = (e) => { lh.guardado.etapaMaxima = e; return lh.lugaresAbiertos("habilidades"); };
+  check(abre(0) === 0 && abre(5) === 1 && abre(19) === 1 && abre(20) === 2 && abre(30) === 3 && abre(50) === 4 && abre(90) === 5, "lugares de habilidad: 1-5, 2-10, 3-10, 5-10 y 9-10"); }
 // Habilidades con nombre (como Legend of Mushroom)
 const BH = B.habilidades;
 check(BH.length === 38 && BH[0].nombre === "Doble Aguijón" && BH[37].rareza === 7, "38 habilidades cargadas de la planilla");
-let hb = nuevo(21);
+let hb = nuevo(21); hb.guardado.etapaMaxima = 100; // los 5 lugares de habilidad abiertos
 check(hb.posesionTotal() === 0 && hb.habilidadesPorPoder().length === 0, "se empieza sin habilidades");
 const atk0 = hb.stats.atk;
 hb.sortear("habilidades", 15);
@@ -195,7 +198,7 @@ hb.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 10; });
 check(hb.subirTodas() > 0 && hb.habilidadesPorPoder().every((x) => !hb.puedeSubirHabilidad(x)), "Mejorar automático sube todo lo posible");
 hb.guardado.misHabilidades[hk].nivel = BH[hk].nivelMaximo; hb.guardado.misHabilidades[hk].copias = 1e6;
 check(!hb.subirHabilidad(hk) && BH[0].nivelMaximo === 300 && BH[37].nivelMaximo === 60, "no pasa de su nivel máximo (Normal 300 … Exótico 60)");
-const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] } });
+const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] }, etapaMaxima: 100 });
 check(hv.habilidadesPorPoder().length === 4 && hv.guardado.misHabilidades[0].copias === 1 && hv.equipados("habilidades").length === 4, "partida vieja: las copias por rareza pasan a habilidades con nombre");
 
 // Niveles de tienda
@@ -233,7 +236,7 @@ for (let n = 0; n < 2000 && k.guardado.etapa === 10; n++) k.avanzar(0.1);
 check(k.guardado.tickets.companeros === t0 + P.ticketsCompaneroJefe && k.guardado.diamantes === d0 + P.diamantesJefe, "vencer el jefe de X-10 da tickets y diamantes");
 { // etapas de 5 oleadas (pedido de Macarena): 4 de 5 bichos menores + 1 de jefe; cartel Normal X-Y
   const e = nuevo(5), o1 = e.datosOla(1, 1), o5 = e.datosOla(1, 5), o10 = e.datosOla(10, 5), o4 = e.datosOla(10, 4);
-  check(o1.monstruos === 5 && !o1.jefe && o5.jefe && o5.monstruos === 1 && !o5.jefeGrande && o10.jefeGrande && !o4.jefe, "cada etapa: oleadas 1-4 de 5 menores y la 5.ª con jefe (el grande en X-10)");
+  check(o1.monstruos === 8 && !o1.jefe && o5.jefe && o5.monstruos === 1 && !o5.jefeGrande && o10.jefeGrande && !o4.jefe, "cada etapa: oleadas 1-4 de 8 menores y la 5.ª con jefe (el grande en X-10)");
   check(e.nombreEtapa(e.datosOla(1, 1)) === "Normal 1-1" && e.nombreEtapa(e.datosOla(10, 1)) === "Normal 1-10" && e.nombreEtapa(e.datosOla(11, 1)) === "Normal 2-1" && e.nombreEtapa(e.datosOla(100, 1)) === "Normal 10-10" && e.nombreEtapa(e.datosOla(101, 1)) === "Medio 1-1", "cartel: Normal 1-1 … 1-10, 2-1 … 10-10 y después Medio 1-1");
   check(e.datosOla(15, 2).grupo === 2 && e.datosOla(101, 1).grupo === 1 && e.datosOla(1000, 5).grupo === 10, "el grupo (fondo y jefe) es el primer número");
   const oroEtapa = [1, 2, 3, 4, 5].reduce((a, k2) => a + e.datosOla(10, k2).oro, 0);
@@ -285,6 +288,21 @@ const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
 
+// ---- Vida de la abeja entre oleadas (Agustin 19-dic) ----
+{
+  const B3 = JSON.parse(JSON.stringify(B));
+  const jv = gdjs.abeja.crearJuego(B3, null, semilla(5)); jv.avanzar(0.1);
+  jv.stats.hp *= 6; jv.abejaHp = jv.stats.hp; // abeja con más vida para llegar al jefe
+  let entre = 0, malEntre = 0, jefe = 0, malJefe = 0;
+  for (let t = 0; t < 400 && jefe < 2; t += 0.1) {
+    const olaAntes = jv.oleada.ola, hpAntes = jv.abejaHp;
+    jv.avanzar(0.1);
+    if (jv.oleada.ola === olaAntes + 1 && olaAntes >= 1 && jv.oleada.ola <= 4 && hpAntes < jv.stats.hp * 0.99) { entre++; if (jv.abejaHp > hpAntes + jv.stats.hp * 0.05) malEntre++; }
+    if (jv.oleada.ola === 5 && olaAntes === 4) { jefe++; if (jv.abejaHp !== jv.stats.hp) malJefe++; }
+  }
+  check(entre > 0 && malEntre === 0, "entre oleadas de bichos la vida de la abeja no se llena (" + entre + " veces)");
+  check(jefe > 0 && malJefe === 0, "antes del jefe la vida de la abeja se llena (" + jefe + " veces)");
+}
 // ---- Ficha de atributos (como Legend of Mushroom) ----
 const conAtr = (cambios, monstruo) => {
   const B2 = JSON.parse(JSON.stringify(B));
@@ -297,7 +315,9 @@ check(B.atributos.every((a) => fa.stats[a.codigo] !== undefined), "la abeja tien
 const golpesEn = (jj, seg) => { for (let t = 0; t < seg; t += 0.1) jj.avanzar(0.1); return jj.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length; };
 check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "combo 100 %: cada ataque básico pega 2 veces");
 const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
-check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
+check(ev.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length > 0, "los bichos no esquivan aunque la planilla les ponga evasión (Agustin 19-dic: solo daño base)");
+{ const mc = conAtr({}, { critico: 1, combo: 1, contraataque: 1, aturdimiento: 1 }); mc.monstruoHp = 1e15; for (let t = 0; t < 6; t += 0.1) mc.avanzar(0.1);
+  check(mc.avisos.every((a) => !a.crit && !a.aturde && a.clase !== "combo" && a.clase !== "contra"), "los bichos no hacen crítico, combo, contraataque ni aturden (Agustin 19-dic)"); }
 const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
 sinEv.monstruoHp = conEv.monstruoHp = 1e15; // que la oleada no termine (al empezar otra la abeja se cura)
 for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }
@@ -327,16 +347,21 @@ check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistenci
   check(au.cumpleFiltros(item(7, [])), "con los 2 filtros apagados solo mira la rareza");
   au.guardado.colmena = 25;
   check(au.colmenasALaVezMaximo() === 3, "colmenas a la vez: 1 + 1 cada 10 niveles de colmena (nivel 25 → 3)");
-  // El auto vende lo que no cumple y se frena con lo que cumple y es mejor
+  // El auto vende lo que no cumple y se frena con lo que cumple
   const at = nuevo(5); at.guardado.taps = 50; at.ajustesAuto().rarezaMinima = 11; at.guardado.autoColmena = true;
-  const oro0 = at.guardado.oro; at.avanzar(0.31);
+  const oro0 = at.guardado.oro; at.avanzar(1.01);
   check(at.guardado.taps === 49 && !at.guardado.itemNuevo && at.guardado.oro > oro0, "el auto vende solo lo que no cumple");
-  const af = nuevo(5); af.guardado.taps = 50; af.guardado.autoColmena = true; af.avanzar(0.31);
-  check(af.guardado.taps === 49 && !!af.guardado.itemNuevo, "si cumple y es mejor, el auto se frena y te lo muestra");
-  af.avanzar(1);
+  const af = nuevo(5); af.guardado.taps = 50; af.guardado.autoColmena = true; af.avanzar(1.01);
+  check(af.guardado.taps === 49 && !!af.guardado.itemNuevo, "si cumple, el auto se frena y te lo muestra");
+  af.avanzar(3);
   check(af.guardado.taps === 49, "frenado no abre más hasta que decidís");
-  af.equipar(); af.avanzar(0.31);
+  af.equipar(); af.avanzar(1.01);
   check(af.guardado.taps < 49, "al decidir, sigue");
+  // Se frena por rareza aunque no sea mejor que lo puesto (pedido de Agustin 19-dic)
+  const ar = nuevo(5); ar.guardado.taps = 50; ar.guardado.autoColmena = true; ar.ajustesAuto().rarezaMinima = 0;
+  ar.tocarColmena(); const esp = ar.guardado.itemNuevo.espacio; ar.guardado.itemNuevo.valor = 1e12; ar.equipar();
+  for (let i = 0; i < 40 && ar.guardado.taps > 0; i++) { ar.avanzar(1.01); if (ar.guardado.itemNuevo && ar.guardado.itemNuevo.espacio === esp) break; ar.guardado.itemNuevo && ar.descartar(); }
+  check(!!ar.guardado.itemNuevo && !ar.itemNuevoEsMejor(), "el auto se frena por rareza aunque el ítem no sea mejor que el puesto");
   // Modo AFK
   const ak = nuevo(5); ak.guardado.taps = 20; ak.ajustesAuto().afk = true;
   const r = ak.procesarAfk(300 + 120 * 5 + 30);
@@ -486,26 +511,76 @@ for (let c = 1; c < B.clases.length; c++) {
 }
 { // Mina de las Termitas y Centro de Tecnología (como LoM; números de las hojas Mina y Tecnologia)
   console.log("Mina de las Termitas:");
-  const e = nuevo(41), g = e.guardado, m = e.mina(), P = B.parametros;
-  check(m.piquetas === P.piquetasMaximas && m.taladros === P.taladrosIniciales && m.dinamitas === P.dinamitasIniciales && m.metros === 0, "arranca con " + m.piquetas + " piquetas, " + m.taladros + " taladros y " + m.dinamitas + " dinamitas");
-  check(m.filas.length === 6 && m.filas[0].every((x) => x === null) && m.filas[1].every((x) => x && x.g >= 1), "6 filas: arriba abierta y abajo bloques");
-  check(!e.minaCavar(0, 0, "piqueta").ok && e.minaCavar(0, 0, "piqueta").motivo.includes("abierto"), "no se cava en un lugar abierto");
-  check(!e.minaCavar(3, 0, "piqueta").ok, "no se llega a un bloque tapado");
-  const b = m.filas[1][2], golpes = b.g, pq = m.piquetas;
-  for (let k = 0; k < golpes; k++) e.minaCavar(1, 2, "piqueta");
-  check(m.filas[1][2] === null && m.piquetas === pq - golpes && m.ambar >= B.mina[b.t].ambar, B.mina[b.t].nombre + ": " + golpes + " golpes de piqueta lo rompen y da ámbar (" + m.ambar + ")");
-  const td = m.taladros; const r = e.minaCavar(2, 2, "taladro");
-  check(r.ok && m.taladros === td - 1 && m.metros > 0, "el taladro rompe 4 para abajo y la mina baja: " + m.metros + " m");
-  const dd = e.minaElegir(), din = e.minaCavar(dd[0], dd[1], "dinamita");
-  check(din.ok && din.rotos >= 2 && m.dinamitas === B.parametros.dinamitasIniciales - 1, "la dinamita rompe 3x3: " + din.rotos + " bloques");
-  m.piquetas = 0; e.minaAvanzar(P.minutosPorPiqueta * 60 * 5 + 1);
-  check(m.piquetas === 5, "se recarga 1 piqueta cada " + P.minutosPorPiqueta + " min");
-  m.piquetas = 200; e.minaAvanzar(3600);
-  check(m.piquetas === 200, "pasado el máximo no se recarga pero tampoco se pierde (como 188/100 de LoM)");
-  m.auto = true; const a0 = m.ambar; for (let k = 0; k < 400; k++) e.minaAvanzar(0.1);
-  check(m.ambar > a0 && m.metros > 3, "excavación automática: cava sola (" + m.metros + " m, ámbar " + m.ambar + ")");
-  m.piquetas = 0; for (let k = 0; k < 5; k++) e.minaAvanzar(0.1);
-  check(!m.auto, "sin piquetas se apaga la automática");
+  const e = nuevo(41), g = e.guardado, P = B.parametros; let reloj = 1e12; e.ahoraMs = () => reloj; const m = e.mina();
+  const pasar = (min) => { reloj += min * 60000; e.mina(); };
+  check(m.picos === P.picosPorDia && m.vida === 1 && m.cuevas.length === 2 && m.elegida === -1, "arranca con " + m.picos + " picos, vida 100 % y 2 cuevas tapadas");
+  check(Math.abs(B.mina.reduce((s, o) => s + o.prob, 0) - 1) < 1e-9, "las 4 opciones suman 100 %");
+  const cobrar = (codigo, i) => { m.cuevas = [codigo, codigo]; m.elegida = -1; e.minaElegir(i || 0); return e.minaCobrar(); };
+  let o0 = { oro: g.oro, ambar: m.ambar };
+  let r = cobrar("soldado");
+  check(r.oro > 0 && g.oro - o0.oro === r.oro && Math.abs(m.vida - 0.75) < 1e-9 && m.picos === P.picosPorDia, "Soldado Termita: oro (" + r.oro + ") y quita un cuarto de la vida, no gasta pico");
+  r = cobrar("mena");
+  check(r.ambar > 0 && m.ambar - o0.ambar === r.ambar && m.picos === P.picosPorDia - B.mina[1].picos && Math.abs(m.vida - 0.75) < 1e-9, "mena: ámbar (" + r.ambar + "), gasta " + B.mina[1].picos + " picos y no quita vida");
+  const comp0 = e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0);
+  r = cobrar("rey");
+  check(r.items.length === 1 && r.items[0].tipo === "companeros" && r.items[0].rareza <= 2 && Math.abs(m.vida - 0.25) < 1e-9 && e.guardado.coleccion.companeros.reduce((s, x) => s + x, 0) === comp0 + 1,
+    "Rey Termita: un compañero de rareza baja o media (" + B.rarezasGacha[r.items[0].rareza].nombre + ") y quita la mitad de la vida");
+  const taps0 = g.taps; r = cobrar("oso");
+  check(r.colmenas > 0 && g.taps - taps0 === r.colmenas && r.items.length === 2 && r.items.every((x) => x.rareza >= 2 && x.rareza <= 4) && Math.abs(m.vida - 0.25) < 1e-9, "Oso Mielero: colmenas, un compañero y una habilidad de rareza media-alta, no quita vida");
+  check(!e.minaTerminada() && m.cuevas && m.elegida === -1, "con 25 % de vida todavía se puede seguir");
+  r = cobrar("rey");
+  check(r && m.vida === 0 && e.minaTerminada() && typeof e.minaElegir(0) === "string", "con 25 % igual se pelea con el Rey y se gana; quedás en 0 y por hoy se terminó");
+  pasar(P.minaVidaMinutos - 1); check(m.vida === 0 && Math.round(e.minaFaltaVida()) === 60, "la vida todavía no volvió (falta " + Math.round(e.minaFaltaVida()) + " s)");
+  pasar(1); check(Math.abs(m.vida - P.minaVidaRecarga) < 1e-9 && !e.minaTerminada(), "a las " + P.minaVidaMinutos / 60 + " h vuelve " + P.minaVidaRecarga * 100 + " % de vida");
+  pasar(P.minaVidaMinutos * 10); check(m.vida === 1 && e.minaFaltaVida() === 0, "con el juego cerrado sigue recargando hasta el 100 % y ahí se frena");
+  m.picos = 3; e.mina(); pasar(P.minaPicoMinutos * 2 + 5); check(m.picos === 5 && Math.round(e.minaFaltaPico() / 60) === P.minaPicoMinutos - 5, "1 pico cada " + P.minaPicoMinutos + " min (3 → 5)");
+  pasar(60 * 24); check(m.picos === e.minaPicosDia() && e.minaFaltaPico() === 0, "los picos se frenan en el máximo (" + m.picos + ")");
+  { // dinamita (Agustin): 3 al empezar, rompe la mena sin gastar picos, 1 gratis cada 24 h hasta el tope de la recarga
+    check(m.dinamitas === P.minaDinamitasInicio, "la mina arranca con " + m.dinamitas + " dinamitas");
+    const pq = m.picos, d0 = m.dinamitas; m.cuevas = ["mena", "mena"]; m.elegida = -1; e.minaElegir(0); const rd = e.minaCobrar(true);
+    check(rd.dinamita && m.picos === pq && m.dinamitas === d0 - 1 && rd.ambar > 0, "la dinamita rompe la mena: da ámbar y no gasta picos");
+    m.dinamitas = 0; e.mina(); pasar(P.minaDinamitaHoras * 60 - 1); check(m.dinamitas === 0 && e.minaFaltaDinamita() > 0, "sin dinamitas el reloj corre (falta " + Math.round(e.minaFaltaDinamita()) + " s)");
+    pasar(1); check(m.dinamitas === 1, "a las " + P.minaDinamitaHoras + " h vuelve 1 dinamita");
+    pasar(60 * 24 * 5); check(m.dinamitas === P.minaDinamitaTope && e.minaFaltaDinamita() === 0, "la recarga gratis se frena en " + P.minaDinamitaTope);
+    let ganadas = 0; const N = 2000; for (let k = 0; k < N; k++) { m.vida = 1; const x = cobrar("soldado"); if (x.dinamitaGanada) ganadas++; }
+    const ch = B.mina.find((o) => o.codigo === "soldado").dinamita;
+    check(Math.abs(ganadas / N - ch) < 0.02, "el Soldado da dinamita a veces (" + (ganadas / N * 100).toFixed(1) + " %, hoja " + ch * 100 + " %)");
+    m.dinamitas = 3; m.vida = 1; m.capa = 1;
+  }
+  m.cuevas = ["soldado", "mena"]; e.minaElegir(0); const v0 = m.vida, ambar0 = m.ambar;
+  check(e.minaHuir() && m.elegida === -1 && m.vida === v0 && m.ambar === ambar0, "huir no cuesta nada y salen 2 cuevas nuevas");
+  { // profundidad
+    check(Math.abs(e.minaMult(5000) - (1 + P.minaPorCapa * (P.minaCapaTope - 1))) < 1e-9 && e.minaMult(5000) === e.minaMult(P.minaCapaTope), "el premio extra se frena en la capa " + P.minaCapaTope + " (+" + Math.round((e.minaMult(5000) - 1) * 100) + " %)");
+    m.capa = 7; e.hoy = () => "otro día"; e.mina(); check(m.capa === 7, "la capa no se reinicia: al otro día sigue en la 7"); m.capa = 1;
+    const r1 = cobrar("mena"); check(m.capa === 2 && r1.bajo === 1, "picar una mena baja 1 capa");
+    const amb1 = r1.ambar; m.capa = 11; const r11 = cobrar("mena");
+    check(Math.abs(r11.ambar / amb1 - (1 + 10 * P.minaPorCapa)) < 0.01 && m.capa === 12, "en la capa 11 la mena da " + Math.round(10 * P.minaPorCapa * 100) + " % más (" + amb1 + " → " + r11.ambar + ")");
+    m.capa = 10; m.cuevas = ["soldado", "soldado"]; e.minaElegir(0); const h = e.minaHuir();
+    check(h.subio >= 1 && h.subio <= 5 && m.capa === 10 - h.subio, "huir sube " + h.subio + " capas");
+    m.capa = 1; m.cuevas = ["soldado", "soldado"]; e.minaElegir(0);
+    check(e.minaHuir().subio === 0 && m.capa === 1, "en la capa 1 huir no sube más");
+    const bajadas = []; for (let k = 0; k < 40; k++) { m.vida = 1; m.capa = 5; const ro = cobrar("oso"); bajadas.push(ro.bajo); }
+    check(bajadas.every((b) => b >= 2 && b <= 5) && new Set(bajadas).size >= 3, "el oso baja de golpe 2 a 5 capas (" + [...new Set(bajadas)].sort().join(", ") + ")");
+    const rey = e.minaOpcion("rey"), N = P.minaCapasRareza, r1c = e.minaRarezas(rey, 1), r2c = e.minaRarezas(rey, 1 + N), rTope = e.minaRarezas(rey, 1000);
+    check(r2c.min === r1c.min + 1 && r2c.max === r1c.max + 1 && rTope.max === rey.rarezaTope && rTope.min === rey.rarezaTope, "Rey: cada " + N + " capas 1 rareza mejor, hasta " + B.rarezasGacha[rey.rarezaTope].nombre);
+    m.capa = 1000; m.vida = 1; const rr = cobrar("rey"); check(rr.items[0].rareza === rey.rarezaTope, "muy abajo el Rey da " + B.rarezasGacha[rr.items[0].rareza].nombre);
+    m.vida = 1; m.picos = P.picosPorDia;
+  }
+  m.picos = 1; cobrar("mena");
+  check(e.minaTerminada(), "sin picos también se termina");
+  { // un mes de mina (elige siempre la izquierda y entra cada 30 minutos, el jugador más atento): cuánto da por día
+    const ej = nuevo(77); let rj = 1e12; ej.ahoraMs = () => rj; const mj = ej.mina(); let dias = 30, oro = 0, ambar = 0, comps = 0, habs = 0, vueltas = 0, colm = 0;
+    for (let d = 0; d < dias * 48; d++) {
+      rj += 30 * 60000; ej.hoy = () => "d" + Math.floor(d / 48); ej.mina(); // cada día vuelve a la capa 1
+      while (!ej.minaTerminada()) { ej.minaElegir(0); const x = ej.minaCobrar(); oro += x.oro; ambar += x.ambar; colm += x.colmenas; x.items.forEach((it) => { if (it.tipo === "companeros") comps++; else habs++; }); vueltas++; }
+    }
+    console.log("    al final del mes: capa " + mj.capa);
+    console.log("    por día (promedio de " + dias + "): " + (vueltas / dias).toFixed(1) + " cuevas, " + Math.round(ambar / dias) + " ámbar, " + Math.round(oro / dias) + " oro, " + (colm / dias).toFixed(1) + " colmenas, " + (comps / dias).toFixed(2) + " compañeros, " + (habs / dias).toFixed(2) + " habilidades");
+    check(ambar > 0 && vueltas / dias > 4, "un día de mina da varias cuevas");
+  }
+  const vieja = gdjs.abeja.crearJuego(B, Object.assign(JSON.parse(JSON.stringify(g)), { mina: { filas: [], metros: 3, piquetas: 5, ambar: 1234 } }), semilla(9));
+  check(vieja.mina().ambar === 1234 && vieja.mina().picos === P.picosPorDia, "una partida con la mina vieja se queda con su ámbar");
+  m.ambar = 0;
 
   console.log("Centro de Tecnología:");
   const T = e.TECNOLOGIA, t = (n) => T.find((x) => x.n === n);
@@ -522,8 +597,8 @@ for (let c = 1; c < B.clases.length; c++) {
   check(e.tecAbierta(t(2)) && e.tecAbierta(t(3)), "al máximo abre las dos de abajo");
   const hp0 = e.stats.hp; while (listo(t(3)) === "") {}
   check(e.nivelTec(t(3)) === 5 && Math.abs(e.bonosTecnologia().hpBasica - 1) < 1e-9 && e.stats.hp > hp0, "Mejora de Recetas 5/5: Vida básica +100 %");
-  const max0 = e.minaPiquetasMax(); while (listo(t(2)) === "") {} while (listo(t(4)) === "") {}
-  check(e.minaPiquetasMax() === max0 + 10, "Ampliar Almacenes 2/2: piquetas +10 (" + e.minaPiquetasMax() + ")");
+  const max0 = e.minaPicosDia(); while (listo(t(2)) === "") {} while (listo(t(4)) === "") {}
+  check(e.minaPicosDia() === max0 + 2, "Depósito de Cera 2/2: +2 picos máximos en la mina (" + e.minaPicosDia() + ")");
   e.mejorarTec(t(5)); const r1 = e.restaTec(); e.tecAvanzar(1e9);
   while (listo(t(5)) === "") {} while (listo(t(6)) === "") {} while (listo(t(7)) === "") {} while (listo(t(8)) === "") {}
   e.mejorarTec(t(9)); const r9 = e.restaTec(), base9 = t(9).minutos * 60;

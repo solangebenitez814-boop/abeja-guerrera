@@ -3,6 +3,20 @@
 // los toques, los textos y los dibujos. La pelea sigue en todas las pantallas.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
+// Letras blancas de Gemini (pedido de Agustin, 19-dic): los textos blancos son "Bitmap Text" (fuente arte/fuente/fuente_blanca,
+// armada con tools/arte/fuente_bitmap.py). Les damos los mismos comandos que a los textos comunes para que el código no cambie.
+(function () {
+  const P = gdjs.BitmapTextRuntimeObject && gdjs.BitmapTextRuntimeObject.prototype;
+  if (!P || P.__abeja) return;
+  P.__abeja = true;
+  const K = 0.71 / 52; // la mayúscula del dibujo mide 52 px: con esta escala mide 0,71 del tamaño de letra (como la letra común)
+  P.setColor = function (c) { this.setTint(c); };
+  P.setCharacterSize = function (v) { this.__tamLetra = v; this.setScale(v * K); };
+  P.getCharacterSize = function () { return this.__tamLetra || Math.round(this.getScale() / K); };
+  P.setString = function (t) { this.setText(t); };
+  P.getString = function () { return this.getText(); };
+  ["setOutlineColor", "setOutlineOpacity", "setOutlineThickness", "setOutlineEnabled", "setItalic", "setBold", "setShadow", "setShadowColor"].forEach(function (n) { if (!P[n]) P[n] = function () {}; });
+})();
 gdjs.abeja.ui = {
   CLAVE_GUARDADO: "abeja_guerrera_partida",
   VELOCIDADES: [1, 2, 5],
@@ -15,7 +29,7 @@ gdjs.abeja.ui = {
   // Rareza de cada premio (índice en COLORES_GACHA), para el color de fondo de su casillero (pedido de Agustin: no todos del mismo color).
   // Supuesto mío: oro Bien (azul), colmenas Excelente (violeta, como la lámpara de LoM), diamantes Mítico (naranja),
   // tickets Misterioso (rojo claro), ámbar Ancestral (rojo).
-  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5, companeros: 6, habilidades: 6 },
+  RAREZA_PREMIO: { oro: 1, colmenas: 2, diamantes: 3, ticketsCompanero: 4, ticketsHabilidad: 4, ambar: 5, companeros: 6, habilidades: 6, dinamita: 4 },
   // Casillero de premio con el color de su rareza: borde oscuro, borde claro, fondo, brillo arriba (como los de LoM)
   // tipo: nombre del premio (oro, diamantes...) o directamente el número de rareza (compañeros y habilidades que salieron)
   casilleroPremio: function (p, tipo, x, y, tam) {
@@ -77,10 +91,40 @@ gdjs.abeja.ui = {
     const U = gdjs.abeja.ui, estado = U.estado();
     const dt = Math.min(0.25, runtimeScene.getTimeManager().getElapsedTime() / 1000);
     estado.juego.avanzar(dt * U.VELOCIDADES[estado.velocidad]);
+    U.musicaDeEscena(runtimeScene);
     estado.timerGuardar += dt;
     if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }
+    U.candadosNav(runtimeScene, dt);
+  },
+  // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------
+  // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito "Se abre al superar Normal 2-8" al tocar.
+  avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },
+  candadosNav: function (rs, dt) {
+    const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();
+    const candados = rs.getObjects("SprNavCandado") || [];
+    const navs = [["Companeros", "SprNavCompaneros", 120], ["Mazmorras", "SprNavMazmorras", 240], ["Pueblo", "SprNavPueblo", 480]];
+    let k = 0;
+    navs.forEach(function (n) {
+      const nav = U.obj(rs, n[1]);
+      if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;
+      const c = candados[k++];
+      U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);
+    });
+    for (; k < candados.length; k++) U.mostrar(candados[k], false);
+    const t = U.obj(rs, "TxtBloqueo"), a = e.avisoBloqueo;
+    if (a && a.t > 0) a.t -= dt;
+    const ver = !!a && a.t > 0;
+    U.mostrar(t, ver);
+    if (ver && t) {
+      U.centrarEn(t, a.texto, 360, 1150);
+      if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));
+      const p = U.obj(rs, "DibujoArriba"), b = t.getAABB();
+      U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, "30;18;10", Math.round(200 * Math.min(1, a.t / 0.4)));
+    }
   },
   irA: function (runtimeScene, escena) {
+    const U = gdjs.abeja.ui, j = U.estado().juego;
+    if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)
     gdjs.abeja.ui.guardar();
     gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);
   },
@@ -138,7 +182,7 @@ gdjs.abeja.ui = {
     const C = A.cargaBichos = A.cargaBichos || { listas: {}, pidiendo: {} };
     const nombres = function (b) {
       const l = [];
-      ["caminar", "golpe"].forEach(function (t) { for (let n = 0; n < (T[b][t] || 0); n++) l.push(U.nombreCuadroBicho(b, t, n)); });
+      ["caminar", "golpe", "abre"].forEach(function (t) { for (let n = 0; n < (T[b][t] || 0); n++) l.push(U.nombreCuadroBicho(b, t, n)); }); // abre: la cueva de la mina
       return l;
     };
     let todos = true;
@@ -260,6 +304,77 @@ gdjs.abeja.ui = {
   // tocoJefe / botonJefe quedan sin efecto para no tocar todas las pantallas.
   tocoJefe: function () { return false; },
   botonJefe: function (rs) { const spr = gdjs.abeja.ui.obj(rs, "SprNavJefe"); if (spr) gdjs.abeja.ui.mostrar(spr, false); },
+
+  // ---------- Sonido y música (docs/sonido/lista_sonidos.md) ----------
+  // Los archivos están en gdevelop/sonido/ y el build escribe gdjs.abeja.SONIDOS = { nombre: "sonido/nombre.mp3" }.
+  // Si un sonido todavía no existe, no suena nada (no hay error): alcanza con agregar el archivo con ese nombre.
+  // Volumen de cada uno (0 a 100) y cada cuánto puede repetirse como mínimo (segundos), para que a x5 no sea un ruido.
+  SONIDO: {
+    volumen: 70, volumenMusica: 45, canalMusica: 1,
+    // Solo suenan la abeja (tiro, habilidades, poder): bichos, jefes y compañeros NO tienen sonido (pedido de Agustin 18-dic)
+    vol: { disparo: 35, monedas: 40, colmena_abre: 100, dinamita: 60 }, // tocar botones no suena (pedido de Agustin)
+    cada: { disparo: 0.07, monedas: 0.12, colmena_abre: 0.25, ambar_golpe: 0.1, ambar_roto: 0.5, habilidad: 0.1, poder: 0.1 },
+    // música de cada pantalla (si la de la pantalla no está, prueba la de "otra")
+    // las peleas contra jefes (el jefe de cada etapa y los de las mazmorras) usan musica_jefe (pedido de Agustin)
+    musica: { Juego: "musica_pelea", Pueblo: "musica_pueblo", Mina: "musica_pueblo", Tecnologia: "musica_pueblo",
+      CazaOso: "musica_jefe", TesoroTermitas: "musica_jefe", JefeInfinito: "musica_jefe", otra: "musica_menu" },
+  },
+  // Sonido prendido / apagado (queda guardado en el navegador, aparte de la partida)
+  preferenciasSonido: function () {
+    const U = gdjs.abeja.ui;
+    if (!U._prefSonido) {
+      try { U._prefSonido = JSON.parse(window.localStorage.getItem("abeja_guerrera_sonido") || "null"); } catch (e) { U._prefSonido = null; }
+      U._prefSonido = Object.assign({ efectos: true, musica: true }, U._prefSonido || {});
+    }
+    return U._prefSonido;
+  },
+  cambiarSonido: function (rs, cual, prendido) {
+    const U = gdjs.abeja.ui, p = U.preferenciasSonido();
+    p[cual] = !!prendido;
+    try { window.localStorage.setItem("abeja_guerrera_sonido", JSON.stringify(p)); } catch (e) {}
+    if (cual === "musica" && !prendido) { U._musica = null; try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {} }
+  },
+  // Toca un efecto una vez. vol: 0 a 100 (si no, el de la tabla). Varía un poquito el tono para que no canse.
+  // nombre puede ser una lista: suena el primero que exista (ej. la habilidad 05, si no su molde, si no "habilidad").
+  sonido: function (rs, nombre, vol) {
+    const A = gdjs.abeja, U = A.ui, S = U.SONIDO;
+    if (Array.isArray(nombre)) nombre = nombre.filter(function (n) { return A.SONIDOS && A.SONIDOS[n]; })[0];
+    const archivo = nombre && A.SONIDOS && A.SONIDOS[nombre];
+    if (!archivo || !rs || !U.preferenciasSonido().efectos || !(gdjs.evtTools && gdjs.evtTools.sound)) return false;
+    const ahora = Date.now() / 1000, ult = U._ultimoSonido || (U._ultimoSonido = {});
+    const cada = S.cada[nombre] || S.cada[nombre.split("_")[0]] || 0.03; // habilidad_* y poder comparten la espera
+    if (ult[nombre] !== undefined && ahora - ult[nombre] < cada) return false;
+    ult[nombre] = ahora;
+    const v = (vol === undefined ? (S.vol[nombre] !== undefined ? S.vol[nombre] : 70) : vol) * S.volumen / 100;
+    try { gdjs.evtTools.sound.playSound(rs, archivo, false, v, 0.96 + Math.random() * 0.08); } catch (e) { return false; }
+    return true;
+  },
+  // Música en loop en el canal de música. Si ya está sonando la misma, no hace nada (sigue entre pantallas).
+  musica: function (rs, nombre) {
+    const A = gdjs.abeja, U = A.ui, S = U.SONIDO, archivo = A.SONIDOS && A.SONIDOS[nombre];
+    if (!archivo || !U.preferenciasSonido().musica || !(gdjs.evtTools && gdjs.evtTools.sound)) return;
+    if (U._musica === nombre) return;
+    U._musica = nombre;
+    try { gdjs.evtTools.sound.playMusicOnChannel(rs, archivo, S.canalMusica, true, S.volumenMusica, 1); } catch (e) {}
+  },
+  // Sonido al lanzar la habilidad k (0 = la 1.ª de la planilla): primero el suyo propio (habilidad_05), si no el de su molde
+  // (habilidad_disparo, _lluvia, _enjambre, _piso, _rayo, _onda, _aura, _exotica) y si no el general (habilidad)
+  sonidoHabilidad: function (rs, k, molde) {
+    // las de molde disparo suenan como el tiro de la abeja (pedido de Agustin, 18-dic), salvo que tengan su habilidad_disparo
+    return gdjs.abeja.ui.sonido(rs, ["habilidad_" + String(k + 1).padStart(2, "0"), molde ? "habilidad_" + molde : null, molde === "disparo" ? "disparo" : null, "habilidad"].filter(Boolean));
+  },
+  musicaDeEscena: function (rs) {
+    const A = gdjs.abeja, U = A.ui, M = U.SONIDO.musica, j = A.estado && A.estado.juego;
+    const escena = rs.getName ? rs.getName() : "";
+    const jefe = escena === "Juego" && j && j.oleada && j.oleada.jefe && !j.guardado.farmeo; // pelea con el jefe
+    // si la pantalla todavía no tiene su música, suena la base (la de la pelea, que sigue en todas las pantallas)
+    const nombre = [jefe ? "musica_jefe" : null, M[escena] || M.otra, M.otra, M.Juego].filter(function (n) { return n && (A.SONIDOS || {})[n]; })[0];
+    if (nombre) U.musica(rs, nombre);
+    else if (U._musica) { // esta pantalla no tiene música todavía: se corta la que venía sonando (ej. la del jefe al ganarle)
+      U._musica = null;
+      try { gdjs.evtTools.sound.stopMusicOnChannel(rs, U.SONIDO.canalMusica); } catch (e) {}
+    }
+  },
 
   // ---------- Toques ----------
   // Devuelve {x, y} si en este frame se soltó el dedo o el mouse, si no null

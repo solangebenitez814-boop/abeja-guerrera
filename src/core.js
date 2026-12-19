@@ -41,7 +41,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   const AREA_HAB = ["Gota de Miel Gigante", "Charco de Miel", "Granizo de Cera", "Trampa de Cera", "Enjambre de Obreras", "Lluvia de Panales",
     "Raíces de Flor", "Néctar Pegajoso", "Avispas Aliadas", "Estrellas de Miel", "Llamado de la Colmena", "Castañas Espinosas", "Cardo Punzante",
     "Zumbido Ensordecedor", "Moneda de Miel", "Chorro de Rocío", "Polen Dormilón", "Humo del Apicultor", "Tornado de Alas"];
-  const TANDAS = [2, 3]; // los 5 menores salen de a 2 y después 3 (igual que la pantalla)
+  const TANDAS = [3, 3, 2]; // los 8 menores salen en 3 tandas: 3, 3 y 2 (igual que la pantalla; Agustin 18-dic pidió más bichos; antes 2 y 3). Más de 3 a la vez matan a la abeja en Normal 1-1
+  const EN_TANDAS = TANDAS.reduce(function (a, b) { return a + b; }, 0);
   const DURAN_PRIMERO = 0.6; // el primer golpe de las que duran sale cuando llega la animación
   const CLON_SEG = 10, CLON_BASICO = 0.1, CLON_VIDA = 0.3; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
@@ -69,7 +70,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         misionRepetida: null, // pasada la última: la misión repetida en curso, con su meta fija (ej. Nv.123)
         misionDesde: 0,  // cuánto marcaba su contador cuando empezó (las "xN" cuentan desde ahí)
         contadores: {},  // { enemigos, colmena, mejorarHabilidad, mejorarCompanero }: totales de toda la partida
-        mina: null,      // Mina de las Termitas: { filas, metros, piquetas, taladros, dinamitas, ambar, timer, auto }
+        mina: null,      // Mina de las Termitas: { ambar, dia, picos, vida, cuevas, elegida }
         tecnologia: null, // Centro de Tecnología: { niveles: { n° de la mejora: nivel } }
         jefeInfinito: null, // Escarabajo Infinito: { dia, intentos, mejorDano, mejorNivel }
       },
@@ -185,8 +186,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.monstruoHp = j.oleada.hp;
     j.hpAtras = []; // vida de los que esperan atrás en la tanda (los golpea el daño en área)
     j.tiempoJefe = TIEMPO_JEFE;
-    j.abejaHp = j.stats.hp;
-    if (j._tramoVida) { j._tramoVida = 0; j.calcularStats(); j.abejaHp = j.stats.hp; }
+    // REGLA de Agustin (19-dic): la vida de la abeja NO se llena entre las oleadas de bichos de una etapa;
+    // se llena al empezar la etapa (oleada 1: etapa nueva, después de perder o al dar la vuelta juntando oro) y antes del jefe.
+    const llenar = g.ola === 1 || g.ola >= OLAS_POR_ETAPA || !(j.abejaHp > 0);
+    if (llenar && j._tramoVida) { j._tramoVida = 0; j.calcularStats(); }
+    j.abejaHp = llenar ? j.stats.hp : Math.min(j.stats.hp, j.abejaHp);
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
     j._escudoUsado = false;
@@ -248,19 +252,19 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Avanza el juego "dt" segundos. Se llama una vez por frame.
   j.avanzar = function (dt) {
     if (j.eligiendo()) return; // pausa hasta elegir clase o camino
-    j.minaAvanzar(dt); // piquetas que se recargan y excavación automática
     j.tecAvanzar(dt);  // investigación del Centro de Tecnología
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
-    // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
-    // los filtros se vende solo; si cumple y es mejor, se frena y espera que equipes o descartes
+    // Auto de la colmena (como la lámpara de LoM): cada j.AUTO_CADA s abre "colmenas a la vez" ítems; lo que no cumple
+    // los filtros se vende solo; si cumple (rareza mínima y filtros) se frena y espera que equipes o vendas, sea mejor o no
+    // (Agustin 19-dic: "tiene que ir por rareza, no por si es mejor"; antes seguía abriendo hasta uno mejor y gastaba muchas colmenas)
     if (g.autoColmena) {
       j._timerAutoColmena += dt;
-      while (j._timerAutoColmena >= 0.3) {
-        j._timerAutoColmena -= 0.3;
+      while (j._timerAutoColmena >= j.AUTO_CADA) {
+        j._timerAutoColmena -= j.AUTO_CADA;
         if (g.itemNuevo) { j._timerAutoColmena = 0; break; } // esperando que decidas
         for (let k = 0; k < j.colmenasALaVez() && j.puedeTocarColmena(); k++) {
           j.tocarColmena();
-          if (j.cumpleFiltros(g.itemNuevo) && j.itemNuevoEsMejor()) break; // se frena y te lo muestra
+          if (j.cumpleFiltros(g.itemNuevo)) break; // se frena y te lo muestra
           j.descartar();
         }
         if (!j.puedeTocarColmena()) { j._timerAutoColmena = 0; break; }
@@ -344,8 +348,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
     // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
-    const habilidades = g.equipados.habilidades;
-    for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
+    const habilidades = g.equipados.habilidades, habAbiertas = j.lugaresAbiertos("habilidades");
+    for (let i = 0; i < Math.min(habilidades.length, habAbiertas) && j.monstruosRestantes > 0; i++) {
       if (habilidades[i] < 0) continue;
       const enfr = H[habilidades[i]].enfriamiento;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * enfr) / habilidades.length;
@@ -358,9 +362,10 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
     // Solo el monstruo de adelante le pega a la abeja (si no está aturdido o derribado)
-    if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
-    else j._timerMonstruo += dt;
     const intervaloMonstruo = 1 / (Math.max(0.01, M.velocidad) * Math.max(0.05, 1 - s.lentitud - (j._lento.resta > 0 ? j._lento.valor : 0))); // Escarcha: el monstruo pega más lento
+    if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
+    else if (j.monstruoCaminando) j._timerMonstruo = intervaloMonstruo * 0.97; // camina (lo dice la pantalla): no pega, pero llega listo y pega enseguida (Agustin 19-dic)
+    else j._timerMonstruo += dt;
     while (j._timerMonstruo >= intervaloMonstruo && j.monstruosRestantes > 0) {
       j._timerMonstruo -= intervaloMonstruo;
       j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
@@ -438,7 +443,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function ataqueBasicoAbeja() {
     const s = j.stats, M = MONSTRUO;
     const critico = azar() < Math.max(0, s.critico - M.ignorarCritico);
-    if (sale(M.evasion - s.ignorarEvasion)) { avisar({ quien: "bicho", esquiva: true }); return; } // el monstruo esquivó
+    // REGLA de Agustin (19-dic): los bichos y jefes NO tienen crítico, combo, contraataque, esquiva, aturdimiento ni derribo
     pegarAlMonstruo(s.atk * s.basico * (critico ? multCritico(s, M) : 1), "basico", critico ? "critico" : "abeja");
     if (sale(s.aturdimiento - M.ignorarAturdimiento)) { j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento); avisar({ quien: "bicho", aturde: true }); }
     if (sale(s.derribo - M.ignorarDerribo)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_DERRIBO);
@@ -450,17 +455,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     // Cactus: cada 3 ataques básicos, daño extra a distancia
     if (s.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; pegarAlMonstruo(s.atk * s.cadaTres, "basico", "companero"); }
-    // Contraataque del monstruo
-    if (j.monstruosRestantes > 0 && sale(M.contraataque - s.ignorarContraataque)) pegarALaAbeja(j.oleada.atk * M.coefContraataque, "contra");
   }
   function ataqueBasicoMonstruo() {
     const s = j.stats, M = MONSTRUO;
     if (sale(s.evasion - M.ignorarEvasion)) { avisar({ quien: "abeja", esquiva: true }); return; } // la abeja esquivó
-    const critico = sale(M.critico - s.ignorarCritico);
-    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico", critico);
-    if (sale(M.aturdimiento - s.ignorarAturdimiento)) { j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO); avisar({ quien: "abeja", aturde: true }); }
-    if (sale(M.derribo - s.ignorarDerribo)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_DERRIBO);
-    if (sale(M.combo - s.ignorarCombo)) pegarALaAbeja(j.oleada.atk * M.coefCombo, "combo");
+    pegarALaAbeja(j.oleada.atk * M.basico, "basico", false); // sin crítico, aturdimiento, derribo ni combo (Agustin 19-dic)
     // Contraataque de la abeja (Grillo: además recupera un % de la vida perdida)
     if (j.abejaHp > 0 && sale(s.contraataque - M.ignorarContraataque)) {
       const c2 = sale(s.critico - M.ignorarCritico);
@@ -592,7 +591,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   // Usar a mano (cuando AUTO está apagado). Devuelve true si se usó.
   j.usarHabilidad = function (i) {
-    if (g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
+    if (i >= j.lugaresAbiertos("habilidades") || g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
     usarHabilidad(i);
     if (j.monstruosRestantes <= 0) ganarOleada();
     return true;
@@ -602,7 +601,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.atrasEnTanda = function () {
     const o = j.oleada, frente = j.frente();
     if (!o || o.jefe || j.monstruosRestantes <= 1) return 0;
-    if (o.monstruos !== 5) return j.monstruosRestantes - 1;
+    if (o.monstruos !== EN_TANDAS) return j.monstruosRestantes - 1;
     let fin = 0;
     for (let k = 0; k < TANDAS.length && fin <= frente; k++) fin += TANDAS[k];
     return Math.max(0, Math.min(j.monstruosRestantes, fin - frente) - 1);
@@ -634,7 +633,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       j.monstruosRestantes--;
       contar("enemigos");
       j.monstruoHp = j.hpAtras && j.hpAtras.length ? j.hpAtras.shift() : j.oleada.hp; // pasa el que esperaba (con el daño de área que ya recibió)
-      j._timerMonstruo = 0;
+      // el que pasa adelante ya estaba pegando: sigue al mismo ritmo, sin esperar de nuevo (Agustin 19-dic)
     }
   }
 
@@ -665,14 +664,17 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.tickets.habilidades += P.ticketsHabilidadJefe;
       g.diamantes += P.diamantesJefe;
       g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
-      j.mina().piquetas += P.piquetasJefe || 0;
     }
     if (g.etapa > g.etapaMaxima) {
-      const antes = j.lugaresAbiertos("companeros");
+      const antes = j.lugaresAbiertos("companeros"), antesHab = j.lugaresAbiertos("habilidades");
       g.etapaMaxima = g.etapa;
       if (j.lugaresAbiertos("companeros") > antes) {
         anotar("¡Se abrió el lugar " + j.lugaresAbiertos("companeros") + " de compañero!");
         j.rellenarVacios("companeros");
+      }
+      if (j.lugaresAbiertos("habilidades") > antesHab) {
+        anotar("¡Se abrió el lugar " + j.lugaresAbiertos("habilidades") + " de habilidad!");
+        j.rellenarVacios("habilidades");
       }
     }
     anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + colmenas + " colmenas");
@@ -824,6 +826,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // ---- Ajustes del auto de la colmena (como "Iluminación automática" de la lámpara de LoM) ----
   j.CUALQUIERA = "";
+  // Cada cuántos segundos el Auto abre la colmena (Agustin 19-dic: gastaba muy rápido; antes 0,3 s). Supuesto: 1 s, como el ritmo de la lámpara de LoM
+  j.AUTO_CADA = 1;
   j.ajustesAuto = function () {
     const a = g.autoAjustes = g.autoAjustes || {};
     if (a.rarezaMinima === undefined) a.rarezaMinima = 0;
@@ -956,14 +960,22 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   j.lugares = function (tipo) { return tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas; };
   // Lugares que ya se pueden usar. Los de compañero se abren al vencer ciertas etapas (Parametros).
+  // Los de habilidad también (Agustin 19-dic: Normal 1-5, 2-10, 3-10, 5-10 y 9-10; filas lugarHabilidad1..5).
   j.lugaresAbiertos = function (tipo) {
-    if (tipo !== "companeros") return j.lugares(tipo);
+    const clave = tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad";
     let n = 0;
-    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
+    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P[clave + i] || 0)) n = i;
     return n;
   };
   // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.
-  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
+  j.etapaParaLugar = function (tipo, i) { return P[(tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad") + (i + 1)] || 0; };
+
+  // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas "Etapa vencida para abrir ..." de Parametros)
+  j.DESBLOQUEO = { Mazmorras: "desbloqueoMazmorras", Habilidades: "desbloqueoHabilidades", Companeros: "desbloqueoCompaneros",
+    Pueblo: "desbloqueoPueblo", Mina: "desbloqueoMina", Tecnologia: "desbloqueoTecnologia", JefeInfinito: "desbloqueoJefeInfinito" };
+  j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };
+  j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };
+  j.textoDesbloqueo = function (escena) { return "Se abre al superar " + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };
 
   // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {
@@ -1375,117 +1387,129 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.atributo = function (cod) { return j.stats[cod] === undefined ? 0 : j.stats[cod]; };
   j.atributosMonstruo = function () { return Object.assign({}, MONSTRUO, { hp: j.oleada ? j.oleada.hp : 0, atk: j.oleada ? j.oleada.atk : 0 }); };
 
-  // ------------------------------------------------------------ Mina de las Termitas (como la mina de LoM)
-  // Una grilla de 6 columnas que se va cavando para abajo. Se rompe un bloque pegado a un lugar abierto:
-  // la piqueta pega 1 golpe (gasta 1 piqueta), el taladro rompe 4 para abajo y la dinamita 3x3.
-  // Cada bloque roto da ámbar (para el Centro de Tecnología); el cofre da taladro, dinamita o diamantes.
-  // Cuando se cava hasta la fila 4 de las 6 que se ven, la grilla baja una fila (+1 m).
-  const MINA = B.mina || [], MINA_COL = 6, MINA_FILAS = 6, MINA_BAJA = 3, AUTO_CADA = 0.3;
-  j.MINA_COL = MINA_COL; j.MINA_FILAS = MINA_FILAS;
-  function filaNueva(metros) {
-    const t = Math.min(1, metros / 500), fila = [];
-    for (let c = 0; c < MINA_COL; c++) {
-      let r = azar(), k = 0;
-      for (; k < MINA.length - 1; k++) { r -= MINA[k].prob0 + (MINA[k].prob500 - MINA[k].prob0) * t; if (r < 0) break; }
-      fila.push({ t: k, g: MINA[k].golpes });
-    }
-    return fila;
+  // ------------------------------------------------------------ Mina de las Termitas (modo de Agustin, 17-dic)
+  // Hay 2 cuevas y se elige una. En cada cueva sale al azar (hoja Mina, columna Probabilidad):
+  //   soldado: pelea contra un Soldado Termita → oro; quita un cuarto de la vida
+  //   mena:    una mena para picar → ámbar (el mineral); gasta 1 pico, no quita vida
+  //   rey:     (pocas chances) el Rey Termita → más ámbar, más oro y un compañero de rareza baja o media; quita la mitad de la vida
+  //   oso:     (muy pocas chances, jackpot) el Oso Mielero → más oro, más ámbar, colmenas, un compañero y una habilidad
+  //            de rareza media-alta (no las más altas)
+  // El día se termina al quedarse sin picos (15 por día) o sin vida (100 %). Todo se repone al cambiar el día.
+  // Agustin: la vida es solo de la mina y vuelve cada día; solo la mena gasta pico; las peleas siempre se ganan si te queda
+  // algo de vida (con 25 % igual peleás contra el Rey, ganás y quedás en 0); antes de cada pelea se elige Pelear o Huir.
+  // Supuestos míos: el oro es "tantas oleadas" de la etapa actual; las 2 cuevas se ven tapadas (se descubren al elegir);
+  // huir no cuesta nada.
+  // Profundidad (pedido de Agustin): ganar una pelea o picar una mena baja 1 capa; huir sube 1 a 5 capas; el oso baja 2 a 5
+  // de golpe (tabla Capas de la hoja Mina). A más capa, más premios: +minaPorCapa por capa (Agustin: 1 %), y cada
+  // minaCapasRareza capas los compañeros y habilidades salen 1 rareza mejor, hasta la rareza tope de la hoja Mina.
+  // Supuestos míos: la capa nunca se reinicia (Agustin, 17-dic; se guarda la más honda); 1 rareza cada 5 capas.
+  const MINA = B.mina || [];
+  const minaOpcion = function (codigo) { return MINA.filter(function (o) { return o.codigo === codigo; })[0]; };
+  j.minaOpcion = minaOpcion;
+  function minaSortear() {
+    let r = azar();
+    for (let k = 0; k < MINA.length; k++) { r -= MINA[k].prob; if (r < 0) return MINA[k].codigo; }
+    return MINA.length ? MINA[MINA.length - 1].codigo : "mena";
   }
+  j.minaPicosDia = function () { return (P.picosPorDia || 15) + (j.bonosTecnologia().piquetasMax || 0); };
+  // la hora del celular en milisegundos (las pruebas la cambian para adelantar el reloj)
+  j.ahoraMs = function () { return Date.now(); };
+  // recarga de la mina (pedido de Agustin, 17-dic): la vida vuelve de a 25 % cada 2 horas y los picos de a 1 cada 30 minutos,
+  // con el reloj del celular (también con el juego cerrado). Hasta el máximo; con todo lleno, el reloj no corre.
+  function minaRecargar(m) {
+    const ahora = j.ahoraMs(), maxP = j.minaPicosDia();
+    const cadaV = (P.minaVidaMinutos || 120) * 60000, cuantoV = P.minaVidaRecarga || 0.25, cadaP = (P.minaPicoMinutos || 30) * 60000;
+    if (typeof m.vidaT !== "number" || m.vida >= 1 - 1e-9 || m.vidaT > ahora) m.vidaT = ahora;
+    else { const n = Math.floor((ahora - m.vidaT) / cadaV); if (n > 0) { m.vida = Math.min(1, m.vida + n * cuantoV); m.vidaT += n * cadaV; if (m.vida >= 1 - 1e-9) { m.vida = 1; m.vidaT = ahora; } } }
+    // dinamita (pedido de Agustin): 3 al empezar; después 1 gratis cada 24 h mientras tengas menos que el tope de la recarga
+    const cadaD = (P.minaDinamitaHoras || 24) * 3600000, topeD = P.minaDinamitaTope || 1;
+    if (typeof m.dinamitaT !== "number" || m.dinamitas >= topeD || m.dinamitaT > ahora) m.dinamitaT = ahora;
+    else { const n = Math.floor((ahora - m.dinamitaT) / cadaD); if (n > 0) { m.dinamitas = Math.min(topeD, m.dinamitas + n); m.dinamitaT += n * cadaD; if (m.dinamitas >= topeD) m.dinamitaT = ahora; } }
+    if (typeof m.picosT !== "number" || m.picos >= maxP || m.picosT > ahora) m.picosT = ahora;
+    else { const n = Math.floor((ahora - m.picosT) / cadaP); if (n > 0) { m.picos = Math.min(maxP, m.picos + n); m.picosT += n * cadaP; if (m.picos >= maxP) m.picosT = ahora; } }
+  }
+  // segundos que faltan para la próxima recarga de vida / de pico (0 si está lleno)
+  j.minaFaltaVida = function () { const m = j.mina(); return m.vida >= 1 - 1e-9 ? 0 : Math.max(0, ((P.minaVidaMinutos || 120) * 60000 - (j.ahoraMs() - m.vidaT)) / 1000); };
+  j.minaFaltaDinamita = function () { const m = j.mina(); return m.dinamitas >= (P.minaDinamitaTope || 1) ? 0 : Math.max(0, ((P.minaDinamitaHoras || 24) * 3600000 - (j.ahoraMs() - m.dinamitaT)) / 1000); };
+  j.minaFaltaPico = function () { const m = j.mina(); return m.picos >= j.minaPicosDia() ? 0 : Math.max(0, ((P.minaPicoMinutos || 30) * 60000 - (j.ahoraMs() - m.picosT)) / 1000); };
+  // { ambar, dia, picos, vida (0 a 1), vidaT, picosT, cuevas: [código, código], elegida (0/1 o -1), capa, capaMax }
   j.mina = function () {
-    if (!g.mina) g.mina = { filas: null, metros: 0, piquetas: P.piquetasMaximas || 100, taladros: P.taladrosIniciales || 0, dinamitas: P.dinamitasIniciales || 0, ambar: 0, timer: 0, auto: false };
-    const m = g.mina;
-    if (!m.filas) { // arriba abierto (la entrada) y abajo bloques
-      m.filas = [];
-      for (let f = 0; f < MINA_FILAS; f++) m.filas.push(f === 0 ? [null, null, null, null, null, null] : filaNueva(f));
-    }
+    if (!g.mina || g.mina.filas !== undefined) g.mina = { ambar: (g.mina && g.mina.ambar) || 0, dia: "" }; // partidas viejas: se queda el ámbar
+    const m = g.mina, hoy = j.hoy();
+    if (typeof m.picos !== "number") { m.picos = j.minaPicosDia(); m.vida = 1; } // mina nueva: llena
+    if (typeof m.dinamitas !== "number") m.dinamitas = P.minaDinamitasInicio === undefined ? 3 : P.minaDinamitasInicio; // la primera vez
+    m.dia = hoy; // la capa nunca se reinicia: queda donde la dejaste (pedido de Agustin, 17-dic)
+    minaRecargar(m);
+    if (!m.capa) m.capa = 1;
+    if (!m.cuevas) { m.cuevas = [minaSortear(), minaSortear()]; m.elegida = -1; }
     return m;
   };
-  j.minaPiquetasMax = function () { return (P.piquetasMaximas || 100) + (j.bonosTecnologia().piquetasMax || 0); };
-  // ¿se puede romper? (bloque pegado a un lugar abierto, de costado, arriba o abajo)
-  j.minaAlcanza = function (f, c) {
-    const m = j.mina(), x = m.filas[f] && m.filas[f][c];
-    if (!x) return false;
-    return [[f - 1, c], [f + 1, c], [f, c - 1], [f, c + 1]].some(function (p) {
-      return p[0] >= 0 && p[0] < MINA_FILAS && p[1] >= 0 && p[1] < MINA_COL && m.filas[p[0]][p[1]] === null;
-    });
-  };
-  function romper(f, c, premios) {
-    const m = g.mina, x = m.filas[f] && m.filas[f][c];
-    if (!x) return;
-    const b = MINA[x.t];
-    m.filas[f][c] = null;
-    const ambar = Math.round(b.ambar * (1 + (j.bonosTecnologia().ambarExtra || 0)));
-    m.ambar += ambar; premios.ambar += ambar; premios.rotos++;
-    if (b.nombre === "Cofre") {
-      const r = azar();
-      if (r < 0.45) { m.taladros++; premios.taladros++; } else if (r < 0.9) { m.dinamitas++; premios.dinamitas++; } else { g.diamantes += P.diamantesCofre || 0; premios.diamantes += P.diamantesCofre || 0; }
-    }
-  }
-  function bajar() { // la grilla baja mientras haya algo abierto de la fila MINA_BAJA para abajo
-    const m = g.mina;
-    for (let k = 0; k < 50; k++) {
-      let hondo = -1;
-      for (let f = 0; f < MINA_FILAS; f++) if (m.filas[f].some(function (x) { return x === null; })) hondo = f;
-      if (hondo < MINA_BAJA) return;
-      m.filas.shift(); m.metros++; m.filas.push(filaNueva(m.metros + MINA_FILAS));
-    }
-  }
-  // herramienta: "piqueta", "taladro" o "dinamita". Devuelve { ok, motivo, ambar, rotos, taladros, dinamitas, diamantes }
-  j.minaCavar = function (f, c, herramienta) {
-    const m = j.mina(), premios = { ok: false, motivo: "", ambar: 0, rotos: 0, taladros: 0, dinamitas: 0, diamantes: 0 };
-    if (!m.filas[f] || m.filas[f][c] === undefined) return premios;
-    if (m.filas[f][c] === null) { premios.motivo = "No se puede cavar en un lugar abierto"; return premios; }
-    if (!j.minaAlcanza(f, c)) { premios.motivo = "Primero cavá hasta llegar a ese bloque"; return premios; }
-    if (herramienta === "taladro") {
-      if (m.taladros <= 0) { premios.motivo = "No te quedan taladros"; return premios; }
-      m.taladros--; for (let k = 0; k < 4; k++) if (f + k < MINA_FILAS) romper(f + k, c, premios);
-    } else if (herramienta === "dinamita") {
-      if (m.dinamitas <= 0) { premios.motivo = "No te quedan dinamitas"; return premios; }
-      m.dinamitas--;
-      for (let df = -1; df <= 1; df++) for (let dc = -1; dc <= 1; dc++) if (f + df >= 0 && f + df < MINA_FILAS && c + dc >= 0 && c + dc < MINA_COL) romper(f + df, c + dc, premios);
-    } else {
-      if (m.piquetas <= 0) { premios.motivo = "No te quedan piquetas"; return premios; }
-      m.piquetas--;
-      const x = m.filas[f][c];
-      x.g--;
-      if (x.g <= 0) romper(f, c, premios);
-    }
-    premios.ok = true;
-    bajar();
-    return premios;
-  };
-  // excavación automática: elige el bloque alcanzable que conviene (vetas y cofres primero, después el más hondo y blando)
-  j.minaElegir = function () {
+  j.minaTerminada = function () { const m = j.mina(); return m.picos <= 0 || m.vida <= 1e-9; };
+  // oro de una opción: tantas oleadas de bichos de la etapa actual (con el oro extra de la tecnología)
+  j.minaMult = function (capa) { return 1 + (P.minaPorCapa || 0) * (Math.min(Math.max(1, capa || j.mina().capa), P.minaCapaTope || Infinity) - 1); }; // hasta la capa tope (Agustin: 300) // premios según la profundidad
+  j.minaOro = function (o, capa) { return Math.round((o.oro || 0) * j.datosOla(Math.max(1, g.etapa), 1).oro * (1 + (j.bonosTecnologia().oroExtra || 0)) * j.minaMult(capa)); };
+  j.minaAmbar = function (o, capa) { return Math.round((o.ambar || 0) * (1 + (j.bonosTecnologia().ambarExtra || 0)) * j.minaMult(capa)); };
+  j.minaColmenas = function (o, capa) { return Math.round((o.colmenas || 0) * j.minaMult(capa)); };
+  function sortearCapas(chances) { let r = azar(); for (let k = 0; k < chances.length; k++) { r -= chances[k]; if (r < 0) return k + 1; } return chances.length; }
+  // vida del rival para que la pelea dure lo que dice la hoja (con todo el daño de la abeja)
+  j.minaVidaRival = function (o) { return Math.max(1, Math.round(j.dpsTotal() * (1 + (j.stats.danoJefe || 0)) * (o.segundos || 1))); };
+  // elegir una cueva (0 = izquierda, 1 = derecha). Devuelve la opción o "" con el motivo
+  j.minaElegir = function (i) {
     const m = j.mina();
-    let mejor = null, puntaje = -1e9;
-    for (let f = 0; f < MINA_FILAS; f++) for (let c = 0; c < MINA_COL; c++) {
-      const x = m.filas[f][c];
-      if (!x || !j.minaAlcanza(f, c)) continue;
-      const p = MINA[x.t].ambar / Math.max(1, x.g) + f * 2 - x.g;
-      if (p > puntaje) { puntaje = p; mejor = [f, c]; }
-    }
-    return mejor;
+    if (j.minaTerminada()) return "Sin vida o sin picos: esperá a que se recarguen";
+    if (m.elegida >= 0) return "";
+    m.elegida = i;
+    return minaOpcion(m.cuevas[i]);
   };
-  j.minaAvanzar = function (dt) {
-    const m = j.mina(), max = j.minaPiquetasMax();
-    if (m.piquetas < max) {
-      m.timer = (m.timer || 0) + dt;
-      const cada = (P.minutosPorPiqueta || 3) * 60 / (1 + (j.bonosTecnologia().piquetaVelocidad || 0));
-      while (m.timer >= cada && m.piquetas < max) { m.timer -= cada; m.piquetas++; }
-    } else m.timer = 0;
-    if (m.auto) {
-      j._timerMina = (j._timerMina || 0) + dt;
-      while (j._timerMina >= AUTO_CADA) {
-        j._timerMina -= AUTO_CADA;
-        const b = m.piquetas > 0 ? j.minaElegir() : null;
-        if (!b) { m.auto = false; j._timerMina = 0; break; }
-        const r = j.minaCavar(b[0], b[1], "piqueta");
-        if (r.rotos) j.minaUltimo = r;
+  // Huir (pedido de Agustin: antes de cada pelea se elige Pelear o Huir): no cuesta nada ni da nada; salen 2 cuevas nuevas
+  // huir sube de 1 a 5 capas (nunca más arriba de la 1). Devuelve { subio, capa } o null si no había nada elegido
+  j.minaHuir = function () {
+    const m = j.mina(); if (m.elegida < 0) return null;
+    const k = sortearCapas(B.minaHuirSube || [1]), antes = m.capa;
+    m.capa = Math.max(1, m.capa - k); m.cuevas = null; j.mina();
+    return { subio: antes - m.capa, capa: m.capa };
+  };
+  // rarezas de compañeros y habilidades de una opción en esa capa: { min, max } (suben con la profundidad hasta el tope)
+  j.minaRarezas = function (o, capa) {
+    const sube = Math.floor((Math.max(1, capa || j.mina().capa) - 1) / Math.max(1, P.minaCapasRareza || 5)), tope = Math.max(o.rarezaMax || 0, o.rarezaTope || 0);
+    return { min: Math.min((o.rarezaMin || 0) + sube, tope), max: Math.min((o.rarezaMax || 0) + sube, tope) };
+  };
+  // una rareza entre la mínima y la máxima, con las chances de la tienda (las bajas salen más)
+  function rarezaMina(tipo, min, max) {
+    const prob = B.rarezasGacha.map(function (x) { return tipo === "companeros" ? x.probCompanero : x.probHabilidad; });
+    let total = 0; for (let r = min; r <= max; r++) total += prob[r];
+    let t = azar() * total;
+    for (let r = min; r <= max; r++) { if (t < prob[r]) return r; t -= prob[r]; }
+    return max;
+  }
+  // terminó la cueva elegida (pelea ganada o mena picada): da los premios, cobra la vida o el pico y abre 2 cuevas nuevas
+  // conDinamita: la mena se rompió con una dinamita (no gasta picos)
+  j.minaCobrar = function (conDinamita) {
+    const m = j.mina();
+    if (m.elegida < 0) return null;
+    const o = minaOpcion(m.cuevas[m.elegida]), otra = m.cuevas[1 - m.elegida];
+    const usoDinamita = !!conDinamita && o.codigo === "mena" && m.dinamitas > 0;
+    const capa = m.capa;
+    const pr = { codigo: o.codigo, nombre: o.nombre, oro: j.minaOro(o, capa), ambar: j.minaAmbar(o, capa), colmenas: j.minaColmenas(o, capa), items: [], otra: otra, capa: capa };
+    g.oro += pr.oro; m.ambar += pr.ambar; g.taps += pr.colmenas;
+    [["companeros", o.companeros || 0], ["habilidades", o.habilidades || 0]].forEach(function (d) {
+      for (let n = 0; n < d[1]; n++) {
+        const rz = j.minaRarezas(o, capa), r = rarezaMina(d[0], rz.min, rz.max), k = deRareza(d[0], r);
+        if (k < 0) continue;
+        const nuevo = !j.tiene(d[0], k);
+        g.coleccion[d[0]][r]++; recibir(d[0], k);
+        pr.items.push({ tipo: d[0], k: k, rareza: r, nuevo: nuevo });
       }
-    }
+    });
+    if (pr.items.length) { j.rellenarVacios("companeros"); j.rellenarVacios("habilidades"); j.calcularStats(); }
+    m.vida = Math.max(0, m.vida - (o.vida || 0));
+    if (usoDinamita) { m.dinamitas--; pr.dinamita = true; } else m.picos = Math.max(0, m.picos - (o.picos || 0));
+    if (o.dinamita && azar() < o.dinamita) { m.dinamitas++; pr.dinamitaGanada = 1; } // a veces los jefes y el oso dan 1 dinamita
+    pr.bajo = o.codigo === "oso" ? sortearCapas(B.minaOsoBaja || [0, 1]) : 1; // el oso baja de golpe 2 a 5 capas
+    m.capa = capa + pr.bajo; m.capaMax = Math.max(m.capaMax || 0, m.capa);
+    m.cuevas = null; j.mina();
+    return pr;
   };
-  // segundos que faltan para la próxima piqueta (0 si está lleno)
-  j.minaProxima = function () { const m = j.mina(); return m.piquetas >= j.minaPiquetasMax() ? 0 : Math.max(0, (P.minutosPorPiqueta || 3) * 60 / (1 + (j.bonosTecnologia().piquetaVelocidad || 0)) - (m.timer || 0)); };
 
   // ------------------------------------------------------------ Centro de Tecnología de la Reina Abeja (como el de LoM)
   // Un árbol largo de mejoras (hoja Tecnologia, fichas de LoM). Cada nivel se paga con ámbar de la mina y después

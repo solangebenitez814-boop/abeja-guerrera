@@ -12,9 +12,22 @@ global.window = {
 global.document = { addEventListener: () => {} };
 let escenaPedida = null;
 global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { escenaPedida = nombre; } } } };
+// sonido de mentira: anota qué se tocó (efectos y música)
+const sonaron = [], musicas = [];
+gdjs.evtTools.sound = { playSound: (rs, f) => sonaron.push(f), playMusicOnChannel: (rs, f) => musicas.push(f), stopMusicOnChannel: () => {} };
 
+// Textos blancos con las letras de Gemini (Bitmap Text): comandos como los de GDevelop; comun.js les suma los de un texto común
+gdjs.BitmapTextRuntimeObject = function () {};
+Object.assign(gdjs.BitmapTextRuntimeObject.prototype, {
+  setText(t) { this.texto = t; }, getText() { return this.texto; },
+  setTint(c) { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); this.color = c; }, getTint() { return this.color; },
+  setScale(v) { this.escala = v; }, getScale() { return this.escala; }, setOpacity(v) { this.opacidad = v; }, getOpacity() { return this.opacidad; },
+  setTextAlignment() {}, setWrapping() {}, setWrappingWidth() {},
+});
 function crearObjeto(def, inst) {
-  const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
+  const o = def.type === "BitmapText::BitmapTextObject" ? Object.create(gdjs.BitmapTextRuntimeObject.prototype) : {};
+  Object.assign(o, { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || (def.content && def.content.text) || "" });
+  if (def.content && def.content.scale) o.escala = def.content.scale;
   o.getX = () => o.x; o.getY = () => o.y; o.setX = (v) => { o.x = v; }; o.setY = (v) => { o.y = v; }; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
   o.getAABB = () => {
     const lineas = String(o.texto).split("\n");
@@ -22,7 +35,7 @@ function crearObjeto(def, inst) {
     return { min: [o.x, o.y], max: [o.x + w, o.y + h] };
   };
   const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
-  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
+  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; if (c === "255;255;255") (global.__blancos = global.__blancos || new Set()).add(def.name); }; }
   if (def.type === "Sprite") {
     o.anim = def.animations[0].name;
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
@@ -88,11 +101,13 @@ const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); 
 }
 console.log("Pantalla Juego:");
 frame();
+{ const td = actual.objetos.TxtOro[0]; check(td instanceof gdjs.BitmapTextRuntimeObject && typeof td.setCharacterSize === "function" && typeof td.setColor === "function", "los textos blancos usan las letras de Gemini (Bitmap Text con los comandos de texto)"); }
 check(txt("TxtEtapa") === "Normal 1-1" && oculto("TxtRelojJefe"), "arranca en Normal 1-1 (sin reloj): " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
-for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
-check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
+const hayNumeros = () => (actual.objetos.SprNum || []).some((t) => !t.oculto) || actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto));
+for (let i = 0; i < 600 && !hayNumeros(); i++) frame(); // entre oleadas la abeja camina y no hay números
+check(hayNumeros(), "se ven números de daño (dibujos de Gemini)");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 const vis = (n) => (actual.objetos[n] || []).filter((o) => !o.oculto).length;
 const eq = (k) => actual.objetos.SprEquipo[k];
@@ -144,8 +159,9 @@ tocarEn(361, 982); // Iniciar
 check(oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("ON"), "Iniciar cierra la ventana y prende el Auto");
 for (let k = 0; k < 200; k++) {
   for (let i = 0; i < 30; i++) frame();
-  if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem es mejor, el auto se frena hasta que decidís
+  if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem cumple la rareza, el auto se frena hasta que decidís
 }
+for (let k = 0; k < 40 && gdjs.abeja.estado.juego.guardado.itemNuevo; k++) { frame(); if (!oculto("BtnEquipar")) tocar("BtnEquipar"); } // si quedó uno esperando (o saliendo de la colmena), se decide antes de tocar Auto
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("OFF") && oculto("TxtAutoTitulo"), "tocar Auto prendido lo apaga");
@@ -199,13 +215,17 @@ check(txt("BtnCompaneros") === "" && !actual.objetos.SprNavCompaneros[0].oculto,
 }
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
+check(actual.nombre === "Juego" && !oculto("TxtBloqueo") && txt("TxtBloqueo") === "Se abre al superar Normal 1-10" && actual.objetos.SprNavCandado.some((c) => !c.oculto),
+  "antes de Normal 1-10 Compañeros está cerrado (candado y cartel): " + txt("TxtBloqueo"));
+gdjs.abeja.estado.juego.guardado.etapaMaxima = 10; // se abre al superar Normal 1-10 (Agustin 19-dic)
+tocar("BtnCompaneros"); gdjs.abeja.estado.juego.guardado.etapaMaxima = 9; frame(); // adentro: vuelve a 9 para probar los lugares cerrados
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
 check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
-check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 5, "5 lugares cerrados que se abren con la etapa");
+check(actual.objetos.TxtLugarNombre.every((t) => t.oculto || t.texto === "+") && actual.objetos.TxtLugarNombre.every((t) => !t.texto.startsWith("Etapa")), "5 lugares cerrados con el + (como en Habilidad), sin cartel de etapa");
 check(actual.objetos.TxtHabCopias.filter((t) => !t.oculto).length >= 15, "grilla con los 61 compañeros (con scroll)");
 const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 enXY(222, 260); // un lugar cerrado (el 2°)
-check(txt("TxtMensaje").includes("etapa " + gdjs.abeja.BALANCE.parametros.lugarCompanero2), "tocar un lugar cerrado dice cuándo se abre: " + txt("TxtMensaje"));
+check(txt("TxtMensaje") === "Normal 2-10", "tocar un lugar cerrado dice en qué etapa se abre: " + txt("TxtMensaje"));
 enXY(84, 500); // primer compañero de la grilla (bloqueado)
 check(!oculto("TxtCDTitulo") && txt("TxtCDTitulo") === "Detalles del Compañero" && txt("TxtCDEfecto").startsWith("Efectos del despliegue") && oculto("TxtDetalle"), "se abre la ficha grande estilo LoM: " + txt("TxtCDNombre") + " · " + txt("TxtCDRaza") + " · " + txt("TxtCDRareza"));
 console.log("        " + actual.objetos.TxtCDStat.map((t) => t.texto).join(" | "));
@@ -265,7 +285,7 @@ tocar("BtnSortear15"); enXY(360, 600);
 check(!oculto("TxtResTitulo") && iconosRes().length === 15 && iconosRes().every((o) => /^h\d\d$/.test(o.anim)), "sortear habilidades: la misma ventana con íconos de habilidades");
 enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
-const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
+const nHab = Math.min(gdjs.abeja.estado.juego.lugaresAbiertos("habilidades"), gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
 check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
 {
   const compPelea = () => (actual.objetos.SprCompPelea || []).filter((o) => !o.oculto);
@@ -282,7 +302,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     const ver = (e, ola, quedan) => { jm.descansando = 0; jm.oleada = jm.datosOla(e, ola || 1); jm.monstruosRestantes = quedan || jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; const an = gdjs.abeja.estado.anim; an.muerte = 9; an.claveOla = e + "-" + (ola || 1); an.vs = 99; frame(); };
     const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.__bicho || o.anim); // de la más cercana a la más lejana
     ver(1, 1);
-    check(jm.oleada.monstruos === 5 && bichoSm() === "m01" && cola().join() === "m11", "oleada de 5 menores: salen 2 primero, uno de cerca y uno de lejos (" + [bichoSm()].concat(cola()).join(" ") + ")");
+    check(jm.oleada.monstruos === 8 && bichoSm() === "m01" && cola().slice().sort().join() === "m01,m11", "oleada de 8 menores: salen 3 primero, de cerca y de lejos turnados (" + [bichoSm()].concat(cola()).join(" ") + ")");
     { // cuadros de bichos (grillas de Gemini): quieto = golpe_0, pega con el golpe y entra caminando
       const an = gdjs.abeja.estado.anim, cu = () => (sm().__cuadro || "").replace(/^.*\//, "");
       ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.posX = 0; an.ataque = 9; frame(); const quieto = cu();
@@ -291,15 +311,15 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
       check(!gdjs.abeja.CUADROS_BICHOS.m02 || (quieto === "m02_golpe_0.png" && /^m02_golpe_[2-4]\.png$/.test(pega) && /^m02_caminar_\d\.png$/.test(camina) && sm().anim === "v364"),
         "el bicho se anima por cuadros (la hormiga): quieto " + quieto + ", pega " + pega + ", entra " + camina);
       // camina hacia la abeja y, mientras camina, no pega; la polilla (tira polvo) se queda lejos
-      an.posX = 820; jm._timerMonstruo = 0.5; frame(); const x1 = an.posX, tim = jm._timerMonstruo;
+      an.posX = 820; jm._timerMonstruo = 0.5; const at0 = jm.ataquesMonstruo || 0; frame(); const x1 = an.posX, tim = jm._timerMonstruo, pegoCaminando = (jm.ataquesMonstruo || 0) !== at0;
       for (let k = 0; k < 200; k++) frame();
       const cerca = an.posX;
       ver(56, 1); an.posX = 820; for (let k = 0; k < 200; k++) frame(); const polilla = an.posX;
-      check(x1 < 820 && tim === 0 && cerca < 400 && polilla === 540, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino) y la polilla se queda lejos (" + polilla + ")");
+      check(x1 < 820 && !pegoCaminando && tim > 0.5 && cerca < 400 && Math.abs(polilla - 425) < 1, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino y listo para pegar al llegar) y la polilla se queda lejos (" + polilla + ")");
     }
-    ver(1, 1, 4);
+    ver(1, 1, 6);
     check(cola().length === 0, "cae el 2.º de la 1.ª tanda: no queda nadie esperando");
-    ver(1, 1, 3);
+    ver(1, 1, 5);
     check(cola().length === 2 && gdjs.abeja.estado.anim.entrada < 0.5, "después entran 3 más caminando");
     ver(1, 5);
     check(bichoSm() === "j01" && cola().length === 0 && !oculto("TxtRelojJefe") && /^00:[0-4]\d$/.test(txt("TxtRelojJefe")), "la 5.ª oleada es el jefe del grupo (" + bichoSm() + ") con reloj " + txt("TxtRelojJefe"));
@@ -339,7 +359,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     ver(1); const f1 = fondo(); ver(15); const f2 = fondo(); ver(110); const f1b = fondo(); ver(1000); const f10 = fondo();
     check(f1 === "f01,f01" && f2 === "f02,f02" && f1b === "f01,f01" && f10 === "f10,f10", "el fondo va con el primer número: " + [f1, f2, f1b, f10].join(" / "));
     const fx = actual.objetos.SprFondo.map((o) => o.x).sort((a, b) => a - b);
-    check(fx[0] <= 0 && fx[1] - fx[0] === 1398 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
+    check(fx[0] <= 0 && fx[1] - fx[0] === 1264 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
     jm.empezarOleada(); frame();
   }
 }
@@ -357,6 +377,7 @@ check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].ocult
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
 const jh = gdjs.abeja.estado.juego;
+const etapaAntesHab = jh.guardado.etapaMaxima; jh.guardado.etapaMaxima = Math.max(etapaAntesHab, 90); // los 5 lugares de habilidad abiertos (se abren hasta Normal 9-10)
 while (jh.habilidadesPorPoder().length < 7) { jh.guardado.tickets.habilidades += 15; jh.sortear("habilidades", 15); } // al menos 7 distintas
 tocar("BtnHabilidades"); frame();
 check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");
@@ -728,6 +749,10 @@ tocar("BtnReiniciar"); frame();
 { // Pueblo: ícono entre Clase y Tienda, lugares con su cartel y "Próximamente"
   console.log("Pueblo:");
   check(actual.nombre === "Juego", "arranca en la pelea");
+  const gp = gdjs.abeja.estado.juego.guardado, etapaAntesPueblo = gp.etapaMaxima;
+  gp.etapaMaxima = 34; tocarEn(480, 1246); frame();
+  check(actual.nombre === "Juego" && txt("TxtBloqueo") === "Se abre al superar Normal 4-5", "antes de Normal 4-5 el Pueblo está cerrado: " + txt("TxtBloqueo"));
+  gp.etapaMaxima = Math.max(etapaAntesPueblo, 40); // Pueblo, Mina y Tecnología en 4-5; Escarabajo Infinito en 4-10 (Agustin 19-dic)
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
@@ -739,28 +764,70 @@ tocar("BtnReiniciar"); frame();
   tocarEn(468, 1052);
   check(!oculto("TxtPueAviso") && txt("TxtPueAviso").includes("Muy pronto") && txt("TxtPueAviso").includes("Estatua"), "tocar un lugar cerrado avisa: " + txt("TxtPueAviso"));
   check(actual.objetos.TxtPuePronto.filter((o) => !o.oculto).length === 2, "la mina y el centro de tecnología están abiertos (sin Próximamente)");
-  { // Mina de las Termitas
+  { // Mina de las Termitas (modo de Agustin: 2 cuevas al azar)
     const jm = global.gdjs.abeja.estado.juego, mm = jm.mina();
     tocarEn(152, 462); frame();
-    check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPiquetas")), "el cartel de la mina abre la Mina: piquetas " + txt("TxtMinaPiquetas"));
-    check(actual.objetos.TxtMinaHerr.map((o) => o.texto).join(",") === "3," + mm.piquetas + ",3", "herramientas: taladro, piqueta y dinamita con su cantidad");
-    tocarEn(60, 460);
-    check(txt("TxtMinaAviso").includes("abierto"), "tocar la entrada abierta avisa: " + txt("TxtMinaAviso"));
-    const pq = mm.piquetas; let b = jm.minaElegir();
-    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
-    check(mm.piquetas === pq - 1, "tocar un bloque lo golpea con la piqueta (gasta 1)");
-    tocarEn(200, 1200); b = jm.minaElegir(); const td = mm.taladros;
-    tocarEn(b[1] * 120 + 60, 400 + b[0] * 120 + 60);
-    check(mm.taladros <= td && mm.metros > 0, "con el taladro rompe para abajo: " + txt("TxtMinaMetros")); // (un cofre puede devolver un taladro)
-    tocarEn(620, 330);
-    check(mm.auto && txt("TxtMinaAuto").includes("ON"), "Excavación automática se prende");
-    const a = mm.ambar; for (let k = 0; k < 60; k++) frame();
-    check(mm.ambar > a, "y cava sola: ámbar " + txt("TxtMinaAmbar"));
-    tocarEn(620, 330);
-    check(!mm.auto, "y se apaga");
-    mm.ambar = 100000;
-    tocarEn(650, 1207); frame();
-    check(actual.nombre === "Pueblo", "la puerta roja vuelve al Pueblo");
+    check(actual.nombre === "Mina" && txt("TxtMinaTitulo") === "Mina de las Termitas" && /^\d+\/\d+$/.test(txt("TxtMinaPicos")) && txt("TxtMinaVida") === "100 %", "el cartel de la mina abre la Mina: picos " + txt("TxtMinaPicos") + ", vida " + txt("TxtMinaVida"));
+    check(actual.objetos.TxtMinaCueva.every((o) => !o.oculto && o.texto === "?") && txt("TxtMinaMsg") === "Elegí una cueva", "2 cuevas tapadas con ?");
+    check(actual.objetos.TxtMinaLista.map((o) => o.texto.split("   ")[0]).join(",") === "Soldado Termita,Mena de ámbar,Rey Termita,Oso Mielero", "abajo la lista de lo que puede salir");
+    // la mena: se pica sola y da ámbar
+    mm.cuevas = ["mena", "soldado"]; const pq = mm.picos, a0 = mm.ambar;
+    tocarEn(190, 430);
+    check(mm.elegida === 0, "tocar la cueva de la izquierda la elige");
+    for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "decidir" && actual.objetos.TxtMinaBoton.map((o) => o.texto).join(",") === "Picar,Huir", "la mena también pregunta: Picar o Huir");
+    tocarEn(200, 1105); frame();
+    for (let k = 0; k < 120; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "accion" && !gdjs.abeja.estado.minaE.golpesAbeja, "la mena no se pica sola: espera que la toques (" + txt("TxtMinaMsg") + ")");
+    tocarEn(540, 600); for (let k = 0; k < 60; k++) frame();
+    check(gdjs.abeja.estado.minaE.golpesAbeja === 1 && gdjs.abeja.estado.minaE.fase === "accion", "1 toque: 1 golpe, la mena sigue entera a medias");
+    tocarEn(540, 600);
+    for (let k = 0; k < 900 && !(gdjs.abeja.estado.minaE.fase === "premio"); k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pq - 2 && mm.ambar > a0 && txt("TxtMinaResTexto").includes("Soldado Termita"), "la mena se pica: +" + (mm.ambar - a0) + " ámbar, gasta 2 picos y dice qué había en la otra cueva");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.elegida === -1, "tocar cierra el cartel y salen 2 cuevas nuevas");
+    // la dinamita: se arrastra desde su ícono hasta la mena y la rompe de un golpe, sin gastar picos
+    mm.cuevas = ["mena", "soldado"]; mm.dinamitas = 3; const pqD = mm.picos; tocarEn(190, 430);
+    for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    check(!oculto("SprMinaDinamita") && txt("TxtMinaDinamitas") === "x3", "abajo de la abeja está la dinamita (x3)");
+    cursor = [335, 770]; presionado = true; frame(); cursor = [450, 650]; frame();
+    const sdD = actual.objetos.SprMinaDinamita[0];
+    check(Math.abs(sdD.x + 200 * sdD.sx - 450) < 2, "la dinamita sigue al dedo");
+    cursor = [540, 600]; frame(); presionado = false; soltado = true; frame();
+    check(gdjs.abeja.estado.minaE.fase === "accion" && gdjs.abeja.estado.minaE.dinamita, "soltada sobre la mena: explota");
+    for (let k = 0; k < 400 && gdjs.abeja.estado.minaE.fase !== "premio"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && mm.picos === pqD && mm.dinamitas === 2 && txt("TxtMinaResTexto").includes("dinamita"), "la mena se rompe de un golpe, no gasta picos y queda x2");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    // el soldado: primero Pelear o Huir
+    mm.cuevas = ["mena", "soldado"]; tocarEn(530, 430);
+    frame(); const cueva = actual.objetos.SprMinaCueva[1];
+    check(cueva && !cueva.oculto && cueva.anim === "v", "la cueva elegida se abre con los cuadros del video (" + (cueva && cueva.anim) + ")");
+    for (let k = 0; k < 60 || gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "decidir" && !oculto("TxtMinaDecidir") && actual.objetos.TxtMinaBoton.map((o) => o.texto).join(",") === "Pelear,Huir", "antes de pelear: Pelear o Huir");
+    check(oculto("SprMinaDinamita") && !oculto("SprMinaDinamitaArriba") && txt("TxtMinaDinamitasArriba") === "x2", "con el soldado la dinamita de abajo no está; arriba sigue el contador (" + txt("TxtMinaDinamitasArriba") + ")");
+    const vida0 = mm.vida; tocarEn(520, 1105); frame();
+    check(gdjs.abeja.estado.minaE.fase === "elegir" && mm.vida === vida0 && mm.elegida === -1 && txt("TxtMinaAviso").startsWith("Huiste"), "Huir no quita vida: " + txt("TxtMinaAviso"));
+    check(txt("TxtMinaCapa").startsWith("Capa " + mm.capa), "arriba se ve la capa: " + txt("TxtMinaCapa").replace("\n", " "));
+    mm.cuevas = ["soldado", "mena"]; tocarEn(190, 430); for (let k = 0; k < 60 || gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    const o0 = jm.guardado.oro; tocarEn(200, 1105);
+    let cuadrosPelea = 0;
+    for (let k = 0; k < 1500 && gdjs.abeja.estado.minaE.fase !== "premio"; k++) { frame(); cuadrosPelea++; }
+    check(gdjs.abeja.estado.minaE.golpesAbeja <= 2 && cuadrosPelea < 60 * 4, "la pelea dura 2 golpes de la abeja (" + (cuadrosPelea / 60).toFixed(1) + " s)");
+    check(gdjs.abeja.estado.minaE.fase === "premio" && Math.abs(mm.vida - (vida0 - 0.25)) < 1e-9 && jm.guardado.oro > o0, "Pelear: se le gana al Soldado Termita, da oro y quita un cuarto de la vida");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    check(txt("TxtMinaVida") === Math.round(mm.vida * 100) + " %", "la vida de arriba baja: " + txt("TxtMinaVida"));
+    mm.cuevas = ["oso", "mena"]; tocarEn(190, 430); for (let k = 0; k < 60 || gdjs.abeja.estado.minaE.fase === "aparece"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "jackpot" && !oculto("SprMinaJackpotCartel") && actual.objetos.SprMinaJackpotCartel[0].anim === "cartel" && oculto("TxtMinaBoton"), "el Oso Mielero: cartel ¡JACKPOT! (dibujo de Agustin) sin Pelear o Huir");
+    for (let k = 0; k < 20; k++) frame();
+    check(!oculto("SprMinaJackpotRayos") && actual.objetos.SprMinaJackpotPremio.some((o) => !o.oculto && /^jp_/.test(o.anim)), "detrás giran los rayos y saltan monedas, ámbar y colmenitas");
+    for (let k = 0; k < 2000 && gdjs.abeja.estado.minaE.fase !== "premio"; k++) frame();
+    check(gdjs.abeja.estado.minaE.fase === "premio" && txt("TxtMinaResTexto").includes("Jackpot"), "y se lo persigue directo hasta atraparlo");
+    for (let k = 0; k < 60; k++) frame(); tocarEn(360, 640); frame();
+    mm.vida = 0; frame();
+    check(txt("TxtMinaMsg").includes("Vuelve 25 % de vida en") && actual.objetos.TxtMinaCueva.every((o) => o.oculto), "sin vida: espera la recarga (" + txt("TxtMinaMsg").replace("\n", " ") + ")");
+    mm.ambar = 100000; mm.vida = 1;
+    tocarEn(668, 52); frame();
+    check(actual.nombre === "Pueblo", "la X vuelve al Pueblo");
   }
   { // Centro de Tecnología de la Reina Abeja
     const jm = global.gdjs.abeja.estado.juego, T = jm.TECNOLOGIA;
@@ -802,12 +869,42 @@ console.log("Solo la skin en uso queda cargada:");
   proyecto.layouts.forEach((l) => l.objects.forEach((ob) => (ob.animations || []).forEach((a) => a.directions.forEach((d) => d.sprites.forEach((sp) => usados.push(sp.image))))));
   check(!usados.some((i) => i.indexOf("animacion/video/") >= 0), "ningún Sprite trae los cuadros de las skins (así GDevelop no los carga todos al empezar)");
   check(!usados.some((i) => i.indexOf("animacion/bichos/") >= 0), "ningún Sprite trae los cuadros de bichos y jefes");
-  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB);
+  const TB = gdjs.abeja.CUADROS_BICHOS || {}, bichos = Object.keys(TB).filter((k) => k !== "cueva" && k !== "pico" && k !== "explosion"); // cueva y pico: los de la mina
+  check(TB.pico && TB.pico.golpe === 6, "el pico tiene sus 6 cuadros para picar la mena");
+  check(TB.cueva && TB.cueva.abre >= 30, "la cueva de la mina tiene sus cuadros para abrirse (" + (TB.cueva && TB.cueva.abre) + ")");
   check(bichos.length === 33 && bichos.every((k) => TB[k].golpe === 8 && TB[k].caminar === 8), "tabla de cuadros de los " + bichos.length + " bichos y jefes (caminar y golpe)");
   const T = gdjs.abeja.CUADROS_SKINS || {}, skins = Object.keys(T);
   check(skins.length >= 41 && skins.every((k) => T[k].quieto > 0 && T[k].golpe === 8 && T[k].caminar === 8), "tabla de cuadros de las " + skins.length + " skins");
 }
 (async () => {
+  { // sonido: los archivos existen y la pelea suena (tiro, golpe, bicho que muere)
+    // si todavía no hay archivos de sonido, se prueba con una tabla de mentira (el código igual tiene que tocarlos)
+    const reales = Object.assign({}, gdjs.abeja.SONIDOS || {});
+    gdjs.abeja.SONIDOS = Object.assign({ disparo: "sonido/disparo.mp3", golpe: "sonido/golpe.mp3", bicho_muere: "sonido/bicho_muere.mp3" }, reales);
+    const S = gdjs.abeja.SONIDOS, recursos = new Set(proyecto.resources.resources.filter((r) => r.kind === "audio").map((r) => r.name));
+    const deVerdad = proyecto.resources.resources.filter((r) => r.kind === "audio").length > 0;
+    check(!deVerdad || Object.values(reales).every((f) => recursos.has(f) && fs.existsSync(path.join(__dirname, "../gdevelop", f))), "sonidos: cada uno es recurso de audio y su archivo existe (" + Object.keys(reales).length + ")");
+    actual = cargarEscena("Juego"); sonaron.length = 0;
+    for (let i = 0; i < 60 * 20; i++) frame();
+    const oido = (n) => sonaron.indexOf(S[n]) >= 0;
+    check(oido("disparo") && !oido("golpe") && !oido("bicho_muere"), "sonidos: en la pelea suena el tiro de la abeja y los bichos no suenan");
+    gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", false); sonaron.length = 0;
+    for (let i = 0; i < 60 * 5; i++) frame();
+    check(sonaron.length === 0, "sonidos: apagados no suena nada");
+    gdjs.abeja.ui.cambiarSonido(actual.rs, "efectos", true);
+    // música: las peleas de mazmorra usan la del jefe; una pantalla sin música corta la que venía sonando
+    const U = gdjs.abeja.ui, SM = Object.assign({}, gdjs.abeja.SONIDOS);
+    gdjs.abeja.SONIDOS = { musica_jefe: "sonido/musica_jefe.mp3" }; U._musica = null; musicas.length = 0;
+    let paro = 0; const parar = gdjs.evtTools.sound.stopMusicOnChannel; gdjs.evtTools.sound.stopMusicOnChannel = () => { paro++; };
+    U.musicaDeEscena({ getName: () => "CazaOso" }); U.musicaDeEscena({ getName: () => "CazaOso" });
+    const sonoJefe = musicas.length === 1 && musicas[0] === "sonido/musica_jefe.mp3";
+    U.musicaDeEscena({ getName: () => "Tienda" });
+    check(sonoJefe && paro === 1 && U._musica === null, "música: la del jefe suena en la mazmorra (una vez) y se corta en una pantalla sin música");
+    gdjs.abeja.SONIDOS = { musica_jefe: "sonido/musica_jefe.mp3", musica_pelea: "sonido/musica_pelea.mp3" }; musicas.length = 0;
+    U.musicaDeEscena({ getName: () => "Tienda" });
+    check(musicas[0] === "sonido/musica_pelea.mp3", "música: una pantalla sin su música usa la base");
+    gdjs.evtTools.sound.stopMusicOnChannel = parar; gdjs.abeja.SONIDOS = SM;
+  }
   // cargador de dibujos de mentira: anota qué está cargado
   const cargados = new Set(), U = gdjs.abeja.ui;
   const im = { loadResource: (n) => { cargados.add(n); return Promise.resolve(); }, unloadResource: (r) => cargados.delete(r.name), getPIXITexture: (n) => ({ n }) };
@@ -835,6 +932,7 @@ console.log("Solo la skin en uso queda cargada:");
     check(!b1.m03 && b2.m03 && b2.j03 && de("m04") === 16 && de("j04") === 16 && cargados.size === 32, "bichos: se cargan los de la zona (16 cuadros cada uno) y al cambiar de zona se sueltan los anteriores");
     delete gdjs.abeja.cargaBichos;
   }
+  if (process.env.BLANCOS) console.log("BLANCOS " + [...(global.__blancos || [])].join(","));
   console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
   process.exit(fallas ? 1 : 0);
 })();

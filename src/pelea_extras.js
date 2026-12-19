@@ -36,7 +36,7 @@ gdjs.abeja.peleaExtras = {
   COMP: [[250, -4], [262, -150], [6, -150], [46, -268], [190, -280]],
 
   // Golpe básico de la abeja: solo su daño por segundo (los compañeros y habilidades pegan aparte), con críticos
-  golpeAbeja: function (seg) { const j = gdjs.abeja.estado.juego; return j.jefeInfGolpe(seg, j.stats.dps); },
+  golpeAbeja: function (seg, rs) { const j = gdjs.abeja.estado.juego; if (rs) gdjs.abeja.ui.sonido(rs, "disparo"); return j.jefeInfGolpe(seg, j.stats.dps); },
 
   // esconde todo (cada pantalla lo llama al principio del frame; paso() vuelve a mostrar lo que va)
   ocultar: function (rs) {
@@ -47,7 +47,7 @@ gdjs.abeja.peleaExtras = {
     const A = gdjs.abeja, U = A.ui, j = A.estado.juego, g = j.guardado, B = A.BALANCE, s = j.stats, PX = A.peleaExtras;
     const X = E.extras = E.extras || { hab: [], comp: [], saltos: [], poder: 0, fx: [], t: 0 };
     const dt = o.dt || 0, energia = s.energia || 1, mult = 1 + (s.danoJefe || 0);
-    const habs = g.equipados.habilidades, comps = g.equipados.companeros, nHab = j.lugares("habilidades"), abiertos = j.lugaresAbiertos("companeros");
+    const habs = g.equipados.habilidades, comps = g.equipados.companeros, nHab = j.lugaresAbiertos("habilidades"), abiertos = j.lugaresAbiertos("companeros");
     const fila = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: o.filaY, x2: cx + 40, y2: o.filaY + 80, cx: cx }; };
     const azar = Math.random, crit = function () { return azar() < Math.min(1, s.criticoHab || 0); };
     const res = { toco: false };
@@ -77,11 +77,13 @@ gdjs.abeja.peleaExtras = {
       X.hab[i] -= B.habilidades[k].enfriamiento; X.lanzadas = (X.lanzadas || 0) + 1;
       const c = crit(), dano = j.danoHabilidad(k) * (c ? 1 + (s.danoCriticoHab || 0) : 1) * mult;
       efecto(h[0], h[1], h[2], h[3], dano, "habilidad", c);
+      U.sonidoHabilidad(rs, k, { tiro: "disparo", cae: "lluvia", piso: "piso" }[h[0]] || "onda");
     };
     const lanzarPoder = function () {
       X.poder = Math.max(0, X.poder - pod.espera);
       const c = crit(), dano = pod.golpes * pod.dano * s.atk * (s.danoHab || 1) * (c ? 1 + (s.danoCriticoHab || 0) : 1) * mult;
       efecto("tiro", PX.PODER[g.clase] || "aguijon", Math.min(6, pod.golpes), 1.2, dano, "poder", c);
+      U.sonido(rs, "poder");
     };
 
     // ---------- toques: AUTO, poder y habilidades (a mano con AUTO apagado) ----------
