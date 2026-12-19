@@ -1143,7 +1143,7 @@ an.frenteAntes = frente;
     if (spr.setZOrder) spr.setZOrder(desliza > 0.5 ? fA[2] : fB[2]); // la fila de adelante tapa a la de atrás
     const gk = (estado.tiempo || 0) - ((an.golpeCola && an.golpeCola[k] !== undefined) ? an.golpeCola[k] : -9), golpeK = gk >= 0 && gk < MOV.golpeDur ? 1 - gk / MOV.golpeDur : 0; // le pegó un golpe de área
     const t = 140 * TAM_BICHO * tamK * tamF, cx = base + MOV.colaPaso * lugar - embiste + (k > 0 ? Math.sin(gk * 70) * MOV.sacudon * golpeK : 0);
-    if (k > 0) { an.xCola[k] = base + MOV.colaPaso * k; an.yCola[k] = dy; }
+    if (k > 0) { an.xCola[k] = base + MOV.colaPaso * k; an.yCola[k] = dy; an.cabezaCola = an.cabezaCola || []; an.cabezaCola[k] = PIE + dy - t - MOV.colaAlto * k - 22; } // su barra de vida (ahí salen sus números)
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (k + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
     const sobra = enCuadros ? (ladoCuadro(nombre) - 280) * t / 280 : 0; // el lienzo de los cuadros es más grande
     spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(PIE + dy - t - MOV.colaAlto * lugar - salto - sobra);
@@ -1846,7 +1846,7 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     if (clave === "abeja") return { x: 190, y: PIE - 182 * TAM_ABEJA - 20 };
     if (clave === "clon" && an.clonPies) return { x: an.clonPies[0], y: an.clonPies[1] - 180 };
     if (clave === "clon") return { x: 190, y: PIE - 182 * TAM_ABEJA - 20 };
-    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: PIE + ((an.yCola && an.yCola[atras]) || 0) - 200 * TAM_BICHO - MOV.colaAlto * atras }; // a la altura de su fila
+    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: (an.cabezaCola && an.cabezaCola[atras] !== undefined ? an.cabezaCola[atras] : PIE - 140 * TAM_BICHO) - 18 }; // sobre su barra, a la altura de su fila
     return { x: cabeza.x, y: cabeza.y - 14 };
   };
   const nuevo = function (clave, atras, texto, estilo, tipo) {
