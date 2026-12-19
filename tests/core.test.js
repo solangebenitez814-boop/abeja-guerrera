@@ -164,7 +164,7 @@ const pvClase = nuevo(9); pvClase.guardado.clase = 2; pvClase.guardado.nivel = 2
 check(pvClase.nombrePersonaje() === "Arquero" && pvClase.skinsAlternativas().indexOf("arquero_15") >= 0, "partida vieja con clase en nivel 20: sigue siendo Arquero");
 
 // AUTO de habilidades apagado: esperan un toque
-let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
+let h = nuevo(31); h.guardado.etapaMaxima = 100; h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
 h.guardado.autoHabilidades = false; h.calcularStats();
 for (let n = 0; n < 200; n++) h.avanzar(0.1);
 check(h.cargaHabilidad(0) === 1, "sin AUTO la habilidad queda cargada esperando");
@@ -172,10 +172,13 @@ const golpesAntes = h.golpes.length; h.golpes.length = 0;
 check(h.usarHabilidad(0) && h.cargaHabilidad(0) === 0 && h.golpes.some((x) => x.tipo === "habilidad"), "tocarla la usa y vuelve a cargar");
 check(!h.usarHabilidad(0), "no se puede usar de nuevo hasta que cargue");
 
+// Lugares de habilidad: se abren en Normal 1-5, 2-10, 3-10, 5-10 y 9-10 (Agustin 19-dic)
+{ const lh = nuevo(3); const abre = (e) => { lh.guardado.etapaMaxima = e; return lh.lugaresAbiertos("habilidades"); };
+  check(abre(0) === 0 && abre(5) === 1 && abre(19) === 1 && abre(20) === 2 && abre(30) === 3 && abre(50) === 4 && abre(90) === 5, "lugares de habilidad: 1-5, 2-10, 3-10, 5-10 y 9-10"); }
 // Habilidades con nombre (como Legend of Mushroom)
 const BH = B.habilidades;
 check(BH.length === 38 && BH[0].nombre === "Doble Aguijón" && BH[37].rareza === 7, "38 habilidades cargadas de la planilla");
-let hb = nuevo(21);
+let hb = nuevo(21); hb.guardado.etapaMaxima = 100; // los 5 lugares de habilidad abiertos
 check(hb.posesionTotal() === 0 && hb.habilidadesPorPoder().length === 0, "se empieza sin habilidades");
 const atk0 = hb.stats.atk;
 hb.sortear("habilidades", 15);
@@ -195,7 +198,7 @@ hb.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 10; });
 check(hb.subirTodas() > 0 && hb.habilidadesPorPoder().every((x) => !hb.puedeSubirHabilidad(x)), "Mejorar automático sube todo lo posible");
 hb.guardado.misHabilidades[hk].nivel = BH[hk].nivelMaximo; hb.guardado.misHabilidades[hk].copias = 1e6;
 check(!hb.subirHabilidad(hk) && BH[0].nivelMaximo === 300 && BH[37].nivelMaximo === 60, "no pasa de su nivel máximo (Normal 300 … Exótico 60)");
-const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] } });
+const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] }, etapaMaxima: 100 });
 check(hv.habilidadesPorPoder().length === 4 && hv.guardado.misHabilidades[0].copias === 1 && hv.equipados("habilidades").length === 4, "partida vieja: las copias por rareza pasan a habilidades con nombre");
 
 // Niveles de tienda
@@ -285,6 +288,21 @@ const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
 
+// ---- Vida de la abeja entre oleadas (Agustin 19-dic) ----
+{
+  const B3 = JSON.parse(JSON.stringify(B));
+  const jv = gdjs.abeja.crearJuego(B3, null, semilla(5)); jv.avanzar(0.1);
+  jv.stats.hp *= 6; jv.abejaHp = jv.stats.hp; // abeja con más vida para llegar al jefe
+  let entre = 0, malEntre = 0, jefe = 0, malJefe = 0;
+  for (let t = 0; t < 400 && jefe < 2; t += 0.1) {
+    const olaAntes = jv.oleada.ola, hpAntes = jv.abejaHp;
+    jv.avanzar(0.1);
+    if (jv.oleada.ola === olaAntes + 1 && olaAntes >= 1 && jv.oleada.ola <= 4 && hpAntes < jv.stats.hp * 0.99) { entre++; if (jv.abejaHp > hpAntes + jv.stats.hp * 0.05) malEntre++; }
+    if (jv.oleada.ola === 5 && olaAntes === 4) { jefe++; if (jv.abejaHp !== jv.stats.hp) malJefe++; }
+  }
+  check(entre > 0 && malEntre === 0, "entre oleadas de bichos la vida de la abeja no se llena (" + entre + " veces)");
+  check(jefe > 0 && malJefe === 0, "antes del jefe la vida de la abeja se llena (" + jefe + " veces)");
+}
 // ---- Ficha de atributos (como Legend of Mushroom) ----
 const conAtr = (cambios, monstruo) => {
   const B2 = JSON.parse(JSON.stringify(B));
@@ -297,7 +315,9 @@ check(B.atributos.every((a) => fa.stats[a.codigo] !== undefined), "la abeja tien
 const golpesEn = (jj, seg) => { for (let t = 0; t < seg; t += 0.1) jj.avanzar(0.1); return jj.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length; };
 check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "combo 100 %: cada ataque básico pega 2 veces");
 const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
-check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
+check(ev.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length > 0, "los bichos no esquivan aunque la planilla les ponga evasión (Agustin 19-dic: solo daño base)");
+{ const mc = conAtr({}, { critico: 1, combo: 1, contraataque: 1, aturdimiento: 1 }); mc.monstruoHp = 1e15; for (let t = 0; t < 6; t += 0.1) mc.avanzar(0.1);
+  check(mc.avisos.every((a) => !a.crit && !a.aturde && a.clase !== "combo" && a.clase !== "contra"), "los bichos no hacen crítico, combo, contraataque ni aturden (Agustin 19-dic)"); }
 const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
 sinEv.monstruoHp = conEv.monstruoHp = 1e15; // que la oleada no termine (al empezar otra la abeja se cura)
 for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }

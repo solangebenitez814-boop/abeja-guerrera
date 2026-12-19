@@ -186,8 +186,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.monstruoHp = j.oleada.hp;
     j.hpAtras = []; // vida de los que esperan atrás en la tanda (los golpea el daño en área)
     j.tiempoJefe = TIEMPO_JEFE;
-    j.abejaHp = j.stats.hp;
-    if (j._tramoVida) { j._tramoVida = 0; j.calcularStats(); j.abejaHp = j.stats.hp; }
+    // REGLA de Agustin (19-dic): la vida de la abeja NO se llena entre las oleadas de bichos de una etapa;
+    // se llena al empezar la etapa (oleada 1: etapa nueva, después de perder o al dar la vuelta juntando oro) y antes del jefe.
+    const llenar = g.ola === 1 || g.ola >= OLAS_POR_ETAPA || !(j.abejaHp > 0);
+    if (llenar && j._tramoVida) { j._tramoVida = 0; j.calcularStats(); }
+    j.abejaHp = llenar ? j.stats.hp : Math.min(j.stats.hp, j.abejaHp);
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
     j._escudoUsado = false;
@@ -345,8 +348,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
     // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
-    const habilidades = g.equipados.habilidades;
-    for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
+    const habilidades = g.equipados.habilidades, habAbiertas = j.lugaresAbiertos("habilidades");
+    for (let i = 0; i < Math.min(habilidades.length, habAbiertas) && j.monstruosRestantes > 0; i++) {
       if (habilidades[i] < 0) continue;
       const enfr = H[habilidades[i]].enfriamiento;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * enfr) / habilidades.length;
@@ -440,7 +443,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function ataqueBasicoAbeja() {
     const s = j.stats, M = MONSTRUO;
     const critico = azar() < Math.max(0, s.critico - M.ignorarCritico);
-    if (sale(M.evasion - s.ignorarEvasion)) { avisar({ quien: "bicho", esquiva: true }); return; } // el monstruo esquivó
+    // REGLA de Agustin (19-dic): los bichos y jefes NO tienen crítico, combo, contraataque, esquiva, aturdimiento ni derribo
     pegarAlMonstruo(s.atk * s.basico * (critico ? multCritico(s, M) : 1), "basico", critico ? "critico" : "abeja");
     if (sale(s.aturdimiento - M.ignorarAturdimiento)) { j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento); avisar({ quien: "bicho", aturde: true }); }
     if (sale(s.derribo - M.ignorarDerribo)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_DERRIBO);
@@ -452,17 +455,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     // Cactus: cada 3 ataques básicos, daño extra a distancia
     if (s.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; pegarAlMonstruo(s.atk * s.cadaTres, "basico", "companero"); }
-    // Contraataque del monstruo
-    if (j.monstruosRestantes > 0 && sale(M.contraataque - s.ignorarContraataque)) pegarALaAbeja(j.oleada.atk * M.coefContraataque, "contra");
   }
   function ataqueBasicoMonstruo() {
     const s = j.stats, M = MONSTRUO;
     if (sale(s.evasion - M.ignorarEvasion)) { avisar({ quien: "abeja", esquiva: true }); return; } // la abeja esquivó
-    const critico = sale(M.critico - s.ignorarCritico);
-    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico", critico);
-    if (sale(M.aturdimiento - s.ignorarAturdimiento)) { j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO); avisar({ quien: "abeja", aturde: true }); }
-    if (sale(M.derribo - s.ignorarDerribo)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_DERRIBO);
-    if (sale(M.combo - s.ignorarCombo)) pegarALaAbeja(j.oleada.atk * M.coefCombo, "combo");
+    pegarALaAbeja(j.oleada.atk * M.basico, "basico", false); // sin crítico, aturdimiento, derribo ni combo (Agustin 19-dic)
     // Contraataque de la abeja (Grillo: además recupera un % de la vida perdida)
     if (j.abejaHp > 0 && sale(s.contraataque - M.ignorarContraataque)) {
       const c2 = sale(s.critico - M.ignorarCritico);
@@ -594,7 +591,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   // Usar a mano (cuando AUTO está apagado). Devuelve true si se usó.
   j.usarHabilidad = function (i) {
-    if (g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
+    if (i >= j.lugaresAbiertos("habilidades") || g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
     usarHabilidad(i);
     if (j.monstruosRestantes <= 0) ganarOleada();
     return true;
@@ -669,11 +666,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
     }
     if (g.etapa > g.etapaMaxima) {
-      const antes = j.lugaresAbiertos("companeros");
+      const antes = j.lugaresAbiertos("companeros"), antesHab = j.lugaresAbiertos("habilidades");
       g.etapaMaxima = g.etapa;
       if (j.lugaresAbiertos("companeros") > antes) {
         anotar("¡Se abrió el lugar " + j.lugaresAbiertos("companeros") + " de compañero!");
         j.rellenarVacios("companeros");
+      }
+      if (j.lugaresAbiertos("habilidades") > antesHab) {
+        anotar("¡Se abrió el lugar " + j.lugaresAbiertos("habilidades") + " de habilidad!");
+        j.rellenarVacios("habilidades");
       }
     }
     anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + colmenas + " colmenas");
@@ -959,14 +960,22 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   j.lugares = function (tipo) { return tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas; };
   // Lugares que ya se pueden usar. Los de compañero se abren al vencer ciertas etapas (Parametros).
+  // Los de habilidad también (Agustin 19-dic: Normal 1-5, 2-10, 3-10, 5-10 y 9-10; filas lugarHabilidad1..5).
   j.lugaresAbiertos = function (tipo) {
-    if (tipo !== "companeros") return j.lugares(tipo);
+    const clave = tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad";
     let n = 0;
-    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
+    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P[clave + i] || 0)) n = i;
     return n;
   };
   // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.
-  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
+  j.etapaParaLugar = function (tipo, i) { return P[(tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad") + (i + 1)] || 0; };
+
+  // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas "Etapa vencida para abrir ..." de Parametros)
+  j.DESBLOQUEO = { Mazmorras: "desbloqueoMazmorras", Habilidades: "desbloqueoHabilidades", Companeros: "desbloqueoCompaneros",
+    Pueblo: "desbloqueoPueblo", Mina: "desbloqueoMina", Tecnologia: "desbloqueoTecnologia", JefeInfinito: "desbloqueoJefeInfinito" };
+  j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };
+  j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };
+  j.textoDesbloqueo = function (escena) { return "Se abre al superar " + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };
 
   // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {

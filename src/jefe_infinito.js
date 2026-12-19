@@ -119,7 +119,7 @@ else if (E.fase === "pelea") {
       E.tiro = null;
       const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
       E.dano += gp.dano; E.sacudida = 0.18;
-      E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });
+      E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });
       if (E.numeros.length > 14) E.numeros.shift();
     }
   }
@@ -365,8 +365,8 @@ if (!peleando) {
       activo: E.fase === "pelea", blanco: { x: 470, y: PISO - 220, piso: PISO }, abeja: { x: 50, piso: PISO },
       pegar: function (gp) {
         E.dano += gp.dano; E.sacudida = 0.18;
-        E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,
-          color: gp.tipo === "companero" ? "160;225;255" : "255;170;60" });
+        E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,
+          color: "255;255;255" });
         if (E.numeros.length > 14) E.numeros.shift();
       } });
   } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: 50, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
@@ -385,7 +385,7 @@ if (!peleando) {
   const nums = todos("TxtJIDano");
   (E.numeros || []).forEach(function (n, i) {
     const t = nums[i]; if (!t) return;
-    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;220;60" : n.color || "255;255;255");
+    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;58;48" : "255;255;255");
     U.centrarEn(t, n.texto, n.x, n.y - n.t * 70);
   });
   // VS al empezar

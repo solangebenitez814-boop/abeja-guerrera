@@ -16,8 +16,18 @@ global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { esce
 const sonaron = [], musicas = [];
 gdjs.evtTools.sound = { playSound: (rs, f) => sonaron.push(f), playMusicOnChannel: (rs, f) => musicas.push(f), stopMusicOnChannel: () => {} };
 
+// Textos blancos con las letras de Gemini (Bitmap Text): comandos como los de GDevelop; comun.js les suma los de un texto común
+gdjs.BitmapTextRuntimeObject = function () {};
+Object.assign(gdjs.BitmapTextRuntimeObject.prototype, {
+  setText(t) { this.texto = t; }, getText() { return this.texto; },
+  setTint(c) { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); this.color = c; }, getTint() { return this.color; },
+  setScale(v) { this.escala = v; }, getScale() { return this.escala; }, setOpacity(v) { this.opacidad = v; }, getOpacity() { return this.opacidad; },
+  setTextAlignment() {}, setWrapping() {}, setWrappingWidth() {},
+});
 function crearObjeto(def, inst) {
-  const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
+  const o = def.type === "BitmapText::BitmapTextObject" ? Object.create(gdjs.BitmapTextRuntimeObject.prototype) : {};
+  Object.assign(o, { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || (def.content && def.content.text) || "" });
+  if (def.content && def.content.scale) o.escala = def.content.scale;
   o.getX = () => o.x; o.getY = () => o.y; o.setX = (v) => { o.x = v; }; o.setY = (v) => { o.y = v; }; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
   o.getAABB = () => {
     const lineas = String(o.texto).split("\n");
@@ -25,7 +35,7 @@ function crearObjeto(def, inst) {
     return { min: [o.x, o.y], max: [o.x + w, o.y + h] };
   };
   const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
-  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
+  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; if (c === "255;255;255") (global.__blancos = global.__blancos || new Set()).add(def.name); }; }
   if (def.type === "Sprite") {
     o.anim = def.animations[0].name;
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
@@ -91,11 +101,13 @@ const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); 
 }
 console.log("Pantalla Juego:");
 frame();
+{ const td = actual.objetos.TxtOro[0]; check(td instanceof gdjs.BitmapTextRuntimeObject && typeof td.setCharacterSize === "function" && typeof td.setColor === "function", "los textos blancos usan las letras de Gemini (Bitmap Text con los comandos de texto)"); }
 check(txt("TxtEtapa") === "Normal 1-1" && oculto("TxtRelojJefe"), "arranca en Normal 1-1 (sin reloj): " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
-for (let i = 0; i < 600 && !actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)); i++) frame(); // entre oleadas la abeja camina y no hay números
-check(actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto)), "se ven números de daño");
+const hayNumeros = () => (actual.objetos.SprNum || []).some((t) => !t.oculto) || actual.objetos.TxtDano.some((t) => !t.oculto && /\d/.test(t.texto));
+for (let i = 0; i < 600 && !hayNumeros(); i++) frame(); // entre oleadas la abeja camina y no hay números
+check(hayNumeros(), "se ven números de daño (dibujos de Gemini)");
 check(/^\d+\/\d+$/.test(txt("TxtExp")) && txt("TxtAvatarNivel").startsWith("Lv "), "perfil con nivel y experiencia: " + txt("TxtAvatarNivel") + " " + txt("TxtExp"));
 const vis = (n) => (actual.objetos[n] || []).filter((o) => !o.oculto).length;
 const eq = (k) => actual.objetos.SprEquipo[k];
@@ -203,13 +215,17 @@ check(txt("BtnCompaneros") === "" && !actual.objetos.SprNavCompaneros[0].oculto,
 }
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
+check(actual.nombre === "Juego" && !oculto("TxtBloqueo") && txt("TxtBloqueo") === "Se abre al superar Normal 1-10" && actual.objetos.SprNavCandado.some((c) => !c.oculto),
+  "antes de Normal 1-10 Compañeros está cerrado (candado y cartel): " + txt("TxtBloqueo"));
+gdjs.abeja.estado.juego.guardado.etapaMaxima = 10; // se abre al superar Normal 1-10 (Agustin 19-dic)
+tocar("BtnCompaneros"); gdjs.abeja.estado.juego.guardado.etapaMaxima = 9; frame(); // adentro: vuelve a 9 para probar los lugares cerrados
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
 check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
-check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 5, "5 lugares cerrados que se abren con la etapa");
+check(actual.objetos.TxtLugarNombre.every((t) => t.oculto || t.texto === "+") && actual.objetos.TxtLugarNombre.every((t) => !t.texto.startsWith("Etapa")), "5 lugares cerrados con el + (como en Habilidad), sin cartel de etapa");
 check(actual.objetos.TxtHabCopias.filter((t) => !t.oculto).length >= 15, "grilla con los 61 compañeros (con scroll)");
 const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 enXY(222, 260); // un lugar cerrado (el 2°)
-check(txt("TxtMensaje").includes("etapa " + gdjs.abeja.BALANCE.parametros.lugarCompanero2), "tocar un lugar cerrado dice cuándo se abre: " + txt("TxtMensaje"));
+check(txt("TxtMensaje") === "Normal 2-10", "tocar un lugar cerrado dice en qué etapa se abre: " + txt("TxtMensaje"));
 enXY(84, 500); // primer compañero de la grilla (bloqueado)
 check(!oculto("TxtCDTitulo") && txt("TxtCDTitulo") === "Detalles del Compañero" && txt("TxtCDEfecto").startsWith("Efectos del despliegue") && oculto("TxtDetalle"), "se abre la ficha grande estilo LoM: " + txt("TxtCDNombre") + " · " + txt("TxtCDRaza") + " · " + txt("TxtCDRareza"));
 console.log("        " + actual.objetos.TxtCDStat.map((t) => t.texto).join(" | "));
@@ -269,7 +285,7 @@ tocar("BtnSortear15"); enXY(360, 600);
 check(!oculto("TxtResTitulo") && iconosRes().length === 15 && iconosRes().every((o) => /^h\d\d$/.test(o.anim)), "sortear habilidades: la misma ventana con íconos de habilidades");
 enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
-const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
+const nHab = Math.min(gdjs.abeja.estado.juego.lugaresAbiertos("habilidades"), gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
 check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
 {
   const compPelea = () => (actual.objetos.SprCompPelea || []).filter((o) => !o.oculto);
@@ -361,6 +377,7 @@ check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].ocult
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
 const jh = gdjs.abeja.estado.juego;
+const etapaAntesHab = jh.guardado.etapaMaxima; jh.guardado.etapaMaxima = Math.max(etapaAntesHab, 90); // los 5 lugares de habilidad abiertos (se abren hasta Normal 9-10)
 while (jh.habilidadesPorPoder().length < 7) { jh.guardado.tickets.habilidades += 15; jh.sortear("habilidades", 15); } // al menos 7 distintas
 tocar("BtnHabilidades"); frame();
 check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");
@@ -726,6 +743,10 @@ tocar("BtnReiniciar"); frame();
 { // Pueblo: ícono entre Clase y Tienda, lugares con su cartel y "Próximamente"
   console.log("Pueblo:");
   check(actual.nombre === "Juego", "arranca en la pelea");
+  const gp = gdjs.abeja.estado.juego.guardado, etapaAntesPueblo = gp.etapaMaxima;
+  gp.etapaMaxima = 34; tocarEn(480, 1246); frame();
+  check(actual.nombre === "Juego" && txt("TxtBloqueo") === "Se abre al superar Normal 4-5", "antes de Normal 4-5 el Pueblo está cerrado: " + txt("TxtBloqueo"));
+  gp.etapaMaxima = Math.max(etapaAntesPueblo, 40); // Pueblo, Mina y Tecnología en 4-5; Escarabajo Infinito en 4-10 (Agustin 19-dic)
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);
@@ -905,6 +926,7 @@ console.log("Solo la skin en uso queda cargada:");
     check(!b1.m03 && b2.m03 && b2.j03 && de("m04") === 16 && de("j04") === 16 && cargados.size === 32, "bichos: se cargan los de la zona (16 cuadros cada uno) y al cambiar de zona se sueltan los anteriores");
     delete gdjs.abeja.cargaBichos;
   }
+  if (process.env.BLANCOS) console.log("BLANCOS " + [...(global.__blancos || [])].join(","));
   console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
   process.exit(fallas ? 1 : 0);
 })();

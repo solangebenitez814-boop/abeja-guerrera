@@ -37,7 +37,7 @@ def read(name):
 
 # Textos que van encima del dibujo del fondo: con borde negro para que se lean
 CON_BORDE = {"TxtZona", "TxtMapaTitulo", "TxtMision", "TxtMisionProgreso", "TxtMisionPremio", "TxtColmenaNivel", "TxtNombre", "TxtPoder", "TxtAvatarNivel", "TxtExp", "TxtOro", "TxtDiamantes", "TxtTickets", "TxtEtapa", "TxtRelojJefe", "TxtVs", "TxtDesafiar",
-             "TxtAbeja", "TxtMonstruo", "TxtDano", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
+             "TxtAbeja", "TxtMonstruo", "TxtDano", "TxtDanoLetra", "BtnColmena", "TxtEspacio", "TxtHabilidad", "TxtPoderCarga", "BtnAuto",
              # pantalla Habilidades
              "TxtTitulo", "TxtPlan", "TxtLugarNombre", "TxtLugarNivel", "TxtPosesionTitulo", "TxtPosesion", "TxtHabNombre",
              "TxtHabNivel", "TxtHabCopias", "TxtMensaje", "BtnEquiparAuto", "BtnMejorarAuto",
@@ -60,6 +60,25 @@ CON_BORDE |= {"TxtPXCarga"}  # segundos de espera de habilidades y poder en las 
 CON_BORDE |= {"TxtResTitulo", "TxtResBoton", "TxtResPrecio", "TxtResNuevo"}  # ventana "Enhorabuena por conseguir"
 N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están todos, se usan)
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
+
+
+FUENTE_BLANCA = "arte/fuente/fuente_blanca"  # letras blancas de Gemini (tools/arte/fuente_bitmap.py), pedido de Agustin 19-dic
+HAY_FUENTE = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gdevelop", FUENTE_BLANCA + ".fnt"))
+# textos que el juego pone blancos aunque arranquen de otro color (los encuentra BLANCOS=1 node tests/pantalla.test.js)
+BLANCOS_AL_JUGAR = {"BtnAuto", "BtnDescartar", "BtnEquipar", "TxtJIPremiosAhora", "TxtJIDanoTotal", "TxtEvtEstado"}
+ESCALA_LETRA = 0.71 / 52  # la mayúscula del dibujo mide 52 px; con esto mide 0,71 del tamaño de letra (igual que comun.js)
+
+
+def bitmap_text_object(name, text, size, color, align):
+    return {
+        "assetStoreId": "", "name": name, "type": "BitmapText::BitmapTextObject",
+        "variables": [], "effects": [], "behaviors": [],
+        "content": {
+            "text": text, "opacity": 255, "scale": round(size * ESCALA_LETRA, 4), "fontSize": 64, "tint": color,
+            "bitmapFontResourceName": FUENTE_BLANCA + ".fnt", "textureAtlasResourceName": FUENTE_BLANCA + ".png",
+            "align": align, "verticalTextAlignment": "top",
+        },
+    }
 
 
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
@@ -326,6 +345,8 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
+    sprites = list(sprites) + [("SprNavCandado", [("candado", "candado.png")], -500, -500, 6, 3)]  # candado de las pantallas cerradas (barra de abajo)
+    texts = list(texts) + [("TxtBloqueo", "", 24, "255;255;255", True, "center", [(-500, -500)])]  # "Se abre al superar Normal 2-8"
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -336,9 +357,12 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
             for k, zk in enumerate(zs):
                 instances.append(instance(spr_name, x + k, y, zk))
     for obj_name, text, size, color, bold, align, positions in texts:
-        objects.append(text_object(obj_name, text, size, color, bold, align))
+        if HAY_FUENTE and (color == W or obj_name in BLANCOS_AL_JUGAR):  # todo texto blanco va con las letras de Gemini
+            objects.append(bitmap_text_object(obj_name, text, size, color, align))
+        else:
+            objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
-            instances.append(instance(obj_name, x, y, 60 if obj_name in overlay else 10))
+            instances.append(instance(obj_name, x, y, 70 if obj_name == "TxtBloqueo" else 60 if obj_name in overlay else 10))
 
     def guarded(file, check):
         return js_event([f"if (!gdjs.abeja || !{check}) {{"] + ["  " + l if l else l for l in read(file)] + ["}"])
@@ -404,6 +428,7 @@ def main():
         ("TxtAbeja", "100 / 100", 18, W, True, "left", [(110, 240)]),
         ("TxtMonstruo", "Monstruos 5", 18, W, True, "left", [(450, 240)]),
         ("TxtDano", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(20)]),
+        ("TxtDanoLetra", "", 26, W, True, "left", [(-200, -200 - 40 * i) for i in range(40)]),  # comas y letras (K, M...) junto a los números dibujados
         # Fila de habilidades
         ("BtnAuto", "AUTO\nON", 20, "0;0;0", True, "center", [(30, 656)]),
         ("TxtHabilidad", "vacío", 14, W, True, "left", [(226 + 102 * i, 637) for i in range(5)]),
@@ -508,6 +533,9 @@ def main():
                  ("SprMonedaOro", [("oro", "moneda_oro.png")], 14, 124, 5),
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
+                 ("SprPalabra", [(n, f"palabra_{n}.png") for n in ("critico", "combo", "contraataque", "esquiva", "aturdido")], -500, -500, 10, 8),  # palabras de la pelea (dibujo de Gemini, Agustin 19-dic)
+                 ("SprCartel", [(c, f"letra_{c}.png") for c in "abcdefghijklmnopqrstuvwxyz"] + [("guion", "letra_guion.png")] + [(f"d{d}", f"num_blanco_{d}.png") for d in range(10)], -500, -500, 10, 20),  # cartel "NORMAL 1-1" con letras de Gemini
+                 ("SprNum", [(f"b{d}", f"num_blanco_{d}.png") for d in range(10)] + [(f"r{d}", f"num_critico_{d}.png") for d in range(10)], -500, -500, 10, 100),  # números de daño (Gemini): blanco normal, rojo crítico
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 21) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))] + [("v364", "animacion/cuadro_vacio_364.png"), ("v520", "animacion/cuadro_vacio_520.png")], 470, 350),  # cuadros: ver tabla_bichos()
                  # indicador de oleada y botón Desafiar (arte del hilo de arte)
                  ("SprOlaBarra", [("vacia", "oleada_barra_vacia.png")], -500, -500, 7),
@@ -1128,7 +1156,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": image_resources() + audio_resources(), "resourceFolders": []},
+        "resources": {"resources": image_resources() + audio_resources() + ([{"file": FUENTE_BLANCA + ".fnt", "kind": "bitmapFont", "metadata": "", "name": FUENTE_BLANCA + ".fnt", "userAdded": True}] if HAY_FUENTE else []), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],

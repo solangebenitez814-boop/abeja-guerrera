@@ -65,6 +65,18 @@ gdjs.abeja.BALANCE = {
     lugarCompanero3: 30,
     lugarCompanero4: 50,
     lugarCompanero5: 90,
+    lugarHabilidad1: 5,  // Dato de Agustin: Normal 1-5
+    lugarHabilidad2: 20,
+    lugarHabilidad3: 30,
+    lugarHabilidad4: 50,
+    lugarHabilidad5: 90,
+    desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8
+    desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5
+    desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10
+    desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5
+    desbloqueoMina: 35,
+    desbloqueoTecnologia: 35,
+    desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10
     constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)
     nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad
     nivelDespertar: 250,  // Supuesto

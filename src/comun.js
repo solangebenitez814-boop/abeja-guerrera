@@ -3,6 +3,20 @@
 // los toques, los textos y los dibujos. La pelea sigue en todas las pantallas.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
+// Letras blancas de Gemini (pedido de Agustin, 19-dic): los textos blancos son "Bitmap Text" (fuente arte/fuente/fuente_blanca,
+// armada con tools/arte/fuente_bitmap.py). Les damos los mismos comandos que a los textos comunes para que el código no cambie.
+(function () {
+  const P = gdjs.BitmapTextRuntimeObject && gdjs.BitmapTextRuntimeObject.prototype;
+  if (!P || P.__abeja) return;
+  P.__abeja = true;
+  const K = 0.71 / 52; // la mayúscula del dibujo mide 52 px: con esta escala mide 0,71 del tamaño de letra (como la letra común)
+  P.setColor = function (c) { this.setTint(c); };
+  P.setCharacterSize = function (v) { this.__tamLetra = v; this.setScale(v * K); };
+  P.getCharacterSize = function () { return this.__tamLetra || Math.round(this.getScale() / K); };
+  P.setString = function (t) { this.setText(t); };
+  P.getString = function () { return this.getText(); };
+  ["setOutlineColor", "setOutlineOpacity", "setOutlineThickness", "setOutlineEnabled", "setItalic", "setBold", "setShadow", "setShadowColor"].forEach(function (n) { if (!P[n]) P[n] = function () {}; });
+})();
 gdjs.abeja.ui = {
   CLAVE_GUARDADO: "abeja_guerrera_partida",
   VELOCIDADES: [1, 2, 5],
@@ -80,8 +94,37 @@ gdjs.abeja.ui = {
     U.musicaDeEscena(runtimeScene);
     estado.timerGuardar += dt;
     if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }
+    U.candadosNav(runtimeScene, dt);
+  },
+  // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------
+  // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito "Se abre al superar Normal 2-8" al tocar.
+  avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },
+  candadosNav: function (rs, dt) {
+    const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();
+    const candados = rs.getObjects("SprNavCandado") || [];
+    const navs = [["Companeros", "SprNavCompaneros", 120], ["Mazmorras", "SprNavMazmorras", 240], ["Pueblo", "SprNavPueblo", 480]];
+    let k = 0;
+    navs.forEach(function (n) {
+      const nav = U.obj(rs, n[1]);
+      if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;
+      const c = candados[k++];
+      U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);
+    });
+    for (; k < candados.length; k++) U.mostrar(candados[k], false);
+    const t = U.obj(rs, "TxtBloqueo"), a = e.avisoBloqueo;
+    if (a && a.t > 0) a.t -= dt;
+    const ver = !!a && a.t > 0;
+    U.mostrar(t, ver);
+    if (ver && t) {
+      U.centrarEn(t, a.texto, 360, 1150);
+      if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));
+      const p = U.obj(rs, "DibujoArriba"), b = t.getAABB();
+      U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, "30;18;10", Math.round(200 * Math.min(1, a.t / 0.4)));
+    }
   },
   irA: function (runtimeScene, escena) {
+    const U = gdjs.abeja.ui, j = U.estado().juego;
+    if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)
     gdjs.abeja.ui.guardar();
     gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);
   },

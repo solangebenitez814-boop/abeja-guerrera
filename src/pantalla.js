@@ -296,6 +296,7 @@ if (j.necesitaElegirClase()) {
     for (let i = 0; i < j.lugares("habilidades"); i++) {
       const h = HAB(i);
       if (dentro(h.x1, h.y1, h.x2, h.y2)) {
+        if (i >= j.lugaresAbiertos("habilidades")) { j.registro.push("Este lugar se abre en " + j.nombreEtapa(j.datosOla(j.etapaParaLugar("habilidades", i), 1))); break; } // cerrado: dice en qué etapa se abre
         if (g.equipados.habilidades[i] < 0) { estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); } // "+": a equipar
         j.usarHabilidad(i); break;
       }
@@ -365,12 +366,16 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
   const barras = todos("SprBarraMoneda");
   const iconos = [obj("SprMonedaOro"), obj("SprDiamante"), obj("SprTicketPerfil")];
   const textos = [[obj("TxtOro"), f(g.oro)], [obj("TxtDiamantes"), f(g.diamantes)], [obj("TxtTickets"), f(g.tickets.companeros + g.tickets.habilidades)]];
-  [50, 290, 530].forEach(function (x, i) {
+  [50, 307, 567].forEach(function (x, i) { // más separados, como la imagen de Agustin (19-dic)
     const y = 130, b = barras[i];
     if (b) { b.setScale(0.42); b.setX(x); b.setY(y); } else R(x, y, x + 124, y + 39, "0;0;0", 120);
     const ic = iconos[i];
-    // el ícono tapa casi todo el "+" (queda asomando abajo a la derecha, como en la captura)
-    if (ic) { ic.setScale(i === 0 ? 0.27 : i === 1 ? 0.26 : 0.22); ic.setX(x - (i === 2 ? 24 : 20)); ic.setY(y - (i === 2 ? 5 : 8)); }
+    // el ícono va a la izquierda del "+", sin taparlo (imagen de Agustin 19-dic)
+    // tamaño medido en la imagen de Agustin (19-dic): el ícono termina donde empieza el "+" y queda centrado con la barra
+    if (ic) {
+      const esc = [0.198, 0.227, 0.185][i], tam = [[172, 174], [183, 159], [224, 224]][i];
+      ic.setScale(esc); ic.setX(Math.round(x + 12 - tam[0] * esc)); ic.setY(Math.round(y + 19.5 - tam[1] * esc / 2));
+    }
     else if (i === 2) { R(x - 26, y - 2, x + 16, y + 26, "120;60;20"); R(x - 23, y + 1, x + 13, y + 23, "255;200;60"); } // ticket provisorio
     else R(x - 26, y - 4, x + 16, y + 30, i === 0 ? "255;196;0" : "255;120;190");
     const t = textos[i][0];
@@ -382,6 +387,35 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
 U.texto(obj("TxtEtapa"), o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa); // cartel "Normal 1-1" (pedido de Macarena)
 U.ponerColor(obj("TxtEtapa"), "255;255;255");
 U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
+// Con las letras y números de Gemini (Agustin 19-dic): todo en mayúsculas, sin tildes
+{
+  const piezas = runtimeScene.getObjects("SprCartel") || [];
+  if (piezas.length) {
+    U.mostrar(obj("TxtEtapa"), false);
+    const ANCHO_L = {"a": 53, "b": 48, "c": 50, "d": 51, "e": 46, "f": 45, "g": 53, "h": 51, "i": 29, "j": 46, "k": 50, "l": 44, "m": 62, "n": 52, "o": 54, "p": 48, "q": 55, "r": 48, "s": 47, "t": 50, "u": 50, "v": 53, "w": 68, "x": 50, "y": 51, "z": 48, "-": 36}, ANCHO_D = [49, 36, 46, 46, 50, 46, 46, 46, 47, 47];
+    const texto = (o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const CARTEL_ALTO = 17; // alto de las letras del cartel (px)
+    const esc = CARTEL_ALTO / 52, escD = esc * 52 / 61, junta = 5, espacio = 16; // las letras miden 52 de alto en el dibujo de 64; los números 61
+    const lista = []; let ancho = 0;
+    texto.split("").forEach(function (ch) {
+      if (ch === " ") { ancho += espacio * esc; lista.push(null); return; }
+      if (/[0-9]/.test(ch)) { lista.push(["d" + ch, ANCHO_D[+ch] * escD, escD]); ancho += (ANCHO_D[+ch] - junta) * escD; return; }
+      if (ANCHO_L[ch] !== undefined) { const an = ch === "-" ? "guion" : ch; lista.push([an, ANCHO_L[ch] * esc, esc]); ancho += (ANCHO_L[ch] - junta) * esc; }
+    });
+    let x = 360 - ancho / 2, k = 0;
+    const cy = 187; // 4 px más arriba que al principio (Agustin 19-dic)
+    lista.forEach(function (pz) {
+      if (!pz) { x += espacio * esc; return; }
+      const sp = piezas[k++]; if (!sp) return;
+      if (sp.__anim !== pz[0]) { sp.__anim = pz[0]; sp.setAnimationName(pz[0]); }
+      sp.setScale(pz[2]); U.mostrar(sp, true);
+      const arriba = pz[0][0] === "d" && pz[0].length === 2 ? cy - 31.5 * pz[2] : cy - 30 * esc; // centro del dibujo a la altura del cartel
+      sp.setX(Math.round(x)); sp.setY(Math.round(arriba));
+      x += pz[1] - junta * pz[2];
+    });
+    for (; k < piezas.length; k++) U.mostrar(piezas[k], false);
+  }
+}
 // Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.
 // Con los dibujos del hilo de arte (oleada_*.png); si faltan, se dibuja con círculos.
 {
@@ -579,23 +613,26 @@ an.saltos = an.saltos.map(function (v) { return v + dt; });
 const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otro impulso
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
 // Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número
+const completo = function (n) { return String(Math.max(0, Math.round(n))); }; // daño con todos los números: 2000, no 2K (Agustin 19-dic)
+const ANCHO_NUM = { b: [49, 36, 46, 46, 50, 46, 46, 46, 47, 47], r: [49, 35, 46, 46, 50, 45, 47, 46, 46, 47] }; // ancho de num_blanco_N / num_critico_N.png
 const NUM = {
-  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
+  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, altoNumero: 1.0, pegaNumero: 6, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
   repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste
-  estilos: { // color de letra, color del borde, tamaño; palabra = texto (Combo, Esquiva…), cursiva = de habilidad
+  estilos: { // solo 2 colores (Agustin 19-dic): blanco clásico para el daño normal y rojo para los críticos. Tamaño y cursiva siguen
     abeja: { color: "255;255;255", borde: "50;28;18", tam: 26 },
     critico: { color: "255;58;48", borde: "255;242;225", tam: 36 },
-    companero: { color: "150;230;255", borde: "20;40;70", tam: 22 },
-    habilidad: { color: "255;214;70", borde: "70;40;10", tam: 24, cursiva: true },
-    poder: { color: "255;150;30", borde: "70;30;5", tam: 28, cursiva: true },
+    companero: { color: "255;255;255", borde: "50;28;18", tam: 22 },
+    habilidad: { color: "255;255;255", borde: "50;28;18", tam: 24, cursiva: true },
+    poder: { color: "255;255;255", borde: "50;28;18", tam: 28, cursiva: true },
     criticoHab: { color: "255;58;48", borde: "255;242;225", tam: 32, cursiva: true },
-    clon: { color: "170;225;255", borde: "20;40;70", tam: 22 },
-    recibido: { color: "255;90;80", borde: "60;8;8", tam: 24 },
-    recibidoCritico: { color: "255;40;40", borde: "255;242;225", tam: 32 },
+    clon: { color: "255;255;255", borde: "50;28;18", tam: 22 },
+    recibido: { color: "255;255;255", borde: "50;28;18", tam: 24 },
+    recibidoCritico: { color: "255;58;48", borde: "255;242;225", tam: 32 },
     palabra: { color: "222;156;92", borde: "255;246;228", tam: 24, palabra: true },
+    palabraCritico: { color: "255;70;40", borde: "255;246;228", tam: 24, palabra: true },
     esquiva: { color: "110;200;255", borde: "255;255;255", tam: 24, palabra: true },
     aturdido: { color: "255;225;70", borde: "70;45;5", tam: 22, palabra: true },
-    cura: { color: "110;235;90", borde: "20;60;10", tam: 24 },
+    cura: { color: "255;255;255", borde: "50;28;18", tam: 24 },
   },
 };
 const llegadas = []; // golpes que llegan al monstruo en este cuadro
@@ -731,6 +768,7 @@ j.lanzamientos.splice(0).slice(-6).forEach(function (l) { an.hab.push(nuevaHab(l
 if (an.hab.length > 6) an.hab.splice(0, an.hab.length - 6).forEach(function (h) { h.golpes.forEach(pegar); });
 const habDe = function (id) { for (let i = 0; i < an.hab.length; i++) if (an.hab[i].id === id) return an.hab[i]; return null; };
 j.golpes.splice(0).forEach(function (gp) {
+  gp._frente = j.frente(); // a qué bicho de la tanda le pega (para bajar su barra recién cuando llega el golpe)
   const lleno = an.balas.length >= MOV.balasMax;
   if (gp.tipo === "companero" && gp.lugar >= 0) {
     an.saltos[gp.lugar] = 0;
@@ -1075,6 +1113,15 @@ const redondo = function (x1, y1, x2, y2, r, color, op) {
   if (pintorArriba.drawRoundedRectangle) { pintorArriba.setFillColor(color); pintorArriba.setFillOpacity(op === undefined ? 255 : op); pintorArriba.drawRoundedRectangle(x1, y1, x2, y2, r); }
   else U.rect(pintorArriba, x1, y1, x2, y2, color, op);
 };
+// Daño que ya hizo la lógica pero todavía no llegó en pantalla (tiro volando, habilidad en camino): la barra del bicho
+// de adelante baja recién cuando llega el golpe (Agustin 19-dic: antes bajaba antes de que el tiro lo toque)
+const danoEnCamino = function () {
+  let d = 0;
+  const suma = function (gp) { if (gp && !gp.atras && !gp.mata && gp._frente === j.frente()) d += gp.dano || 0; };
+  an.balas.forEach(function (b) { if (!b.llego) suma(b.gp); });
+  (an.hab || []).forEach(function (h) { h.golpes.forEach(suma); });
+  return d;
+};
 const barraVida = function (clave, cx, y, ancho, alto, frac, color, claro, op) {
   frac = Math.max(0, Math.min(1, frac || 0));
   an.barras = an.barras || {};
@@ -1167,7 +1214,7 @@ an.frenteAntes = frente;
     spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(PIE + dy - t - MOV.colaAlto * lugar - salto - sobra);
     if (spr.setOpacity) spr.setOpacity(k > 0 && golpeK > 0.5 ? MOV.parpadeo : k === 0 ? 255 : 230);
     // su barra de vida (llena hasta que le pegue algo en área)
-    const vida = k === 0 ? j.monstruoHp / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
+    const vida = k === 0 ? Math.min(o.hp, j.monstruoHp + danoEnCamino()) / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
     barraVida(k === 0 ? "frente" + frente : "cola" + (k - 1) + "-" + frente, cx, PIE + dy - t - MOV.colaAlto * lugar - 22, k === 0 ? 96 : 78, k === 0 ? 13 : 12, vida, BARRA.rojo, BARRA.rojoClaro);
   });
 }
@@ -1220,7 +1267,7 @@ if (enPelea || muriendo) {
   if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
     const xm = cx + MOV.colaPaso * pasito;
     an.cabezaBicho = { x: xm, y: PIE + filaF[0] - t - 24 }; // ahí salen sus números de daño
-    barraVida("frente" + frente, xm, PIE + filaF[0] - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
+    barraVida("frente" + frente, xm, PIE + filaF[0] - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, Math.min(o.hp, j.monstruoHp + danoEnCamino()) / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
 // Proyectil del ataque básico (pedido de Macarena 15-dic): una versión chiquita del arma. Abeja y Abeja Aventurera tiran
@@ -1877,13 +1924,16 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     const b = col(clave, atras);
     estado.numeros.push({ col: c, texto: texto, est: estilo, tipo: tipo || "", edad: 0, x: b.x + (Math.random() - 0.5) * N.mezcla, base: b.y, y: b.y });
   };
-  const palabraDe = { combo: "Combo", contra: "Contraataque" };
+  const palabraDe = { combo: "COMBO", contra: "CONTRAATAQUE" }; // todas en mayúsculas (Agustin 19-dic)
+  // El número de daño sale arriba del que RECIBE (Agustin 19-dic) y las palabras "Crítico", "Combo" y "Contraataque",
+  // arriba del que pega (la abeja o el clon).
   llegadas.forEach(function (gp) {
-    const hab = gp.tipo === "habilidad" || gp.tipo === "poder";
+    const hab = gp.tipo === "habilidad" || gp.tipo === "poder", quien = gp.tipo === "clon" ? "clon" : "abeja";
     let est = N.estilos[gp.tipo] || N.estilos.abeja;
     if (gp.crit) est = hab ? N.estilos.criticoHab : N.estilos.critico;
-    nuevo("bicho", gp.atras || 0, f(gp.dano), est, gp.tipo);
-    if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo("abeja", 0, palabraDe[gp.clase], N.estilos.palabra);
+    nuevo("bicho", gp.atras || 0, completo(gp.dano), est, gp.tipo);
+    if (gp.crit || gp.tipo === "critico") nuevo(quien, 0, "CRÍTICO", N.estilos.palabraCritico);
+    if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo(quien, 0, palabraDe[gp.clase], N.estilos.palabra);
   });
   // lo que le pasa a la abeja y a los bichos (core: j.avisos); el daño sale cuando el bicho la embiste
   an.avisos = an.avisos || [];
@@ -1893,11 +1943,13 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     if (a.espera > 0) return true;
     if (!enPelea && !muriendo) return false;
     const quien = a.quien === "bicho" ? "bicho" : a.quien;
-    if (a.esquiva) nuevo(quien, 0, "Esquiva", N.estilos.esquiva);
-    else if (a.aturde) nuevo(quien, 0, "Aturdido", N.estilos.aturdido);
-    else if (a.cura !== undefined) nuevo(quien, 0, "+" + f(a.cura), N.estilos.cura);
+    if (a.esquiva) nuevo(quien, 0, "ESQUIVA", N.estilos.esquiva);
+    else if (a.aturde) nuevo(quien, 0, "ATURDIDO", N.estilos.aturdido);
+    else if (a.cura !== undefined) nuevo(quien, 0, "+" + completo(a.cura), N.estilos.cura);
     else {
-      nuevo(quien, 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      // el daño que hace el bicho sale arriba de la abeja (la que recibe); sus palabras, arriba del bicho
+      nuevo(quien, 0, completo(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      if (a.crit) nuevo("bicho", 0, "CRÍTICO", N.estilos.palabraCritico);
       if (palabraDe[a.clase]) nuevo("bicho", 0, palabraDe[a.clase], N.estilos.palabra);
     }
     return false;
@@ -1921,11 +1973,65 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
   });
   visibles.sort(function (a, b) { return b.edad - a.edad; }); // los más nuevos se dibujan arriba de los viejos
   const textos = U.todos(runtimeScene, "TxtDano");
+  // Palabras (CRÍTICO, COMBO...): con dibujo si está; si no, con texto
+  const palabras = runtimeScene.getObjects("SprPalabra") || [];
+  const animPalabra = { "CRÍTICO": "critico", "COMBO": "combo", "CONTRAATAQUE": "contraataque", "ESQUIVA": "esquiva", "ATURDIDO": "aturdido" };
+  let usadas = 0;
+  // Números: dibujos de dígitos (blanco y rojo); las comas y letras (K, M...) van con texto chico al lado
+  const sprNum = runtimeScene.getObjects("SprNum") || [], letras = U.todos(runtimeScene, "TxtDanoLetra");
+  let usadosNum = 0, usadasLetra = 0;
   textos.forEach(function (t, i) {
     const n = visibles[i];
     U.mostrar(t, !!n && (enPelea || muriendo));
     if (!n) return;
     const e = n.est;
+    const anim = animPalabra[n.texto];
+    if (anim && usadas < palabras.length) {
+      const sp = palabras[usadas++];
+      U.mostrar(t, false);
+      U.mostrar(sp, enPelea || muriendo);
+      if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }
+      const popP = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur), esc = e.tam * popP * N.altoPalabra / 64;
+      sp.setScale(esc);
+      const finP = N.dur * N.desvanece;
+      if (sp.setOpacity) sp.setOpacity(n.edad > finP ? 255 * Math.max(0, 1 - (n.edad - finP) / (N.dur - finP)) : 255);
+      const w = sp.getWidth ? sp.getWidth() : 200 * esc, h = sp.getHeight ? sp.getHeight() : 64 * esc;
+      sp.setX(Math.round(n.x - w / 2)); sp.setY(Math.round(n.y - h / 2));
+      return;
+    }
+    if (sprNum.length && /[0-9]/.test(n.texto) && !e.palabra) { // número con los dibujos de Gemini (Agustin 19-dic)
+      U.mostrar(t, false);
+      const rojo = e.color === N.estilos.critico.color, popN = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur);
+      const esc = e.tam * popN * N.altoNumero / 64, finN = N.dur * N.desvanece;
+      const op = n.edad > finN ? 255 * Math.max(0, 1 - (n.edad - finN) / (N.dur - finN)) : 255;
+      const piezas = []; let ancho = 0;
+      n.texto.split("").forEach(function (ch) {
+        if (ch >= "0" && ch <= "9") {
+          if (usadosNum >= sprNum.length) return;
+          const sp = sprNum[usadosNum++], anim = (rojo ? "r" : "b") + ch;
+          if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }
+          sp.setScale(esc); if (sp.setOpacity) sp.setOpacity(op); U.mostrar(sp, enPelea || muriendo);
+          const w = (rojo ? ANCHO_NUM.r : ANCHO_NUM.b)[+ch] * esc; // ancho del dibujo (64 de alto)
+          piezas.push([sp, w, true]); ancho += w - N.pegaNumero * esc;
+        } else {
+          if (usadasLetra >= letras.length) return;
+          const tl = letras[usadasLetra++], tam = Math.round(e.tam * popN * 0.95);
+          U.texto(tl, ch); U.ponerColor(tl, e.color);
+          if (tl.setOutlineColor && tl.__borde !== e.borde) { tl.__borde = e.borde; tl.setOutlineColor(e.borde); }
+          if (tl.setCharacterSize && tl.__tam !== tam) { tl.__tam = tam; tl.setCharacterSize(tam); }
+          if (tl.setOpacity) tl.setOpacity(op); U.mostrar(tl, enPelea || muriendo);
+          const w = tl.getWidth ? tl.getWidth() : tam * 0.55;
+          piezas.push([tl, w, false, tam]); ancho += w;
+        }
+      });
+      let x = n.x - ancho / 2;
+      const alto = 64 * esc;
+      piezas.forEach(function (pz) {
+        if (pz[2]) { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y - alto / 2)); x += pz[1] - N.pegaNumero * esc; }
+        else { pz[0].setX(Math.round(x)); pz[0].setY(Math.round(n.y + alto / 2 - pz[3] * 1.15)); x += pz[1]; }
+      });
+      return;
+    }
     U.texto(t, n.texto);
     U.ponerColor(t, e.color);
     if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }
@@ -1937,6 +2043,9 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     const w = t.getWidth ? t.getWidth() : n.texto.length * tam * 0.55;
     t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));
   });
+  for (let k = usadas; k < palabras.length; k++) U.mostrar(palabras[k], false);
+  for (let k = usadosNum; k < sprNum.length; k++) U.mostrar(sprNum[k], false);
+  for (let k = usadasLetra; k < letras.length; k++) U.mostrar(letras[k], false);
 }
 
 // =====================================================================
@@ -1967,7 +2076,7 @@ if (sprPoder) {
 {
   const c = FILA(1), carga = j.cargaPoder(), pod = j.poder(), tp = obj("TxtPoderCarga");
   const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40;
-  if (pod && carga < 1 && !estado.verMejora && !estado.verEvento && !j.eligiendo()) {
+  if (pod && carga < 1 && !estado.verMejora && !estado.verAuto && !estado.verEvento && !comparando() && !j.eligiendo()) { // con una ventana abierta no se ve la espera (Agustin 19-dic)
     const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
     for (let y = cy - rad; y < hasta; y += 4) {
       const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
@@ -1986,7 +2095,7 @@ if (sprPoder) {
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
   const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || !!estado.verEvento || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
-    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
+    const h = HAB(i), r = i < j.lugaresAbiertos("habilidades") ? g.equipados.habilidades[i] : -1, t = textos[i], ic = iconosFila[i]; // cerrado = vacío ("+")
     const vacia = r === undefined || r < 0;
     let m = marcos[i];
     if (ic) {
@@ -2650,8 +2759,10 @@ if (eligiendo) {
   const itemsLista = runtimeScene.getObjects("TxtAutoLista") || []; // orden fijo (no por posición: se mueven al abrir cada lista)
   const ventana = obj("SprVentanaAuto"), tildes = runtimeScene.getObjects("SprAutoTilde") || [], sprLista = obj("SprAutoLista"), marca = obj("SprAutoMarca");
   ["TxtAutoTitulo", "TxtAutoIniciar"].forEach(function (n) { U.mostrar(obj(n), ver); });
-  U.mostrar(obj("TxtAutoAviso"), ver && !la);
-  etiquetas.concat(valores).forEach(function (o) { U.mostrar(o, ver && !la); }); // con la lista abierta, solo la lista
+  U.mostrar(obj("TxtAutoAviso"), ver);
+  etiquetas.concat(valores).forEach(function (o) { U.mostrar(o, ver); }); // con la lista abierta, lo de atrás sigue a la vista (Agustin 19-dic)
+  // la lista va encima: los textos de la ventana bajan detrás de ella mientras está abierta
+  etiquetas.concat(valores, checks, [obj("TxtAutoIniciar"), obj("TxtAutoAviso"), obj("TxtAutoTitulo")]).forEach(function (o) { if (o && o.setZOrder) o.setZOrder(la ? 55 : 60); });
   U.mostrar(ventana, ver); U.mostrar(sprLista, !!la); U.mostrar(marca, !!la);
   if (ver) {
     const aj = j.ajustesAuto(), encima = obj("DibujoFicha") || pintorArriba, V = AV.ventana;
@@ -2695,9 +2806,9 @@ if (eligiendo) {
       const z = AV.check[i], t = tildes[i], cx = (z.x1 + z.x2) / 2, cy = (z.y1 + z.y2) / 2;
       if (!ventana) { U.rect(encima, z.x1, z.y1, z.x2, z.y2, "70;45;25"); U.rect(encima, z.x1 + 4, z.y1 + 4, z.x2 - 4, z.y2 - 4, "120;90;60"); }
       if (t) {
-        U.mostrar(t, si && !la); U.mostrar(checks[i], false);
+        U.mostrar(t, si); U.mostrar(checks[i], false);
         t.setScale(0.5); t.setX(cx - 26); t.setY(cy - 32); // la tilde se sale un poco del casillero, como en LoM
-      } else { U.mostrar(checks[i], !la); U.centrarEn(checks[i], si ? "✓" : "", cx, cy); if (checks[i]) U.ponerColor(checks[i], "140;230;60"); }
+      } else { U.mostrar(checks[i], true); U.centrarEn(checks[i], si ? "✓" : "", cx, cy); if (checks[i]) U.ponerColor(checks[i], "140;230;60"); }
     });
     U.centrarEn(obj("TxtAutoIniciar"), "Iniciar", (AV.iniciar.x1 + AV.iniciar.x2) / 2, (AV.iniciar.y1 + AV.iniciar.y2) / 2 - 3);
     const avi = obj("TxtAutoAviso");
