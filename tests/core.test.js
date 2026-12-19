@@ -327,20 +327,20 @@ check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistenci
   check(au.cumpleFiltros(item(7, [])), "con los 2 filtros apagados solo mira la rareza");
   au.guardado.colmena = 25;
   check(au.colmenasALaVezMaximo() === 3, "colmenas a la vez: 1 + 1 cada 10 niveles de colmena (nivel 25 → 3)");
-  // El auto vende lo que no cumple y se frena con lo que cumple y es mejor
+  // El auto vende lo que no cumple y se frena con lo que cumple
   const at = nuevo(5); at.guardado.taps = 50; at.ajustesAuto().rarezaMinima = 11; at.guardado.autoColmena = true;
-  const oro0 = at.guardado.oro; at.avanzar(0.31);
+  const oro0 = at.guardado.oro; at.avanzar(1.01);
   check(at.guardado.taps === 49 && !at.guardado.itemNuevo && at.guardado.oro > oro0, "el auto vende solo lo que no cumple");
-  const af = nuevo(5); af.guardado.taps = 50; af.guardado.autoColmena = true; af.avanzar(0.31);
-  check(af.guardado.taps === 49 && !!af.guardado.itemNuevo, "si cumple y es mejor, el auto se frena y te lo muestra");
-  af.avanzar(1);
+  const af = nuevo(5); af.guardado.taps = 50; af.guardado.autoColmena = true; af.avanzar(1.01);
+  check(af.guardado.taps === 49 && !!af.guardado.itemNuevo, "si cumple, el auto se frena y te lo muestra");
+  af.avanzar(3);
   check(af.guardado.taps === 49, "frenado no abre más hasta que decidís");
-  af.equipar(); af.avanzar(0.31);
+  af.equipar(); af.avanzar(1.01);
   check(af.guardado.taps < 49, "al decidir, sigue");
   // Se frena por rareza aunque no sea mejor que lo puesto (pedido de Agustin 19-dic)
   const ar = nuevo(5); ar.guardado.taps = 50; ar.guardado.autoColmena = true; ar.ajustesAuto().rarezaMinima = 0;
   ar.tocarColmena(); const esp = ar.guardado.itemNuevo.espacio; ar.guardado.itemNuevo.valor = 1e12; ar.equipar();
-  for (let i = 0; i < 40 && ar.guardado.taps > 0; i++) { ar.avanzar(0.31); if (ar.guardado.itemNuevo && ar.guardado.itemNuevo.espacio === esp) break; ar.guardado.itemNuevo && ar.descartar(); }
+  for (let i = 0; i < 40 && ar.guardado.taps > 0; i++) { ar.avanzar(1.01); if (ar.guardado.itemNuevo && ar.guardado.itemNuevo.espacio === esp) break; ar.guardado.itemNuevo && ar.descartar(); }
   check(!!ar.guardado.itemNuevo && !ar.itemNuevoEsMejor(), "el auto se frena por rareza aunque el ítem no sea mejor que el puesto");
   // Modo AFK
   const ak = nuevo(5); ak.guardado.taps = 20; ak.ajustesAuto().afk = true;

@@ -251,13 +251,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.eligiendo()) return; // pausa hasta elegir clase o camino
     j.tecAvanzar(dt);  // investigación del Centro de Tecnología
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
-    // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
+    // Auto de la colmena (como la lámpara de LoM): cada j.AUTO_CADA s abre "colmenas a la vez" ítems; lo que no cumple
     // los filtros se vende solo; si cumple (rareza mínima y filtros) se frena y espera que equipes o vendas, sea mejor o no
     // (Agustin 19-dic: "tiene que ir por rareza, no por si es mejor"; antes seguía abriendo hasta uno mejor y gastaba muchas colmenas)
     if (g.autoColmena) {
       j._timerAutoColmena += dt;
-      while (j._timerAutoColmena >= 0.3) {
-        j._timerAutoColmena -= 0.3;
+      while (j._timerAutoColmena >= j.AUTO_CADA) {
+        j._timerAutoColmena -= j.AUTO_CADA;
         if (g.itemNuevo) { j._timerAutoColmena = 0; break; } // esperando que decidas
         for (let k = 0; k < j.colmenasALaVez() && j.puedeTocarColmena(); k++) {
           j.tocarColmena();
@@ -824,6 +824,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   // ---- Ajustes del auto de la colmena (como "Iluminación automática" de la lámpara de LoM) ----
   j.CUALQUIERA = "";
+  // Cada cuántos segundos el Auto abre la colmena (Agustin 19-dic: gastaba muy rápido; antes 0,3 s). Supuesto: 1 s, como el ritmo de la lámpara de LoM
+  j.AUTO_CADA = 1;
   j.ajustesAuto = function () {
     const a = g.autoAjustes = g.autoAjustes || {};
     if (a.rarezaMinima === undefined) a.rarezaMinima = 0;
