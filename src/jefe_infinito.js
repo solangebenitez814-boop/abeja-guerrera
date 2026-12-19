@@ -119,7 +119,7 @@ else if (E.fase === "pelea") {
       E.tiro = null;
       const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
       E.dano += gp.dano; E.sacudida = 0.18;
-      E.numeros.push({ texto: f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });
+      E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });
       if (E.numeros.length > 14) E.numeros.shift();
     }
   }
@@ -365,7 +365,7 @@ if (!peleando) {
       activo: E.fase === "pelea", blanco: { x: 470, y: PISO - 220, piso: PISO }, abeja: { x: 50, piso: PISO },
       pegar: function (gp) {
         E.dano += gp.dano; E.sacudida = 0.18;
-        E.numeros.push({ texto: f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,
+        E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,
           color: "255;255;255" });
         if (E.numeros.length > 14) E.numeros.shift();
       } });

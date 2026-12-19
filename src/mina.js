@@ -180,7 +180,7 @@ if (E.fase === "accion") {
         if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo
         if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad
         if (!pelea) U.sonido(runtimeScene, E.vida <= 0 ? "ambar_roto" : "ambar_golpe"); // sonidos de Agustin (18-dic)
-        numero(f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;58;48" : "255;255;255");
+        numero(String(Math.round(gp.dano)), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;58;48" : "255;255;255");
       }
     }
   }
@@ -395,7 +395,7 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
         const col = gp.critico ? "255;58;48" : "255;255;255"; // solo blanco y rojo (Agustin 19-dic)
-        numero(f(gp.dano), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);
+        numero(String(Math.round(gp.dano)), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);
       } });
   }
   // el tiro (una versión chiquita del arma, como la pelea)

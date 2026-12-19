@@ -579,6 +579,7 @@ an.saltos = an.saltos.map(function (v) { return v + dt; });
 const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otro impulso
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
 // Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número
+const completo = function (n) { return String(Math.max(0, Math.round(n))); }; // daño con todos los números: 2000, no 2K (Agustin 19-dic)
 const ANCHO_NUM = { b: [49, 36, 46, 46, 50, 46, 46, 46, 47, 47], r: [49, 35, 46, 46, 50, 45, 47, 46, 46, 47] }; // ancho de num_blanco_N / num_critico_N.png
 const NUM = {
   dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, altoNumero: 1.25, pegaNumero: 6, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
@@ -1886,7 +1887,7 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     const hab = gp.tipo === "habilidad" || gp.tipo === "poder", quien = gp.tipo === "clon" ? "clon" : "abeja";
     let est = N.estilos[gp.tipo] || N.estilos.abeja;
     if (gp.crit) est = hab ? N.estilos.criticoHab : N.estilos.critico;
-    nuevo("bicho", gp.atras || 0, f(gp.dano), est, gp.tipo);
+    nuevo("bicho", gp.atras || 0, completo(gp.dano), est, gp.tipo);
     if (gp.crit || gp.tipo === "critico") nuevo(quien, 0, "CRÍTICO", N.estilos.palabraCritico);
     if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo(quien, 0, palabraDe[gp.clase], N.estilos.palabra);
   });
@@ -1900,10 +1901,10 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     const quien = a.quien === "bicho" ? "bicho" : a.quien;
     if (a.esquiva) nuevo(quien, 0, "ESQUIVA", N.estilos.esquiva);
     else if (a.aturde) nuevo(quien, 0, "ATURDIDO", N.estilos.aturdido);
-    else if (a.cura !== undefined) nuevo(quien, 0, "+" + f(a.cura), N.estilos.cura);
+    else if (a.cura !== undefined) nuevo(quien, 0, "+" + completo(a.cura), N.estilos.cura);
     else {
       // el daño que hace el bicho sale arriba de la abeja (la que recibe); sus palabras, arriba del bicho
-      nuevo(quien, 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      nuevo(quien, 0, completo(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
       if (a.crit) nuevo("bicho", 0, "CRÍTICO", N.estilos.palabraCritico);
       if (palabraDe[a.clase]) nuevo("bicho", 0, palabraDe[a.clase], N.estilos.palabra);
     }

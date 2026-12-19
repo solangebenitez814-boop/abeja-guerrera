@@ -116,7 +116,7 @@ else if (E.fase === "pelea") {
       E.tiro = null;
       const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
       E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
-      E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });
+      E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });
       if (E.numeros.length > 14) E.numeros.shift();
       suelta(2 + Math.floor(Math.random() * 3));
     }
@@ -240,7 +240,7 @@ const ponerOso = function (spr, t, corre) {
       activo: E.fase === "pelea" && E.vida > 0, blanco: { x: OSO_X + 125, y: PISO - 150, piso: PISO }, abeja: { x: 40, piso: PISO },
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
-        E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,
+        E.numeros.push({ texto: String(Math.round(gp.dano)), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,
           color: "255;255;255" });
         if (E.numeros.length > 14) E.numeros.shift();
       } });
