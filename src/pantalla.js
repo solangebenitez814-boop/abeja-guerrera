@@ -370,7 +370,11 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
     if (b) { b.setScale(0.42); b.setX(x); b.setY(y); } else R(x, y, x + 124, y + 39, "0;0;0", 120);
     const ic = iconos[i];
     // el ícono va a la izquierda del "+", sin taparlo (imagen de Agustin 19-dic)
-    if (ic) { ic.setScale(i === 0 ? 0.27 : i === 1 ? 0.26 : 0.22); ic.setX(x - (i === 2 ? 24 : 20) - 16); ic.setY(y - (i === 2 ? 5 : 8)); }
+    // tamaño medido en la imagen de Agustin (19-dic): el ícono termina donde empieza el "+" y queda centrado con la barra
+    if (ic) {
+      const esc = [0.198, 0.227, 0.185][i], tam = [[172, 174], [183, 159], [224, 224]][i];
+      ic.setScale(esc); ic.setX(Math.round(x + 12 - tam[0] * esc)); ic.setY(Math.round(y + 19.5 - tam[1] * esc / 2));
+    }
     else if (i === 2) { R(x - 26, y - 2, x + 16, y + 26, "120;60;20"); R(x - 23, y + 1, x + 13, y + 23, "255;200;60"); } // ticket provisorio
     else R(x - 26, y - 4, x + 16, y + 30, i === 0 ? "255;196;0" : "255;120;190");
     const t = textos[i][0];
