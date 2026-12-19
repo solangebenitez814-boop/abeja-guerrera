@@ -232,7 +232,7 @@ A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestr
     }
     const esc = 230 / alto, salto = ok && alto === 320 && E.fase === "pelea" ? Math.abs(Math.sin(E.ciclo * Math.PI / (GOLPE.length / FPS))) * 10 : 0;
     ubicar(abeja, ABEJA_X, PISO - 230 - salto, esc);
-    if (abeja.setOpacity) abeja.setOpacity(E.sacudidaAbeja > 0.09 ? 150 : 255);
+    if (abeja.setOpacity) abeja.setOpacity(255); // sin parpadeo al recibir (Agustin 18-dic: sin efecto de daño en la abeja)
     // su barra de vida verde, arriba de la cabeza
     const frac = E.abejaMax ? E.abeja / E.abejaMax : 1, cx = ABEJA_X + 115, y = PISO - 262, an = 120, al = 12;
     R(cx - an / 2 - 2, y - 2, cx + an / 2 + 2, y + al + 2, "30;30;30"); R(cx - an / 2, y, cx + an / 2, y + al, "60;40;40");

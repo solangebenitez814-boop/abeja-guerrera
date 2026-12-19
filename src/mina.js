@@ -504,7 +504,7 @@ function ponerAbeja(peleando) {
     for (let k = 0; k < probar.length && !ok; k++) ok = animar(abeja, probar[k]);
   }
   ubicar(abeja, x, piso - alto0, alto0 / alto);
-  if (abeja.setOpacity) abeja.setOpacity(E.sacudidaAbeja > 0.09 ? 150 : 255);
+  if (abeja.setOpacity) abeja.setOpacity(255); // sin parpadeo al recibir (Agustin 18-dic: sin efecto de daño en la abeja)
 }
 
 // =====================================================================
