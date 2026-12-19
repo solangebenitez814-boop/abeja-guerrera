@@ -12,7 +12,7 @@ Pedido de Agustin (19-dic): los números de daño de ahora (letra común) no le 
 
 ```
 Hacé una hoja de números para un juego de celular en estilo caricatura chibi (colores vivos, dibujo prolijo).
-Los números del 0 al 9 en UNA SOLA FILA, en orden: 0 1 2 3 4 5 6 7 8 9, y al final el signo +.
+Solo los números, en UNA SOLA FILA y en este orden: 1 2 3 4 5 6 7 8 9 0. Nada más (sin signos).
 - Letra de juego, muy gruesa, redondeada y un poquito inclinada, como los números de daño de los juegos de rol.
 - Cada número con un contorno grueso oscuro alrededor y un brillito arriba (como caramelo o miel).
 - Todos del mismo alto y bien separados entre sí, sin tocarse.
@@ -47,5 +47,5 @@ ATURDIDO
 
 ## Después (lo hago yo)
 
-- Sacar el fondo blanco, cortar cada número (`num_<hoja>_0..9.png`, `num_<hoja>_mas.png`) y cada palabra (`palabra_<critico|combo|contraataque|esquiva|aturdido>.png`).
+- Sacar el fondo blanco, cortar cada número (`num_<hoja>_0..9.png`) y cada palabra (`palabra_<critico|combo|contraataque|esquiva|aturdido>.png`).
 - Dibujarlos con Sprites en lugar del texto, con el mismo movimiento de ahora (salen grandes, se achican, suben y se desvanecen).
