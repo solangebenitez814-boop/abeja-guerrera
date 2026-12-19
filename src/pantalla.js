@@ -2673,7 +2673,7 @@ if (eligiendo) {
     });
     U.centrarEn(obj("TxtAutoIniciar"), "Iniciar", (AV.iniciar.x1 + AV.iniciar.x2) / 2, (AV.iniciar.y1 + AV.iniciar.y2) / 2 - 3);
     const avi = obj("TxtAutoAviso");
-    U.centrarEn(avi, j.puedeTocarColmena() ? "Lo que no cumpla se vende solo.\nSi cumple y es mejor, el auto se frena." : "No tenés taps de colmena: peleá para conseguir más.", AV.aviso[0], AV.aviso[1]);
+    U.centrarEn(avi, j.puedeTocarColmena() ? "Lo que no cumpla se vende solo.\nSi cumple, el auto se frena." : "No tenés taps de colmena: peleá para conseguir más.", AV.aviso[0], AV.aviso[1]);
     if (avi) U.ponerColor(avi, "200;40;30");
     // Lista desplegable abierta: una fila por opción; la elegida, marcada
     itemsLista.forEach(function (o, i) { U.mostrar(o, !!la && i < la.n); });
