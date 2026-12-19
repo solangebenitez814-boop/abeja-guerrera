@@ -511,6 +511,9 @@ if (!obj("SprFondo")) {
 // ---------------------------------------------------------------------
 // Cuánto más abajo (px) está la línea del piso de la pelea: antes los pies quedaban en y 454 y parecía que volaba (pedido de Macarena)
 const BAJA = 85;
+// Tamaño de la abeja y de los bichos en la pelea (Agustin 19-dic: "nuestros personajes y mobs son muy grandes"; en LoM son
+// más chicos y sobra piso para caminar). 1 = el tamaño de antes. PIE = la línea del piso (pies de la fila del medio).
+const TAM_ABEJA = 0.74, TAM_BICHO = 0.74, PIE = 454 + BAJA;
 const MOV = {
   clonX: 320,
   pasoDur: 0.45, // cuando muere el de adelante, el de al lado tarda esto en pasar a su lugar // Abeja Espejo: pies del clon, adelante de la abeja (entre ella y los bichos)
@@ -537,9 +540,9 @@ const MOV = {
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha (desde 540 + entradaDist)
   alcanceAbeja: 430,                                              // el ataque básico de la abeja llega hasta acá (x del centro del bicho); más lejos no dispara (pedido de Agustin: antes 560, 18-dic más corto para que los bichos lleguen)
   lejosBicho: 430,                                                // los bichos que tiran de lejos se quedan acá (adentro del alcance de la abeja)
-  caminaBicho: 190, cercaBicho: 330, cercaJefe: 385,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)
+  caminaBicho: 190, cercaBicho: 300, cercaJefe: 345,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)
   colaPaso: 62, colaAlto: 4, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
-  filas: [[0, 1, 5], [-48, 0.85, 4], [95, 1.12, 6]],             // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z] del 1.º, 2.º y 3.º de la tanda
+  filas: [[0, 1, 5], [-70, 0.85, 4], [70, 1.1, 6]],              // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z] del 1.º, 2.º y 3.º de la tanda
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
   impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -552,7 +555,7 @@ const MOV = {
   balaDur: 0.28, balaTam: 9, balaColor: "255;205;60", balasMax: 16, // compañeros: bolita de miel que vuela al monstruo
   // --- restos al morir (como los huesos del hongo): salen volando girando, rebotan en el piso y se desvanecen;
   //     las monedas rebotan y después vuelan al contador de oro
-  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, reboteRestos: 0.45, piso: 456 + 85, monedaVuela: 0.55, // 85 = BAJA (la abeja y los bichos pisan el piso del fondo, pedido de Macarena)
+  huesos: 4, calavera: true, monedas: 4, restosDur: 1.3, restosGravedad: 1100, reboteRestos: 0.45, piso: PIE + 2, monedaVuela: 0.55, // la abeja y los bichos pisan el piso del fondo (pedido de Macarena)
   // colmenitas que suelta la oleada: tamaño en px, cuándo vuelan a la colmena grande y cuánto tarda el viaje
   colmenitaTam: 46, colmenitaVuela: 1.0, colmenitaViaje: 0.6,
 };
@@ -599,11 +602,16 @@ const pegar = function (gp) {
   an.golpe = 0;
   if (gp.tipo === "abeja" || gp.tipo === "critico") { // impacto grande del tiro de la abeja
     an.impacto = 0;
-    const x = (an.posX || 540) - 25 + Math.random() * 20, y = 380 + BAJA + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
+    const x = (an.posX || 540) - 25 + Math.random() * 20, y = PIE - 74 * TAM_BICHO + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
     const chispas = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 2 * i / n + Math.random() * 0.6; chispas.push([Math.cos(ang), Math.sin(ang), 0.7 + Math.random() * 0.6]); }
     an.efectos.push({ x: x, y: y, edad: 0, critico: critico, chispas: chispas });
     if (an.efectos.length > 6) an.efectos.shift();
+  }
+  if (gp.atras && !gp.mata) { // daño en área a uno de los de atrás (en cualquier fila): se sacude, parpadea y le saltan chispitas
+    an.golpeCola = an.golpeCola || {}; an.golpeCola[gp.atras] = estado.tiempo || 0;
+    const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras, ya = PIE + ((an.yCola && an.yCola[gp.atras]) || 0) - 60 * TAM_BICHO;
+    for (let i = 0; i < 5; i++) { const ang = Math.PI * 2 * i / 5 + Math.random() * 0.6; an.chispas.push({ x: xa, y: ya, vx: Math.cos(ang) * 160, vy: Math.sin(ang) * 160 - 60, edad: 0 }); }
   }
 };
 // ---------- Habilidades y poderes: animación de cada una (propuesta "Animación de habilidades y poderes") ----------
@@ -741,10 +749,10 @@ j.golpes.splice(0).forEach(function (gp) {
   }
   if (gp.mata) sonar("monedas"); // las monedas que suelta (el bicho en sí no suena: pedido de Agustin)
   if (gp.mata && gp.atras) { // murió uno de los de atrás por el daño en área: restos en su lugar
-    const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras;
-    for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
-    for (let i = 0; i < MOV.monedas; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "moneda", x: xa, y: 410 + BAJA, vx: Math.cos(ang) * v * 0.8, vy: Math.sin(ang) * v, a: 0, va: 0, edad: 0 }); }
-    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas; an.chispas.push({ x: xa, y: 394 + BAJA, vx: Math.cos(ang) * 220, vy: Math.sin(ang) * 220 - 100, edad: 0 }); }
+    const xa = (an.xCola && an.xCola[gp.atras]) || (an.posX || 540) + MOV.colaPaso * gp.atras, dyA = (an.yCola && an.yCola[gp.atras]) || 0;
+    for (let i = 0; i < MOV.huesos; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "hueso", x: xa, y: PIE + dyA - 44 * TAM_BICHO, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 }); }
+    for (let i = 0; i < MOV.monedas; i++) { const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2, v = 280 + Math.random() * 140; an.restos.push({ tipo: "moneda", x: xa, y: PIE + dyA - 44 * TAM_BICHO, vx: Math.cos(ang) * v * 0.8, vy: Math.sin(ang) * v, a: 0, va: 0, edad: 0 }); }
+    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas; an.chispas.push({ x: xa, y: PIE + dyA - 60 * TAM_BICHO, vx: Math.cos(ang) * 220, vy: Math.sin(ang) * 220 - 100, edad: 0 }); }
     if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
   } else if (gp.mata) {
     an.vienePaso = (an.quedanAntes || 0) >= 1; an.paso = 0; // si había otro al lado, ese da un pasito adelante (no desaparece)
@@ -752,7 +760,7 @@ j.golpes.splice(0).forEach(function (gp) {
     // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
     const sale = function (tipo, i, n) {
       const ang = -Math.PI / 2 + (i / Math.max(1, n - 1) - 0.5) * 2.2 + (Math.random() - 0.5) * 0.4, v = 300 + Math.random() * 160;
-      an.restos.push({ tipo: tipo, x: (an.posX || 540) + (Math.random() - 0.5) * 30, y: 400 + BAJA, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 });
+      an.restos.push({ tipo: tipo, x: (an.posX || 540) + (Math.random() - 0.5) * 30, y: PIE - 54 * TAM_BICHO, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 });
     };
     for (let i = 0; i < MOV.huesos; i++) sale("hueso", i, MOV.huesos);
     if (MOV.calavera) sale("calavera", 0.5, 2);
@@ -760,7 +768,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
     an.muerte = 0;
     an.marcas = (an.marcas || []).filter(function (mk) { return ["lento", "atrapado", "aturdido", "menos", "desarmado", "sangrado"].indexOf(mk.tipo) < 0; }); // las marcas del bicho se van con él
-    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: an.posX || 540, y: 384 + BAJA, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
+    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: an.posX || 540, y: PIE - 70 * TAM_BICHO, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
 });
 an.balas.forEach(function (b) {
@@ -827,7 +835,7 @@ const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
 const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba
 // El fondo se mueve hacia la izquierda. Cada grupo (Normal 1-1 a 1-10 = fondo 1, 2-1 a 2-10 = fondo 2…) tiene su fondo (fondo_mapa_01..10, temático de su jefe) que ya empalma
 // solo: 2 copias seguidas y se corren en loop. Si falta, el de antes: dibujo normal + espejado al lado.
-const ANCHO_FONDO = [1418, 1318, 1378, 1378, 1378, 1418, 1398, 1398, 1398, 1398]; // ancho de cada fondo_mapa_NN
+const ANCHO_FONDO = [1264, 1264, 1264, 1264, 1264, 1264, 1264, 1264, 1264, 1264]; // ancho de cada fondo_mapa_NN
 {
   const fondos = todos("SprFondo");
   const mapa = (j.oleada && j.oleada.grupo) || 1, nombre = "f" + String(mapa).padStart(2, "0");
@@ -933,10 +941,10 @@ if (sprAbeja) {
   const pd = CU ? [0, 0, 0, 0] : pose(an.disparo, CLAVES_DISPARO), pr = pose(an.ataque, CLAVES_RECIBE);
   const respira = CU ? 0 : Math.sin(estado.tiempo * MOV.respiraVel) * (1 - w);
   const aplasta = pd[0] + pr[0] + (CU ? 0 : w * MOV.pasoAplasta * (1 - pasito)) - MOV.respiraTam * respira; // + aplasta, - estira
-  const sx = 0.5 * (1 + aplasta), sy = 0.5 * (1 - aplasta);
+  const sx = 0.5 * TAM_ABEJA * (1 + aplasta), sy = 0.5 * TAM_ABEJA * (1 - aplasta);
   const giro = pd[1] + pr[1] + (CU ? 0 : w * (MOV.giroCamina + Math.sin(paso) * 3));
   const flota = CU ? 0 : (Math.sin(estado.tiempo * MOV.flotaVel) + 1) / 2 * MOV.flotaAlto * (1 - w);
-  const fx = 190 + pd[2] + pr[2], fy = 454 + BAJA - flota - (CU ? 0 : w * pasito * MOV.pasoAlto); // dónde están los pies en la pantalla
+  const fx = 190 + pd[2] + pr[2], fy = PIE - flota - (CU ? 0 : w * pasito * MOV.pasoAlto); // dónde están los pies en la pantalla
   const g0 = giro * Math.PI / 180;
   const rot = function (vx, vy, a) { return [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)]; };
   // dónde cae en la pantalla un punto (px, py) del dibujo
@@ -1022,8 +1030,8 @@ if (sprAbeja) {
     const skin = j.skinAbeja(), probar = skin === "base" ? ["base"] : j.skinsAlternativas();
     if (sprClon.__skin !== skin) { sprClon.__skin = skin; for (let k = 0; k < probar.length; k++) { sprClon.setAnimationName(probar[k]); if (sprClon.getAnimationName() === probar[k]) break; } }
     const aparece = Math.min(1, (10 - resta) / 0.3, resta / 0.4), pd = pose(an.clonDisparo, CLAVES_DISPARO);
-    const e = 0.42 * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);
-    const pies = [MOV.clonX + pd[2], 454 + BAJA]; // ADELANTE de la abeja, parado en el piso: es lo primero a lo que le pegan los bichos (pedido de Macarena)
+    const e = 0.42 * TAM_ABEJA * (0.6 + 0.4 * aparece), sx = e * (1 + pd[0]), sy = e * (1 - pd[0]);
+    const pies = [MOV.clonX + pd[2], PIE]; // ADELANTE de la abeja, parado en el piso: es lo primero a lo que le pegan los bichos (pedido de Macarena)
     sprClon.setScaleX(sx); sprClon.setScaleY(sy); sprClon.setX(pies[0] - 160 * sx); sprClon.setY(pies[1] - 318 * sy);
     if (sprClon.setAngle) sprClon.setAngle(pd[1]);
     if (sprClon.setOpacity) sprClon.setOpacity(170 * aparece);
@@ -1067,7 +1075,7 @@ const barraVida = function (clave, cx, y, ancho, alto, frac, color, claro, op) {
   }
 };
 { // vida de la abeja: barra verde sobre la cabeza (sin números, como LoM)
-  const yb = 454 + BAJA - 182;
+  const yb = PIE - 182 * TAM_ABEJA;
   barraVida("abeja", 190, yb, 112, 15, j.abejaHp / s.hp, BARRA.verde, BARRA.verdeClaro);
   if (j.escudo && j.escudo.hp > 0) redondo(190 - 56, yb - 9, 190 - 56 + 112 * Math.min(1, j.escudo.hp / s.hp), yb - 3, 3, BARRA.celeste); // escudo (franja celeste arriba de la vida)
 }
@@ -1115,7 +1123,7 @@ an.frenteAntes = frente;
   const muere = an.muerte < MOV.muerteDur, desliza = 1 - suave((an.paso === undefined ? 9 : an.paso) / MOV.pasoDur);
   const extra = muere && enPelea && an.vienePaso ? 1 : 0;
   an.quedanAntes = quedan;
-  an.xCola = []; // dónde está cada uno de los de atrás (para sus números de daño y restos)
+  an.xCola = []; an.yCola = []; // dónde está cada uno de los de atrás (para sus números de daño y restos)
   cola.forEach(function (spr, i) {
     const k = i + 1 - extra; // lugar en la tanda (0 = el de adelante)
     const ver = i < quedan + extra;
@@ -1133,21 +1141,22 @@ an.frenteAntes = frente;
     const fA = MOV.filas[(k + 1) % MOV.filas.length], fB = MOV.filas[k % MOV.filas.length];
     const dy = fB[0] + (fA[0] - fB[0]) * desliza, tamF = fB[1] + (fA[1] - fB[1]) * desliza;
     if (spr.setZOrder) spr.setZOrder(desliza > 0.5 ? fA[2] : fB[2]); // la fila de adelante tapa a la de atrás
-    const t = 140 * tamK * tamF, cx = base + MOV.colaPaso * lugar - embiste;
-    if (k > 0) an.xCola[k] = base + MOV.colaPaso * k;
+    const gk = (estado.tiempo || 0) - ((an.golpeCola && an.golpeCola[k] !== undefined) ? an.golpeCola[k] : -9), golpeK = gk >= 0 && gk < MOV.golpeDur ? 1 - gk / MOV.golpeDur : 0; // le pegó un golpe de área
+    const t = 140 * TAM_BICHO * tamK * tamF, cx = base + MOV.colaPaso * lugar - embiste + (k > 0 ? Math.sin(gk * 70) * MOV.sacudon * golpeK : 0);
+    if (k > 0) { an.xCola[k] = base + MOV.colaPaso * k; an.yCola[k] = dy; an.cabezaCola = an.cabezaCola || []; an.cabezaCola[k] = PIE + dy - t - MOV.colaAlto * k - 22; } // su barra de vida (ahí salen sus números)
     const salto = Math.abs(Math.sin(estado.tiempo * MOV.saltoVel + (k + 1) * 1.7)) * MOV.saltoMonstruo * 0.4;
     const sobra = enCuadros ? (ladoCuadro(nombre) - 280) * t / 280 : 0; // el lienzo de los cuadros es más grande
-    spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(454 + BAJA + dy - t - MOV.colaAlto * lugar - salto - sobra);
-    if (spr.setOpacity) spr.setOpacity(k === 0 ? 255 : 230);
+    spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(PIE + dy - t - MOV.colaAlto * lugar - salto - sobra);
+    if (spr.setOpacity) spr.setOpacity(k > 0 && golpeK > 0.5 ? MOV.parpadeo : k === 0 ? 255 : 230);
     // su barra de vida (llena hasta que le pegue algo en área)
     const vida = k === 0 ? j.monstruoHp / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
-    barraVida(k === 0 ? "frente" + frente : "cola" + (k - 1) + "-" + frente, cx, 454 + BAJA + dy - t - MOV.colaAlto * lugar - 22, k === 0 ? 96 : 78, k === 0 ? 13 : 12, vida, BARRA.rojo, BARRA.rojoClaro);
+    barraVida(k === 0 ? "frente" + frente : "cola" + (k - 1) + "-" + frente, cx, PIE + dy - t - MOV.colaAlto * lugar - 22, k === 0 ? 96 : 78, k === 0 ? 13 : 12, vida, BARRA.rojo, BARRA.rojoClaro);
   });
 }
 const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && !an.vienePaso && an.muerte < MOV.muerteDur + MOV.apareceDur;
 U.mostrar(sprMonstruo, enPelea || muriendo);
 if (enPelea || muriendo) {
-  const t = o.jefe ? 200 : 140, cx = an.posX;
+  const t = (o.jefe ? 200 : 140) * TAM_BICHO, cx = an.posX;
   // qué bicho se ve: los menores van rotando (monstruo_01..20, dos por zona, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
   // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.
   const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;
@@ -1164,7 +1173,7 @@ if (enPelea || muriendo) {
     if (!conCuadrosBicho && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === "j") lienzo = 400;
   }
   const conDibujoPropio = conCuadrosBicho || (!!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== "monstruo");
-  let esc = t / lienzo, x = cx - t / 2, y = 454 + BAJA - t, op = 255, sx = 1, sy = 1, ang = 0;
+  let esc = t / lienzo, x = cx - t / 2, y = PIE - t, op = 255, sx = 1, sy = 1, ang = 0;
   const golpe = curva(an.golpe, MOV.golpeDur), empuje = curva(an.impacto, MOV.impactoDur * 0.8);
   x += Math.sin(an.golpe * 70) * MOV.sacudon * golpe;                       // sacudón
   sx = 1 + MOV.aplastar * golpe; sy = 1 - MOV.aplastar * golpe;               // se aplasta un poco
@@ -1188,8 +1197,8 @@ if (enPelea || muriendo) {
   } else R(cx - t / 2, 450 + BAJA - t, cx + t / 2, 450 + BAJA, o.jefe ? "140;13;26" : "128;51;153");
   if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
     const xm = cx + MOV.colaPaso * pasito;
-    an.cabezaBicho = { x: xm, y: 454 + BAJA - t - 24 }; // ahí salen sus números de daño
-    barraVida("frente" + frente, xm, 454 + BAJA - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
+    an.cabezaBicho = { x: xm, y: PIE - t - 24 }; // ahí salen sus números de daño
+    barraVida("frente" + frente, xm, PIE - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
 // Proyectil del ataque básico (pedido de Macarena 15-dic): una versión chiquita del arma. Abeja y Abeja Aventurera tiran
@@ -1223,7 +1232,7 @@ an.balas.forEach(function (b) {
   const p = Math.min(1, b.edad / b.dur);
   if (b.lugar < 0) {
     const clon = b.lugar === -2;
-    const m = clon ? (an.manoClon || [150, 340 + BAJA]) : an.mano || [232, 389 + BAJA], x1 = an.posX - 25, y1 = 385 + BAJA, critico = b.gp.tipo === "critico";
+    const m = clon ? (an.manoClon || [150, PIE - 114 * TAM_ABEJA]) : an.mano || [232, PIE - 65 * TAM_ABEJA], x1 = an.posX - 25, y1 = PIE - 69 * TAM_BICHO, critico = b.gp.tipo === "critico";
     if (sprTiros.length) {
       const d = dibujoTiro(), lado = d.lado * (critico ? 1.35 : 1), color = clon ? "170;225;255" : critico ? "255;190;170" : "255;255;255";
       const ang = d.ang + Math.atan2(y1 - m[1], x1 - m[0]) * 180 / Math.PI;
@@ -1246,7 +1255,7 @@ an.balas.forEach(function (b) {
     return;
   }
   const c = LUGAR[b.lugar % LUGAR.length];
-  const x0 = c[0] + 30, y0 = c[1] - 50, x1 = an.posX - 20, y1 = 390 + BAJA;
+  const x0 = c[0] + 30, y0 = c[1] - 50, x1 = an.posX - 20, y1 = PIE - 64 * TAM_BICHO;
   const x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p - Math.sin(Math.PI * p) * 40, r = MOV.balaTam;
   C(x, y, r, "120;70;20");
   C(x, y, r - 2, MOV.balaColor);
@@ -1289,8 +1298,8 @@ const LIN = function (x1, y1, x2, y2, grosor, color, op) {
 };
 const RA = function (x1, y1, x2, y2, c, op) { U.rect(pintorArriba, x1, y1, x2, y2, c, op); };
 const HB = { // dónde pasan las cosas en la pelea
-  bicho: [an.posX - 10, 385 + BAJA], piso: 454 + BAJA, abeja: [190, 380 + BAJA],
-  cabeza: function () { return 454 + BAJA - (o.jefe ? 200 : 140); },
+  bicho: [an.posX - 10, PIE - 69 * TAM_BICHO], piso: PIE, abeja: [190, PIE - 74 * TAM_ABEJA],
+  cabeza: function () { return PIE - (o.jefe ? 200 : 140) * TAM_BICHO; },
 };
 const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };
 const FIJO_EF = { sol: 0, charco: 1, raices: 1, onda_grito: 1, onda_zumbido: 1, onda_panal: 1, tornado: 1, rayo_dorado: 1, rayo_jalea: 1, rayo_celeste: 1, burbuja_dorada: 1, colmena: 0, llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
@@ -1562,7 +1571,7 @@ an.hab = an.hab.filter(function (h) { if (h.edad < h.dur) return true; h.golpes.
 // Dibujo de cada molde
 an.hab.forEach(function (h) {
   const d = h.def, e = h.edad, E = h.esc, T = HB.bicho, n = d.n || 1;
-  const m = an.mano || [232, 389 + BAJA];
+  const m = an.mano || [232, PIE - 65 * TAM_ABEJA];
   // G: aura propia (círculo en los pies, chispas que suben) y brillo de la abeja en los poderes
   if (d.aura || h.poder) {
     const k = Math.min(1, e / 0.6), col = d.aura || d.c, apaga = 1 - k;
@@ -1739,8 +1748,8 @@ an.marcas = an.marcas.filter(function (mk) { return mk.resta > 0; });
   if (activas.invulnerable) { if (dib("burbuja_dorada")) pieza("burbuja_dorada", ab[0], ab[1] - 20, 36 + 2 * Math.sin(t * 8), 0, "255;220;80", "255;255;230", 140); else C(ab[0], ab[1] - 20, 110 + 6 * Math.sin(t * 8), "255;220;80", 70); }
   if (j.clon && j.clon.resta > 0 && an.clonPies) { // Abeja Espejo: escudo compartido y vida del clon
     const P = an.clonPies, ap = an.clonAparece || 1;
-    if (j.clon.escudo > 0) pieza("escudo", P[0], P[1] - 75, 42 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150 * ap);
-    if (j.clon.hpMax > 0) { const k = Math.max(0, j.clon.hp / j.clon.hpMax), y = P[1] - 160; barraVida("clon", P[0], y, 80, 11, k, BARRA.celeste, BARRA.celesteClaro, 255 * ap); }
+    if (j.clon.escudo > 0) pieza("escudo", P[0], P[1] - 75 * TAM_ABEJA, 42 + 2 * Math.sin(t * 4), 0, "150;220;255", "255;255;255", 150 * ap);
+    if (j.clon.hpMax > 0) { const k = Math.max(0, j.clon.hp / j.clon.hpMax), y = P[1] - 160 * TAM_ABEJA; barraVida("clon", P[0], y, 80, 11, k, BARRA.celeste, BARRA.celesteClaro, 255 * ap); }
   }
   if (activas.carga) pieza("luna", ab[0], ab[1] - 150, 12, 0, "230;40;60", "255;170;170", 220);
 }
@@ -1773,7 +1782,7 @@ an.restos.forEach(function (r) {
     an.vezColmenas = cc.vez;
     for (let i = 0; i < cc.n; i++) {
       const ang = -Math.PI / 2 + (cc.n > 1 ? (i / (cc.n - 1) - 0.5) * 1.4 : 0) + (Math.random() - 0.5) * 0.3, v = 380 + Math.random() * 80;
-      an.colmenitas.push({ x: an.posX - 10 + (Math.random() - 0.5) * 20, y: 390 + BAJA, vx: Math.cos(ang) * v * 0.7 - 40, vy: Math.sin(ang) * v, edad: -i * 0.08 });
+      an.colmenitas.push({ x: an.posX - 10 + (Math.random() - 0.5) * 20, y: PIE - 64 * TAM_BICHO, vx: Math.cos(ang) * v * 0.7 - 40, vy: Math.sin(ang) * v, edad: -i * 0.08 });
     }
   }
   const sprs = runtimeScene.getObjects("SprMiniColmena") || [];
@@ -1834,10 +1843,10 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
   estado.numeros = estado.numeros || [];
   const cabeza = an.cabezaBicho || { x: an.posX, y: 300 };
   const col = function (clave, atras) {
-    if (clave === "abeja") return { x: 190, y: 454 + BAJA - 182 - 20 };
+    if (clave === "abeja") return { x: 190, y: PIE - 182 * TAM_ABEJA - 20 };
     if (clave === "clon" && an.clonPies) return { x: an.clonPies[0], y: an.clonPies[1] - 180 };
-    if (clave === "clon") return { x: 190, y: 454 + BAJA - 182 - 20 };
-    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: 454 + BAJA - 200 - MOV.colaAlto * atras };
+    if (clave === "clon") return { x: 190, y: PIE - 182 * TAM_ABEJA - 20 };
+    if (atras) return { x: (an.xCola && an.xCola[atras] ? an.xCola[atras] - an.posX + cabeza.x : cabeza.x + MOV.colaPaso * atras) + 10, y: (an.cabezaCola && an.cabezaCola[atras] !== undefined ? an.cabezaCola[atras] : PIE - 140 * TAM_BICHO) - 18 }; // sobre su barra, a la altura de su fila
     return { x: cabeza.x, y: cabeza.y - 14 };
   };
   const nuevo = function (clave, atras, texto, estilo, tipo) {
@@ -2670,7 +2679,7 @@ if (eligiendo) {
     });
     U.centrarEn(obj("TxtAutoIniciar"), "Iniciar", (AV.iniciar.x1 + AV.iniciar.x2) / 2, (AV.iniciar.y1 + AV.iniciar.y2) / 2 - 3);
     const avi = obj("TxtAutoAviso");
-    U.centrarEn(avi, j.puedeTocarColmena() ? "Lo que no cumpla se vende solo.\nSi cumple y es mejor, el auto se frena." : "No tenés taps de colmena: peleá para conseguir más.", AV.aviso[0], AV.aviso[1]);
+    U.centrarEn(avi, j.puedeTocarColmena() ? "Lo que no cumpla se vende solo.\nSi cumple, el auto se frena." : "No tenés taps de colmena: peleá para conseguir más.", AV.aviso[0], AV.aviso[1]);
     if (avi) U.ponerColor(avi, "200;40;30");
     // Lista desplegable abierta: una fila por opción; la elegida, marcada
     itemsLista.forEach(function (o, i) { U.mostrar(o, !!la && i < la.n); });
