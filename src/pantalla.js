@@ -541,8 +541,10 @@ const MOV = {
   alcanceAbeja: 430,                                              // el ataque básico de la abeja llega hasta acá (x del centro del bicho); más lejos no dispara (pedido de Agustin: antes 560, 18-dic más corto para que los bichos lleguen)
   lejosBicho: 430,                                                // los bichos que tiran de lejos se quedan acá (adentro del alcance de la abeja)
   caminaBicho: 190, cercaBicho: 300, cercaJefe: 345,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)
-  colaPaso: 62, colaAlto: 4, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
-  filas: [[0, 1, 5], [-70, 0.85, 4], [70, 1.1, 6]],              // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z] del 1.º, 2.º y 3.º de la tanda
+  colaPaso: 62, colaAlto: 0, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
+  filas: [[0, 1, 5, 0], [-70, 0.85, 4, 20], [70, 1.1, 6, -12]],  // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z, corrimiento en x] del 1.º, 2.º y 3.º de la tanda.
+                                                                  // Cada bicho se queda en su fila toda la pelea (Agustin 19-dic: "que no se turnen para ir al medio")
+  entraSeparados: 45,                                             // al entrar la tanda caminando, separación entre uno y otro
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
   impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
@@ -602,7 +604,7 @@ const pegar = function (gp) {
   an.golpe = 0;
   if (gp.tipo === "abeja" || gp.tipo === "critico") { // impacto grande del tiro de la abeja
     an.impacto = 0;
-    const x = (an.posX || 540) - 25 + Math.random() * 20, y = PIE - 74 * TAM_BICHO + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
+    const x = (an.posX || 540) - 25 + Math.random() * 20, y = PIE + (an.dyFrente || 0) - 74 * TAM_BICHO + Math.random() * 20, critico = gp.tipo === "critico", n = MOV.impactoChispas + (critico ? 4 : 0);
     const chispas = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 2 * i / n + Math.random() * 0.6; chispas.push([Math.cos(ang), Math.sin(ang), 0.7 + Math.random() * 0.6]); }
     an.efectos.push({ x: x, y: y, edad: 0, critico: critico, chispas: chispas });
@@ -756,11 +758,12 @@ j.golpes.splice(0).forEach(function (gp) {
     if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
   } else if (gp.mata) {
     an.vienePaso = (an.quedanAntes || 0) >= 1; an.paso = 0; // si había otro al lado, ese da un pasito adelante (no desaparece)
+    an.filaMuerto = an.filaFrente; // y su fila
     an.muertoNombre = an.frenteNombre || an.muertoNombre; // el que murió (el de adelante en el cuadro anterior)
     // restos: huesos, calavera y monedas (tipo, x, y, velocidades, giro)
     const sale = function (tipo, i, n) {
       const ang = -Math.PI / 2 + (i / Math.max(1, n - 1) - 0.5) * 2.2 + (Math.random() - 0.5) * 0.4, v = 300 + Math.random() * 160;
-      an.restos.push({ tipo: tipo, x: (an.posX || 540) + (Math.random() - 0.5) * 30, y: PIE - 54 * TAM_BICHO, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 });
+      an.restos.push({ tipo: tipo, x: (an.posX || 540) + (Math.random() - 0.5) * 30, y: PIE + (an.dyFrente || 0) - 54 * TAM_BICHO, vx: Math.cos(ang) * v * 0.8 + 60, vy: Math.sin(ang) * v, a: Math.random() * 6, va: (Math.random() - 0.5) * 24, edad: 0 });
     };
     for (let i = 0; i < MOV.huesos; i++) sale("hueso", i, MOV.huesos);
     if (MOV.calavera) sale("calavera", 0.5, 2);
@@ -768,7 +771,7 @@ j.golpes.splice(0).forEach(function (gp) {
     if (an.restos.length > 40) an.restos.splice(0, an.restos.length - 40);
     an.muerte = 0;
     an.marcas = (an.marcas || []).filter(function (mk) { return ["lento", "atrapado", "aturdido", "menos", "desarmado", "sangrado"].indexOf(mk.tipo) < 0; }); // las marcas del bicho se van con él
-    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: an.posX || 540, y: PIE - 70 * TAM_BICHO, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
+    for (let i = 0; i < MOV.chispas; i++) { const ang = Math.PI * 2 * i / MOV.chispas + Math.random() * 0.5; an.chispas.push({ x: an.posX || 540, y: PIE + (an.dyFrente || 0) - 70 * TAM_BICHO, vx: Math.cos(ang) * 260, vy: Math.sin(ang) * 260 - 120, edad: 0 }); }
   }
 });
 an.balas.forEach(function (b) {
@@ -812,16 +815,29 @@ const CLAVES_RECIBE = [[0, 0, 0, 0], [MOV.recibeDur * 0.25, MOV.recibeAplasta, M
   if (an.vs < MOV.vsDur) j.descansando = Math.max(j.descansando, 0.05); // la pelea espera
 }
 const enPelea = j.descansando <= 0;
-if (enPelea && an.enPeleaAntes === false) { an.entrada = 0; an.posX = 540 + MOV.entradaDist; } // empieza la oleada nueva: el monstruo entra caminando
+if (enPelea && an.enPeleaAntes === false) { an.entrada = 0; an.posX = an.grupoX = 540 + MOV.entradaDist; } // empieza la oleada nueva: el monstruo entra caminando
 an.enPeleaAntes = enPelea;
 // Los bichos caminan hacia la abeja (pedido de Agustin 17-dic): los de cuerpo a cuerpo hasta pegarle al lado; los que tiran
 // (polvo, gas, fuego) se quedan lejos (en MOV.lejosBicho, adentro del alcance de la abeja). Mientras caminan no pegan.
+// Los menores no salen juntos (pedido de Macarena): 3, después 3 y al final 2 (Agustin 18-dic: más bichos; antes 2 y 3). Igual que TANDAS de core.js
+const TANDAS = [3, 3, 2], EN_TANDAS = TANDAS.reduce(function (a, b) { return a + b; }, 0);
+// Fila fija de cada bicho de la tanda: el 1.º en la del medio, el 2.º atrás y el 3.º adelante, y no se mueve de ahí aunque mueran los otros
+const iniTanda = (function () {
+  const f0 = j.frente();
+  if (o.jefe || o.monstruos !== EN_TANDAS) return f0;
+  let ini = 0;
+  for (let k = 0; k < TANDAS.length; k++) { if (f0 < ini + TANDAS[k]) return ini; ini += TANDAS[k]; }
+  return f0;
+})();
+const filaDe = function (n) { return MOV.filas[Math.max(0, n - iniTanda) % MOV.filas.length]; }; // n = número del bicho en la oleada
 const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, m11: 1, m12: 1, m13: 1, m14: 1, m15: 1, m18: 1, m20: 1, j08: 1, j09: 1 };
 const lugarBicho = (function () {
   const b = j.bicho(j.frente()), nm = (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0");
-  return A_DISTANCIA[nm] ? MOV.lejosBicho : b.jefe ? MOV.cercaJefe : MOV.cercaBicho;
+  return (A_DISTANCIA[nm] ? MOV.lejosBicho : b.jefe ? MOV.cercaJefe : MOV.cercaBicho) + (b.jefe ? 0 : filaDe(j.frente())[3]);
 })();
-if (an.posX === undefined) { an.posX = 540 + MOV.entradaDist; an.entrada = 0; } // al abrir el juego los bichos entran caminando desde la derecha (pedido de Agustin)
+if (an.posX === undefined) { an.posX = an.grupoX = 540 + MOV.entradaDist; an.entrada = 0; }
+if (an.grupoX === undefined) an.grupoX = an.posX;
+if (enPelea) an.grupoX -= MOV.caminaBicho * dt; // la tanda entra caminando junta; cada uno se frena en su lugar // al abrir el juego los bichos entran caminando desde la derecha (pedido de Agustin)
 // Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).
 if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;
 const caminando = enPelea && an.posX > lugarBicho + 0.5;
@@ -1108,11 +1124,11 @@ const cuadroBicho = function (spr, nombre, ataque, camina, fase) {
   return true;
 };
 // Los menores no salen juntos (pedido de Macarena): 3, después 3 y al final 2 (Agustin 18-dic: más bichos; antes 2 y 3). Igual que TANDAS de core.js
-const TANDAS = [3, 3, 2], EN_TANDAS = TANDAS.reduce(function (a, b) { return a + b; }, 0);
 const frente = j.frente();
 let finTanda = 0;
 for (let k = 0; k < TANDAS.length && finTanda <= frente; k++) finTanda += TANDAS[k];
-if (!o.jefe && o.monstruos === EN_TANDAS && frente > 0 && frente === finTanda - (TANDAS.find(function (n, k) { return TANDAS.slice(0, k + 1).reduce(function (a, b) { return a + b; }, 0) === finTanda; }) || 0) && an.frenteAntes === frente - 1) { an.entrada = 0; an.posX = 540 + MOV.entradaDist; } // entra la tanda siguiente caminando
+if (!o.jefe && o.monstruos === EN_TANDAS && frente > 0 && frente === finTanda - (TANDAS.find(function (n, k) { return TANDAS.slice(0, k + 1).reduce(function (a, b) { return a + b; }, 0) === finTanda; }) || 0) && an.frenteAntes === frente - 1) { an.entrada = 0; an.posX = an.grupoX = 540 + MOV.entradaDist; } // entra la tanda siguiente caminando
+else if (an.frenteAntes === frente - 1 && an.xCola && an.xCola[1] !== undefined) an.posX = an.xCola[1]; // el nuevo de adelante sigue desde donde estaba (no salta)
 an.frenteAntes = frente;
 // Los que esperan su turno en la tanda: atrás del primero, un poco más chicos, saltando
 {
@@ -1130,17 +1146,16 @@ an.frenteAntes = frente;
     U.mostrar(spr, ver);
     if (!ver) return;
     const nombre = nombreBicho(j.bicho(frente + k)); // los de la tanda se turnan: bicho de cerca y de lejos
-    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), caminando || desliza > 0, (k + 1) * 3);
+    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), enPelea && an.grupoX + MOV.entraSeparados * (frente + k - iniTanda) > (A_DISTANCIA[nombre] ? MOV.lejosBicho : MOV.cercaBicho) + filaDe(frente + k)[3], (k + 1) * 3);
     if (!enCuadros && spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
     // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)
     const embiste = curva(an.ataque - 0.06 * (k + 1), MOV.ataqueDur) * MOV.ataqueDist;
-    const lugar = k + desliza; // venía un lugar más atrás
-    const tamK = k === 0 ? MOV.colaTam + (1 - MOV.colaTam) * (1 - desliza) : MOV.colaTam;
-    const base = A_DISTANCIA[nombre] ? Math.max(an.posX, MOV.lejosBicho) : an.posX; // los de lejos no se acercan con el de adelante
-    // fila de profundidad: va de la fila de su lugar anterior (k + 1) a la nueva (k) mientras da el pasito
-    const fA = MOV.filas[(k + 1) % MOV.filas.length], fB = MOV.filas[k % MOV.filas.length];
-    const dy = fB[0] + (fA[0] - fB[0]) * desliza, tamF = fB[1] + (fA[1] - fB[1]) * desliza;
-    if (spr.setZOrder) spr.setZOrder(desliza > 0.5 ? fA[2] : fB[2]); // la fila de adelante tapa a la de atrás
+    const lugar = k, tamK = 1;
+    // cada uno en su fila (fija) y en su lugar: los de cuerpo a cuerpo al lado de la abeja, los que tiran desde lejos se quedan lejos
+    const fila = filaDe(frente + k), dy = fila[0], tamF = fila[1];
+    const meta = (A_DISTANCIA[nombre] ? MOV.lejosBicho : MOV.cercaBicho) + fila[3];
+    const base = Math.max(meta, an.grupoX + MOV.entraSeparados * (frente + k - iniTanda)) - MOV.colaPaso * lugar;
+    if (spr.setZOrder) spr.setZOrder(fila[2]); // la fila de adelante tapa a la de atrás
     const gk = (estado.tiempo || 0) - ((an.golpeCola && an.golpeCola[k] !== undefined) ? an.golpeCola[k] : -9), golpeK = gk >= 0 && gk < MOV.golpeDur ? 1 - gk / MOV.golpeDur : 0; // le pegó un golpe de área
     const t = 140 * TAM_BICHO * tamK * tamF, cx = base + MOV.colaPaso * lugar - embiste + (k > 0 ? Math.sin(gk * 70) * MOV.sacudon * golpeK : 0);
     if (k > 0) { an.xCola[k] = base + MOV.colaPaso * k; an.yCola[k] = dy; an.cabezaCola = an.cabezaCola || []; an.cabezaCola[k] = PIE + dy - t - MOV.colaAlto * k - 22; } // su barra de vida (ahí salen sus números)
@@ -1156,7 +1171,12 @@ an.frenteAntes = frente;
 const muriendo = an.muerte < MOV.muerteDur, apareciendo = !muriendo && !an.vienePaso && an.muerte < MOV.muerteDur + MOV.apareceDur;
 U.mostrar(sprMonstruo, enPelea || muriendo);
 if (enPelea || muriendo) {
-  const t = (o.jefe ? 200 : 140) * TAM_BICHO, cx = an.posX;
+  // su fila fija (mientras muere, la del que murió)
+  const filaF = o.jefe ? MOV.filas[0] : muriendo && an.filaMuerto ? an.filaMuerto : filaDe(frente);
+  if (!muriendo) an.filaFrente = filaF;
+  an.dyFrente = filaF[0];
+  if (sprMonstruo && sprMonstruo.setZOrder) sprMonstruo.setZOrder(filaF[2]);
+  const t = (o.jefe ? 200 : 140) * TAM_BICHO * filaF[1], cx = an.posX;
   // qué bicho se ve: los menores van rotando (monstruo_01..20, dos por zona, 280 px) y cada jefe es distinto (jefe_01..10, 400 px).
   // Mientras muere se sigue viendo el que murió. Si falta el dibujo, el slime de antes.
   const nombre = muriendo && an.muertoNombre ? an.muertoNombre : frenteNombre;
@@ -1173,7 +1193,7 @@ if (enPelea || muriendo) {
     if (!conCuadrosBicho && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName()[0] === "j") lienzo = 400;
   }
   const conDibujoPropio = conCuadrosBicho || (!!sprMonstruo && sprMonstruo.getAnimationName && sprMonstruo.getAnimationName() !== "monstruo");
-  let esc = t / lienzo, x = cx - t / 2, y = PIE - t, op = 255, sx = 1, sy = 1, ang = 0;
+  let esc = t / lienzo, x = cx - t / 2, y = PIE + filaF[0] - t, op = 255, sx = 1, sy = 1, ang = 0;
   const golpe = curva(an.golpe, MOV.golpeDur), empuje = curva(an.impacto, MOV.impactoDur * 0.8);
   x += Math.sin(an.golpe * 70) * MOV.sacudon * golpe;                       // sacudón
   sx = 1 + MOV.aplastar * golpe; sy = 1 - MOV.aplastar * golpe;               // se aplasta un poco
@@ -1181,8 +1201,7 @@ if (enPelea || muriendo) {
   x -= curva(an.ataque, MOV.ataqueDur) * MOV.ataqueDist;                      // embiste a la abeja
   let pasito = 0;
   if (!muriendo && an.vienePaso) { // el que estaba al lado pasa adelante: un pasito desde su lugar, creciendo a tamaño normal
-    pasito = 1 - suave(an.paso / MOV.pasoDur);
-    if (pasito > 0) { const tam = 1 - (1 - MOV.colaTam) * pasito; x += MOV.colaPaso * pasito + t * (1 - tam) / 2; y += t * (1 - tam) - MOV.colaAlto * pasito; sx *= tam; sy *= tam; }
+    pasito = 0; // ya está en su fila y en su lugar: no da el pasito al medio (Agustin 19-dic)
   }
   if (!conCuadrosBicho || !caminando) y -= Math.abs(Math.sin(estado.tiempo * (caminando ? MOV.saltoVel * 3 : MOV.saltoVel))) * MOV.saltoMonstruo * (caminando ? 2 : 1); // saltito (con cuadros, caminando ya se mueve)
   if (muriendo) { const p = an.muerte / MOV.muerteDur; sx = sy = 1 - 0.6 * p; y -= 40 * p; op = 255 * (1 - p); }
@@ -1197,8 +1216,8 @@ if (enPelea || muriendo) {
   } else R(cx - t / 2, 450 + BAJA - t, cx + t / 2, 450 + BAJA, o.jefe ? "140;13;26" : "128;51;153");
   if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
     const xm = cx + MOV.colaPaso * pasito;
-    an.cabezaBicho = { x: xm, y: PIE - t - 24 }; // ahí salen sus números de daño
-    barraVida("frente" + frente, xm, PIE - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
+    an.cabezaBicho = { x: xm, y: PIE + filaF[0] - t - 24 }; // ahí salen sus números de daño
+    barraVida("frente" + frente, xm, PIE + filaF[0] - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
 // Proyectil del ataque básico (pedido de Macarena 15-dic): una versión chiquita del arma. Abeja y Abeja Aventurera tiran
@@ -1232,7 +1251,7 @@ an.balas.forEach(function (b) {
   const p = Math.min(1, b.edad / b.dur);
   if (b.lugar < 0) {
     const clon = b.lugar === -2;
-    const m = clon ? (an.manoClon || [150, PIE - 114 * TAM_ABEJA]) : an.mano || [232, PIE - 65 * TAM_ABEJA], x1 = an.posX - 25, y1 = PIE - 69 * TAM_BICHO, critico = b.gp.tipo === "critico";
+    const m = clon ? (an.manoClon || [150, PIE - 114 * TAM_ABEJA]) : an.mano || [232, PIE - 65 * TAM_ABEJA], x1 = an.posX - 25, y1 = PIE + (an.dyFrente || 0) - 69 * TAM_BICHO, critico = b.gp.tipo === "critico";
     if (sprTiros.length) {
       const d = dibujoTiro(), lado = d.lado * (critico ? 1.35 : 1), color = clon ? "170;225;255" : critico ? "255;190;170" : "255;255;255";
       const ang = d.ang + Math.atan2(y1 - m[1], x1 - m[0]) * 180 / Math.PI;
@@ -1255,7 +1274,7 @@ an.balas.forEach(function (b) {
     return;
   }
   const c = LUGAR[b.lugar % LUGAR.length];
-  const x0 = c[0] + 30, y0 = c[1] - 50, x1 = an.posX - 20, y1 = PIE - 64 * TAM_BICHO;
+  const x0 = c[0] + 30, y0 = c[1] - 50, x1 = an.posX - 20, y1 = PIE + (an.dyFrente || 0) - 64 * TAM_BICHO;
   const x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p - Math.sin(Math.PI * p) * 40, r = MOV.balaTam;
   C(x, y, r, "120;70;20");
   C(x, y, r - 2, MOV.balaColor);
@@ -1298,8 +1317,8 @@ const LIN = function (x1, y1, x2, y2, grosor, color, op) {
 };
 const RA = function (x1, y1, x2, y2, c, op) { U.rect(pintorArriba, x1, y1, x2, y2, c, op); };
 const HB = { // dónde pasan las cosas en la pelea
-  bicho: [an.posX - 10, PIE - 69 * TAM_BICHO], piso: PIE, abeja: [190, PIE - 74 * TAM_ABEJA],
-  cabeza: function () { return PIE - (o.jefe ? 200 : 140) * TAM_BICHO; },
+  bicho: [an.posX - 10, PIE + (an.dyFrente || 0) - 69 * TAM_BICHO], piso: PIE, abeja: [190, PIE - 74 * TAM_ABEJA],
+  cabeza: function () { return PIE + (an.dyFrente || 0) - (o.jefe ? 200 : 140) * TAM_BICHO; },
 };
 const ORIENT_EF = { espada: -Math.PI / 2, martillo: -Math.PI / 2, pluma: -Math.PI / 2, gota: -Math.PI / 2, meteoro: -0.35 };
 const FIJO_EF = { sol: 0, charco: 1, raices: 1, onda_grito: 1, onda_zumbido: 1, onda_panal: 1, tornado: 1, rayo_dorado: 1, rayo_jalea: 1, rayo_celeste: 1, burbuja_dorada: 1, colmena: 0, llama: 1, polen: 1, humo: 1, castana: 1, esfera: 1, luna: 1, escudo: 1, reina: 1, dragon: 1, celdas: 1, cardo: 0 };
@@ -1782,7 +1801,7 @@ an.restos.forEach(function (r) {
     an.vezColmenas = cc.vez;
     for (let i = 0; i < cc.n; i++) {
       const ang = -Math.PI / 2 + (cc.n > 1 ? (i / (cc.n - 1) - 0.5) * 1.4 : 0) + (Math.random() - 0.5) * 0.3, v = 380 + Math.random() * 80;
-      an.colmenitas.push({ x: an.posX - 10 + (Math.random() - 0.5) * 20, y: PIE - 64 * TAM_BICHO, vx: Math.cos(ang) * v * 0.7 - 40, vy: Math.sin(ang) * v, edad: -i * 0.08 });
+      an.colmenitas.push({ x: an.posX - 10 + (Math.random() - 0.5) * 20, y: PIE + (an.dyFrente || 0) - 64 * TAM_BICHO, vx: Math.cos(ang) * v * 0.7 - 40, vy: Math.sin(ang) * v, edad: -i * 0.08 });
     }
   }
   const sprs = runtimeScene.getObjects("SprMiniColmena") || [];
