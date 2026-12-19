@@ -337,6 +337,11 @@ check(Math.abs(rp.danoRecibido(100) - rp0.danoRecibido(100)) < 1e-9, "resistenci
   check(af.guardado.taps === 49, "frenado no abre más hasta que decidís");
   af.equipar(); af.avanzar(0.31);
   check(af.guardado.taps < 49, "al decidir, sigue");
+  // Se frena por rareza aunque no sea mejor que lo puesto (pedido de Agustin 19-dic)
+  const ar = nuevo(5); ar.guardado.taps = 50; ar.guardado.autoColmena = true; ar.ajustesAuto().rarezaMinima = 0;
+  ar.tocarColmena(); const esp = ar.guardado.itemNuevo.espacio; ar.guardado.itemNuevo.valor = 1e12; ar.equipar();
+  for (let i = 0; i < 40 && ar.guardado.taps > 0; i++) { ar.avanzar(0.31); if (ar.guardado.itemNuevo && ar.guardado.itemNuevo.espacio === esp) break; ar.guardado.itemNuevo && ar.descartar(); }
+  check(!!ar.guardado.itemNuevo && !ar.itemNuevoEsMejor(), "el auto se frena por rareza aunque el ítem no sea mejor que el puesto");
   // Modo AFK
   const ak = nuevo(5); ak.guardado.taps = 20; ak.ajustesAuto().afk = true;
   const r = ak.procesarAfk(300 + 120 * 5 + 30);

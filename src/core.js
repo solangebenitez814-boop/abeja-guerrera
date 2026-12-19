@@ -252,7 +252,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.tecAvanzar(dt);  // investigación del Centro de Tecnología
     if (g.colmenaPagada && g.colmenaEspera > 0) g.colmenaEspera = Math.max(0, g.colmenaEspera - dt); // espera de la mejora
     // Auto de la colmena (como la lámpara de LoM): cada 0,3 s abre "colmenas a la vez" ítems; lo que no cumple
-    // los filtros se vende solo; si cumple y es mejor, se frena y espera que equipes o descartes
+    // los filtros se vende solo; si cumple (rareza mínima y filtros) se frena y espera que equipes o vendas, sea mejor o no
+    // (Agustin 19-dic: "tiene que ir por rareza, no por si es mejor"; antes seguía abriendo hasta uno mejor y gastaba muchas colmenas)
     if (g.autoColmena) {
       j._timerAutoColmena += dt;
       while (j._timerAutoColmena >= 0.3) {
@@ -260,7 +261,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
         if (g.itemNuevo) { j._timerAutoColmena = 0; break; } // esperando que decidas
         for (let k = 0; k < j.colmenasALaVez() && j.puedeTocarColmena(); k++) {
           j.tocarColmena();
-          if (j.cumpleFiltros(g.itemNuevo) && j.itemNuevoEsMejor()) break; // se frena y te lo muestra
+          if (j.cumpleFiltros(g.itemNuevo)) break; // se frena y te lo muestra
           j.descartar();
         }
         if (!j.puedeTocarColmena()) { j._timerAutoColmena = 0; break; }
