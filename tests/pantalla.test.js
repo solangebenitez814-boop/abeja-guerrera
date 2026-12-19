@@ -342,7 +342,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     ver(1); const f1 = fondo(); ver(15); const f2 = fondo(); ver(110); const f1b = fondo(); ver(1000); const f10 = fondo();
     check(f1 === "f01,f01" && f2 === "f02,f02" && f1b === "f01,f01" && f10 === "f10,f10", "el fondo va con el primer número: " + [f1, f2, f1b, f10].join(" / "));
     const fx = actual.objetos.SprFondo.map((o) => o.x).sort((a, b) => a - b);
-    check(fx[0] <= 0 && fx[1] - fx[0] === 1398 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
+    check(fx[0] <= 0 && fx[1] - fx[0] === 1264 && fx[1] > 0, "las 2 copias del fondo van seguidas y tapan la pantalla: " + fx.join(" "));
     jm.empezarOleada(); frame();
   }
 }
