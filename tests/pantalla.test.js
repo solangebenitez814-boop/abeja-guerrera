@@ -149,7 +149,7 @@ for (let k = 0; k < 200; k++) {
   for (let i = 0; i < 30; i++) frame();
   if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem cumple la rareza, el auto se frena hasta que decidís
 }
-if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // si quedó uno esperando, se decide antes de tocar Auto
+for (let k = 0; k < 40 && gdjs.abeja.estado.juego.guardado.itemNuevo; k++) { frame(); if (!oculto("BtnEquipar")) tocar("BtnEquipar"); } // si quedó uno esperando (o saliendo de la colmena), se decide antes de tocar Auto
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("OFF") && oculto("TxtAutoTitulo"), "tocar Auto prendido lo apaga");
