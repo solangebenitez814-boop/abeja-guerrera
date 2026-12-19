@@ -510,6 +510,7 @@ def main():
                  ("SprDiamante", [("diamante", "diamante.png")], 254, 126, 5),
                  ("SprTicketPerfil", [("ticket", "ticket_companeros.png")], 494, 122, 5),  # contador de tickets
                  ("SprPalabra", [(n, f"palabra_{n}.png") for n in ("critico", "combo", "contraataque", "esquiva", "aturdido")], -500, -500, 10, 8),  # palabras de la pelea (dibujo de Gemini, Agustin 19-dic)
+                 ("SprCartel", [(c, f"letra_{c}.png") for c in "abcdefghijklmnopqrstuvwxyz"] + [("guion", "letra_guion.png")] + [(f"d{d}", f"num_blanco_{d}.png") for d in range(10)], -500, -500, 10, 20),  # cartel "NORMAL 1-1" con letras de Gemini
                  ("SprNum", [(f"b{d}", f"num_blanco_{d}.png") for d in range(10)] + [(f"r{d}", f"num_critico_{d}.png") for d in range(10)], -500, -500, 10, 100),  # números de daño (Gemini): blanco normal, rojo crítico
                  ("SprMonstruo", [("monstruo", "monstruo.png")] + [(f"m{k:02d}", f"monstruo_{k:02d}.png") for k in range(1, 21) if os.path.exists(os.path.join(ARTE, f"monstruo_{k:02d}.png"))] + [(f"j{k:02d}", f"jefe_{k:02d}.png") for k in range(1, 11) if os.path.exists(os.path.join(ARTE, f"jefe_{k:02d}.png"))] + [("v364", "animacion/cuadro_vacio_364.png"), ("v520", "animacion/cuadro_vacio_520.png")], 470, 350),  # cuadros: ver tabla_bichos()
                  # indicador de oleada y botón Desafiar (arte del hilo de arte)

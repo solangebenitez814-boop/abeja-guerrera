@@ -29049,6 +29049,222 @@
         "userAdded": true
       },
       {
+        "file": "arte/letra_a.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_a.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_b.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_b.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_c.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_c.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_d.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_d.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_e.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_e.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_f.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_f.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_g.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_g.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_guion.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_guion.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_h.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_h.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_i.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_i.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_j.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_j.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_k.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_k.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_l.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_l.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_m.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_m.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_n.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_n.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_o.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_o.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_p.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_p.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_q.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_q.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_r.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_r.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_s.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_s.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_t.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_t.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_u.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_u.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_v.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_v.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_w.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_w.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_x.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_y.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_y.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/letra_z.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/letra_z.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/letras_vs.png",
         "kind": "image",
         "metadata": "",
@@ -31362,6 +31578,306 @@
           "persistentUuid": "4c09b11a-724c-51c2-9c52-b94b91d3edba",
           "width": 0,
           "x": -493,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "1abd62e1-0bcb-5daa-8406-a023affb6071",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "14a977ed-848e-5180-a232-5700f7b0fefa",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "4aa31b81-7d29-5a29-9b0b-d940dac96e7c",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "8091bcb6-d4d5-5dd9-b818-42eb510f047f",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "eeae2aa4-b7bd-5c63-b4d1-aa6eeff5dffa",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "c3fb3af4-eecd-5e65-a326-673170ef48ca",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "284a4d01-8a3a-51ed-a688-b432d179ac95",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "0d687a75-ce79-565a-b13a-6dbf4ca65e1b",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "59807bf1-2fac-5004-82ec-40c9721e37c2",
+          "width": 0,
+          "x": -492,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "90c2db00-85a6-538d-b15c-a55067a4b1d9",
+          "width": 0,
+          "x": -491,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "4a70125f-7e49-5d0b-b1d7-7e91d5ee6a14",
+          "width": 0,
+          "x": -490,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "f34ed826-65db-5c80-8faa-e8c9752be152",
+          "width": 0,
+          "x": -489,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "1f854d8a-cbf5-566e-84b6-4d7c283adbe3",
+          "width": 0,
+          "x": -488,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "fed715b3-c538-5718-a12a-8d4a6cee4a00",
+          "width": 0,
+          "x": -487,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "478940e0-08f4-5c48-8a0b-8e9d9e832f62",
+          "width": 0,
+          "x": -486,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "6a0408a6-59ef-53be-bac2-2f4a6770e1da",
+          "width": 0,
+          "x": -485,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "369f0b7d-0752-5f13-a231-8f1ac4bfd2da",
+          "width": 0,
+          "x": -484,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "dca2ccb7-323b-57fe-a8f9-a5d1871bf42a",
+          "width": 0,
+          "x": -483,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "45f3403f-f486-58b7-ac77-f0b93f2e7739",
+          "width": 0,
+          "x": -482,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprCartel",
+          "persistentUuid": "41cf7a5a-fdf2-5d61-a537-40772f54bbad",
+          "width": 0,
+          "x": -481,
           "y": -500,
           "zOrder": 10,
           "numberProperties": [],
@@ -45661,6 +46177,1129 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/palabra_aturdido.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprCartel",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "a",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_a.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "b",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_b.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "c",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_c.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_d.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "e",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_e.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "f",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_f.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "g",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_g.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "h",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_h.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "i",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_i.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "j",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_j.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "k",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_k.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "l",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_l.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "m",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_m.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "n",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_n.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "o",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_o.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "p",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_p.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "q",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_q.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "r",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_r.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "s",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_s.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "t",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_t.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "u",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_u.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_v.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "w",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_w.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "x",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_x.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "y",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_y.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "z",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_z.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "guion",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/letra_guion.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d0",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_0.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d1",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_1.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d2",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_2.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d3",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_3.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d4",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_4.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d5",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_5.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d6",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_6.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d7",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_7.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d8",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_8.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "d9",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/num_blanco_9.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -107491,6 +109130,9 @@
             "objectName": "SprPalabra"
           },
           {
+            "objectName": "SprCartel"
+          },
+          {
             "objectName": "SprNum"
           },
           {
@@ -111532,6 +113174,35 @@
             "U.texto(obj(\"TxtEtapa\"), o.grupo ? j.nombreEtapa(o) : \"Etapa \" + o.etapa); // cartel \"Normal 1-1\" (pedido de Macarena)",
             "U.ponerColor(obj(\"TxtEtapa\"), \"255;255;255\");",
             "U.centrarEn(obj(\"TxtEtapa\"), undefined, 360, 189);",
+            "// Con las letras y números de Gemini (Agustin 19-dic): todo en mayúsculas, sin tildes",
+            "{",
+            "  const piezas = runtimeScene.getObjects(\"SprCartel\") || [];",
+            "  if (piezas.length) {",
+            "    U.mostrar(obj(\"TxtEtapa\"), false);",
+            "    const ANCHO_L = {\"a\": 53, \"b\": 48, \"c\": 50, \"d\": 51, \"e\": 46, \"f\": 45, \"g\": 53, \"h\": 51, \"i\": 29, \"j\": 46, \"k\": 50, \"l\": 44, \"m\": 62, \"n\": 52, \"o\": 54, \"p\": 48, \"q\": 55, \"r\": 48, \"s\": 47, \"t\": 50, \"u\": 50, \"v\": 53, \"w\": 68, \"x\": 50, \"y\": 51, \"z\": 48, \"-\": 36}, ANCHO_D = [49, 36, 46, 46, 50, 46, 46, 46, 47, 47];",
+            "    const texto = (o.grupo ? j.nombreEtapa(o) : \"Etapa \" + o.etapa).toLowerCase().normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\");",
+            "    const CARTEL_ALTO = 26; // alto de las letras del cartel (px)",
+            "    const esc = CARTEL_ALTO / 52, escD = esc * 52 / 61, junta = 5, espacio = 14; // las letras miden 52 de alto en el dibujo de 64; los números 61",
+            "    const lista = []; let ancho = 0;",
+            "    texto.split(\"\").forEach(function (ch) {",
+            "      if (ch === \" \") { ancho += espacio * esc; lista.push(null); return; }",
+            "      if (/[0-9]/.test(ch)) { lista.push([\"d\" + ch, ANCHO_D[+ch] * escD, escD]); ancho += (ANCHO_D[+ch] - junta) * escD; return; }",
+            "      if (ANCHO_L[ch] !== undefined) { const an = ch === \"-\" ? \"guion\" : ch; lista.push([an, ANCHO_L[ch] * esc, esc]); ancho += (ANCHO_L[ch] - junta) * esc; }",
+            "    });",
+            "    let x = 360 - ancho / 2, k = 0;",
+            "    const cy = 189 + 2;",
+            "    lista.forEach(function (pz) {",
+            "      if (!pz) { x += espacio * esc; return; }",
+            "      const sp = piezas[k++]; if (!sp) return;",
+            "      if (sp.__anim !== pz[0]) { sp.__anim = pz[0]; sp.setAnimationName(pz[0]); }",
+            "      sp.setScale(pz[2]); U.mostrar(sp, true);",
+            "      const arriba = pz[0][0] === \"d\" && pz[0].length === 2 ? cy - 31.5 * pz[2] : cy - 30 * esc; // centro del dibujo a la altura del cartel",
+            "      sp.setX(Math.round(x)); sp.setY(Math.round(arriba));",
+            "      x += pz[1] - junta * pz[2];",
+            "    });",
+            "    for (; k < piezas.length; k++) U.mostrar(piezas[k], false);",
+            "  }",
+            "}",
             "// Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.",
             "// Con los dibujos del hilo de arte (oleada_*.png); si faltan, se dibuja con círculos.",
             "{",

@@ -382,6 +382,35 @@ if (!marco) R(8, 86, 48, 110, "0;0;0", 170);
 U.texto(obj("TxtEtapa"), o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa); // cartel "Normal 1-1" (pedido de Macarena)
 U.ponerColor(obj("TxtEtapa"), "255;255;255");
 U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
+// Con las letras y números de Gemini (Agustin 19-dic): todo en mayúsculas, sin tildes
+{
+  const piezas = runtimeScene.getObjects("SprCartel") || [];
+  if (piezas.length) {
+    U.mostrar(obj("TxtEtapa"), false);
+    const ANCHO_L = {"a": 53, "b": 48, "c": 50, "d": 51, "e": 46, "f": 45, "g": 53, "h": 51, "i": 29, "j": 46, "k": 50, "l": 44, "m": 62, "n": 52, "o": 54, "p": 48, "q": 55, "r": 48, "s": 47, "t": 50, "u": 50, "v": 53, "w": 68, "x": 50, "y": 51, "z": 48, "-": 36}, ANCHO_D = [49, 36, 46, 46, 50, 46, 46, 46, 47, 47];
+    const texto = (o.grupo ? j.nombreEtapa(o) : "Etapa " + o.etapa).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const CARTEL_ALTO = 26; // alto de las letras del cartel (px)
+    const esc = CARTEL_ALTO / 52, escD = esc * 52 / 61, junta = 5, espacio = 14; // las letras miden 52 de alto en el dibujo de 64; los números 61
+    const lista = []; let ancho = 0;
+    texto.split("").forEach(function (ch) {
+      if (ch === " ") { ancho += espacio * esc; lista.push(null); return; }
+      if (/[0-9]/.test(ch)) { lista.push(["d" + ch, ANCHO_D[+ch] * escD, escD]); ancho += (ANCHO_D[+ch] - junta) * escD; return; }
+      if (ANCHO_L[ch] !== undefined) { const an = ch === "-" ? "guion" : ch; lista.push([an, ANCHO_L[ch] * esc, esc]); ancho += (ANCHO_L[ch] - junta) * esc; }
+    });
+    let x = 360 - ancho / 2, k = 0;
+    const cy = 189 + 2;
+    lista.forEach(function (pz) {
+      if (!pz) { x += espacio * esc; return; }
+      const sp = piezas[k++]; if (!sp) return;
+      if (sp.__anim !== pz[0]) { sp.__anim = pz[0]; sp.setAnimationName(pz[0]); }
+      sp.setScale(pz[2]); U.mostrar(sp, true);
+      const arriba = pz[0][0] === "d" && pz[0].length === 2 ? cy - 31.5 * pz[2] : cy - 30 * esc; // centro del dibujo a la altura del cartel
+      sp.setX(Math.round(x)); sp.setY(Math.round(arriba));
+      x += pz[1] - junta * pz[2];
+    });
+    for (; k < piezas.length; k++) U.mostrar(piezas[k], false);
+  }
+}
 // Indicador de oleada (como Legend of Mushroom): 4 puntos de las oleadas de bichos y la calavera del jefe al final.
 // Con los dibujos del hilo de arte (oleada_*.png); si faltan, se dibuja con círculos.
 {
