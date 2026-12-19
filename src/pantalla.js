@@ -1879,13 +1879,13 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     estado.numeros.push({ col: c, texto: texto, est: estilo, tipo: tipo || "", edad: 0, x: b.x + (Math.random() - 0.5) * N.mezcla, base: b.y, y: b.y });
   };
   const palabraDe = { combo: "Combo", contra: "Contraataque" };
-  // Agustin 19-dic (como LoM): el daño sale arriba del que PEGA. Todo lo que hace el equipo de la abeja (básico, habilidades,
-  // poder, compañeros) se apila sobre la abeja (lo del clon, sobre el clon), con "Crítico", "Combo" o "Contraataque" cuando salen.
+  // El número de daño sale arriba del que RECIBE (Agustin 19-dic) y las palabras "Crítico", "Combo" y "Contraataque",
+  // arriba del que pega (la abeja o el clon).
   llegadas.forEach(function (gp) {
     const hab = gp.tipo === "habilidad" || gp.tipo === "poder", quien = gp.tipo === "clon" ? "clon" : "abeja";
     let est = N.estilos[gp.tipo] || N.estilos.abeja;
     if (gp.crit) est = hab ? N.estilos.criticoHab : N.estilos.critico;
-    nuevo(quien, 0, f(gp.dano), est, gp.tipo);
+    nuevo("bicho", gp.atras || 0, f(gp.dano), est, gp.tipo);
     if (gp.crit || gp.tipo === "critico") nuevo(quien, 0, "Crítico", N.estilos.palabraCritico);
     if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo(quien, 0, palabraDe[gp.clase], N.estilos.palabra);
   });
@@ -1901,8 +1901,8 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     else if (a.aturde) nuevo(quien, 0, "Aturdido", N.estilos.aturdido);
     else if (a.cura !== undefined) nuevo(quien, 0, "+" + f(a.cura), N.estilos.cura);
     else {
-      // el daño que hace el bicho sale arriba del bicho (el que pega), con sus palabras
-      nuevo(quien === "bicho" ? "abeja" : "bicho", 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      // el daño que hace el bicho sale arriba de la abeja (la que recibe); sus palabras, arriba del bicho
+      nuevo(quien, 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
       if (a.crit) nuevo("bicho", 0, "Crítico", N.estilos.palabraCritico);
       if (palabraDe[a.clase]) nuevo("bicho", 0, palabraDe[a.clase], N.estilos.palabra);
     }
