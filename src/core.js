@@ -186,8 +186,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     j.monstruoHp = j.oleada.hp;
     j.hpAtras = []; // vida de los que esperan atrás en la tanda (los golpea el daño en área)
     j.tiempoJefe = TIEMPO_JEFE;
-    j.abejaHp = j.stats.hp;
-    if (j._tramoVida) { j._tramoVida = 0; j.calcularStats(); j.abejaHp = j.stats.hp; }
+    // REGLA de Agustin (19-dic): la vida de la abeja NO se llena entre las oleadas de bichos de una etapa;
+    // se llena al empezar la etapa (oleada 1: etapa nueva, después de perder o al dar la vuelta juntando oro) y antes del jefe.
+    const llenar = g.ola === 1 || g.ola >= OLAS_POR_ETAPA || !(j.abejaHp > 0);
+    if (llenar && j._tramoVida) { j._tramoVida = 0; j.calcularStats(); }
+    j.abejaHp = llenar ? j.stats.hp : Math.min(j.stats.hp, j.abejaHp);
     j._timerAbeja = 0;
     j._timerMonstruo = 0;
     j._escudoUsado = false;

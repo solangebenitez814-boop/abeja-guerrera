@@ -285,6 +285,21 @@ const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
 
+// ---- Vida de la abeja entre oleadas (Agustin 19-dic) ----
+{
+  const B3 = JSON.parse(JSON.stringify(B));
+  const jv = gdjs.abeja.crearJuego(B3, null, semilla(5)); jv.avanzar(0.1);
+  jv.stats.hp *= 6; jv.abejaHp = jv.stats.hp; // abeja con más vida para llegar al jefe
+  let entre = 0, malEntre = 0, jefe = 0, malJefe = 0;
+  for (let t = 0; t < 400 && jefe < 2; t += 0.1) {
+    const olaAntes = jv.oleada.ola, hpAntes = jv.abejaHp;
+    jv.avanzar(0.1);
+    if (jv.oleada.ola === olaAntes + 1 && olaAntes >= 1 && jv.oleada.ola <= 4 && hpAntes < jv.stats.hp * 0.99) { entre++; if (jv.abejaHp > hpAntes + jv.stats.hp * 0.05) malEntre++; }
+    if (jv.oleada.ola === 5 && olaAntes === 4) { jefe++; if (jv.abejaHp !== jv.stats.hp) malJefe++; }
+  }
+  check(entre > 0 && malEntre === 0, "entre oleadas de bichos la vida de la abeja no se llena (" + entre + " veces)");
+  check(jefe > 0 && malJefe === 0, "antes del jefe la vida de la abeja se llena (" + jefe + " veces)");
+}
 // ---- Ficha de atributos (como Legend of Mushroom) ----
 const conAtr = (cambios, monstruo) => {
   const B2 = JSON.parse(JSON.stringify(B));
