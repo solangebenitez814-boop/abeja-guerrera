@@ -108443,7 +108443,7 @@
             "  lejosBicho: 430,                                                // los bichos que tiran de lejos se quedan acá (adentro del alcance de la abeja)",
             "  caminaBicho: 190, cercaBicho: 330, cercaJefe: 385,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)",
             "  colaPaso: 62, colaAlto: 4, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)",
-            "  filas: [[0, 1, 5], [-48, 0.85, 4], [42, 1.1, 6]],             // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z] del 1.º, 2.º y 3.º de la tanda",
+            "  filas: [[0, 1, 5], [-48, 0.85, 4], [95, 1.12, 6]],             // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z] del 1.º, 2.º y 3.º de la tanda",
             "  // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás",
             "  impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,",
             "  golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir",
