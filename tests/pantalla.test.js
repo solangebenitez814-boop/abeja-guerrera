@@ -147,8 +147,9 @@ tocarEn(361, 982); // Iniciar
 check(oculto("TxtAutoTitulo") && txt("BtnAutoColmena").endsWith("ON"), "Iniciar cierra la ventana y prende el Auto");
 for (let k = 0; k < 200; k++) {
   for (let i = 0; i < 30; i++) frame();
-  if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem es mejor, el auto se frena hasta que decidís
+  if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // cuando el ítem cumple la rareza, el auto se frena hasta que decidís
 }
+if (!oculto("BtnEquipar")) tocar("BtnEquipar"); // si quedó uno esperando, se decide antes de tocar Auto
 check(/^[0-3]$/.test(txt("BtnColmena")), "con Auto la colmena usa sola los taps: " + txt("BtnColmena").replace("\n", " "));
 tocar("BtnAutoColmena");
 check(txt("BtnAutoColmena").endsWith("OFF") && oculto("TxtAutoTitulo"), "tocar Auto prendido lo apaga");
