@@ -16,7 +16,7 @@ Solo los números, en UNA SOLA FILA y en este orden: 1 2 3 4 5 6 7 8 9 0. Nada m
 - Letra de juego, muy gruesa, redondeada y un poquito inclinada, como los números de daño de los juegos de rol.
 - Cada número con un contorno grueso oscuro alrededor y un brillito arriba (como caramelo o miel).
 - Todos del mismo alto y bien separados entre sí, sin tocarse.
-- Fondo blanco liso, sin sombras, sin nada más.
+- Fondo liso de un solo color (el que diga abajo), sin sombras, sin nada más.
 - Sin letras, sin dibujos, sin marco.
 ```
 
@@ -26,8 +26,8 @@ Solo 2 colores (Agustin 19-dic): blanco para todo el daño normal y rojo para lo
 
 | Hoja | Para qué | Línea |
 |---|---|---|
-| numeros_blanco | todo el daño normal (abeja, habilidades, compañeros, bichos y curación) | `Color: blanco clásico, contorno marrón oscuro.` |
-| numeros_critico | golpes críticos | `Color: rojo fuerte con brillo naranja, contorno blanco crema bien grueso.` |
+| numeros_blanco | todo el daño normal (abeja, habilidades, compañeros, bichos y curación) | `Color: blanco clásico, contorno marrón oscuro. Fondo verde liso.` |
+| numeros_critico | golpes críticos | `Color: rojo fuerte con brillo naranja, contorno blanco crema bien grueso. Fondo negro liso.` |
 
 ## Hoja de PALABRAS
 
