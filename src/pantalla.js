@@ -523,7 +523,7 @@ const MOV = {
   caraEnojada: 0.32,                           // segundos que dura cada cara (dibujos abeja_cara_*.png)
   parpadeoCada: 3, parpadeoDur: 0.14,                           // parpadea sola cada ~3 s (un poco al azar), con los ojos cerrados parpadeoDur s
   // --- abeja al recibir un golpe: se aplasta y se echa atrás, sin cambiar la cara (pedido de Macarena)
-  recibeDur: 0.28, recibeAplasta: 0.14, recibeGiro: -10, recibeEmpuje: 14,
+  recibeDur: 0.28, recibeAplasta: 0, recibeGiro: 0, recibeEmpuje: 0, // sin efecto al recibir (Agustin 18-dic: "no quiero que haya efecto de daño"; antes 0.14, -10, 14)
   manoX: 245, manoY: 190,                                       // abeja: de dónde sale el disparo (puño derecho, en el dibujo de 320x320)
   brazoGiro: -30, brazoDur: 0.22, brazoPausa: 0.15, hombroX: 196, hombroY: 198, manoPiezaX: 261, manoPiezaY: 211, // abeja en piezas: el brazo sube al disparar y vuelve a su lugar (descansa brazoPausa antes de volver a subir)
   aleteoVel: 24, aleteoGiro: 12, alaX: 139, alaY: 186,            // abeja en piezas: aleteo de las alas, solo hacia arriba desde su lugar (giro en la unión con el cuerpo)
@@ -543,7 +543,8 @@ const MOV = {
   // --- impacto del tiro en el monstruo: destello, chispas, polvo y el monstruo se va para atrás
   impactoDur: 0.32, impactoTam: 58, impactoChispas: 8, empujeMonstruo: 16, giroMonstruo: 9,
   golpeDur: 0.18, sacudon: 7, aplastar: 0.12,                  // monstruo: se sacude y se aplasta al recibir
-  parpadeo: 110,                                                // monstruo y abeja: transparencia del parpadeo al recibir (255 = no parpadea)
+  parpadeo: 110,                                                // monstruo: transparencia del parpadeo al recibir (255 = no parpadea)
+  parpadeoAbeja: 255,                                           // abeja: no parpadea al recibir (Agustin 18-dic; antes 110)
   muerteDur: 0.35, apareceDur: 0.25, chispas: 10,              // monstruo: muere (se achica, sube y se desvanece) y aparece el siguiente
   ataqueDur: 0.25, ataqueDist: 30,                             // monstruo: embiste a la abeja cuando le pega
   saltoMonstruo: 6, saltoVel: 4,                                // monstruo: saltito mientras espera
@@ -947,7 +948,7 @@ if (sprAbeja) {
     if (spr.setAngle) spr.setAngle(giro + ang);
   };
   ponerPieza(sprAbeja, 0, 160, 160, CU ? CUADROS_LADO : 320);
-  const op = an.ataque < MOV.recibeDur * 0.7 && an.ataque > 0.04 ? MOV.parpadeo : 255; // parpadea cuando la golpean
+  const op = an.ataque < MOV.recibeDur * 0.7 && an.ataque > 0.04 ? MOV.parpadeoAbeja : 255; // parpadeaba cuando la golpeaban (ahora 255: sin efecto)
   if (sprAbeja.setOpacity) sprAbeja.setOpacity(op);
   U.mostrar(sprAlas, enPiezas); U.mostrar(sprBrazo, enPiezas);
   piernas.forEach(function (p) { U.mostrar(p, enPiezas); });
