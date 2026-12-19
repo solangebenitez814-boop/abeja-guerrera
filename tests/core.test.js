@@ -288,6 +288,14 @@ const copia = JSON.parse(JSON.stringify(j.guardado));
 const j2 = gdjs.abeja.crearJuego(B, copia);
 check(j2.guardado.colmena === 30 && j2.clase().nombre === "Mago", "la partida guardada se puede cargar");
 
+// ---- Perder con bichos (oleadas 1-4): misma etapa desde la oleada 1, sin pasar a juntar oro (Agustin 19-dic) ----
+{
+  const jp = nuevo(7); jp.avanzar(0.1);
+  jp.guardado.etapa = 5; jp.guardado.ola = 3; jp.oleada = jp.datosOla(5, 3); jp.monstruosRestantes = jp.oleada.monstruos; jp.monstruoHp = jp.oleada.hp;
+  jp.descansando = 0; jp.abejaHp = 0;
+  for (let t = 0; t < 1 && jp.oleada.ola === 3; t += 0.05) { jp.abejaHp = 0; jp.avanzar(0.05); }
+  check(jp.oleada.ola === 1 && jp.guardado.etapa === 5 && !jp.guardado.farmeo, "perder en la oleada 3 vuelve a la oleada 1 de la misma etapa (sin juntar oro): etapa " + jp.guardado.etapa + ", oleada " + jp.oleada.ola);
+}
 // ---- Vida de la abeja entre oleadas (Agustin 19-dic) ----
 {
   const B3 = JSON.parse(JSON.stringify(B));
