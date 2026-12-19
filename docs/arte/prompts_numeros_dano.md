@@ -4,7 +4,7 @@ Pedido de Agustin (19-dic): los números de daño de ahora (letra común) no le 
 
 ## Cómo pedirlo
 
-1. Un **chat nuevo de Gemini para cada hoja** (son 6 hojas de números + 1 de palabras).
+1. Un **chat nuevo de Gemini para cada hoja** (son 2 hojas de números + 1 de palabras).
 2. Pegá el **texto común** y abajo la **línea de esa hoja**.
 3. Pasame la imagen tal cual sale. Yo saco el fondo, corto cada número y los pongo en el juego.
 
@@ -22,14 +22,12 @@ Los números del 0 al 9 en UNA SOLA FILA, en orden: 0 1 2 3 4 5 6 7 8 9, y al fi
 
 ## Línea de cada hoja
 
+Solo 2 colores (Agustin 19-dic): blanco para todo el daño normal y rojo para los críticos.
+
 | Hoja | Para qué | Línea |
 |---|---|---|
-| numeros_blanco | daño normal de la abeja | `Color: blanco con un poco de crema, contorno marrón oscuro.` |
-| numeros_critico | golpe crítico (más grande) | `Color: rojo fuerte con brillo naranja, contorno blanco crema bien grueso.` |
-| numeros_dorado | habilidades y poder | `Color: dorado miel con brillo amarillo, contorno marrón oscuro.` |
-| numeros_celeste | compañeros y clon | `Color: celeste claro, contorno azul oscuro.` |
-| numeros_bicho | daño que hacen los bichos | `Color: rojo oscuro, contorno negro.` |
-| numeros_verde | curación | `Color: verde lima brillante, contorno verde oscuro.` |
+| numeros_blanco | todo el daño normal (abeja, habilidades, compañeros, bichos y curación) | `Color: blanco clásico, contorno marrón oscuro.` |
+| numeros_critico | golpes críticos | `Color: rojo fuerte con brillo naranja, contorno blanco crema bien grueso.` |
 
 ## Hoja de PALABRAS
 
