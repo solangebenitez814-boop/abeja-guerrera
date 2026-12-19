@@ -164,7 +164,7 @@ const pvClase = nuevo(9); pvClase.guardado.clase = 2; pvClase.guardado.nivel = 2
 check(pvClase.nombrePersonaje() === "Arquero" && pvClase.skinsAlternativas().indexOf("arquero_15") >= 0, "partida vieja con clase en nivel 20: sigue siendo Arquero");
 
 // AUTO de habilidades apagado: esperan un toque
-let h = nuevo(31); h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
+let h = nuevo(31); h.guardado.etapaMaxima = 100; h.guardado.tickets.habilidades = 1000; h.sortear("habilidades", 15);
 h.guardado.autoHabilidades = false; h.calcularStats();
 for (let n = 0; n < 200; n++) h.avanzar(0.1);
 check(h.cargaHabilidad(0) === 1, "sin AUTO la habilidad queda cargada esperando");
@@ -172,10 +172,13 @@ const golpesAntes = h.golpes.length; h.golpes.length = 0;
 check(h.usarHabilidad(0) && h.cargaHabilidad(0) === 0 && h.golpes.some((x) => x.tipo === "habilidad"), "tocarla la usa y vuelve a cargar");
 check(!h.usarHabilidad(0), "no se puede usar de nuevo hasta que cargue");
 
+// Lugares de habilidad: se abren en Normal 1-5, 2-10, 3-10, 5-10 y 9-10 (Agustin 19-dic)
+{ const lh = nuevo(3); const abre = (e) => { lh.guardado.etapaMaxima = e; return lh.lugaresAbiertos("habilidades"); };
+  check(abre(0) === 0 && abre(5) === 1 && abre(19) === 1 && abre(20) === 2 && abre(30) === 3 && abre(50) === 4 && abre(90) === 5, "lugares de habilidad: 1-5, 2-10, 3-10, 5-10 y 9-10"); }
 // Habilidades con nombre (como Legend of Mushroom)
 const BH = B.habilidades;
 check(BH.length === 38 && BH[0].nombre === "Doble Aguijón" && BH[37].rareza === 7, "38 habilidades cargadas de la planilla");
-let hb = nuevo(21);
+let hb = nuevo(21); hb.guardado.etapaMaxima = 100; // los 5 lugares de habilidad abiertos
 check(hb.posesionTotal() === 0 && hb.habilidadesPorPoder().length === 0, "se empieza sin habilidades");
 const atk0 = hb.stats.atk;
 hb.sortear("habilidades", 15);
@@ -195,7 +198,7 @@ hb.guardado.misHabilidades.forEach((m) => { if (m.nivel > 0) m.copias += 10; });
 check(hb.subirTodas() > 0 && hb.habilidadesPorPoder().every((x) => !hb.puedeSubirHabilidad(x)), "Mejorar automático sube todo lo posible");
 hb.guardado.misHabilidades[hk].nivel = BH[hk].nivelMaximo; hb.guardado.misHabilidades[hk].copias = 1e6;
 check(!hb.subirHabilidad(hk) && BH[0].nivelMaximo === 300 && BH[37].nivelMaximo === 60, "no pasa de su nivel máximo (Normal 300 … Exótico 60)");
-const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] } });
+const hv = gdjs.abeja.crearJuego(B, { coleccion: { companeros: [0, 0, 0, 0, 0, 0, 0, 0], habilidades: [4, 0, 1, 0, 0, 0, 0, 0] }, equipados: { companeros: [-1, -1, -1, -1, -1], habilidades: [2, 0, 0, 0, -1] }, etapaMaxima: 100 });
 check(hv.habilidadesPorPoder().length === 4 && hv.guardado.misHabilidades[0].copias === 1 && hv.equipados("habilidades").length === 4, "partida vieja: las copias por rareza pasan a habilidades con nombre");
 
 // Niveles de tienda

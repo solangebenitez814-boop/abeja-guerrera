@@ -47,7 +47,7 @@ gdjs.abeja.peleaExtras = {
     const A = gdjs.abeja, U = A.ui, j = A.estado.juego, g = j.guardado, B = A.BALANCE, s = j.stats, PX = A.peleaExtras;
     const X = E.extras = E.extras || { hab: [], comp: [], saltos: [], poder: 0, fx: [], t: 0 };
     const dt = o.dt || 0, energia = s.energia || 1, mult = 1 + (s.danoJefe || 0);
-    const habs = g.equipados.habilidades, comps = g.equipados.companeros, nHab = j.lugares("habilidades"), abiertos = j.lugaresAbiertos("companeros");
+    const habs = g.equipados.habilidades, comps = g.equipados.companeros, nHab = j.lugaresAbiertos("habilidades"), abiertos = j.lugaresAbiertos("companeros");
     const fila = function (k) { const cx = 52 + 102 * k; return { x1: cx - 40, y1: o.filaY, x2: cx + 40, y2: o.filaY + 80, cx: cx }; };
     const azar = Math.random, crit = function () { return azar() < Math.min(1, s.criticoHab || 0); };
     const res = { toco: false };

@@ -281,7 +281,7 @@ tocar("BtnSortear15"); enXY(360, 600);
 check(!oculto("TxtResTitulo") && iconosRes().length === 15 && iconosRes().every((o) => /^h\d\d$/.test(o.anim)), "sortear habilidades: la misma ventana con íconos de habilidades");
 enXY(600, 1247); frame();
 check(actual.nombre === "Juego" && oculto("BtnNavJuego"), "tocar otra vez Tienda vuelve a la pelea (no hay botón de pelea)");
-const nHab = Math.min(5, gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
+const nHab = Math.min(gdjs.abeja.estado.juego.lugaresAbiertos("habilidades"), gdjs.abeja.estado.juego.habilidadesPorPoder().length); // con mala suerte salen menos de 5 distintas
 check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja.estado.juego.equipados("habilidades").length === nHab, "después de sortear se llenan los lugares de habilidades (" + nHab + "); compañeros esperan la etapa 10");
 {
   const compPelea = () => (actual.objetos.SprCompPelea || []).filter((o) => !o.oculto);
@@ -373,6 +373,7 @@ check(txt("BtnHabilidades") === "" && !actual.objetos.SprNavHabilidades[0].ocult
 
 console.log("Pantalla Habilidades (como Legend of Mushroom):");
 const jh = gdjs.abeja.estado.juego;
+const etapaAntesHab = jh.guardado.etapaMaxima; jh.guardado.etapaMaxima = Math.max(etapaAntesHab, 90); // los 5 lugares de habilidad abiertos (se abren hasta Normal 9-10)
 while (jh.habilidadesPorPoder().length < 7) { jh.guardado.tickets.habilidades += 15; jh.sortear("habilidades", 15); } // al menos 7 distintas
 tocar("BtnHabilidades"); frame();
 check(actual.nombre === "Clase", "el ícono de la barra abre la pantalla Clase");

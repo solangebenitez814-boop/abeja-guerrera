@@ -348,8 +348,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
     // Habilidades: con AUTO se usan solas cuando termina su enfriamiento; sin AUTO esperan un toque
-    const habilidades = g.equipados.habilidades;
-    for (let i = 0; i < habilidades.length && j.monstruosRestantes > 0; i++) {
+    const habilidades = g.equipados.habilidades, habAbiertas = j.lugaresAbiertos("habilidades");
+    for (let i = 0; i < Math.min(habilidades.length, habAbiertas) && j.monstruosRestantes > 0; i++) {
       if (habilidades[i] < 0) continue;
       const enfr = H[habilidades[i]].enfriamiento;
       if (j._timerHabilidades[i] === undefined) j._timerHabilidades[i] = (i * enfr) / habilidades.length;
@@ -591,7 +591,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   };
   // Usar a mano (cuando AUTO está apagado). Devuelve true si se usó.
   j.usarHabilidad = function (i) {
-    if (g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
+    if (i >= j.lugaresAbiertos("habilidades") || g.equipados.habilidades[i] < 0 || j.cargaHabilidad(i) < 1 || j.monstruosRestantes <= 0 || j.descansando > 0) return false;
     usarHabilidad(i);
     if (j.monstruosRestantes <= 0) ganarOleada();
     return true;
@@ -666,11 +666,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       g.ticketsTiempo = (g.ticketsTiempo || 0) + (P.ticketsTiempoJefe || 0);
     }
     if (g.etapa > g.etapaMaxima) {
-      const antes = j.lugaresAbiertos("companeros");
+      const antes = j.lugaresAbiertos("companeros"), antesHab = j.lugaresAbiertos("habilidades");
       g.etapaMaxima = g.etapa;
       if (j.lugaresAbiertos("companeros") > antes) {
         anotar("¡Se abrió el lugar " + j.lugaresAbiertos("companeros") + " de compañero!");
         j.rellenarVacios("companeros");
+      }
+      if (j.lugaresAbiertos("habilidades") > antesHab) {
+        anotar("¡Se abrió el lugar " + j.lugaresAbiertos("habilidades") + " de habilidad!");
+        j.rellenarVacios("habilidades");
       }
     }
     anotar("¡" + j.nombreEtapa(j.oleada) + " vencida! +" + colmenas + " colmenas");
@@ -956,14 +960,15 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
 
   j.lugares = function (tipo) { return tipo === "companeros" ? P.companerosEquipados : P.habilidadesEquipadas; };
   // Lugares que ya se pueden usar. Los de compañero se abren al vencer ciertas etapas (Parametros).
+  // Los de habilidad también (Agustin 19-dic: Normal 1-5, 2-10, 3-10, 5-10 y 9-10; filas lugarHabilidad1..5).
   j.lugaresAbiertos = function (tipo) {
-    if (tipo !== "companeros") return j.lugares(tipo);
+    const clave = tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad";
     let n = 0;
-    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P["lugarCompanero" + i] || 0)) n = i;
+    for (let i = 1; i <= j.lugares(tipo); i++) if (g.etapaMaxima >= (P[clave + i] || 0)) n = i;
     return n;
   };
   // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.
-  j.etapaParaLugar = function (tipo, i) { return tipo === "companeros" ? P["lugarCompanero" + (i + 1)] || 0 : 0; };
+  j.etapaParaLugar = function (tipo, i) { return P[(tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad") + (i + 1)] || 0; };
 
   // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {

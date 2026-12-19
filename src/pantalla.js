@@ -296,6 +296,7 @@ if (j.necesitaElegirClase()) {
     for (let i = 0; i < j.lugares("habilidades"); i++) {
       const h = HAB(i);
       if (dentro(h.x1, h.y1, h.x2, h.y2)) {
+        if (i >= j.lugaresAbiertos("habilidades")) { j.registro.push("Este lugar se abre en " + j.nombreEtapa(j.datosOla(j.etapaParaLugar("habilidades", i), 1))); break; } // cerrado: dice en qué etapa se abre
         if (g.equipados.habilidades[i] < 0) { estado.mensaje = ""; return U.irA(runtimeScene, "Habilidades"); } // "+": a equipar
         j.usarHabilidad(i); break;
       }
@@ -2094,7 +2095,7 @@ if (sprPoder) {
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
   const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || !!estado.verEvento || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
-    const h = HAB(i), r = g.equipados.habilidades[i], t = textos[i], ic = iconosFila[i];
+    const h = HAB(i), r = i < j.lugaresAbiertos("habilidades") ? g.equipados.habilidades[i] : -1, t = textos[i], ic = iconosFila[i]; // cerrado = vacío ("+")
     const vacia = r === undefined || r < 0;
     let m = marcos[i];
     if (ic) {
