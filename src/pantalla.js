@@ -398,7 +398,7 @@ U.centrarEn(obj("TxtEtapa"), undefined, 360, 189);
       if (ANCHO_L[ch] !== undefined) { const an = ch === "-" ? "guion" : ch; lista.push([an, ANCHO_L[ch] * esc, esc]); ancho += (ANCHO_L[ch] - junta) * esc; }
     });
     let x = 360 - ancho / 2, k = 0;
-    const cy = 189; // 2 px más arriba que al principio (Agustin 19-dic)
+    const cy = 187; // 4 px más arriba que al principio (Agustin 19-dic)
     lista.forEach(function (pz) {
       if (!pz) { x += espacio * esc; return; }
       const sp = piezas[k++]; if (!sp) return;
