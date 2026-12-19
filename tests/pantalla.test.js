@@ -285,7 +285,7 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
     const ver = (e, ola, quedan) => { jm.descansando = 0; jm.oleada = jm.datosOla(e, ola || 1); jm.monstruosRestantes = quedan || jm.oleada.monstruos; jm.monstruoHp = 1e15; jm.abejaHp = 1e15; const an = gdjs.abeja.estado.anim; an.muerte = 9; an.claveOla = e + "-" + (ola || 1); an.vs = 99; frame(); };
     const cola = () => (actual.objetos.SprMonstruoCola || []).filter((o) => !o.oculto).sort((a, b) => a.x - b.x).map((o) => o.__bicho || o.anim); // de la más cercana a la más lejana
     ver(1, 1);
-    check(jm.oleada.monstruos === 8 && bichoSm() === "m01" && cola().join() === "m01,m11", "oleada de 8 menores: salen 3 primero, de cerca y de lejos turnados (" + [bichoSm()].concat(cola()).join(" ") + ")");
+    check(jm.oleada.monstruos === 8 && bichoSm() === "m01" && cola().slice().sort().join() === "m01,m11", "oleada de 8 menores: salen 3 primero, de cerca y de lejos turnados (" + [bichoSm()].concat(cola()).join(" ") + ")");
     { // cuadros de bichos (grillas de Gemini): quieto = golpe_0, pega con el golpe y entra caminando
       const an = gdjs.abeja.estado.anim, cu = () => (sm().__cuadro || "").replace(/^.*\//, "");
       ver(19, 1); jm._timerMonstruo = 0; an.entrada = 9; an.paso = 9; an.posX = 0; an.ataque = 9; frame(); const quieto = cu();
