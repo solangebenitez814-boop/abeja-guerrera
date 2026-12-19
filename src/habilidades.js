@@ -105,6 +105,7 @@ const W = esComp
   ? { titulo: "Compañero", uno: "un compañero", los: "los compañeros", ficha: "Detalles del Compañero", fuertes: "Equipaste los más fuertes.", nada: "Todavía no tenés compañeros: conseguilos en la Tienda.", conseguir: "Conseguí compañeros en la Tienda.", tocar: "Tocá un compañero para ver su ficha.", faltan: "Faltan fragmentos para mejorarlo.", primero: "Primero conseguilo en la Tienda.", llenos: "Los lugares abiertos están llenos: sacá uno primero.", copias: "fragmentos" }
   : { titulo: "Habilidad", uno: "una habilidad", los: "las habilidades", ficha: "Detalles de Habilidad", fuertes: "Equipaste las más fuertes.", nada: "Todavía no tenés habilidades: conseguilas en la Tienda.", conseguir: "Conseguí habilidades en la Tienda.", tocar: "Tocá una habilidad para ver su ficha.", faltan: "Faltan copias para mejorarla.", primero: "Primero conseguila en la Tienda.", llenos: "Los 5 lugares están llenos: sacá una primero.", copias: "copias" };
 const abiertos = j.lugaresAbiertos(tipo);
+const etapaLugar = function (i) { return j.nombreEtapa(j.datosOla(j.etapaParaLugar(tipo, i), 1)); }; // "Normal 1-10"
 
 const btnEquipar = obj("BtnDetEquipar"), btnMejorar = obj("BtnDetMejorar");
 // estado.detalle: n° de habilidad con la ficha abierta, -1 = ventana de ayuda (i), undefined = cerrada
@@ -125,7 +126,7 @@ if (toque && esFichaComp()) {
     const lugar = g.equipados[tipo].indexOf(k);
     if (lugar >= 0) { j.quitarGacha(tipo, lugar); avisar("Sacaste " + H[k].nombre + "."); }
     else if (j.equiparGacha(tipo, k)) avisar("Equipaste " + H[k].nombre + ".");
-    else avisar(j.lugaresAbiertos(tipo) === 0 ? "El primer lugar se abre al vencer la etapa " + j.etapaParaLugar(tipo, 0) + "." : W.llenos);
+    else avisar(j.lugaresAbiertos(tipo) === 0 ? "El primer lugar se abre en " + etapaLugar(0) + "." : W.llenos);
   } else if (dentro(CD_VERDE)) {
     if (j.puedeSintetizar(k)) { const d = j.sintetizar(k); avisar("Síntesis: +1 fragmento de " + H[d].nombre + "."); }
     else if (j.subir(tipo, k)) avisar("¡" + H[k].nombre + " subió a Lv." + j.nivelDe(tipo, k) + "!");
@@ -175,7 +176,7 @@ if (toque) {
     for (let i = 0; i < j.lugares(tipo); i++) {
       if (!dentro(LUGAR(i))) continue;
       const k = g.equipados[tipo][i];
-      if (i >= abiertos) avisar("Este lugar se abre al vencer la etapa " + j.etapaParaLugar(tipo, i) + ".");
+      if (i >= abiertos) avisar(etapaLugar(i)); // al tocarlo dice en qué etapa se abre (Agustin 19-dic)
       else if (k >= 0) estado.detalle = k; else avisar("Tocá " + W.uno + " de abajo para equipar.");
     }
     if (toque.y >= GRILLA.y1 && toque.y <= GRILLA.y2) {
@@ -230,19 +231,14 @@ U.texto(obj("TxtEnUso"), "En uso");
   const mases = todos("SprLugarMas"), iconos = todos("SprLugarIcono");
   for (let i = 0; i < 5; i++) {
     const c = LUGAR(i), k = i < abiertos ? g.equipados[tipo][i] : -1;
-    if (i >= abiertos) { // lugar cerrado: se abre con la fase
-      R(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y2 + 4, "90;70;50");
-      R(c.x1, c.y1, c.x2, c.y2, "60;45;35");
-      U.mostrar(mases[i], false); U.mostrar(iconos[i], false); U.mostrar(niveles[i], false); U.mostrar(nombres[i], true);
-      centrar(nombres[i], "Etapa\n" + j.etapaParaLugar(tipo, i), c.cx, c.y1 + 30);
-    } else if (k >= 0) {
-      dibujarHabilidad(k, c, nombres[i], niveles[i], iconos[i]);
-      U.mostrar(mases[i], false);
-    } else {
+    if (i >= abiertos || k < 0) { // vacío o cerrado: igual que en Habilidad (gris con "+"); el cerrado dice su etapa al tocarlo (Agustin 19-dic)
       R(c.x1 - 4, c.y1 - 4, c.x2 + 4, c.y2 + 4, "150;150;150");
       R(c.x1, c.y1, c.x2, c.y2, "110;110;110");
       U.mostrar(nombres[i], !mases[i]); U.mostrar(niveles[i], false); U.mostrar(iconos[i], false);
       if (mases[i]) ubicar(mases[i], c.cx - 29, c.y1 + 29, 0.6); else centrar(nombres[i], "+", c.cx, c.y1 + 36);
+    } else {
+      dibujarHabilidad(k, c, nombres[i], niveles[i], iconos[i]);
+      U.mostrar(mases[i], false);
     }
   }
 }

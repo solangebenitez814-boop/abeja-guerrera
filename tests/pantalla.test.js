@@ -217,11 +217,11 @@ console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
 check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
-check(actual.objetos.TxtLugarNombre.filter((t) => !t.oculto && t.texto.startsWith("Etapa")).length === 5, "5 lugares cerrados que se abren con la etapa");
+check(actual.objetos.TxtLugarNombre.every((t) => t.oculto || t.texto === "+") && actual.objetos.TxtLugarNombre.every((t) => !t.texto.startsWith("Etapa")), "5 lugares cerrados con el + (como en Habilidad), sin cartel de etapa");
 check(actual.objetos.TxtHabCopias.filter((t) => !t.oculto).length >= 15, "grilla con los 61 compañeros (con scroll)");
 const enXY = (x, y) => { cursor = [x, y]; soltado = true; frame(); };
 enXY(222, 260); // un lugar cerrado (el 2°)
-check(txt("TxtMensaje").includes("etapa " + gdjs.abeja.BALANCE.parametros.lugarCompanero2), "tocar un lugar cerrado dice cuándo se abre: " + txt("TxtMensaje"));
+check(txt("TxtMensaje") === "Normal 2-10", "tocar un lugar cerrado dice en qué etapa se abre: " + txt("TxtMensaje"));
 enXY(84, 500); // primer compañero de la grilla (bloqueado)
 check(!oculto("TxtCDTitulo") && txt("TxtCDTitulo") === "Detalles del Compañero" && txt("TxtCDEfecto").startsWith("Efectos del despliegue") && oculto("TxtDetalle"), "se abre la ficha grande estilo LoM: " + txt("TxtCDNombre") + " · " + txt("TxtCDRaza") + " · " + txt("TxtCDRareza"));
 console.log("        " + actual.objetos.TxtCDStat.map((t) => t.texto).join(" | "));
