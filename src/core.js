@@ -359,9 +359,10 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     if (j.monstruosRestantes <= 0) return ganarOleada();
 
     // Solo el monstruo de adelante le pega a la abeja (si no está aturdido o derribado)
-    if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
-    else j._timerMonstruo += dt;
     const intervaloMonstruo = 1 / (Math.max(0.01, M.velocidad) * Math.max(0.05, 1 - s.lentitud - (j._lento.resta > 0 ? j._lento.valor : 0))); // Escarcha: el monstruo pega más lento
+    if (j.monstruoQuieto > 0) j.monstruoQuieto = Math.max(0, j.monstruoQuieto - dt);
+    else if (j.monstruoCaminando) j._timerMonstruo = intervaloMonstruo * 0.97; // camina (lo dice la pantalla): no pega, pero llega listo y pega enseguida (Agustin 19-dic)
+    else j._timerMonstruo += dt;
     while (j._timerMonstruo >= intervaloMonstruo && j.monstruosRestantes > 0) {
       j._timerMonstruo -= intervaloMonstruo;
       j.ataquesMonstruo = (j.ataquesMonstruo || 0) + 1; // la pantalla lo usa para animar el ataque
@@ -635,7 +636,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
       j.monstruosRestantes--;
       contar("enemigos");
       j.monstruoHp = j.hpAtras && j.hpAtras.length ? j.hpAtras.shift() : j.oleada.hp; // pasa el que esperaba (con el daño de área que ya recibió)
-      j._timerMonstruo = 0;
+      // el que pasa adelante ya estaba pegando: sigue al mismo ritmo, sin esperar de nuevo (Agustin 19-dic)
     }
   }
 
