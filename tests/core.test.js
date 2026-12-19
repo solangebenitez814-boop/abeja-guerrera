@@ -297,7 +297,9 @@ check(B.atributos.every((a) => fa.stats[a.codigo] !== undefined), "la abeja tien
 const golpesEn = (jj, seg) => { for (let t = 0; t < seg; t += 0.1) jj.avanzar(0.1); return jj.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length; };
 check(golpesEn(conAtr({ combo: 1 }), 2.05) === 2 * golpesEn(nuevo(3), 2.05), "combo 100 %: cada ataque básico pega 2 veces");
 const ev = conAtr({}, { evasion: 1 }); ev.avanzar(1.05);
-check(ev.golpes.filter((x) => x.tipo === "abeja").length === 0, "evasión del monstruo 100 %: la abeja no le pega con básicos");
+check(ev.golpes.filter((x) => x.tipo === "abeja" || x.tipo === "critico").length > 0, "los bichos no esquivan aunque la planilla les ponga evasión (Agustin 19-dic: solo daño base)");
+{ const mc = conAtr({}, { critico: 1, combo: 1, contraataque: 1, aturdimiento: 1 }); mc.monstruoHp = 1e15; for (let t = 0; t < 6; t += 0.1) mc.avanzar(0.1);
+  check(mc.avisos.every((a) => !a.crit && !a.aturde && a.clase !== "combo" && a.clase !== "contra"), "los bichos no hacen crítico, combo, contraataque ni aturden (Agustin 19-dic)"); }
 const sinEv = nuevo(3), conEv = conAtr({ evasion: 1 });
 sinEv.monstruoHp = conEv.monstruoHp = 1e15; // que la oleada no termine (al empezar otra la abeja se cura)
 for (let t = 0; t < 3; t += 0.1) { sinEv.avanzar(0.1); conEv.avanzar(0.1); }

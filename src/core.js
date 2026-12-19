@@ -440,7 +440,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   function ataqueBasicoAbeja() {
     const s = j.stats, M = MONSTRUO;
     const critico = azar() < Math.max(0, s.critico - M.ignorarCritico);
-    if (sale(M.evasion - s.ignorarEvasion)) { avisar({ quien: "bicho", esquiva: true }); return; } // el monstruo esquivó
+    // REGLA de Agustin (19-dic): los bichos y jefes NO tienen crítico, combo, contraataque, esquiva, aturdimiento ni derribo
     pegarAlMonstruo(s.atk * s.basico * (critico ? multCritico(s, M) : 1), "basico", critico ? "critico" : "abeja");
     if (sale(s.aturdimiento - M.ignorarAturdimiento)) { j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_ATURDIMIENTO * s.duracionAturdimiento); avisar({ quien: "bicho", aturde: true }); }
     if (sale(s.derribo - M.ignorarDerribo)) j.monstruoQuieto = Math.max(j.monstruoQuieto, DURACION_DERRIBO);
@@ -452,17 +452,11 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     }
     // Cactus: cada 3 ataques básicos, daño extra a distancia
     if (s.cadaTres > 0 && ++j._basicos >= 3) { j._basicos = 0; pegarAlMonstruo(s.atk * s.cadaTres, "basico", "companero"); }
-    // Contraataque del monstruo
-    if (j.monstruosRestantes > 0 && sale(M.contraataque - s.ignorarContraataque)) pegarALaAbeja(j.oleada.atk * M.coefContraataque, "contra");
   }
   function ataqueBasicoMonstruo() {
     const s = j.stats, M = MONSTRUO;
     if (sale(s.evasion - M.ignorarEvasion)) { avisar({ quien: "abeja", esquiva: true }); return; } // la abeja esquivó
-    const critico = sale(M.critico - s.ignorarCritico);
-    pegarALaAbeja(j.oleada.atk * M.basico * (critico ? multCritico(M, s) : 1), "basico", critico);
-    if (sale(M.aturdimiento - s.ignorarAturdimiento)) { j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_ATURDIMIENTO); avisar({ quien: "abeja", aturde: true }); }
-    if (sale(M.derribo - s.ignorarDerribo)) j.abejaQuieta = Math.max(j.abejaQuieta, DURACION_DERRIBO);
-    if (sale(M.combo - s.ignorarCombo)) pegarALaAbeja(j.oleada.atk * M.coefCombo, "combo");
+    pegarALaAbeja(j.oleada.atk * M.basico, "basico", false); // sin crítico, aturdimiento, derribo ni combo (Agustin 19-dic)
     // Contraataque de la abeja (Grillo: además recupera un % de la vida perdida)
     if (j.abejaHp > 0 && sale(s.contraataque - M.ignorarContraataque)) {
       const c2 = sale(s.critico - M.ignorarCritico);
