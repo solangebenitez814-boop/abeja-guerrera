@@ -707,9 +707,10 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
     const tieneTickets = g.tickets.companeros >= P.tiradaChica || g.tickets.habilidades >= P.tiradaChica;
     anotar("La abeja cayó en " + j.nombreEtapa(j.oleada) + ". " +
       (tieneTickets ? "¡Usá tus tickets en Compañeros o Habilidades!" : "¡Buscá mejor equipo en la colmena!"));
-    if (g.etapa > 1) g.etapa--;
-    g.ola = 1; // vuelve a empezar la etapa anterior desde la oleada 1
-    g.farmeo = false;
+    // REGLA de Agustin (19-dic): perder con bichos (oleadas 1 a 4) no hace retroceder ni pasa a juntar oro:
+    // la MISMA etapa vuelve a la oleada 1 y los bichos siguen pudiendo dar colmenas.
+    // Supuesto: si ya estaba juntando oro por haber perdido con el jefe, sigue así hasta tocar Desafiar.
+    g.ola = 1;
     j.descansando = PAUSA_ENTRE_OLEADAS;
     empezarOleada();
   }
