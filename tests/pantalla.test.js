@@ -666,7 +666,13 @@ tocar("BtnReiniciar"); frame();
       const vis = (n) => actual.objetos[n].filter((o) => !o.oculto).length;
       check(vis("SprPXAuto") === 1 && vis("SprPXHab") === 1 && vis("SprPXComp") === 1 && E.extras.lanzadas > 0 && E.extras.golpesComp > 0,
         "en la mazmorra se ven el AUTO, la habilidad y el compañero equipados, y pegan solos (" + (E.extras.lanzadas || 0) + " habilidades, " + (E.extras.golpesComp || 0) + " golpes de compañero)");
-      gg.autoHabilidades = false; const n0 = E.extras.lanzadas; E.extras.hab[0] = 999;
+      { // al entrar las esperas arrancan de cero, y siguen cargando mientras la abeja camina hacia el próximo jefe
+        E.extras = null; frame();
+        const c0 = E.extras.hab[0]; E.entra = 0; E.vida = E.vidaMax; for (let k = 0; k < 30; k++) frame();
+        check(c0 < 0.1 && E.entra < 1.2 && E.extras.hab[0] > c0 + 0.3, "habilidades: al entrar la espera arranca de cero y sigue cargando mientras camina (" + E.extras.hab[0].toFixed(2) + " s)");
+        for (let k = 0; k < 60; k++) { E.vida = E.vidaMax; E.abeja = E.abejaMax; frame(); } // que el jefe termine de llegar
+      }
+      gg.autoHabilidades = false; const n0 = E.extras.lanzadas || 0; E.extras.hab[0] = 999;
       tocarEn(52 + 102 * 2, 728 + 40); frame();
       check(E.extras.lanzadas === n0 + 1, "con AUTO apagado la habilidad se usa tocándola");
       tocarEn(52, 728 + 40); frame();

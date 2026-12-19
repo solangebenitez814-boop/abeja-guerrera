@@ -338,6 +338,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
             ("SprPXAuto", [("on", "auto_on.png")], -500, -500, 8),
             ("SprPXPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], -500, -500, 8),
             ("SprPXHab", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 8, 5),
+            ("SprPXAro", [("aro", "habilidad_aro.png")], -500, -500, 9, 5),
             ("SprPXComp", [(f"c{k:02d}", f"companero_pelea_{k:02d}.png") for k in range(1, N_COMPANEROS + 1)], -500, -500, 7, 5),
             ("SprPXFx", efectos_habilidades(), -500, -500, 12, 14)]
         texts = list(texts) + [("TxtPXCarga", "", 30, "255;255;255", True, "left", [(-500, -500)] * 6)]
@@ -603,6 +604,7 @@ def main():
                  ("SprPoder", [(n, f"poder_{n}.png") for n in ("abeja", "mago", "arquero", "espadachin")], 114, 606),
                  ("SprHabilidad", [("mas", "habilidad_mas.png"), ("marco", "habilidad_marco.png")], 216, 606, 5, 5),
                  ("SprHabFila", [(f"h{k:02d}", f"habilidad_{k:02d}.png") for k in range(1, N_HABILIDADES + 1)], -500, -500, 6, 5),  # íconos de las equipadas
+                 ("SprHabAro", [("aro", "habilidad_aro.png")], -500, -500, 7, 5),  # aro dorado del lugar encima del ícono (que no sobresalga)
                  ("SprNavTienda", [("tienda", "nav_tienda.png")], 550, 1215, 5),
                  ("SprNavHabilidades", [("clase", "nav_clase.png")], 370, 1215, 5),
                  ("SprNavCompaneros", [("companeros", "nav_companeros.png")], 190, 1215, 5),

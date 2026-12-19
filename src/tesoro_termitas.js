@@ -241,7 +241,7 @@ A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestr
   // habilidades, poder y compañeros (src/pelea_extras.js): la fila abajo de la pelea, con el mismo AUTO de la pelea
   if (E.fase === "pelea" || E.fase === "vs") {
     const qE = esRey ? REY_ESC : JEFE_ESC, qX = (esRey ? REY_X : JEFE_X) + 200 * qE;
-    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, pintor: pintor, tapa: obj("DibujoPX") || arriba,
+    A.peleaExtras.paso(runtimeScene, E, { dt: dt, toque: toque, dentro: dentro, filaY: 728, carga: E.fase === "pelea", pintor: pintor, tapa: obj("DibujoPX") || arriba,
       activo: E.fase === "pelea" && E.entra >= ENTRA && E.muere <= 0 && E.vida > 0,
       blanco: { x: qX, y: PISO - 200 * qE, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },
       pegar: function (gp) {

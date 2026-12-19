@@ -2075,23 +2075,25 @@ if (sprPoder) {
 // Carga del poder: sombra redonda que se despeja y los segundos que faltan (igual que las habilidades)
 {
   const c = FILA(1), carga = j.cargaPoder(), pod = j.poder(), tp = obj("TxtPoderCarga");
-  const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40;
+  const tapa = obj("DibujoFicha") || pintorArriba, cy = c.y1 + 40.5;
   if (pod && carga < 1 && !estado.verMejora && !estado.verAuto && !estado.verEvento && !comparando() && !j.eligiendo()) { // con una ventana abierta no se ve la espera (Agustin 19-dic)
-    const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
-    for (let y = cy - rad; y < hasta; y += 4) {
-      const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+    const rad = (g.clase || 0) === 0 ? 28.5 : 31, hasta = cy - rad + 2 * rad * (1 - carga);
+    for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px
+      const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
       if (mitad > 0) U.rect(tapa, c.cx - mitad, y, c.cx + mitad, yy, "0;0;0", 150);
     }
     if (tp) { U.centrarEn(tp, String(Math.ceil(pod.espera * (1 - carga) / (j.stats.energia || 1))), c.cx, cy); U.ponerColor(tp, "255;255;255"); }
   } else if (tp) U.texto(tp, "");
-  if (pod && carga >= 1 && !g.autoHabilidades) R(c.x1 - 4, c.y2 + 2, c.x2 + 4, c.y2 + 10, "255;235;90"); // listo: tocalo
+  // listo: se ve limpio, sin sombra ni segundos (nada por fuera del borde dorado, pedido de Agustin)
 }
 // Habilidades: "+" si el lugar está vacío (tocalo para equipar); si no, el ícono de la habilidad.
 // La carga se ve sobre el mismo ícono (pedido de Macarena): una sombra que se va despejando y los segundos que faltan.
 // Con AUTO apagado, cuando está lista se marca con un borde y se toca para usarla.
 {
   const textos = U.todos(runtimeScene, "TxtHabilidad"), marcos = runtimeScene.getObjects("SprHabilidad") || [];
-  const iconosFila = runtimeScene.getObjects("SprHabFila") || [];
+  const iconosFila = runtimeScene.getObjects("SprHabFila") || [], aros = runtimeScene.getObjects("SprHabAro") || [];
+  const ICONO_ESC = 0.325; // el ícono (224) se achica para que su borde quede debajo del aro dorado del lugar
+  aros.forEach(function (a) { U.mostrar(a, false); });
   const tapa = obj("DibujoFicha") || pintorArriba; // encima de los íconos
   const ventanaAbierta = !!estado.verMejora || !!estado.verAuto || !!estado.verEvento || comparando() || j.eligiendo();
   for (let i = 0; i < j.lugares("habilidades"); i++) {
@@ -2103,27 +2105,23 @@ if (sprPoder) {
       if (!vacia) {
         const anim = "h" + (r < 9 ? "0" : "") + (r + 1);
         if (ic.__anim !== anim) { ic.__anim = anim; ic.setAnimationName(anim); }
-        ic.setScale(84 / 224); ic.setX(h.cx - 42); ic.setY(h.y1 - 2);
+        // el ícono va adentro del aro dorado del lugar (habilidad_aro.png, encima): así no sobresale del borde (pedido de Agustin)
+        const LADO_IC = 224 * ICONO_ESC; ic.setScale(ICONO_ESC); ic.setX(h.cx - LADO_IC / 2); ic.setY(h.y1 + 40 - LADO_IC / 2);
+        const aro = aros[i]; if (aro) { U.mostrar(aro, true); aro.setScale(0.5); aro.setX(h.x1); aro.setY(h.y1); }
         U.mostrar(m, false); m = null; // el ícono reemplaza al marco redondo
         const carga = j.cargaHabilidad(i), hab = A.BALANCE.habilidades[r];
         if (carga < 1 && !ventanaAbierta) {
           // sombra redonda (en franjas) que se va despejando de arriba hacia abajo a medida que carga
-          const cy = h.y1 + 40, rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
-          for (let y = cy - rad; y < hasta; y += 4) {
-            const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+          const cy = h.y1 + 40, rad = 28.5, hasta = cy - rad + 2 * rad * (1 - carga); // adentro del aro dorado
+          for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px: la sombra llena todo el círculo (pedido de Agustin)
+            const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
             if (mitad > 0) U.rect(tapa, h.cx - mitad, y, h.cx + mitad, yy, "0;0;0", 150);
           }
           const faltan = Math.ceil(hab.enfriamiento * (1 - carga) / (j.stats.energia || 1));
           if (t && t.setCharacterSize && t.__tam !== 30) { t.__tam = 30; t.setCharacterSize(30); }
           U.centrarEn(t, String(faltan), h.cx, h.y1 + 40); U.ponerColor(t, "255;255;255");
         } else U.texto(t, "");
-        if (carga >= 1 && !g.autoHabilidades) { // lista: brillo amarillo redondo detrás del ícono para tocarla
-          const cy = h.y1 + 40, rad = 47;
-          for (let y = cy - rad; y < cy + rad; y += 3) {
-            const dy = Math.min(Math.abs(y - cy), Math.abs(y + 3 - cy)), mitad = Math.sqrt(Math.max(0, rad * rad - dy * dy));
-            R(h.cx - mitad, y, h.cx + mitad, y + 3, "255;235;90");
-          }
-        }
+        // lista: se ve limpia, sin sombra ni segundos (sin aro amarillo: Agustin no quiere nada por fuera del borde dorado)
         continue;
       }
     }

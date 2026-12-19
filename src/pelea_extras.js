@@ -40,7 +40,7 @@ gdjs.abeja.peleaExtras = {
 
   // esconde todo (cada pantalla lo llama al principio del frame; paso() vuelve a mostrar lo que va)
   ocultar: function (rs) {
-    ["SprPXAuto", "SprPXPoder", "SprPXHab", "SprPXComp", "SprPXFx", "TxtPXCarga"].forEach(function (n) { (rs.getObjects(n) || []).forEach(function (x) { x.hide(true); }); });
+    ["SprPXAuto", "SprPXPoder", "SprPXHab", "SprPXAro", "SprPXComp", "SprPXFx", "TxtPXCarga"].forEach(function (n) { (rs.getObjects(n) || []).forEach(function (x) { x.hide(true); }); });
   },
 
   paso: function (rs, E, o) {
@@ -53,7 +53,8 @@ gdjs.abeja.peleaExtras = {
     const res = { toco: false };
     X.t += dt;
     // esperas: arrancan escalonadas, como en la pelea
-    for (let i = 0; i < nHab; i++) if (X.hab[i] === undefined && habs[i] >= 0) X.hab[i] = (i * B.habilidades[habs[i]].enfriamiento) / Math.max(1, nHab);
+    // al entrar, todas las esperas arrancan de cero (pedido de Agustin: "cooldown reiniciados")
+    for (let i = 0; i < nHab; i++) if (X.hab[i] === undefined) X.hab[i] = 0;
     const pod = j.poder();
     const listoHab = function (i) { const k = habs[i]; return k >= 0 && (X.hab[i] || 0) >= B.habilidades[k].enfriamiento; };
     const listoPoder = function () { return !!pod && X.poder >= pod.espera; };
@@ -91,15 +92,19 @@ gdjs.abeja.peleaExtras = {
       else if (o.dentro(fila(1))) { if (o.activo && listoPoder()) lanzarPoder(); res.toco = true; }
       else for (let i = 0; i < nHab; i++) if (o.dentro(fila(i + 2))) { if (o.activo && listoHab(i)) lanzarHab(i); res.toco = true; }
     }
-    // ---------- esperas y lanzamientos (solo mientras hay un jefe al que pegarle) ----------
-    if (o.activo) {
+    // ---------- esperas: siguen cargando toda la pelea, también mientras la abeja camina al próximo jefe (pedido de Agustin) ----------
+    const carga = o.carga === undefined ? o.activo : o.carga;
+    if (carga) {
       for (let i = 0; i < nHab; i++) {
         if (habs[i] < 0) continue;
-        const enfr = B.habilidades[habs[i]].enfriamiento;
-        X.hab[i] = Math.min(enfr, (X.hab[i] || 0) + dt * energia);
-        if (X.hab[i] >= enfr && g.autoHabilidades) lanzarHab(i);
+        X.hab[i] = Math.min(B.habilidades[habs[i]].enfriamiento, (X.hab[i] || 0) + dt * energia);
       }
-      if (pod) { X.poder = Math.min(pod.espera, X.poder + dt * energia); if (listoPoder() && g.autoHabilidades) lanzarPoder(); }
+      if (pod) X.poder = Math.min(pod.espera, X.poder + dt * energia);
+    }
+    // ---------- lanzamientos (solo cuando hay un jefe al que pegarle; si no, esperan listas) ----------
+    if (o.activo) {
+      for (let i = 0; i < nHab; i++) if (habs[i] >= 0 && listoHab(i) && g.autoHabilidades) lanzarHab(i);
+      if (pod && listoPoder() && g.autoHabilidades) lanzarPoder();
       const velComp = 1 + ((j.bonosTecnologia && j.bonosTecnologia().velCompaneros) || 0);
       for (let i = 0; i < abiertos; i++) {
         const k = comps[i];
@@ -159,35 +164,33 @@ gdjs.abeja.peleaExtras = {
     for (; n < scomp.length; n++) U.mostrar(scomp[n], false);
     // fila: AUTO, poder y habilidades (igual que la pelea)
     const auto = rs.getObjects("SprPXAuto")[0], spod = rs.getObjects("SprPXPoder")[0];
-    const shab = rs.getObjects("SprPXHab") || [], tcar = rs.getObjects("TxtPXCarga") || [];
-    const sombra = function (cx, cy, carga) {
-      const rad = 38, hasta = cy - rad + 2 * rad * (1 - carga);
-      for (let y = cy - rad; y < hasta; y += 4) {
-        const yy = Math.min(y + 4, hasta), dy = Math.max(Math.abs(y - cy), Math.abs(yy - cy)), m = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+    const shab = rs.getObjects("SprPXHab") || [], saro = rs.getObjects("SprPXAro") || [], tcar = rs.getObjects("TxtPXCarga") || [];
+    saro.forEach(function (a) { U.mostrar(a, false); });
+    const sombra = function (cx, cy, carga, r) {
+      const rad = r || 38, hasta = cy - rad + 2 * rad * (1 - carga);
+      for (let y = cy - rad; y < hasta; y += 1) { // franjas de 1 px: la sombra llena todo el círculo (pedido de Agustin)
+        const yy = Math.min(y + 1, hasta), dy = Math.abs((y + yy) / 2 - cy), m = Math.sqrt(Math.max(0, rad * rad - dy * dy));
         if (m > 0) U.rect(o.tapa, cx - m, y, cx + m, yy, "0;0;0", 150);
       }
     };
-    const brillo = function (cx, cy) {
-      const rad = 47;
-      for (let y = cy - rad; y < cy + rad; y += 3) { const dy = Math.min(Math.abs(y - cy), Math.abs(y + 3 - cy)), m = Math.sqrt(Math.max(0, rad * rad - dy * dy)); U.rect(o.pintor, cx - m, y, cx + m, y + 3, "255;235;90"); }
-    };
     const numero = function (t, txt, cx, cy) { if (!t) return; U.mostrar(t, true); U.centrarEn(t, txt, cx, cy); U.ponerColor(t, "255;255;255"); };
     tcar.forEach(function (t) { U.mostrar(t, false); });
-    if (!ver) { [auto, spod].concat(shab).forEach(function (sp) { U.mostrar(sp, false); }); return res; }
+    if (!ver) { [auto, spod].concat(shab, saro).forEach(function (sp) { U.mostrar(sp, false); }); return res; }
     if (auto) { const c = fila(0); ubicar(auto, c.x1, c.y1, 0.5); U.ponerColor(auto, g.autoHabilidades ? "255;255;255" : "110;110;110"); }
     if (spod) {
       const c = fila(1); anim(spod, ["abeja", "mago", "arquero", "espadachin"][g.clase] || "abeja"); ubicar(spod, c.x1, c.y1, 0.5);
       const carga = pod ? Math.min(1, X.poder / pod.espera) : 0;
-      if (pod && carga < 1) { sombra(c.cx, c.y1 + 40, carga); numero(tcar[5], String(Math.ceil(pod.espera * (1 - carga) / energia)), c.cx, c.y1 + 40); }
-      else if (pod && !g.autoHabilidades) brillo(c.cx, c.y1 + 40);
+      if (pod && carga < 1) { sombra(c.cx, c.y1 + 40.5, carga, (g.clase || 0) === 0 ? 28.5 : 31); numero(tcar[5], String(Math.ceil(pod.espera * (1 - carga) / energia)), c.cx, c.y1 + 40); }
+
     }
     for (let i = 0; i < shab.length; i++) {
       const sp = shab[i], k = habs[i], c = fila(i + 2);
       if (i >= nHab || k === undefined || k < 0) { U.mostrar(sp, false); continue; }
-      anim(sp, "h" + String(k + 1).padStart(2, "0")); ubicar(sp, c.cx - 42, c.y1 - 2, 84 / 224);
+      anim(sp, "h" + String(k + 1).padStart(2, "0")); ubicar(sp, c.cx - 224 * 0.325 / 2, c.y1 + 40 - 224 * 0.325 / 2, 0.325); // adentro del aro dorado
+      if (saro[i]) ubicar(saro[i], c.x1, c.y1, 0.5);
       const enfr = B.habilidades[k].enfriamiento, carga = Math.min(1, (X.hab[i] || 0) / enfr);
-      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
-      else if (!g.autoHabilidades) brillo(c.cx, c.y1 + 40);
+      if (carga < 1) { sombra(c.cx, c.y1 + 40, carga, 28.5); numero(tcar[i], String(Math.ceil(enfr * (1 - carga) / energia)), c.cx, c.y1 + 40); }
+
     }
     return res;
   },
