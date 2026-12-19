@@ -580,7 +580,7 @@ const PREPARA = MOV.anticipo + MOV.soltar; // hasta acá no se puede empezar otr
 // Cada golpe sale como disparo (abeja o compañero) y "pega" cuando llega al monstruo: ahí se sacude y sale el número
 // Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número
 const NUM = {
-  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
+  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,
   repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste
   estilos: { // solo 2 colores (Agustin 19-dic): blanco clásico para el daño normal y rojo para los críticos. Tamaño y cursiva siguen
     abeja: { color: "255;255;255", borde: "50;28;18", tam: 26 },
@@ -1927,11 +1927,29 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
   });
   visibles.sort(function (a, b) { return b.edad - a.edad; }); // los más nuevos se dibujan arriba de los viejos
   const textos = U.todos(runtimeScene, "TxtDano");
+  // Palabras (CRÍTICO, COMBO...): con dibujo si está; si no, con texto
+  const palabras = runtimeScene.getObjects("SprPalabra") || [];
+  const animPalabra = { "CRÍTICO": "critico", "COMBO": "combo", "CONTRAATAQUE": "contraataque", "ESQUIVA": "esquiva", "ATURDIDO": "aturdido" };
+  let usadas = 0;
   textos.forEach(function (t, i) {
     const n = visibles[i];
     U.mostrar(t, !!n && (enPelea || muriendo));
     if (!n) return;
     const e = n.est;
+    const anim = animPalabra[n.texto];
+    if (anim && usadas < palabras.length) {
+      const sp = palabras[usadas++];
+      U.mostrar(t, false);
+      U.mostrar(sp, enPelea || muriendo);
+      if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }
+      const popP = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur), esc = e.tam * popP * N.altoPalabra / 64;
+      sp.setScale(esc);
+      const finP = N.dur * N.desvanece;
+      if (sp.setOpacity) sp.setOpacity(n.edad > finP ? 255 * Math.max(0, 1 - (n.edad - finP) / (N.dur - finP)) : 255);
+      const w = sp.getWidth ? sp.getWidth() : 200 * esc, h = sp.getHeight ? sp.getHeight() : 64 * esc;
+      sp.setX(Math.round(n.x - w / 2)); sp.setY(Math.round(n.y - h / 2));
+      return;
+    }
     U.texto(t, n.texto);
     U.ponerColor(t, e.color);
     if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }
@@ -1943,6 +1961,7 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     const w = t.getWidth ? t.getWidth() : n.texto.length * tam * 0.55;
     t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));
   });
+  for (let k = usadas; k < palabras.length; k++) U.mostrar(palabras[k], false);
 }
 
 // =====================================================================

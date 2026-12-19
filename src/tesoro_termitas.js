@@ -101,7 +101,7 @@ else if (E.fase === "pelea") {
       if (E.muere <= 0) {
         const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
+        numero(f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? "255;58;48" : "255;255;255");
       }
     }
   }
@@ -115,7 +115,7 @@ else if (E.fase === "pelea") {
         E.pego = true;
         const d = j.termGolpe(E.dif, E.jefe);
         E.abeja = Math.max(0, E.abeja - d); E.sacudidaAbeja = 0.18;
-        numero("-" + f(d), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;90;80");
+        numero(f(d), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;255;255");
       }
       if (E.golpeJefe * JEFE_FPS >= 8) E.golpeJefe = -1;
     }
@@ -246,8 +246,8 @@ A.peleaExtras.ocultar(runtimeScene); // habilidades y compañeros: paso() muestr
       blanco: { x: qX, y: PISO - 200 * qE, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
-        const col = gp.critico ? "255;220;60" : gp.tipo === "companero" ? "160;225;255" : "255;170;60";
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);
+        const col = gp.critico ? "255;58;48" : "255;255;255"; // solo blanco y rojo (Agustin 19-dic)
+        numero(f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);
       } });
   } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: ABEJA_X, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
   // el tiro (una versión chiquita del arma, como la pelea)

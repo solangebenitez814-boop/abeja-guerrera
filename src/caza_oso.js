@@ -116,7 +116,7 @@ else if (E.fase === "pelea") {
       E.tiro = null;
       const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)
       E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;
-      E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });
+      E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });
       if (E.numeros.length > 14) E.numeros.shift();
       suelta(2 + Math.floor(Math.random() * 3));
     }
@@ -240,8 +240,8 @@ const ponerOso = function (spr, t, corre) {
       activo: E.fase === "pelea" && E.vida > 0, blanco: { x: OSO_X + 125, y: PISO - 150, piso: PISO }, abeja: { x: 40, piso: PISO },
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
-        E.numeros.push({ texto: (gp.critico ? "Crítico " : "") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,
-          color: gp.tipo === "companero" ? "160;225;255" : "255;170;60" });
+        E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,
+          color: "255;255;255" });
         if (E.numeros.length > 14) E.numeros.shift();
       } });
   } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: 40, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });
@@ -260,7 +260,7 @@ const ponerOso = function (spr, t, corre) {
   const nums = todos("TxtCODano");
   (E.numeros || []).forEach(function (n, i) {
     const t = nums[i]; if (!t) return;
-    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;220;60" : n.color || "255;255;255");
+    U.mostrar(t, true); U.ponerColor(t, n.crit ? "255;58;48" : "255;255;255");
     U.centrarEn(t, n.texto, n.x, n.y - n.t * 70);
   });
   // VS al empezar

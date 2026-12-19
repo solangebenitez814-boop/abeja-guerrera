@@ -180,7 +180,7 @@ if (E.fase === "accion") {
         if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo
         if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad
         if (!pelea) U.sonido(runtimeScene, E.vida <= 0 ? "ambar_roto" : "ambar_golpe"); // sonidos de Agustin (18-dic)
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;220;60" : "255;255;255");
+        numero(f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? "255;58;48" : "255;255;255");
       }
     }
   }
@@ -193,7 +193,7 @@ if (E.fase === "accion") {
       if (!E.pego && E.golpeRival * RIVAL_FPS >= PEGA_CUADRO) {
         E.pego = true; E.golpes++;
         const q = o.vida / GOLPES_RIVAL; E.perdida = Math.min(o.vida, E.perdida + q); E.sacudidaAbeja = 0.18;
-        numero("-" + Math.round(q * 100) + " %", ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;90;80");
+        numero("-" + Math.round(q * 100) + " %", ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, "255;255;255");
       }
       if (E.golpeRival * RIVAL_FPS >= 8) E.golpeRival = -1;
     }
@@ -394,8 +394,8 @@ if (E.fase === "elegir" || E.fase === "aparece" || E.fase === "premio") {
       blanco: { x: bx, y: PISO - 200 * esc, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },
       pegar: function (gp) {
         E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;
-        const col = gp.critico ? "255;220;60" : gp.tipo === "companero" ? "160;225;255" : "255;170;60";
-        numero((gp.critico ? "Crítico " : "") + f(gp.dano), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);
+        const col = gp.critico ? "255;58;48" : "255;255;255"; // solo blanco y rojo (Agustin 19-dic)
+        numero(f(gp.dano), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);
       } });
   }
   // el tiro (una versión chiquita del arma, como la pelea)

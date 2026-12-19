@@ -29537,6 +29537,46 @@
         "userAdded": true
       },
       {
+        "file": "arte/palabra_aturdido.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/palabra_aturdido.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/palabra_combo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/palabra_combo.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/palabra_contraataque.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/palabra_contraataque.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/palabra_critico.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/palabra_critico.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "arte/palabra_esquiva.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "arte/palabra_esquiva.png",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "arte/pantalla_carga.jpg",
         "kind": "image",
         "metadata": "",
@@ -31044,6 +31084,126 @@
           "x": 494,
           "y": 122,
           "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "4f01d9e1-0eb2-535b-80f4-eb3a6e6ebd88",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "6632bbfc-ca34-5bdf-aff2-9ecbc1ad13fb",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "1758e0c4-93f5-51a4-8cb3-314fd353cd1c",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "e2c412b8-7b0f-5159-9b6c-6d7c75bfa2fd",
+          "width": 0,
+          "x": -497,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "0e19b362-a49a-5935-a6b5-9c79e92d511b",
+          "width": 0,
+          "x": -496,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "5b894a89-05ad-5434-bd49-1b6a555d9b9b",
+          "width": 0,
+          "x": -495,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "5acac79a-8ed4-5fec-b4da-93d14d0bc274",
+          "width": 0,
+          "x": -494,
+          "y": -500,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprPalabra",
+          "persistentUuid": "4c09b11a-724c-51c2-9c52-b94b91d3edba",
+          "width": 0,
+          "x": -493,
+          "y": -500,
+          "zOrder": 10,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -43078,6 +43238,169 @@
                     {
                       "hasCustomCollisionMask": false,
                       "image": "arte/ticket_companeros.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprPalabra",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "critico",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/palabra_critico.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "combo",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/palabra_combo.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "contraataque",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/palabra_contraataque.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "esquiva",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/palabra_esquiva.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aturdido",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/palabra_aturdido.png",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -104249,6 +104572,9 @@
             "objectName": "SprTicketPerfil"
           },
           {
+            "objectName": "SprPalabra"
+          },
+          {
             "objectName": "SprMonstruo"
           },
           {
@@ -108488,7 +108814,7 @@
             "// Cada golpe sale como disparo (abeja o compañero) y \"pega\" cuando llega al monstruo: ahí se sacude y sale el número",
             "// Números de daño (estilo LoM): cuánto duran, cuánto suben, el salto inicial y el estilo de cada clase de número",
             "const NUM = {",
-            "  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,",
+            "  dur: 1.1, sube: 40, pop: 0.6, popDur: 0.14, altoPalabra: 1.2, desvanece: 0.65, separa: 1.15, suave: 16, porColumna: 5, mezcla: 16,",
             "  repetida: 0.3, retrasoRecibido: 0.12, // segundos: no repetir la misma palabra; el daño recibido sale cuando el bicho embiste",
             "  estilos: { // solo 2 colores (Agustin 19-dic): blanco clásico para el daño normal y rojo para los críticos. Tamaño y cursiva siguen",
             "    abeja: { color: \"255;255;255\", borde: \"50;28;18\", tam: 26 },",
@@ -109835,11 +110161,29 @@
             "  });",
             "  visibles.sort(function (a, b) { return b.edad - a.edad; }); // los más nuevos se dibujan arriba de los viejos",
             "  const textos = U.todos(runtimeScene, \"TxtDano\");",
+            "  // Palabras (CRÍTICO, COMBO...): con dibujo si está; si no, con texto",
+            "  const palabras = runtimeScene.getObjects(\"SprPalabra\") || [];",
+            "  const animPalabra = { \"CRÍTICO\": \"critico\", \"COMBO\": \"combo\", \"CONTRAATAQUE\": \"contraataque\", \"ESQUIVA\": \"esquiva\", \"ATURDIDO\": \"aturdido\" };",
+            "  let usadas = 0;",
             "  textos.forEach(function (t, i) {",
             "    const n = visibles[i];",
             "    U.mostrar(t, !!n && (enPelea || muriendo));",
             "    if (!n) return;",
             "    const e = n.est;",
+            "    const anim = animPalabra[n.texto];",
+            "    if (anim && usadas < palabras.length) {",
+            "      const sp = palabras[usadas++];",
+            "      U.mostrar(t, false);",
+            "      U.mostrar(sp, enPelea || muriendo);",
+            "      if (sp.__anim !== anim) { sp.__anim = anim; sp.setAnimationName(anim); }",
+            "      const popP = 1 + N.pop * Math.max(0, 1 - n.edad / N.popDur), esc = e.tam * popP * N.altoPalabra / 64;",
+            "      sp.setScale(esc);",
+            "      const finP = N.dur * N.desvanece;",
+            "      if (sp.setOpacity) sp.setOpacity(n.edad > finP ? 255 * Math.max(0, 1 - (n.edad - finP) / (N.dur - finP)) : 255);",
+            "      const w = sp.getWidth ? sp.getWidth() : 200 * esc, h = sp.getHeight ? sp.getHeight() : 64 * esc;",
+            "      sp.setX(Math.round(n.x - w / 2)); sp.setY(Math.round(n.y - h / 2));",
+            "      return;",
+            "    }",
             "    U.texto(t, n.texto);",
             "    U.ponerColor(t, e.color);",
             "    if (t.setOutlineColor && t.__borde !== e.borde) { t.__borde = e.borde; t.setOutlineColor(e.borde); }",
@@ -109851,6 +110195,7 @@
             "    const w = t.getWidth ? t.getWidth() : n.texto.length * tam * 0.55;",
             "    t.setX(Math.round(n.x - w / 2)); t.setY(Math.round(n.y - tam * pop * 0.5));",
             "  });",
+            "  for (let k = usadas; k < palabras.length; k++) U.mostrar(palabras[k], false);",
             "}",
             "",
             "// =====================================================================",
@@ -215422,7 +215767,7 @@
             "        if (pelea && E.golpesAbeja >= GOLPES_ABEJA) E.vida = 0; // 2 golpes y listo",
             "        if (!pelea) E.vida = E.golpesAbeja >= GOLPES_MENA ? 0 : E.vidaMax * (1 - E.golpesAbeja / GOLPES_MENA); // la mena: cada golpe, la mitad",
             "        if (!pelea) U.sonido(runtimeScene, E.vida <= 0 ? \"ambar_roto\" : \"ambar_golpe\"); // sonidos de Agustin (18-dic)",
-            "        numero((gp.critico ? \"Crítico \" : \"\") + f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? \"255;220;60\" : \"255;255;255\");",
+            "        numero(f(gp.dano), RIVAL_X + 150 + (Math.random() - 0.5) * 140, PISO - 360 + Math.random() * 40, gp.critico ? \"255;58;48\" : \"255;255;255\");",
             "      }",
             "    }",
             "  }",
@@ -215435,7 +215780,7 @@
             "      if (!E.pego && E.golpeRival * RIVAL_FPS >= PEGA_CUADRO) {",
             "        E.pego = true; E.golpes++;",
             "        const q = o.vida / GOLPES_RIVAL; E.perdida = Math.min(o.vida, E.perdida + q); E.sacudidaAbeja = 0.18;",
-            "        numero(\"-\" + Math.round(q * 100) + \" %\", ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, \"255;90;80\");",
+            "        numero(\"-\" + Math.round(q * 100) + \" %\", ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, \"255;255;255\");",
             "      }",
             "      if (E.golpeRival * RIVAL_FPS >= 8) E.golpeRival = -1;",
             "    }",
@@ -215636,8 +215981,8 @@
             "      blanco: { x: bx, y: PISO - 200 * esc, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },",
             "      pegar: function (gp) {",
             "        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;",
-            "        const col = gp.critico ? \"255;220;60\" : gp.tipo === \"companero\" ? \"160;225;255\" : \"255;170;60\";",
-            "        numero((gp.critico ? \"Crítico \" : \"\") + f(gp.dano), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);",
+            "        const col = gp.critico ? \"255;58;48\" : \"255;255;255\"; // solo blanco y rojo (Agustin 19-dic)",
+            "        numero(f(gp.dano), bx + (Math.random() - 0.5) * 160, PISO - 400 * esc - 20 + Math.random() * 60, col);",
             "      } });",
             "  }",
             "  // el tiro (una versión chiquita del arma, como la pelea)",
@@ -242751,7 +243096,7 @@
             "      E.tiro = null;",
             "      const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)",
             "      E.dano += gp.dano; E.sacudida = 0.18;",
-            "      E.numeros.push({ texto: (gp.critico ? \"Crítico \" : \"\") + f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });",
+            "      E.numeros.push({ texto: f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico });",
             "      if (E.numeros.length > 14) E.numeros.shift();",
             "    }",
             "  }",
@@ -242997,8 +243342,8 @@
             "      activo: E.fase === \"pelea\", blanco: { x: 470, y: PISO - 220, piso: PISO }, abeja: { x: 50, piso: PISO },",
             "      pegar: function (gp) {",
             "        E.dano += gp.dano; E.sacudida = 0.18;",
-            "        E.numeros.push({ texto: (gp.critico ? \"Crítico \" : \"\") + f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,",
-            "          color: gp.tipo === \"companero\" ? \"160;225;255\" : \"255;170;60\" });",
+            "        E.numeros.push({ texto: f(gp.dano), t: 0, x: 430 + Math.random() * 150, y: 420 + Math.random() * 90, crit: gp.critico,",
+            "          color: \"255;255;255\" });",
             "        if (E.numeros.length > 14) E.numeros.shift();",
             "      } });",
             "  } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: 50, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });",
@@ -243017,7 +243362,7 @@
             "  const nums = todos(\"TxtJIDano\");",
             "  (E.numeros || []).forEach(function (n, i) {",
             "    const t = nums[i]; if (!t) return;",
-            "    U.mostrar(t, true); U.ponerColor(t, n.crit ? \"255;220;60\" : n.color || \"255;255;255\");",
+            "    U.mostrar(t, true); U.ponerColor(t, n.crit ? \"255;58;48\" : \"255;255;255\");",
             "    U.centrarEn(t, n.texto, n.x, n.y - n.t * 70);",
             "  });",
             "  // VS al empezar",
@@ -258451,7 +258796,7 @@
             "      E.tiro = null;",
             "      const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)",
             "      E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;",
-            "      E.numeros.push({ texto: (gp.critico ? \"Crítico \" : \"\") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });",
+            "      E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico });",
             "      if (E.numeros.length > 14) E.numeros.shift();",
             "      suelta(2 + Math.floor(Math.random() * 3));",
             "    }",
@@ -258575,8 +258920,8 @@
             "      activo: E.fase === \"pelea\" && E.vida > 0, blanco: { x: OSO_X + 125, y: PISO - 150, piso: PISO }, abeja: { x: 40, piso: PISO },",
             "      pegar: function (gp) {",
             "        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;",
-            "        E.numeros.push({ texto: (gp.critico ? \"Crítico \" : \"\") + f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,",
-            "          color: gp.tipo === \"companero\" ? \"160;225;255\" : \"255;170;60\" });",
+            "        E.numeros.push({ texto: f(gp.dano), t: 0, x: OSO_X + 120 + (Math.random() - 0.5) * 160, y: PISO - 380 + Math.random() * 40, crit: gp.critico,",
+            "          color: \"255;255;255\" });",
             "        if (E.numeros.length > 14) E.numeros.shift();",
             "      } });",
             "  } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: 40, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });",
@@ -258595,7 +258940,7 @@
             "  const nums = todos(\"TxtCODano\");",
             "  (E.numeros || []).forEach(function (n, i) {",
             "    const t = nums[i]; if (!t) return;",
-            "    U.mostrar(t, true); U.ponerColor(t, n.crit ? \"255;220;60\" : n.color || \"255;255;255\");",
+            "    U.mostrar(t, true); U.ponerColor(t, n.crit ? \"255;58;48\" : \"255;255;255\");",
             "    U.centrarEn(t, n.texto, n.x, n.y - n.t * 70);",
             "  });",
             "  // VS al empezar",
@@ -272470,7 +272815,7 @@
             "      if (E.muere <= 0) {",
             "        const gp = A.peleaExtras.golpeAbeja(largo, runtimeScene); // solo la abeja: compañeros, habilidades y poder pegan aparte (src/pelea_extras.js)",
             "        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18; E.espera = 0.3;",
-            "        numero((gp.critico ? \"Crítico \" : \"\") + f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? \"255;220;60\" : \"255;255;255\");",
+            "        numero(f(gp.dano), JEFE_X + 130 + (Math.random() - 0.5) * 140, PISO - 380 + Math.random() * 40, gp.critico ? \"255;58;48\" : \"255;255;255\");",
             "      }",
             "    }",
             "  }",
@@ -272484,7 +272829,7 @@
             "        E.pego = true;",
             "        const d = j.termGolpe(E.dif, E.jefe);",
             "        E.abeja = Math.max(0, E.abeja - d); E.sacudidaAbeja = 0.18;",
-            "        numero(\"-\" + f(d), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, \"255;90;80\");",
+            "        numero(f(d), ABEJA_X + 120 + (Math.random() - 0.5) * 60, PISO - 300, \"255;255;255\");",
             "      }",
             "      if (E.golpeJefe * JEFE_FPS >= 8) E.golpeJefe = -1;",
             "    }",
@@ -272615,8 +272960,8 @@
             "      blanco: { x: qX, y: PISO - 200 * qE, piso: PISO }, abeja: { x: ABEJA_X, piso: PISO },",
             "      pegar: function (gp) {",
             "        E.vida = Math.max(0, E.vida - gp.dano); E.sacudida = 0.18;",
-            "        const col = gp.critico ? \"255;220;60\" : gp.tipo === \"companero\" ? \"160;225;255\" : \"255;170;60\";",
-            "        numero((gp.critico ? \"Crítico \" : \"\") + f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);",
+            "        const col = gp.critico ? \"255;58;48\" : \"255;255;255\"; // solo blanco y rojo (Agustin 19-dic)",
+            "        numero(f(gp.dano), qX + (Math.random() - 0.5) * 160, PISO - 400 * qE - 20 + Math.random() * 60, col);",
             "      } });",
             "  } else A.peleaExtras.paso(runtimeScene, E, { dt: 0, filaY: 728, ver: false, abeja: { x: ABEJA_X, piso: PISO }, blanco: { x: 0, y: 0, piso: PISO }, pegar: function () {} });",
             "  // el tiro (una versión chiquita del arma, como la pelea)",
