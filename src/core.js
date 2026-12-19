@@ -41,7 +41,8 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   const AREA_HAB = ["Gota de Miel Gigante", "Charco de Miel", "Granizo de Cera", "Trampa de Cera", "Enjambre de Obreras", "Lluvia de Panales",
     "Raíces de Flor", "Néctar Pegajoso", "Avispas Aliadas", "Estrellas de Miel", "Llamado de la Colmena", "Castañas Espinosas", "Cardo Punzante",
     "Zumbido Ensordecedor", "Moneda de Miel", "Chorro de Rocío", "Polen Dormilón", "Humo del Apicultor", "Tornado de Alas"];
-  const TANDAS = [2, 3]; // los 5 menores salen de a 2 y después 3 (igual que la pantalla)
+  const TANDAS = [3, 3, 2]; // los 8 menores salen en 3 tandas: 3, 3 y 2 (igual que la pantalla; Agustin 18-dic pidió más bichos; antes 2 y 3). Más de 3 a la vez matan a la abeja en Normal 1-1
+  const EN_TANDAS = TANDAS.reduce(function (a, b) { return a + b; }, 0);
   const DURAN_PRIMERO = 0.6; // el primer golpe de las que duran sale cuando llega la animación
   const CLON_SEG = 10, CLON_BASICO = 0.1, CLON_VIDA = 0.3; // Abeja Espejo (LoM "Ataque Clon"): clon 10 s; cada básico del clon = 10 % del daño de la habilidad (20 → 200 % en nivel 1, sube con el nivel)
   const DURACION_ATURDIMIENTO = 1;   // supuesto mío (LoM no lo dice)
@@ -601,7 +602,7 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   j.atrasEnTanda = function () {
     const o = j.oleada, frente = j.frente();
     if (!o || o.jefe || j.monstruosRestantes <= 1) return 0;
-    if (o.monstruos !== 5) return j.monstruosRestantes - 1;
+    if (o.monstruos !== EN_TANDAS) return j.monstruosRestantes - 1;
     let fin = 0;
     for (let k = 0; k < TANDAS.length && fin <= frente; k++) fin += TANDAS[k];
     return Math.max(0, Math.min(j.monstruosRestantes, fin - frente) - 1);
