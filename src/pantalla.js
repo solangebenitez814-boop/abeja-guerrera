@@ -767,6 +767,7 @@ j.lanzamientos.splice(0).slice(-6).forEach(function (l) { an.hab.push(nuevaHab(l
 if (an.hab.length > 6) an.hab.splice(0, an.hab.length - 6).forEach(function (h) { h.golpes.forEach(pegar); });
 const habDe = function (id) { for (let i = 0; i < an.hab.length; i++) if (an.hab[i].id === id) return an.hab[i]; return null; };
 j.golpes.splice(0).forEach(function (gp) {
+  gp._frente = j.frente(); // a qué bicho de la tanda le pega (para bajar su barra recién cuando llega el golpe)
   const lleno = an.balas.length >= MOV.balasMax;
   if (gp.tipo === "companero" && gp.lugar >= 0) {
     an.saltos[gp.lugar] = 0;
@@ -1111,6 +1112,15 @@ const redondo = function (x1, y1, x2, y2, r, color, op) {
   if (pintorArriba.drawRoundedRectangle) { pintorArriba.setFillColor(color); pintorArriba.setFillOpacity(op === undefined ? 255 : op); pintorArriba.drawRoundedRectangle(x1, y1, x2, y2, r); }
   else U.rect(pintorArriba, x1, y1, x2, y2, color, op);
 };
+// Daño que ya hizo la lógica pero todavía no llegó en pantalla (tiro volando, habilidad en camino): la barra del bicho
+// de adelante baja recién cuando llega el golpe (Agustin 19-dic: antes bajaba antes de que el tiro lo toque)
+const danoEnCamino = function () {
+  let d = 0;
+  const suma = function (gp) { if (gp && !gp.atras && !gp.mata && gp._frente === j.frente()) d += gp.dano || 0; };
+  an.balas.forEach(function (b) { if (!b.llego) suma(b.gp); });
+  (an.hab || []).forEach(function (h) { h.golpes.forEach(suma); });
+  return d;
+};
 const barraVida = function (clave, cx, y, ancho, alto, frac, color, claro, op) {
   frac = Math.max(0, Math.min(1, frac || 0));
   an.barras = an.barras || {};
@@ -1203,7 +1213,7 @@ an.frenteAntes = frente;
     spr.setScale(t / 280); spr.setX(cx - t / 2 - sobra / 2); spr.setY(PIE + dy - t - MOV.colaAlto * lugar - salto - sobra);
     if (spr.setOpacity) spr.setOpacity(k > 0 && golpeK > 0.5 ? MOV.parpadeo : k === 0 ? 255 : 230);
     // su barra de vida (llena hasta que le pegue algo en área)
-    const vida = k === 0 ? j.monstruoHp / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
+    const vida = k === 0 ? Math.min(o.hp, j.monstruoHp + danoEnCamino()) / o.hp : (j.hpAtras && j.hpAtras[k - 1] !== undefined ? j.hpAtras[k - 1] / o.hp : 1);
     barraVida(k === 0 ? "frente" + frente : "cola" + (k - 1) + "-" + frente, cx, PIE + dy - t - MOV.colaAlto * lugar - 22, k === 0 ? 96 : 78, k === 0 ? 13 : 12, vida, BARRA.rojo, BARRA.rojoClaro);
   });
 }
@@ -1256,7 +1266,7 @@ if (enPelea || muriendo) {
   if (enPelea && !muriendo) { // su barra de vida, sobre la cabeza (sigue al bicho cuando entra, no cuando salta)
     const xm = cx + MOV.colaPaso * pasito;
     an.cabezaBicho = { x: xm, y: PIE + filaF[0] - t - 24 }; // ahí salen sus números de daño
-    barraVida("frente" + frente, xm, PIE + filaF[0] - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, j.monstruoHp / o.hp, BARRA.rojo, BARRA.rojoClaro);
+    barraVida("frente" + frente, xm, PIE + filaF[0] - t - 24, o.jefe ? 150 : 96, o.jefe ? 16 : 13, Math.min(o.hp, j.monstruoHp + danoEnCamino()) / o.hp, BARRA.rojo, BARRA.rojoClaro);
   }
 }
 // Proyectil del ataque básico (pedido de Macarena 15-dic): una versión chiquita del arma. Abeja y Abeja Aventurera tiran
