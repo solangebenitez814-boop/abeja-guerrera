@@ -16,8 +16,18 @@ global.gdjs = { evtTools: { runtimeScene: { replaceScene: (rs, nombre) => { esce
 const sonaron = [], musicas = [];
 gdjs.evtTools.sound = { playSound: (rs, f) => sonaron.push(f), playMusicOnChannel: (rs, f) => musicas.push(f), stopMusicOnChannel: () => {} };
 
+// Textos blancos con las letras de Gemini (Bitmap Text): comandos como los de GDevelop; comun.js les suma los de un texto común
+gdjs.BitmapTextRuntimeObject = function () {};
+Object.assign(gdjs.BitmapTextRuntimeObject.prototype, {
+  setText(t) { this.texto = t; }, getText() { return this.texto; },
+  setTint(c) { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); this.color = c; }, getTint() { return this.color; },
+  setScale(v) { this.escala = v; }, getScale() { return this.escala; }, setOpacity(v) { this.opacidad = v; }, getOpacity() { return this.opacidad; },
+  setTextAlignment() {}, setWrapping() {}, setWrappingWidth() {},
+});
 function crearObjeto(def, inst) {
-  const o = { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || "" };
+  const o = def.type === "BitmapText::BitmapTextObject" ? Object.create(gdjs.BitmapTextRuntimeObject.prototype) : {};
+  Object.assign(o, { nombre: def.name, x: inst.x, y: inst.y, oculto: false, texto: def.string || (def.content && def.content.text) || "" });
+  if (def.content && def.content.scale) o.escala = def.content.scale;
   o.getX = () => o.x; o.getY = () => o.y; o.setX = (v) => { o.x = v; }; o.setY = (v) => { o.y = v; }; o.hide = (h) => { o.oculto = h; }; o.isHidden = () => o.oculto;
   o.getAABB = () => {
     const lineas = String(o.texto).split("\n");
@@ -25,7 +35,7 @@ function crearObjeto(def, inst) {
     return { min: [o.x, o.y], max: [o.x + w, o.y + h] };
   };
   const color = (c) => { if (!/^\d+;\d+;\d+$/.test(c)) throw new Error("color mal: " + c); };
-  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; }; }
+  if (def.type === "TextObject::Text") { o.setText = (t) => { o.texto = t; }; o.setColor = (c) => { color(c); o.color = c; if (c === "255;255;255") (global.__blancos = global.__blancos || new Set()).add(def.name); }; }
   if (def.type === "Sprite") {
     o.anim = def.animations[0].name;
     o.setAnimationName = (n) => { if (def.animations.some((a) => a.name === n)) o.anim = n; };
@@ -91,6 +101,7 @@ const check = (ok, que) => { console.log((ok ? "  OK    " : "  FALLA ") + que); 
 }
 console.log("Pantalla Juego:");
 frame();
+{ const td = actual.objetos.TxtOro[0]; check(td instanceof gdjs.BitmapTextRuntimeObject && typeof td.setCharacterSize === "function" && typeof td.setColor === "function", "los textos blancos usan las letras de Gemini (Bitmap Text con los comandos de texto)"); }
 check(txt("TxtEtapa") === "Normal 1-1" && oculto("TxtRelojJefe"), "arranca en Normal 1-1 (sin reloj): " + txt("TxtEtapa"));
 for (let i = 0; i < 60 * 60; i++) frame();
 check(/^[1-9]\d*$/.test(txt("BtnColmena")), "después de pelear hay taps: " + txt("BtnColmena").replace("\n", " "));
@@ -906,6 +917,7 @@ console.log("Solo la skin en uso queda cargada:");
     check(!b1.m03 && b2.m03 && b2.j03 && de("m04") === 16 && de("j04") === 16 && cargados.size === 32, "bichos: se cargan los de la zona (16 cuadros cada uno) y al cambiar de zona se sueltan los anteriores");
     delete gdjs.abeja.cargaBichos;
   }
+  if (process.env.BLANCOS) console.log("BLANCOS " + [...(global.__blancos || [])].join(","));
   console.log(fallas ? "\n" + fallas + " chequeos fallaron" : "\nTodo OK");
   process.exit(fallas ? 1 : 0);
 })();

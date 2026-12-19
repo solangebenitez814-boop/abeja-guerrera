@@ -3,6 +3,20 @@
 // los toques, los textos y los dibujos. La pelea sigue en todas las pantallas.
 // =====================================================================
 gdjs.abeja = gdjs.abeja || {};
+// Letras blancas de Gemini (pedido de Agustin, 19-dic): los textos blancos son "Bitmap Text" (fuente arte/fuente/fuente_blanca,
+// armada con tools/arte/fuente_bitmap.py). Les damos los mismos comandos que a los textos comunes para que el código no cambie.
+(function () {
+  const P = gdjs.BitmapTextRuntimeObject && gdjs.BitmapTextRuntimeObject.prototype;
+  if (!P || P.__abeja) return;
+  P.__abeja = true;
+  const K = 0.71 / 52; // la mayúscula del dibujo mide 52 px: con esta escala mide 0,71 del tamaño de letra (como la letra común)
+  P.setColor = function (c) { this.setTint(c); };
+  P.setCharacterSize = function (v) { this.__tamLetra = v; this.setScale(v * K); };
+  P.getCharacterSize = function () { return this.__tamLetra || Math.round(this.getScale() / K); };
+  P.setString = function (t) { this.setText(t); };
+  P.getString = function () { return this.getText(); };
+  ["setOutlineColor", "setOutlineOpacity", "setOutlineThickness", "setOutlineEnabled", "setItalic", "setBold", "setShadow", "setShadowColor"].forEach(function (n) { if (!P[n]) P[n] = function () {}; });
+})();
 gdjs.abeja.ui = {
   CLAVE_GUARDADO: "abeja_guerrera_partida",
   VELOCIDADES: [1, 2, 5],

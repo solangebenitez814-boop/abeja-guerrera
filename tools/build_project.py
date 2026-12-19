@@ -62,6 +62,25 @@ N_HABILIDADES = 38  # íconos habilidad_01.png ... habilidad_38.png (si están t
 N_COMPANEROS = 61  # íconos companero_01.png ... companero_61.png (cuando estén, se usan)
 
 
+FUENTE_BLANCA = "arte/fuente/fuente_blanca"  # letras blancas de Gemini (tools/arte/fuente_bitmap.py), pedido de Agustin 19-dic
+HAY_FUENTE = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gdevelop", FUENTE_BLANCA + ".fnt"))
+# textos que el juego pone blancos aunque arranquen de otro color (los encuentra BLANCOS=1 node tests/pantalla.test.js)
+BLANCOS_AL_JUGAR = {"BtnAuto", "BtnDescartar", "BtnEquipar", "TxtJIPremiosAhora", "TxtJIDanoTotal", "TxtEvtEstado"}
+ESCALA_LETRA = 0.71 / 52  # la mayúscula del dibujo mide 52 px; con esto mide 0,71 del tamaño de letra (igual que comun.js)
+
+
+def bitmap_text_object(name, text, size, color, align):
+    return {
+        "assetStoreId": "", "name": name, "type": "BitmapText::BitmapTextObject",
+        "variables": [], "effects": [], "behaviors": [],
+        "content": {
+            "text": text, "opacity": 255, "scale": round(size * ESCALA_LETRA, 4), "fontSize": 64, "tint": color,
+            "bitmapFontResourceName": FUENTE_BLANCA + ".fnt", "textureAtlasResourceName": FUENTE_BLANCA + ".png",
+            "align": align, "verticalTextAlignment": "top",
+        },
+    }
+
+
 def text_object(name, text, size=24, color="255;255;255", bold=False, align="left"):
     r, g, b = (int(x) for x in color.split(";"))
     return {
@@ -336,7 +355,10 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
             for k, zk in enumerate(zs):
                 instances.append(instance(spr_name, x + k, y, zk))
     for obj_name, text, size, color, bold, align, positions in texts:
-        objects.append(text_object(obj_name, text, size, color, bold, align))
+        if HAY_FUENTE and (color == W or obj_name in BLANCOS_AL_JUGAR):  # todo texto blanco va con las letras de Gemini
+            objects.append(bitmap_text_object(obj_name, text, size, color, align))
+        else:
+            objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
             instances.append(instance(obj_name, x, y, 60 if obj_name in overlay else 10))
 
@@ -1132,7 +1154,7 @@ def main():
             "extensionProperties": [], "platforms": [{"name": "GDevelop JS platform"}],
             "currentPlatform": "GDevelop JS platform",
         },
-        "resources": {"resources": image_resources() + audio_resources(), "resourceFolders": []},
+        "resources": {"resources": image_resources() + audio_resources() + ([{"file": FUENTE_BLANCA + ".fnt", "kind": "bitmapFont", "metadata": "", "name": FUENTE_BLANCA + ".fnt", "userAdded": True}] if HAY_FUENTE else []), "resourceFolders": []},
         "objects": [],
         "objectsFolderStructure": {"folderName": "__ROOT"},
         "objectsGroups": [],
