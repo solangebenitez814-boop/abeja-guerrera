@@ -538,8 +538,8 @@ const MOV = {
   fondoVel: 560, pasoVel: 15, pasoAlto: 8, pasoAplasta: 0.07, giroCamina: 7, rayas: 7, polvo: 0.13, // polvo = cada cuántos segundos sale una nubecita
   vsDur: 2.2, vsJunta: 0.35, vsDestello: 0.3, vsRebote: 0.4,                                                   // presentación "VS" antes de pelear con el jefe (pedido de Macarena)
   entradaDur: 0.45, entradaDist: 280,                           // el monstruo nuevo entra desde la derecha (desde 540 + entradaDist)
-  alcanceAbeja: 430,                                              // el ataque básico de la abeja llega hasta acá (x del centro del bicho); más lejos no dispara (pedido de Agustin: antes 560, 18-dic más corto para que los bichos lleguen)
-  lejosBicho: 430,                                                // los bichos que tiran de lejos se quedan acá (adentro del alcance de la abeja)
+  alcanceAbeja: 425, alcanceJefe: 470,                                              // el ataque básico de la abeja llega hasta acá (x del centro del bicho); más lejos no dispara (pedido de Agustin: antes 560, 18-dic más corto para que los bichos lleguen)
+  lejosBicho: 425, lejosJefe: 470,                                // los bichos que tiran de lejos se quedan acá, como mucho (Agustin 19-dic marcó el límite en x 425); los jefes, más grandes, un poco más lejos
   caminaBicho: 190, cercaBicho: 300, cercaJefe: 345,              // camina hacia la abeja (px/s) hasta pegarle al lado (centro del bicho / del jefe)
   colaPaso: 62, colaAlto: 0, colaTam: 0.9,                       // los otros bichos de la tanda: al lado del primero, todos pegando (separación, altura y tamaño)
   filas: [[0, 1, 5, 0], [-70, 0.85, 4, 20], [70, 1.1, 6, -12]],  // 3 filas con profundidad (pedido de Agustin 18-dic): [cuánto más arriba/abajo, tamaño, z, corrimiento en x] del 1.º, 2.º y 3.º de la tanda.
@@ -833,7 +833,9 @@ const filaDe = function (n) { return MOV.filas[Math.max(0, n - iniTanda) % MOV.f
 const A_DISTANCIA = { m06: 1, m07: 1, m09: 1, m11: 1, m12: 1, m13: 1, m14: 1, m15: 1, m18: 1, m20: 1, j08: 1, j09: 1 };
 const lugarBicho = (function () {
   const b = j.bicho(j.frente()), nm = (b.jefe ? "j" : "m") + String(b.numero).padStart(2, "0");
-  return (A_DISTANCIA[nm] ? MOV.lejosBicho : b.jefe ? MOV.cercaJefe : MOV.cercaBicho) + (b.jefe ? 0 : filaDe(j.frente())[3]);
+  if (b.jefe) return A_DISTANCIA[nm] ? MOV.lejosJefe : MOV.cercaJefe;
+  const dx = filaDe(j.frente())[3];
+  return A_DISTANCIA[nm] ? MOV.lejosBicho + Math.min(0, dx) : MOV.cercaBicho + dx; // los de lejos nunca pasan el límite
 })();
 if (an.posX === undefined) { an.posX = an.grupoX = 540 + MOV.entradaDist; an.entrada = 0; }
 if (an.grupoX === undefined) an.grupoX = an.posX;
@@ -841,10 +843,11 @@ if (enPelea) an.grupoX -= MOV.caminaBicho * dt; // la tanda entra caminando junt
 // Si muere el de cuerpo a cuerpo y pasa adelante uno de lejos, ese se queda atrás, en su lugar (no camina hasta la abeja).
 if (an.posX < lugarBicho && an.muerte >= MOV.muerteDur) an.posX = lugarBicho;
 const caminando = enPelea && an.posX > lugarBicho + 0.5;
+j.monstruoCaminando = caminando;
 if (caminando) {
   an.posX = Math.max(lugarBicho, an.posX - MOV.caminaBicho * dt);
-  if (j._timerMonstruo !== undefined) j._timerMonstruo = 0; // mientras camina no pega
-  if (an.posX > MOV.alcanceAbeja) j._timerAbeja = 0;         // todavía fuera del alcance del ataque básico de la abeja
+  // mientras camina no pega (core.js: j.monstruoCaminando) y llega listo para pegar enseguida
+  if (an.posX > (o.jefe ? MOV.alcanceJefe : MOV.alcanceAbeja)) j._timerAbeja = 0;         // todavía fuera del alcance del ataque básico de la abeja
 }
 an.camina += ((enPelea ? 0 : 1) - an.camina) * Math.min(1, dt * 8); // 0 = peleando, 1 = caminando (pasa suave)
 const w = an.camina, paso = estado.tiempo * MOV.pasoVel;
@@ -1146,14 +1149,14 @@ an.frenteAntes = frente;
     U.mostrar(spr, ver);
     if (!ver) return;
     const nombre = nombreBicho(j.bicho(frente + k)); // los de la tanda se turnan: bicho de cerca y de lejos
-    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), enPelea && an.grupoX + MOV.entraSeparados * (frente + k - iniTanda) > (A_DISTANCIA[nombre] ? MOV.lejosBicho : MOV.cercaBicho) + filaDe(frente + k)[3], (k + 1) * 3);
+    const enCuadros = cuadroBicho(spr, nombre, an.ataque - 0.06 * (k + 1), enPelea && an.grupoX + MOV.entraSeparados * (frente + k - iniTanda) > (A_DISTANCIA[nombre] ? MOV.lejosBicho + Math.min(0, filaDe(frente + k)[3]) : MOV.cercaBicho + filaDe(frente + k)[3]), (k + 1) * 3);
     if (!enCuadros && spr.__anim !== nombre) { spr.__anim = nombre; spr.setAnimationName(nombre); }
     // ya no esperan: pegan junto con el de adelante (embisten un poquito después, cada uno a su ritmo)
     const embiste = curva(an.ataque - 0.06 * (k + 1), MOV.ataqueDur) * MOV.ataqueDist;
     const lugar = k, tamK = 1;
     // cada uno en su fila (fija) y en su lugar: los de cuerpo a cuerpo al lado de la abeja, los que tiran desde lejos se quedan lejos
     const fila = filaDe(frente + k), dy = fila[0], tamF = fila[1];
-    const meta = (A_DISTANCIA[nombre] ? MOV.lejosBicho : MOV.cercaBicho) + fila[3];
+    const meta = A_DISTANCIA[nombre] ? MOV.lejosBicho + Math.min(0, fila[3]) : MOV.cercaBicho + fila[3]; // los de lejos nunca pasan el límite
     const base = Math.max(meta, an.grupoX + MOV.entraSeparados * (frente + k - iniTanda)) - MOV.colaPaso * lugar;
     if (spr.setZOrder) spr.setZOrder(fila[2]); // la fila de adelante tapa a la de atrás
     const gk = (estado.tiempo || 0) - ((an.golpeCola && an.golpeCola[k] !== undefined) ? an.golpeCola[k] : -9), golpeK = gk >= 0 && gk < MOV.golpeDur ? 1 - gk / MOV.golpeDur : 0; // le pegó un golpe de área

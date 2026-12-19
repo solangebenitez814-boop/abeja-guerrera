@@ -295,11 +295,11 @@ check(gdjs.abeja.estado.juego.equipados("companeros").length === 0 && gdjs.abeja
       check(!gdjs.abeja.CUADROS_BICHOS.m02 || (quieto === "m02_golpe_0.png" && /^m02_golpe_[2-4]\.png$/.test(pega) && /^m02_caminar_\d\.png$/.test(camina) && sm().anim === "v364"),
         "el bicho se anima por cuadros (la hormiga): quieto " + quieto + ", pega " + pega + ", entra " + camina);
       // camina hacia la abeja y, mientras camina, no pega; la polilla (tira polvo) se queda lejos
-      an.posX = 820; jm._timerMonstruo = 0.5; frame(); const x1 = an.posX, tim = jm._timerMonstruo;
+      an.posX = 820; jm._timerMonstruo = 0.5; const at0 = jm.ataquesMonstruo || 0; frame(); const x1 = an.posX, tim = jm._timerMonstruo, pegoCaminando = (jm.ataquesMonstruo || 0) !== at0;
       for (let k = 0; k < 200; k++) frame();
       const cerca = an.posX;
       ver(56, 1); an.posX = 820; for (let k = 0; k < 200; k++) frame(); const polilla = an.posX;
-      check(x1 < 820 && tim === 0 && cerca < 400 && Math.abs(polilla - 430) < 1, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino) y la polilla se queda lejos (" + polilla + ")");
+      check(x1 < 820 && !pegoCaminando && tim > 0.5 && cerca < 400 && Math.abs(polilla - 425) < 1, "los de cuerpo a cuerpo caminan hasta la abeja (llega a " + Math.round(cerca) + ", sin pegar en el camino y listo para pegar al llegar) y la polilla se queda lejos (" + polilla + ")");
     }
     ver(1, 1, 6);
     check(cola().length === 0, "cae el 2.º de la 1.ª tanda: no queda nadie esperando");
