@@ -108737,7 +108737,7 @@
             "const pasito = Math.abs(Math.sin(paso)); // 0 = pie en el piso, 1 = arriba",
             "// El fondo se mueve hacia la izquierda. Cada grupo (Normal 1-1 a 1-10 = fondo 1, 2-1 a 2-10 = fondo 2…) tiene su fondo (fondo_mapa_01..10, temático de su jefe) que ya empalma",
             "// solo: 2 copias seguidas y se corren en loop. Si falta, el de antes: dibujo normal + espejado al lado.",
-            "const ANCHO_FONDO = [1264, 1264, 1264, 1264, 1264, 1418, 1398, 1398, 1398, 1398]; // ancho de cada fondo_mapa_NN",
+            "const ANCHO_FONDO = [1264, 1264, 1264, 1264, 1264, 1264, 1264, 1264, 1264, 1398]; // ancho de cada fondo_mapa_NN",
             "{",
             "  const fondos = todos(\"SprFondo\");",
             "  const mapa = (j.oleada && j.oleada.grupo) || 1, nombre = \"f\" + String(mapa).padStart(2, \"0\");",
