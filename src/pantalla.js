@@ -593,6 +593,7 @@ const NUM = {
     recibido: { color: "255;90;80", borde: "60;8;8", tam: 24 },
     recibidoCritico: { color: "255;40;40", borde: "255;242;225", tam: 32 },
     palabra: { color: "222;156;92", borde: "255;246;228", tam: 24, palabra: true },
+    palabraCritico: { color: "255;70;40", borde: "255;246;228", tam: 24, palabra: true },
     esquiva: { color: "110;200;255", borde: "255;255;255", tam: 24, palabra: true },
     aturdido: { color: "255;225;70", borde: "70;45;5", tam: 22, palabra: true },
     cura: { color: "110;235;90", borde: "20;60;10", tam: 24 },
@@ -1878,12 +1879,15 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     estado.numeros.push({ col: c, texto: texto, est: estilo, tipo: tipo || "", edad: 0, x: b.x + (Math.random() - 0.5) * N.mezcla, base: b.y, y: b.y });
   };
   const palabraDe = { combo: "Combo", contra: "Contraataque" };
+  // Agustin 19-dic (como LoM): el daño sale arriba del que PEGA. Todo lo que hace el equipo de la abeja (básico, habilidades,
+  // poder, compañeros) se apila sobre la abeja (lo del clon, sobre el clon), con "Crítico", "Combo" o "Contraataque" cuando salen.
   llegadas.forEach(function (gp) {
-    const hab = gp.tipo === "habilidad" || gp.tipo === "poder";
+    const hab = gp.tipo === "habilidad" || gp.tipo === "poder", quien = gp.tipo === "clon" ? "clon" : "abeja";
     let est = N.estilos[gp.tipo] || N.estilos.abeja;
     if (gp.crit) est = hab ? N.estilos.criticoHab : N.estilos.critico;
-    nuevo("bicho", gp.atras || 0, f(gp.dano), est, gp.tipo);
-    if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo("abeja", 0, palabraDe[gp.clase], N.estilos.palabra);
+    nuevo(quien, 0, f(gp.dano), est, gp.tipo);
+    if (gp.crit || gp.tipo === "critico") nuevo(quien, 0, "Crítico", N.estilos.palabraCritico);
+    if (!gp.atras && palabraDe[gp.clase] && (gp.tipo === "abeja" || gp.tipo === "critico")) nuevo(quien, 0, palabraDe[gp.clase], N.estilos.palabra);
   });
   // lo que le pasa a la abeja y a los bichos (core: j.avisos); el daño sale cuando el bicho la embiste
   an.avisos = an.avisos || [];
@@ -1897,7 +1901,9 @@ U.mostrar(obj("TxtMonstruo"), false); // las vidas ahora son barras sobre cada u
     else if (a.aturde) nuevo(quien, 0, "Aturdido", N.estilos.aturdido);
     else if (a.cura !== undefined) nuevo(quien, 0, "+" + f(a.cura), N.estilos.cura);
     else {
-      nuevo(quien, 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      // el daño que hace el bicho sale arriba del bicho (el que pega), con sus palabras
+      nuevo(quien === "bicho" ? "abeja" : "bicho", 0, f(a.dano), a.crit ? N.estilos.recibidoCritico : N.estilos.recibido, "recibido");
+      if (a.crit) nuevo("bicho", 0, "Crítico", N.estilos.palabraCritico);
       if (palabraDe[a.clase]) nuevo("bicho", 0, palabraDe[a.clase], N.estilos.palabra);
     }
     return false;
