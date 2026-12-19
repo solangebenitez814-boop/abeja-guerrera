@@ -970,6 +970,13 @@ gdjs.abeja.crearJuego = function (B, guardado, aleatorio) {
   // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.
   j.etapaParaLugar = function (tipo, i) { return P[(tipo === "companeros" ? "lugarCompanero" : "lugarHabilidad") + (i + 1)] || 0; };
 
+  // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas "Etapa vencida para abrir ..." de Parametros)
+  j.DESBLOQUEO = { Mazmorras: "desbloqueoMazmorras", Habilidades: "desbloqueoHabilidades", Companeros: "desbloqueoCompaneros",
+    Pueblo: "desbloqueoPueblo", Mina: "desbloqueoMina", Tecnologia: "desbloqueoTecnologia", JefeInfinito: "desbloqueoJefeInfinito" };
+  j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };
+  j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };
+  j.textoDesbloqueo = function (escena) { return "Se abre al superar " + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };
+
   // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados
   j.equipados = function (tipo) {
     const abiertos = j.lugaresAbiertos(tipo);

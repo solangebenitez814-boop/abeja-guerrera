@@ -215,6 +215,10 @@ check(txt("BtnCompaneros") === "" && !actual.objetos.SprNavCompaneros[0].oculto,
 }
 console.log("Pantalla Compañeros:");
 tocar("BtnCompaneros"); frame();
+check(actual.nombre === "Juego" && !oculto("TxtBloqueo") && txt("TxtBloqueo") === "Se abre al superar Normal 1-10" && actual.objetos.SprNavCandado.some((c) => !c.oculto),
+  "antes de Normal 1-10 Compañeros está cerrado (candado y cartel): " + txt("TxtBloqueo"));
+gdjs.abeja.estado.juego.guardado.etapaMaxima = 10; // se abre al superar Normal 1-10 (Agustin 19-dic)
+tocar("BtnCompaneros"); gdjs.abeja.estado.juego.guardado.etapaMaxima = 9; frame(); // adentro: vuelve a 9 para probar los lugares cerrados
 check(actual.nombre === "Companeros", "se abre la pantalla de compañeros");
 check(txt("TxtTitulo") === "Compañero" && txt("TxtMensaje") === "Conseguí compañeros en la Tienda.", "pantalla estilo LoM sin compañeros: " + txt("TxtMensaje"));
 check(actual.objetos.TxtLugarNombre.every((t) => t.oculto || t.texto === "+") && actual.objetos.TxtLugarNombre.every((t) => !t.texto.startsWith("Etapa")), "5 lugares cerrados con el + (como en Habilidad), sin cartel de etapa");
@@ -739,6 +743,10 @@ tocar("BtnReiniciar"); frame();
 { // Pueblo: ícono entre Clase y Tienda, lugares con su cartel y "Próximamente"
   console.log("Pueblo:");
   check(actual.nombre === "Juego", "arranca en la pelea");
+  const gp = gdjs.abeja.estado.juego.guardado, etapaAntesPueblo = gp.etapaMaxima;
+  gp.etapaMaxima = 34; tocarEn(480, 1246); frame();
+  check(actual.nombre === "Juego" && txt("TxtBloqueo") === "Se abre al superar Normal 4-5", "antes de Normal 4-5 el Pueblo está cerrado: " + txt("TxtBloqueo"));
+  gp.etapaMaxima = Math.max(etapaAntesPueblo, 40); // Pueblo, Mina y Tecnología en 4-5; Escarabajo Infinito en 4-10 (Agustin 19-dic)
   tocarEn(480, 1246); frame();
   check(actual.nombre === "Pueblo", "el ícono entre Clase y Tienda abre el Pueblo");
   const visibles = actual.objetos.TxtPueZona.filter((o) => !o.oculto);

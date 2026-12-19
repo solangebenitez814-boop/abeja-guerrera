@@ -36404,6 +36404,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtAvatarNivel",
           "persistentUuid": "8c49f238-9abf-545e-95c6-bcfbec0740d6",
           "width": 0,
@@ -40400,6 +40445,21 @@
           "x": 90,
           "y": 700,
           "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -105678,6 +105738,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtAvatarNivel",
           "type": "BitmapText::BitmapTextObject",
@@ -107801,6 +107904,25 @@
             "align": "center",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -108068,6 +108190,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtAvatarNivel"
           },
           {
@@ -108303,6 +108428,9 @@
           },
           {
             "objectName": "BtnOscuridad"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -108409,6 +108537,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -110006,6 +110141,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -111030,8 +111172,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -118709,6 +118880,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtTitulo",
           "persistentUuid": "cc09c81f-8ff1-518e-a170-135263a37e4b",
           "width": 0,
@@ -122435,6 +122651,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -132616,6 +132847,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -134150,6 +134424,25 @@
             "lineHeight": 0,
             "color": "255;240;200"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -134238,6 +134531,9 @@
           },
           {
             "objectName": "SprCerrar"
+          },
+          {
+            "objectName": "SprNavCandado"
           },
           {
             "objectName": "TxtTitulo"
@@ -134382,6 +134678,9 @@
           },
           {
             "objectName": "TxtCDAviso"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -134488,6 +134787,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -136085,6 +136391,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -137109,8 +137422,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -140936,6 +141278,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtTitulo",
           "persistentUuid": "cc09c81f-8ff1-518e-a170-135263a37e4b",
           "width": 0,
@@ -143177,6 +143564,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -147473,6 +147875,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -148444,6 +148889,25 @@
             "align": "center",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -148517,6 +148981,9 @@
           },
           {
             "objectName": "SprCerrar"
+          },
+          {
+            "objectName": "SprNavCandado"
           },
           {
             "objectName": "TxtTitulo"
@@ -148610,6 +149077,9 @@
           },
           {
             "objectName": "BtnDetMejorar"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -148716,6 +149186,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -150313,6 +150790,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -151337,8 +151821,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -153334,6 +153847,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMonedaNombre",
           "persistentUuid": "d81c5e4c-d5d2-5882-b144-8e9c892bea65",
           "width": 0,
@@ -154675,6 +155233,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -158542,6 +159115,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtMonedaNombre",
           "type": "BitmapText::BitmapTextObject",
@@ -159241,6 +159857,25 @@
             "lineHeight": 0,
             "color": "120;90;60"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -159305,6 +159940,9 @@
           },
           {
             "objectName": "SprCerrar"
+          },
+          {
+            "objectName": "SprNavCandado"
           },
           {
             "objectName": "TxtMonedaNombre"
@@ -159374,6 +160012,9 @@
           },
           {
             "objectName": "TxtProbPie"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -159480,6 +160121,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -161077,6 +161725,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -162101,8 +162756,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -166558,6 +167242,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtEvoNivel",
           "persistentUuid": "997db56d-4cbc-5d56-ba37-fef69659f7cc",
           "width": 0,
@@ -167359,6 +168088,21 @@
           "x": 670,
           "y": 14,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -169269,6 +170013,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -169396,6 +170183,25 @@
             "lineHeight": 0,
             "color": "0;0;0"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -169435,6 +170241,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtEvoNivel"
           },
           {
@@ -169442,6 +170251,9 @@
           },
           {
             "objectName": "BtnVolver"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -169548,6 +170360,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -171145,6 +171964,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -172169,8 +172995,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -173106,6 +173961,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtClaseNivel",
           "persistentUuid": "d85f87da-b531-54f2-98c1-d76a6ff17abd",
           "width": 0,
@@ -173472,6 +174372,21 @@
           "x": 670,
           "y": 18,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -176770,6 +177685,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtClaseNivel",
           "type": "BitmapText::BitmapTextObject",
@@ -177355,6 +178313,25 @@
             "lineHeight": 0,
             "color": "0;0;0"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -177380,6 +178357,9 @@
           },
           {
             "objectName": "SprCerrar"
+          },
+          {
+            "objectName": "SprNavCandado"
           },
           {
             "objectName": "TxtClaseNivel"
@@ -177431,6 +178411,9 @@
           },
           {
             "objectName": "BtnCerrarClase"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -177537,6 +178520,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -179134,6 +180124,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -180158,8 +181155,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -181204,6 +182230,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtZona",
           "persistentUuid": "2009ddc2-27f1-5440-8f83-8cffdb251326",
           "width": 0,
@@ -181375,6 +182446,21 @@
           "x": 670,
           "y": 14,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -183272,6 +184358,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtZona",
           "type": "BitmapText::BitmapTextObject",
@@ -183351,6 +184480,25 @@
             "lineHeight": 0,
             "color": "0;0;0"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -183387,6 +184535,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtZona"
           },
           {
@@ -183394,6 +184545,9 @@
           },
           {
             "objectName": "BtnVolver"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -183500,6 +184654,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -185097,6 +186258,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -186121,8 +187289,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -187567,6 +188764,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMazTitulo",
           "persistentUuid": "60e9b183-172a-5d93-b77d-d54dc2c7b5a2",
           "width": 0,
@@ -188293,6 +189535,21 @@
           "x": 580,
           "y": 1234,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -189981,6 +191238,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -190981,6 +192281,25 @@
             "lineHeight": 0,
             "color": "0;0;0"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -191066,6 +192385,9 @@
           },
           {
             "objectName": "SprCerrar"
+          },
+          {
+            "objectName": "SprNavCandado"
           },
           {
             "objectName": "TxtMazTitulo"
@@ -191156,6 +192478,9 @@
           },
           {
             "objectName": "BtnTienda"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -191262,6 +192587,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -192859,6 +194191,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -193883,8 +195222,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -195093,6 +196461,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtPueOro",
           "persistentUuid": "118c83df-d183-5e0d-a151-da5374cb9df0",
           "width": 0,
@@ -195489,6 +196902,21 @@
           "x": 580,
           "y": 1234,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -196167,6 +197595,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtPueOro",
           "type": "BitmapText::BitmapTextObject",
@@ -196480,6 +197951,25 @@
             "lineHeight": 0,
             "color": "0;0;0"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -196537,6 +198027,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtPueOro"
           },
           {
@@ -196562,6 +198055,9 @@
           },
           {
             "objectName": "BtnTienda"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -196668,6 +198164,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -198265,6 +199768,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -199289,8 +200799,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -201149,6 +202688,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtMinaTitulo",
           "persistentUuid": "02f0292b-8c17-515e-a6a7-c327154be1f5",
           "width": 0,
@@ -201980,6 +203564,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -212950,6 +214549,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -213735,6 +215377,25 @@
             "align": "left",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -213834,6 +215495,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtMinaTitulo"
           },
           {
@@ -213907,6 +215571,9 @@
           },
           {
             "objectName": "TxtPXCarga"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -214013,6 +215680,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -215610,6 +217284,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -216634,8 +218315,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -218402,6 +220112,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtTecAmbar",
           "persistentUuid": "11977958-f645-5cab-aedf-236eafd03fcb",
           "width": 0,
@@ -219158,6 +220913,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 60,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -220682,6 +222452,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "name": "TxtTecAmbar",
           "type": "BitmapText::BitmapTextObject",
@@ -220971,6 +222784,25 @@
             "lineHeight": 0,
             "color": "255;240;200"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -221004,6 +222836,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtTecAmbar"
           },
           {
@@ -221029,6 +222864,9 @@
           },
           {
             "objectName": "TxtTecAviso"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -221135,6 +222973,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -222732,6 +224577,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -223756,8 +225608,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -225964,6 +227845,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtJITitulo",
           "persistentUuid": "aff7a578-18ec-54bb-9ecf-947c981abc20",
           "width": 0,
@@ -227380,6 +229306,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -239572,6 +241513,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -240624,6 +242608,25 @@
             "align": "left",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -240735,6 +242738,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtJITitulo"
           },
           {
@@ -240835,6 +242841,9 @@
           },
           {
             "objectName": "TxtPXCarga"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -240941,6 +242950,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -242538,6 +244554,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -243562,8 +245585,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -245829,6 +247881,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtCOTitulo",
           "persistentUuid": "c7987efa-7772-5bf2-8524-b6353118c7b3",
           "width": 0,
@@ -246540,6 +248637,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -255173,6 +257285,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -255991,6 +258146,25 @@
             "align": "left",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -256093,6 +258267,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtCOTitulo"
           },
           {
@@ -256175,6 +258352,9 @@
           },
           {
             "objectName": "TxtPXCarga"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -256281,6 +258461,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -257878,6 +260065,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -258902,8 +261096,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",
@@ -260514,6 +262737,51 @@
           "customSize": false,
           "height": 0,
           "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "9a04ab1d-c9e4-55b2-859d-9c51dc189552",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "ce394b1e-290a-5d94-9283-fdf4e4cbc127",
+          "width": 0,
+          "x": -499,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "SprNavCandado",
+          "persistentUuid": "0eb7b060-785b-5b66-a71b-a5f6adc9f05e",
+          "width": 0,
+          "x": -498,
+          "y": -500,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
           "name": "TxtTTTitulo",
           "persistentUuid": "bdfbd78d-963f-5657-95ca-2d27ac588173",
           "width": 0,
@@ -260955,6 +263223,21 @@
           "x": -500,
           "y": -500,
           "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "layer": "",
+          "name": "TxtBloqueo",
+          "persistentUuid": "a920459b-8c89-5ae8-9b17-9e6f7691cd81",
+          "width": 0,
+          "x": -500,
+          "y": -500,
+          "zOrder": 70,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -269604,6 +271887,49 @@
           ]
         },
         {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "SprNavCandado",
+          "tags": "",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "candado",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "metadata": "",
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "arte/candado.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "assetStoreId": "",
           "bold": true,
           "italic": false,
@@ -269950,6 +272276,25 @@
             "align": "left",
             "verticalTextAlignment": "top"
           }
+        },
+        {
+          "assetStoreId": "",
+          "name": "TxtBloqueo",
+          "type": "BitmapText::BitmapTextObject",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "content": {
+            "text": "",
+            "opacity": 255,
+            "scale": 0.3277,
+            "fontSize": 64,
+            "tint": "255;255;255",
+            "bitmapFontResourceName": "arte/fuente/fuente_blanca.fnt",
+            "textureAtlasResourceName": "arte/fuente/fuente_blanca.png",
+            "align": "center",
+            "verticalTextAlignment": "top"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -270028,6 +272373,9 @@
             "objectName": "SprCerrar"
           },
           {
+            "objectName": "SprNavCandado"
+          },
+          {
             "objectName": "TxtTTTitulo"
           },
           {
@@ -270062,6 +272410,9 @@
           },
           {
             "objectName": "TxtPXCarga"
+          },
+          {
+            "objectName": "TxtBloqueo"
           }
         ]
       },
@@ -270168,6 +272519,13 @@
             "      lugarHabilidad3: 30,",
             "      lugarHabilidad4: 50,",
             "      lugarHabilidad5: 90,",
+            "      desbloqueoMazmorras: 18,  // Agustin: al superar Normal 2-8",
+            "      desbloqueoHabilidades: 5,  // Agustin: al superar Normal 1-5",
+            "      desbloqueoCompaneros: 10,  // Agustin: misión de completar Normal 1-10",
+            "      desbloqueoPueblo: 35,  // Agustin: al superar Normal 4-5",
+            "      desbloqueoMina: 35,",
+            "      desbloqueoTecnologia: 35,",
+            "      desbloqueoJefeInfinito: 40,  // Agustin: al superar Normal 4-10",
             "      constanteDefensa: 400,  // daño recibido = ATK × esto / (esto + DEF)",
             "      nivelElegirCamino: 50,  // Dato de Macarena: en 50 se elige luz u oscuridad",
             "      nivelDespertar: 250,  // Supuesto",
@@ -271765,6 +274123,13 @@
             "    // Etapa que hay que vencer para abrir el lugar i (0 = primero). Dato de Macarena: Normal 1-10, 2-10, 3-10, 5-10, 9-10.",
             "    j.etapaParaLugar = function (tipo, i) { return P[(tipo === \"companeros\" ? \"lugarCompanero\" : \"lugarHabilidad\") + (i + 1)] || 0; };",
             "",
+            "    // Pantallas que se abren al superar una etapa (Agustin 19-dic; filas \"Etapa vencida para abrir ...\" de Parametros)",
+            "    j.DESBLOQUEO = { Mazmorras: \"desbloqueoMazmorras\", Habilidades: \"desbloqueoHabilidades\", Companeros: \"desbloqueoCompaneros\",",
+            "      Pueblo: \"desbloqueoPueblo\", Mina: \"desbloqueoMina\", Tecnologia: \"desbloqueoTecnologia\", JefeInfinito: \"desbloqueoJefeInfinito\" };",
+            "    j.etapaDesbloqueo = function (escena) { const k = j.DESBLOQUEO[escena]; return k ? P[k] || 0 : 0; };",
+            "    j.desbloqueada = function (escena) { return (g.etapaMaxima || 0) >= j.etapaDesbloqueo(escena); };",
+            "    j.textoDesbloqueo = function (escena) { return \"Se abre al superar \" + j.nombreEtapa(j.datosOla(j.etapaDesbloqueo(escena), 1)); };",
+            "",
             "    // Números (de B.habilidades o B.companeros) equipados, sin lugares vacíos ni cerrados",
             "    j.equipados = function (tipo) {",
             "      const abiertos = j.lugaresAbiertos(tipo);",
@@ -272789,8 +275154,37 @@
             "      U.musicaDeEscena(runtimeScene);",
             "      estado.timerGuardar += dt;",
             "      if (estado.timerGuardar > 3) { estado.timerGuardar = 0; U.guardar(); }",
+            "      U.candadosNav(runtimeScene, dt);",
+            "    },",
+            "    // ---------- Pantallas cerradas hasta cierta etapa (Agustin 19-dic) ----------",
+            "    // Candado sobre el ícono de la barra (Compañeros, Mazmorras, Pueblo) y cartelito \"Se abre al superar Normal 2-8\" al tocar.",
+            "    avisoBloqueo: function (texto) { const e = gdjs.abeja.ui.estado(); e.avisoBloqueo = { texto: texto, t: 2.5 }; },",
+            "    candadosNav: function (rs, dt) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego, e = U.estado();",
+            "      const candados = rs.getObjects(\"SprNavCandado\") || [];",
+            "      const navs = [[\"Companeros\", \"SprNavCompaneros\", 120], [\"Mazmorras\", \"SprNavMazmorras\", 240], [\"Pueblo\", \"SprNavPueblo\", 480]];",
+            "      let k = 0;",
+            "      navs.forEach(function (n) {",
+            "        const nav = U.obj(rs, n[1]);",
+            "        if (!nav || nav.isHidden() || j.desbloqueada(n[0]) || k >= candados.length) return;",
+            "        const c = candados[k++];",
+            "        U.mostrar(c, true); c.setScale(0.32); c.setX(n[2] + 6); c.setY(1240);",
+            "      });",
+            "      for (; k < candados.length; k++) U.mostrar(candados[k], false);",
+            "      const t = U.obj(rs, \"TxtBloqueo\"), a = e.avisoBloqueo;",
+            "      if (a && a.t > 0) a.t -= dt;",
+            "      const ver = !!a && a.t > 0;",
+            "      U.mostrar(t, ver);",
+            "      if (ver && t) {",
+            "        U.centrarEn(t, a.texto, 360, 1150);",
+            "        if (t.setOpacity) t.setOpacity(Math.round(255 * Math.min(1, a.t / 0.4)));",
+            "        const p = U.obj(rs, \"DibujoArriba\"), b = t.getAABB();",
+            "        U.rect(p, b.min[0] - 18, b.min[1] - 10, b.max[0] + 18, b.max[1] + 10, \"30;18;10\", Math.round(200 * Math.min(1, a.t / 0.4)));",
+            "      }",
             "    },",
             "    irA: function (runtimeScene, escena) {",
+            "      const U = gdjs.abeja.ui, j = U.estado().juego;",
+            "      if (j.desbloqueada && !j.desbloqueada(escena)) { U.avisoBloqueo(j.textoDesbloqueo(escena)); return; } // pantalla cerrada (Agustin 19-dic)",
             "      gdjs.abeja.ui.guardar();",
             "      gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, escena, true);",
             "    },",

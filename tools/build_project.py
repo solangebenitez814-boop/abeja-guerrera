@@ -345,6 +345,8 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         objects.append(painter("DibujoFicha"))
         instances.append(instance("DibujoFicha", 0, 0, 54))
     sprites = list(sprites) + [("SprCerrar", [("x", "boton_cerrar.png")], -500, -500, 57)]  # la X de cerrar (dibujo), en todas las pantallas
+    sprites = list(sprites) + [("SprNavCandado", [("candado", "candado.png")], -500, -500, 6, 3)]  # candado de las pantallas cerradas (barra de abajo)
+    texts = list(texts) + [("TxtBloqueo", "", 24, "255;255;255", True, "center", [(-500, -500)])]  # "Se abre al superar Normal 2-8"
     for spr in sprites:
         spr_name, animations, x, y = spr[:4]
         z = spr[4] if len(spr) > 4 else 5
@@ -360,7 +362,7 @@ def scene(name, texts, overlay, code_file, intro, sprites=()):
         else:
             objects.append(text_object(obj_name, text, size, color, bold, align))
         for x, y in positions:
-            instances.append(instance(obj_name, x, y, 60 if obj_name in overlay else 10))
+            instances.append(instance(obj_name, x, y, 70 if obj_name == "TxtBloqueo" else 60 if obj_name in overlay else 10))
 
     def guarded(file, check):
         return js_event([f"if (!gdjs.abeja || !{check}) {{"] + ["  " + l if l else l for l in read(file)] + ["}"])
